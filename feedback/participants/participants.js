@@ -2,10 +2,10 @@
 {
   const PICTURES = [
     ["advert", "The advert", "The page that a participant opens first."],
-    ["consent", "A page with one message", "The button stays at the bottom, so it doesn’t move from page to page."],
+    ["consent", "A page with one message", "A short page is only as tall as its content."],
     ["choices", "Choices", "Checkboxes in a list."],
-    ["rating", "A sound with ratings", "The strings vibrate while the sound plays."],
-    ["slider", "A slider", "The picture takes the color that the slider sets."],
+    ["rating", "A sound with ratings", "The waves of the loudspeaker move while the sound plays."],
+    ["slider", "A slider", "The patch takes the color that the slider sets."],
     ["recording", "A recording", "The participant repeats a word that they heard."],
     ["chat", "A chat between two participants", "With the time left at the top."],
     ["throw", "Rock, paper, scissors", "A game for two, played throw by throw."],

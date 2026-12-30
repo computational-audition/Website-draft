@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Theming | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=c601f6da" />
+<script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../../_static/site.js" defer></script>
+<script src="../../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../../genindex.html">
+<link rel="search" title="Search" href="../../search.html">
+<link rel="next" title="Graphics" href="graphics.html">
+<link rel="prev" title="Event management" href="event_management.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../../learn.html">Learn</a>
+    <a href="../../build.html" aria-current="true">Build</a>
+    <a href="../../run.html">Run</a>
+    <a href="../../demos/index.html">Demos</a>
+    <a href="../../reference/index.html">Reference</a>
+    <a href="../../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="code/pages/theming.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../../learn.html">Learn</a><a href="../../build.html">Build</a><a href="../../run.html">Run</a><a href="../../demos/index.html">Demos</a><a href="../../reference/index.html">Reference</a><a href="../../whats_new/index.html">What's new</a></div>
+  <div><a href="../../developer/index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Build<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Build"><a class="top" href="../../build.html">Build</a><ul>
+      <li><a href="../../design/index.html">Design</a></li>
+      <li class="open"><a href="../index.html">Code</a><p class="caption">Starting a project</p><ul>
+      <li><a href="../project/agentic_programming.html">Working with a coding agent</a></li>
+      <li><a href="../project/creating_an_experiment.html">Starting from a demo or an existing experiment</a></li>
+      <li><a href="../project/experiment_directory.html">Experiment directory</a></li>
+      <li><a href="../project/dependencies.html">Managing dependencies</a></li>
+      <li><a href="../project/running_and_debugging.html">Running and debugging locally</a></li>
+      <li><a href="../project/version_control_with_git.html">Using Git with an experiment</a></li>
+      <li><a href="../project/using_local_psynet_and_dallinger.html">Using a local copy of PsyNet or Dallinger</a></li></ul><p class="caption">Timeline</p><ul>
+      <li><a href="../writing_a_timeline.html">Writing a timeline</a></li></ul><p class="caption">Pages</p><ul>
+      <li><a href="../writing_pages.html">Writing pages</a></li>
+      <li><a href="control_gallery.html">Control gallery</a></li>
+      <li><a href="recording.html">Recording video and audio, and handling uploads</a></li>
+      <li><a href="event_management.html">Event management</a></li>
+      <li><a href="#" aria-current="page">Theming</a></li>
+      <li><a href="graphics.html">Graphics</a></li>
+      <li><a href="custom_front_ends.html">Custom front ends</a></li>
+      <li><a href="custom_routes.html">Exchanging data with the server</a></li>
+      <li><a href="unity_integration.html">Unity integration</a></li></ul><p class="caption">Trials</p><ul>
+      <li><a href="../writing_a_trial_maker.html">Writing a static trial maker</a></li>
+      <li><a href="../trials/keeping_a_task_on_one_page.html">Keeping a task on one page</a></li>
+      <li><a href="../writing_a_chain_experiment.html">Writing a chain experiment</a></li>
+      <li><a href="../trials/create_and_rate.html">Create and rate</a></li>
+      <li><a href="../trials/participant_and_trial_failure.html">Handling failed participants and trials</a></li></ul><p class="caption">Stimuli and media</p><ul>
+      <li><a href="../using_stimuli.html">Using stimuli and media</a></li>
+      <li><a href="../stimuli_on_s3.html">Hosting stimuli on S3</a></li>
+      <li><a href="../trials/assets.html">Managing assets</a></li></ul><p class="caption">Participants</p><ul>
+      <li><a href="../participants/consent.html">Consent</a></li>
+      <li><a href="../participants/prescreening_and_questionnaires.html">Pre-screening and questionnaires</a></li>
+      <li><a href="../participants/creating_prescreening_tasks.html">Creating pre-screening tasks</a></li>
+      <li><a href="../participants/payment.html">Payment</a></li>
+      <li><a href="../participants/internationalization.html">Internationalization</a></li></ul><p class="caption">Groups</p><ul>
+      <li><a href="../multiplayer/writing_a_round_based_experiment.html">Writing a round-based experiment</a></li>
+      <li><a href="../multiplayer/chatroom.html">Chatrooms</a></li>
+      <li><a href="../multiplayer/pseudonyms.html">Pseudonyms</a></li>
+      <li><a href="../multiplayer/synchronization.html">Groups and barriers in detail</a></li>
+      <li><a href="../multiplayer/late_slow_and_leaving_players.html">Late, slow and leaving players: case studies</a></li>
+      <li><a href="../multiplayer/live_game_tutorial.html">Building a live game</a></li>
+      <li><a href="../multiplayer/live_games.html">Live games: reference</a></li>
+      <li><a href="../multiplayer/realtime_interaction.html">Real-time interaction</a></li></ul><p class="caption">Database</p><ul>
+      <li><a href="../project/classes_and_sqlalchemy.html">Querying and storing database objects</a></li></ul><p class="caption">Exercises</p><ul>
+      <li><a href="../exercises/timeline.html">Timeline exercise</a></li>
+      <li><a href="../exercises/graphics.html">Graphics exercise</a></li>
+      <li><a href="../exercises/js_synth.html">JSSynth exercises</a></li>
+      <li><a href="../exercises/donation_game.html">Donation game exercise</a></li></ul></li>
+      <li><a href="../../test/index.html">Test</a></li>
+      <li><a href="../../skills/index.html">Agent Skills</a></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../../build.html">Build</a><span aria-hidden="true">/</span><a href="../index.html">Writing code</a></nav>
+  <article class="doc" role="main">
+  <section id="theming">
+<h1>Theming<a class="headerlink" href="#theming" title="Link to this heading">¶</a></h1>
+<p>Every participant-facing page (ad, consent, timeline, waiting and error pages)
+shares a default theme. Page content sits on a white surface over a light
+gray page background. The theme itself is black, white and gray, so that color
+on a page belongs to the stimuli. Its accent, a near-black ink, marks the
+primary action, the progress indicator and selected options. Below 720px wide the surface
+padding tightens so that pages fit a phone without horizontal overflow.</p>
+<div class="illustration"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 240" class="wide" role="img" aria-label="The same rating page in three themes: PsyNet&#x27;s black and white, a green one with serif letters, and a dark one" font-family="Inter, system-ui, sans-serif">
+  <g class="in" style="--i:0">
+    <rect x="24" y="14" width="208" height="178" rx="18" fill="#f3f3f4"/>
+    <rect x="42" y="30" width="172" height="146" rx="14" fill="#fff"/>
+    <text x="128" y="62" font-size="14" font-weight="600" text-anchor="middle" fill="#1b1b1d">How pleasant is it?</text>
+    <path d="M88 87.5V92.6M94.7 86.8V93.3M101.3 82.2V97.9M108 86.1V94M114.7 78.3V101.8M121.3 86.1V94M128 77.2V102.9M134.7 83.7V96.4M141.3 79.2V100.9M148 83.2V96.9M154.7 83.4V96.7M161.3 85.4V94.7M168 88.1V92" fill="none" stroke="#009fe3" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="72" cy="122" r="10" fill="#ececee"/>
+    <circle cx="100" cy="122" r="10" fill="#ececee"/>
+    <circle cx="128" cy="122" r="10" fill="#ececee"/>
+    <circle cx="156" cy="122" r="10" fill="#1b1b1d"/>
+    <circle cx="184" cy="122" r="10" fill="#ececee"/>
+    <rect x="56" y="144" width="144" height="21" rx="7" fill="#1b1b1d"/>
+    <text x="128" y="159" font-size="11.5" font-weight="600" text-anchor="middle" fill="#fff">Next</text>
+  </g>
+  <text x="128" y="222" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink, #1b1b1d)">Default</text>
+  <g class="in" style="--i:1.2">
+    <rect x="256" y="14" width="208" height="178" rx="18" fill="#dfeee4"/>
+    <rect x="274" y="30" width="172" height="146" rx="14" fill="#fdfcf7"/>
+    <text x="360" y="62" font-size="14" font-weight="600" text-anchor="middle" fill="#24483a" font-family="Georgia, serif">How pleasant is it?</text>
+    <path d="M320 87.5V92.6M326.7 86.8V93.3M333.3 82.2V97.9M340 86.1V94M346.7 78.3V101.8M353.3 86.1V94M360 77.2V102.9M366.7 83.7V96.4M373.3 79.2V100.9M380 83.2V96.9M386.7 83.4V96.7M393.3 85.4V94.7M400 88.1V92" fill="none" stroke="#2f7d5b" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="304" cy="122" r="10" fill="#e3eee6"/>
+    <circle cx="332" cy="122" r="10" fill="#e3eee6"/>
+    <circle cx="360" cy="122" r="10" fill="#e3eee6"/>
+    <circle cx="388" cy="122" r="10" fill="#2f7d5b"/>
+    <circle cx="416" cy="122" r="10" fill="#e3eee6"/>
+    <rect x="288" y="144" width="144" height="21" rx="10" fill="#2f7d5b"/>
+    <text x="360" y="159" font-size="11.5" font-weight="600" text-anchor="middle" fill="#fff" font-family="Georgia, serif">Next</text>
+  </g>
+  <text x="360" y="222" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink, #1b1b1d)">Your own</text>
+  <g class="in" style="--i:2.4">
+    <rect x="488" y="14" width="208" height="178" rx="18" fill="#161617"/>
+    <rect x="506" y="30" width="172" height="146" rx="14" fill="#28282b"/>
+    <text x="592" y="62" font-size="14" font-weight="600" text-anchor="middle" fill="#f2f2f3">How pleasant is it?</text>
+    <path d="M552 87.5V92.6M558.7 86.8V93.3M565.3 82.2V97.9M572 86.1V94M578.7 78.3V101.8M585.3 86.1V94M592 77.2V102.9M598.7 83.7V96.4M605.3 79.2V100.9M612 83.2V96.9M618.7 83.4V96.7M625.3 85.4V94.7M632 88.1V92" fill="none" stroke="#009fe3" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="536" cy="122" r="10" fill="#3b3b40"/>
+    <circle cx="564" cy="122" r="10" fill="#3b3b40"/>
+    <circle cx="592" cy="122" r="10" fill="#3b3b40"/>
+    <circle cx="620" cy="122" r="10" fill="#f2f2f3"/>
+    <circle cx="648" cy="122" r="10" fill="#3b3b40"/>
+    <rect x="520" y="144" width="144" height="21" rx="7" fill="#f2f2f3"/>
+    <text x="592" y="159" font-size="11.5" font-weight="600" text-anchor="middle" fill="#1b1b1d">Next</text>
+  </g>
+  <text x="592" y="222" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink, #1b1b1d)">Dark</text>
+</svg>
+</div><section id="design-tokens">
+<h2>Design tokens<a class="headerlink" href="#design-tokens" title="Link to this heading">¶</a></h2>
+<p>The theme is defined in a single stylesheet, <code class="docutils literal notranslate"><span class="pre">psynet/resources/css/participant.css</span></code>,
+which is served at <code class="docutils literal notranslate"><span class="pre">/static/css/participant.css</span></code>. It expresses every color
+and size through CSS custom properties, so most restyling means redefining a
+few tokens rather than overriding rules.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 20.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Token</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--psynet-page-bg</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">#f3f3f4</span></code></p></td>
+<td><p>Page background behind the content surface.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--psynet-surface</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">#ffffff</span></code></p></td>
+<td><p>Content surface that holds page content.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--psynet-surface-sunken</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">#f7f7f8</span></code></p></td>
+<td><p>Panels that group response options.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--psynet-chrome-bg</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">#e6e6e8</span></code></p></td>
+<td><p>The progress rail above the content.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--psynet-footer-bg</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">var(--psynet-page-bg)</span></code></p></td>
+<td><p>The footer below the content. On phones, it has the color of
+<code class="docutils literal notranslate"><span class="pre">--psynet-surface</span></code>, like the rest of the page.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--psynet-rail-fill</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">var(--psynet-accent)</span></code></p></td>
+<td><p>Filled portion of the timeline progress rail and the media-download
+rail.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--psynet-accent-solid</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">var(--psynet-accent)</span></code></p></td>
+<td><p>Fill for solid buttons, with <code class="docutils literal notranslate"><span class="pre">--psynet-accent-solid-contrast</span></code> for
+their labels.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--psynet-border</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">#e2e2e4</span></code></p></td>
+<td><p>Default border color for surfaces and controls.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--psynet-control-border</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">#85858a</span></code></p></td>
+<td><p>Outline of response buttons, dark enough to mark a control that has no
+fill.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--psynet-text</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">#1b1b1d</span></code></p></td>
+<td><p>Body text.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--psynet-text-muted</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">#626266</span></code></p></td>
+<td><p>Secondary text, for example the reward footer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--psynet-accent</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">#1b1b1d</span></code></p></td>
+<td><p>Primary action, progress fill, selected states, focus ring.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--psynet-accent-rgb</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">27,</span> <span class="pre">27,</span> <span class="pre">29</span></code></p></td>
+<td><p>Comma-separated channels of the accent. Bootstrap links and
+utilities such as <code class="docutils literal notranslate"><span class="pre">text-primary</span></code> read this, not the hex token.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--psynet-accent-hover</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">#3f3f44</span></code></p></td>
+<td><p>Hover state for primary actions and links.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--psynet-accent-hover-rgb</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">63,</span> <span class="pre">63,</span> <span class="pre">68</span></code></p></td>
+<td><p>Comma-separated channels of the hover color, for Bootstrap.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--psynet-accent-soft</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">#ececee</span></code></p></td>
+<td><p>Light tint behind selected and hovered response options.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--psynet-accent-contrast</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">#ffffff</span></code></p></td>
+<td><p>Text drawn on the accent, for example primary-button labels.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--psynet-danger</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">#c0454c</span></code></p></td>
+<td><p>Recording, warnings, “too loud” audio-meter states, and the footer’s
+<strong>Leave</strong> button. The named color <code class="docutils literal notranslate"><span class="pre">red</span></code> resolves here.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--psynet-danger-soft</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">#fbeff0</span></code></p></td>
+<td><p>Quiet danger surface, for example hovering <strong>Leave</strong>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--psynet-success</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">#2f7d5b</span></code></p></td>
+<td><p>Completed stages and “just right” audio-meter states. The named
+color <code class="docutils literal notranslate"><span class="pre">green</span></code> resolves here.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--psynet-warning</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">#9a6700</span></code></p></td>
+<td><p>Get-ready stages. The named color <code class="docutils literal notranslate"><span class="pre">orange</span></code> resolves here.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--psynet-info</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">#2f6fc4</span></code></p></td>
+<td><p>Neutral notices and stages. The named color <code class="docutils literal notranslate"><span class="pre">blue</span></code> resolves here.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--psynet-radius-button</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2rem</span></code></p></td>
+<td><p>Corner radius of buttons.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--psynet-content-width</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">900px</span></code></p></td>
+<td><p>Maximum width of the content surface.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--psynet-measure</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">62ch</span></code></p></td>
+<td><p>Maximum width of prose.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--psynet-graphic-vertical-chrome</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">25rem</span></code></p></td>
+<td><p>Height reserved around a
+<a class="reference internal" href="../../reference/api/graphics.html#psynet.graphics.GraphicPrompt" title="psynet.graphics.GraphicPrompt"><code class="xref py py-class docutils literal notranslate"><span class="pre">GraphicPrompt</span></code></a> so the page fits the window.
+Windows below 540px tall use <code class="docutils literal notranslate"><span class="pre">10rem</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--psynet-graphic-min-size</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">8rem</span></code></p></td>
+<td><p>Minimum size of a graphic when the reserved height applies.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--psynet-audio-meter-height</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">10px</span></code></p></td>
+<td><p>Height of the microphone-level track.</p></td>
+</tr>
+</tbody>
+</table>
+<p>To recolor an experiment, redefine the tokens in your own stylesheet. In the
+light palette, buttons, progress and focus follow <code class="docutils literal notranslate"><span class="pre">--psynet-accent</span></code>, but
+hover states and the tint behind selected response options have their own
+tokens (<code class="docutils literal notranslate"><span class="pre">--psynet-accent-hover</span></code> and <code class="docutils literal notranslate"><span class="pre">--psynet-accent-soft</span></code>). Links and
+Bootstrap utilities such as <code class="docutils literal notranslate"><span class="pre">text-primary</span></code> also need the matching <code class="docutils literal notranslate"><span class="pre">-rgb</span></code>
+tokens, because Bootstrap composes those colors from RGB triples:</p>
+<div class="highlight-css notranslate"><div class="highlight"><pre><span></span><span class="c">/* static/theme.css */</span>
+<span class="p">:</span><span class="nd">root</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nv">--psynet-accent</span><span class="p">:</span><span class="w"> </span><span class="mh">#7a4fa3</span><span class="p">;</span>
+<span class="w">    </span><span class="nv">--psynet-accent-rgb</span><span class="p">:</span><span class="w"> </span><span class="mi">122</span><span class="p">,</span><span class="w"> </span><span class="mi">79</span><span class="p">,</span><span class="w"> </span><span class="mi">163</span><span class="p">;</span>
+<span class="w">    </span><span class="nv">--psynet-accent-hover</span><span class="p">:</span><span class="w"> </span><span class="mh">#623e84</span><span class="p">;</span>
+<span class="w">    </span><span class="nv">--psynet-accent-hover-rgb</span><span class="p">:</span><span class="w"> </span><span class="mi">98</span><span class="p">,</span><span class="w"> </span><span class="mi">62</span><span class="p">,</span><span class="w"> </span><span class="mi">132</span><span class="p">;</span>
+<span class="w">    </span><span class="nv">--psynet-accent-soft</span><span class="p">:</span><span class="w"> </span><span class="mh">#f1eaf7</span><span class="p">;</span>
+<span class="w">    </span><span class="nv">--psynet-page-bg</span><span class="p">:</span><span class="w"> </span><span class="mh">#f5f2f8</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Register the stylesheet on the experiment class:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Exp</span><span class="p">(</span><span class="n">psynet</span><span class="o">.</span><span class="n">experiment</span><span class="o">.</span><span class="n">Experiment</span><span class="p">):</span>
+    <span class="n">css_links</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"static/theme.css"</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>PsyNet adds a content version to this local URL when it renders the page, so
+the URL changes whenever the file changes and no cache-busting query
+parameters are needed. Raw <code class="docutils literal notranslate"><span class="pre">&lt;link&gt;</span></code> or <code class="docutils literal notranslate"><span class="pre">&lt;script&gt;</span></code> tags written directly in
+a custom template are not rewritten; their unversioned <code class="docutils literal notranslate"><span class="pre">/static/...</span></code> URLs
+still work and are revalidated by the browser instead of cached indefinitely.</p>
+<p><code class="docutils literal notranslate"><span class="pre">participant.css</span></code> avoids <code class="docutils literal notranslate"><span class="pre">!important</span></code>, so an ordinary rule in your own
+stylesheet overrides a default without extra specificity. The
+<code class="docutils literal notranslate"><span class="pre">demos/features/custom_theme</span></code> demo is a complete example.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Token overrides apply to timeline pages. <code class="docutils literal notranslate"><span class="pre">css</span></code> and <code class="docutils literal notranslate"><span class="pre">css_links</span></code> are not
+currently injected into the ad and consent pages; to restyle those, provide
+your own <code class="docutils literal notranslate"><span class="pre">templates/ad.html</span></code> or <code class="docutils literal notranslate"><span class="pre">templates/consent.html</span></code>.</p>
+</div>
+</section>
+<section id="wider-stimuli">
+<h2>Wider stimuli<a class="headerlink" href="#wider-stimuli" title="Link to this heading">¶</a></h2>
+<p>If a stimulus needs more room than the default content width, widen the surface
+for the whole experiment:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Exp</span><span class="o">.</span><span class="n">css</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">":root { --psynet-content-width: 1140px; }"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Prose remains bounded by <code class="docutils literal notranslate"><span class="pre">--psynet-measure</span></code>, so widening the surface does not
+lengthen lines of text.</p>
+</section>
+<section id="full-window-scenes">
+<span id="id1"></span><h2>Full-window scenes<a class="headerlink" href="#full-window-scenes" title="Link to this heading">¶</a></h2>
+<p>A game or a 3D scene can fill the window. Two sets of classes lay the page
+out, on phones too, and draw the timeline’s progress on top of the scene.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">psynet-stage</span></code> the scene is the whole page, and short texts lie on it
+as pills. This is the page of <code class="docutils literal notranslate"><span class="pre">demos/experiments/stag_hunt_live</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">tags</span><span class="o">.</span><span class="n">div</span><span class="p">(</span>
+    <span class="n">tags</span><span class="o">.</span><span class="n">canvas</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s2">"hunt-meadow"</span><span class="p">,</span> <span class="bp">cls</span><span class="o">=</span><span class="s2">"psynet-stage-scene"</span><span class="p">),</span>
+    <span class="n">tags</span><span class="o">.</span><span class="n">div</span><span class="p">(</span>
+        <span class="n">tags</span><span class="o">.</span><span class="n">h4</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s2">"hunt-status"</span><span class="p">,</span> <span class="bp">cls</span><span class="o">=</span><span class="s2">"psynet-stage-pill"</span><span class="p">),</span>
+        <span class="n">tags</span><span class="o">.</span><span class="n">p</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s2">"hunt-time"</span><span class="p">,</span> <span class="bp">cls</span><span class="o">=</span><span class="s2">"psynet-stage-pill"</span><span class="p">),</span>
+        <span class="bp">cls</span><span class="o">=</span><span class="s2">"psynet-stage-top"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="n">tags</span><span class="o">.</span><span class="n">ul</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s2">"hunt-scores"</span><span class="p">,</span> <span class="bp">cls</span><span class="o">=</span><span class="s2">"psynet-stage-bottom"</span><span class="p">),</span>
+    <span class="bp">cls</span><span class="o">=</span><span class="s2">"psynet-stage"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>With <code class="docutils literal notranslate"><span class="pre">psynet-backdrop</span></code> on the canvas, the scene lies behind the page, and
+the question and its controls become a card at the bottom.
+<code class="docutils literal notranslate"><span class="pre">demos/experiments/gibbs_within</span></code> uses it.</p>
+<p>Both demos draw with <a class="reference external" href="https://threejs.org">three.js</a>, which PsyNet includes.
+A page’s JavaScript module can import it, with helpers for the camera,
+sunlight, land, trees and figures:</p>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="nx">THREE</span><span class="p">,</span><span class="w"> </span><span class="nx">View</span><span class="p">,</span><span class="w"> </span><span class="nx">addSunlight</span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"/static/packages/psynet/scripts/scene-3d.js"</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>The library is about 720 KB. The module’s <code class="docutils literal notranslate"><span class="pre">calm</span></code> is true for participants who
+prefer reduced motion; the demos then leave out decorative movement.</p>
+</section>
+<section id="color-and-stimuli">
+<h2>Color and stimuli<a class="headerlink" href="#color-and-stimuli" title="Link to this heading">¶</a></h2>
+<p>The default theme has no saturated color near the stimuli, in light or dark
+mode. The exceptions carry a meaning: errors, warnings, recording and the
+footer’s <strong>Leave</strong> button. If black buttons are too strong next to pale or
+low-contrast stimuli, soften the accent:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Exp</span><span class="o">.</span><span class="n">css</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+    <span class="s2">":root {"</span>
+    <span class="s2">" --psynet-accent: #55555a; --psynet-accent-rgb: 85, 85, 90;"</span>
+    <span class="s2">" --psynet-accent-hover: #44444a; --psynet-accent-hover-rgb: 68, 68, 74;"</span>
+    <span class="s2">" }"</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Named colors on trial progress stages (<code class="docutils literal notranslate"><span class="pre">red</span></code>, <code class="docutils literal notranslate"><span class="pre">green</span></code>, <code class="docutils literal notranslate"><span class="pre">blue</span></code>)
+follow <code class="docutils literal notranslate"><span class="pre">--psynet-danger</span></code>, <code class="docutils literal notranslate"><span class="pre">--psynet-success</span></code>, and <code class="docutils literal notranslate"><span class="pre">--psynet-info</span></code>
+rather than the browser’s primary colors. Override those tokens the same
+way, or pass a hex value to <a class="reference internal" href="../../reference/api/timeline.html#psynet.timeline.ProgressStage" title="psynet.timeline.ProgressStage"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProgressStage</span></code></a>.
+<code class="docutils literal notranslate"><span class="pre">white</span></code> is left as CSS white so that a caption stays visible in dark mode.</p>
+</section>
+<section id="dark-mode">
+<h2>Dark mode<a class="headerlink" href="#dark-mode" title="Link to this heading">¶</a></h2>
+<p>Setting <code class="docutils literal notranslate"><span class="pre">color_mode</span></code> to <code class="docutils literal notranslate"><span class="pre">dark</span></code> or <code class="docutils literal notranslate"><span class="pre">auto</span></code> in <code class="docutils literal notranslate"><span class="pre">config.txt</span></code> switches the
+tokens to a dark palette (see <a class="reference internal" href="../../reference/configuration.html"><span class="doc">Configuration</span></a>). If you
+override tokens and support dark mode, define your overrides for both
+schemes. The dark palette sets <code class="docutils literal notranslate"><span class="pre">--psynet-accent-solid</span></code> (solid buttons) and
+<code class="docutils literal notranslate"><span class="pre">--psynet-rail-fill</span></code> (the progress rail) to fixed grays instead of deriving
+them from the accent, so override those too:</p>
+<div class="highlight-css notranslate"><div class="highlight"><pre><span></span><span class="p">:</span><span class="nd">root</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nv">--psynet-accent</span><span class="p">:</span><span class="w"> </span><span class="mh">#7a4fa3</span><span class="p">;</span>
+<span class="w">    </span><span class="nv">--psynet-accent-rgb</span><span class="p">:</span><span class="w"> </span><span class="mi">122</span><span class="p">,</span><span class="w"> </span><span class="mi">79</span><span class="p">,</span><span class="w"> </span><span class="mi">163</span><span class="p">;</span>
+<span class="w">    </span><span class="nv">--psynet-accent-hover</span><span class="p">:</span><span class="w"> </span><span class="mh">#623e84</span><span class="p">;</span>
+<span class="w">    </span><span class="nv">--psynet-accent-hover-rgb</span><span class="p">:</span><span class="w"> </span><span class="mi">98</span><span class="p">,</span><span class="w"> </span><span class="mi">62</span><span class="p">,</span><span class="w"> </span><span class="mi">132</span><span class="p">;</span>
+<span class="w">    </span><span class="nv">--psynet-accent-soft</span><span class="p">:</span><span class="w"> </span><span class="mh">#f1eaf7</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="o">[</span><span class="nt">data-bs-theme</span><span class="o">=</span><span class="s2">"dark"</span><span class="o">]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nv">--psynet-accent</span><span class="p">:</span><span class="w"> </span><span class="mh">#b48ad4</span><span class="p">;</span>
+<span class="w">    </span><span class="nv">--psynet-accent-rgb</span><span class="p">:</span><span class="w"> </span><span class="mi">180</span><span class="p">,</span><span class="w"> </span><span class="mi">138</span><span class="p">,</span><span class="w"> </span><span class="mi">212</span><span class="p">;</span>
+<span class="w">    </span><span class="nv">--psynet-accent-hover</span><span class="p">:</span><span class="w"> </span><span class="mh">#c9a8e2</span><span class="p">;</span>
+<span class="w">    </span><span class="nv">--psynet-accent-hover-rgb</span><span class="p">:</span><span class="w"> </span><span class="mi">201</span><span class="p">,</span><span class="w"> </span><span class="mi">168</span><span class="p">,</span><span class="w"> </span><span class="mi">226</span><span class="p">;</span>
+<span class="w">    </span><span class="nv">--psynet-accent-soft</span><span class="p">:</span><span class="w"> </span><span class="mh">#33283d</span><span class="p">;</span>
+<span class="w">    </span><span class="nv">--psynet-accent-solid</span><span class="p">:</span><span class="w"> </span><span class="mh">#7a4fa3</span><span class="p">;</span>
+<span class="w">    </span><span class="nv">--psynet-rail-fill</span><span class="p">:</span><span class="w"> </span><span class="mh">#8a63b0</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="response-options">
+<h2>Response options<a class="headerlink" href="#response-options" title="Link to this heading">¶</a></h2>
+<p><a class="reference internal" href="../../reference/api/modular_page.html#psynet.modular_page.RadioButtonControl" title="psynet.modular_page.RadioButtonControl"><code class="xref py py-class docutils literal notranslate"><span class="pre">RadioButtonControl</span></code></a> and
+<a class="reference internal" href="../../reference/api/modular_page.html#psynet.modular_page.CheckboxControl" title="psynet.modular_page.CheckboxControl"><code class="xref py py-class docutils literal notranslate"><span class="pre">CheckboxControl</span></code></a> render each option as a full-width
+row with a minimum height of 46px, so the whole row is clickable. The rows sit
+in a panel (<code class="docutils literal notranslate"><span class="pre">.psynet-options</span></code>) that grows with them, so a long list scrolls
+the page rather than a nested scrollbar inside the control; create such a page
+with <code class="docutils literal notranslate"><span class="pre">expect_scrolling=True</span></code>. The markup is:</p>
+<div class="highlight-html notranslate"><div class="highlight"><pre><span></span><span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"control-container psynet-options"</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">label</span> <span class="na">class</span><span class="o">=</span><span class="s">"psynet-option"</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"radio"</span> <span class="na">id</span><span class="o">=</span><span class="s">"..."</span> <span class="na">name</span><span class="o">=</span><span class="s">"..."</span> <span class="na">class</span><span class="o">=</span><span class="s">"response"</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"psynet-option-label"</span><span class="p">&gt;</span>Label<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</pre></div>
+</div>
+<p>To restyle options, target <code class="docutils literal notranslate"><span class="pre">.psynet-option</span></code> and <code class="docutils literal notranslate"><span class="pre">.psynet-option-label</span></code>.</p>
+<p><a class="reference internal" href="../../reference/api/modular_page.html#psynet.modular_page.PushButtonControl" title="psynet.modular_page.PushButtonControl"><code class="xref py py-class docutils literal notranslate"><span class="pre">PushButtonControl</span></code></a> groups choices in
+<code class="docutils literal notranslate"><span class="pre">.push-button-container</span></code>. Vertical lists (<code class="docutils literal notranslate"><span class="pre">arrange_vertically=True</span></code>)
+stay in a single column. The buttons are outlined, which leaves the solid fill
+to the button that moves on; a button on its own is solid. They sit directly on
+the content surface with no panel behind them, and the list grows with them in the same way as
+<code class="docutils literal notranslate"><span class="pre">.psynet-options</span></code>.</p>
+<p>The Next and Reset buttons sit in <code class="docutils literal notranslate"><span class="pre">.psynet-actions</span></code>.</p>
+<p>The selected state is styled with <code class="docutils literal notranslate"><span class="pre">:has()</span></code>, which is why PsyNet rejects
+browsers without <code class="docutils literal notranslate"><span class="pre">:has()</span></code> support (see <a class="reference internal" href="../../reference/configuration.html"><span class="doc">Configuration</span></a>).</p>
+</section>
+<section id="pages-that-scroll">
+<h2>Pages that scroll<a class="headerlink" href="#pages-that-scroll" title="Link to this heading">¶</a></h2>
+<p>The footer is part of the document at every window width. On a short page it
+rests at the bottom edge of the window; on a long page it follows the content,
+so it never covers a response control. The document is the only scroll
+container.</p>
+<p>A page should fit a typical laptop window (1280×720) unless it is created with
+<code class="docutils literal notranslate"><span class="pre">expect_scrolling=True</span></code>. That attribute only affects
+<a class="reference internal" href="../../test/frontend.html"><span class="doc">front-end layout checks</span></a>; participants see the same
+page either way.</p>
+</section>
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="event_management.html" rel="prev"><span>Previous</span><b>Event management</b></a><a class="next" href="graphics.html" rel="next"><span>Next</span><b>Graphics</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#design-tokens">Design tokens</a></li>
+<li><a class="reference internal" href="#wider-stimuli">Wider stimuli</a></li>
+<li><a class="reference internal" href="#full-window-scenes">Full-window scenes</a></li>
+<li><a class="reference internal" href="#color-and-stimuli">Color and stimuli</a></li>
+<li><a class="reference internal" href="#dark-mode">Dark mode</a></li>
+<li><a class="reference internal" href="#response-options">Response options</a></li>
+<li><a class="reference internal" href="#pages-that-scroll">Pages that scroll</a></li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/code/pages/theming.rst">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../../introduction/index.html">About</a>
+    <a href="../../introduction/team.html">Team</a>
+    <a href="../../introduction/citing.html">Cite</a>
+    <a href="../../developer/index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

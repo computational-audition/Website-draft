@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Testing back-end logic | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=c601f6da" />
+<script src="../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../_static/site.js" defer></script>
+<script src="../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../genindex.html">
+<link rel="search" title="Search" href="../search.html">
+<link rel="next" title="Testing front-end logic" href="frontend.html">
+<link rel="prev" title="Testing experiments" href="index.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../learn.html">Learn</a>
+    <a href="../build.html" aria-current="true">Build</a>
+    <a href="../run.html">Run</a>
+    <a href="../demos/index.html">Demos</a>
+    <a href="../reference/index.html">Reference</a>
+    <a href="../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="test/backend.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../learn.html">Learn</a><a href="../build.html">Build</a><a href="../run.html">Run</a><a href="../demos/index.html">Demos</a><a href="../reference/index.html">Reference</a><a href="../whats_new/index.html">What's new</a></div>
+  <div><a href="../developer/index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Build<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Build"><a class="top" href="../build.html">Build</a><ul>
+      <li><a href="../design/index.html">Design</a></li>
+      <li><a href="../code/index.html">Code</a></li>
+      <li class="open"><a href="index.html">Test</a><ul>
+      <li><a href="#" aria-current="page">Testing back-end logic</a></li>
+      <li><a href="frontend.html">Testing front-end logic</a></li>
+      <li><a href="scalability.html">Testing scalability</a></li>
+      <li><a href="sqlalchemy_profiling.html">SQLAlchemy profiling</a></li>
+      <li><a href="audits.html">Audits</a></li>
+      <li><a href="audit_reference.html">Audit reference</a></li></ul></li>
+      <li><a href="../skills/index.html">Agent Skills</a></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../build.html">Build</a><span aria-hidden="true">/</span><a href="index.html">Testing experiments</a></nav>
+  <article class="doc" role="main">
+  <section id="testing-back-end-logic">
+<span id="practice-data"></span><span id="simulated-participants"></span><span id="tests"></span><h1>Testing back-end logic<a class="headerlink" href="#testing-back-end-logic" title="Link to this heading">¶</a></h1>
+<p>The back end is everything that runs on the server: the timeline, trial
+makers, code blocks, and the data they store. PsyNet tests it by sending
+simulated participants, or <strong>bots</strong>, through the experiment. A bot takes the
+same pages through the same server as a real participant, but without a
+browser.</p>
+<div class="illustration"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 220" class="wide" role="img" aria-label="Simulated participants, called bots, go through the whole experiment, and checks on the data pass at the end" font-family="Inter, system-ui, sans-serif">
+  <defs><path id="docs-bot" d="M-1-17.5h2v3h3.4a1.8 1.8 0 0 1 1.8 1.8v6.4a1.8 1.8 0 0 1-1.8 1.8h-8.8a1.8 1.8 0 0 1-1.8-1.8v-6.4a1.8 1.8 0 0 1 1.8-1.8h3.4ZM-4-11v2.6h2v-2.6ZM2-11v2.6h2v-2.6ZM-5.6-2.4h11.2a2.6 2.6 0 0 1 2.6 2.6v9.2a2.6 2.6 0 0 1-2.6 2.6h-11.2a2.6 2.6 0 0 1-2.6-2.6v-9.2a2.6 2.6 0 0 1 2.6-2.6Z" fill-rule="evenodd"/><path id="docs-person" d="M0-13.9a5.9 5.9 0 1 0 .01 0ZM0-2.2C4.2-2.2 6-.2 7.2 3 8 5.4 8.6 7.2 8.6 9.2 8.6 11.2 8 12 6.4 12H-6.4C-8 12-8.6 11.2-8.6 9.2-8.6 7.2-8 5.4-7.2 3-6-.2-4.2-2.2 0-2.2Z"/></defs>
+  <rect x="30" y="116" width="480" height="6" rx="3" fill="var(--line, #c9c9cd)"/>
+  <rect x="32" y="14" width="68" height="78" rx="11" fill="var(--raised, #fff)"/>
+  <rect x="42" y="23" width="48" height="3" rx="1.5" fill="var(--button, #ececee)"/>
+  <rect x="42" y="23" width="19.2" height="3" rx="1.5" fill="var(--ink, #1b1b1d)"/>
+  <rect x="42" y="34" width="48" height="4" rx="2" fill="var(--line, #c9c9cd)"/>
+  <rect x="42" y="43" width="38" height="4" rx="2" fill="var(--line, #c9c9cd)"/>
+  <rect x="42" y="52" width="44" height="4" rx="2" fill="var(--line, #c9c9cd)"/>
+  <rect x="42" y="70" width="48" height="12" rx="6" fill="var(--ink, #1b1b1d)"/>
+  <rect x="134" y="14" width="68" height="78" rx="11" fill="var(--raised, #fff)"/>
+  <rect x="144" y="23" width="48" height="3" rx="1.5" fill="var(--button, #ececee)"/>
+  <rect x="144" y="23" width="19.2" height="3" rx="1.5" fill="var(--ink, #1b1b1d)"/>
+  <path d="M148 43.9V48.2M153 42.7V49.4M158 37.7V54.4M163 42V50.1M168 35V57.1M173 42.8V49.3M178 37.5V54.6M183 43.1V49M188 43.8V48.3" fill="none" stroke="#009fe3" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="144" y="70" width="48" height="12" rx="6" fill="var(--ink, #1b1b1d)"/>
+  <rect x="236" y="14" width="68" height="78" rx="11" fill="var(--raised, #fff)"/>
+  <rect x="246" y="23" width="48" height="3" rx="1.5" fill="var(--button, #ececee)"/>
+  <rect x="246" y="23" width="19.2" height="3" rx="1.5" fill="var(--ink, #1b1b1d)"/>
+  <path d="M250 43.8V48.3M255 41.2V50.9M260 40.1V52M265 40.6V51.5M270 42.4V49.7M275 42.2V49.9M280 41.3V50.8M285 41.8V50.3M290 44V48.1" fill="none" stroke="#be1622" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="246" y="70" width="48" height="12" rx="6" fill="var(--ink, #1b1b1d)"/>
+  <rect x="338" y="14" width="68" height="78" rx="11" fill="var(--raised, #fff)"/>
+  <rect x="348" y="23" width="48" height="3" rx="1.5" fill="var(--button, #ececee)"/>
+  <rect x="348" y="23" width="19.2" height="3" rx="1.5" fill="var(--ink, #1b1b1d)"/>
+  <path d="M352 45.1V47M357 40.3V51.8M362 40V52.1M367 39.3V52.8M372 35.1V57M377 41.7V50.4M382 38.6V53.5M387 40.9V51.2M392 45.1V47" fill="none" stroke="#f9b233" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="348" y="70" width="48" height="12" rx="6" fill="var(--ink, #1b1b1d)"/>
+  <rect x="440" y="14" width="68" height="78" rx="11" fill="var(--raised, #fff)"/>
+  <rect x="450" y="23" width="48" height="3" rx="1.5" fill="var(--button, #ececee)"/>
+  <rect x="450" y="23" width="19.2" height="3" rx="1.5" fill="var(--ink, #1b1b1d)"/>
+  <circle cx="474" cy="48" r="13" fill="#009640"/>
+  <path d="M468.6 48l3.6 3.8 7 -8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="450" y="70" width="48" height="12" rx="6" fill="var(--ink, #1b1b1d)"/>
+  <g class="go" style="--i:0;--x:-70px;--y:0px"><use href="#docs-bot" transform="translate(112 104) scale(1.5)" fill="var(--ink, #1b1b1d)"/></g>
+  <g class="go" style="--i:0.4;--x:-70px;--y:0px"><use href="#docs-bot" transform="translate(214 104) scale(1.5)" fill="var(--ink, #1b1b1d)"/></g>
+  <g class="go" style="--i:0.8;--x:-70px;--y:0px"><use href="#docs-bot" transform="translate(318 104) scale(1.5)" fill="var(--ink, #1b1b1d)"/></g>
+  <g class="go" style="--i:1.2;--x:-70px;--y:0px"><use href="#docs-bot" transform="translate(420 104) scale(1.5)" fill="var(--ink, #1b1b1d)"/></g>
+  <text x="270" y="152" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink, #1b1b1d)">Bots</text>
+  <text x="270" y="172" font-size="13.5" text-anchor="middle" fill="var(--soft, #626266)">take the same pages as participants, without a browser</text>
+  <g class="in" style="--i:3">
+    <path d="M524 82L556 82M550.4 77.8L556 82L550.4 86.2" fill="none" stroke="var(--faint, #8a8a8f)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="568" y="18" width="134" height="124" rx="16" fill="var(--raised, #fff)"/>
+    <path d="M583 48l3.6 3.8 7 -8" fill="none" stroke="#009640" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="604" y="53" font-size="13" fill="var(--ink, #1b1b1d)">Trials saved</text>
+    <path d="M583 80l3.6 3.8 7 -8" fill="none" stroke="#009640" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="604" y="85" font-size="13" fill="var(--ink, #1b1b1d)">Balanced</text>
+    <path d="M583 112l3.6 3.8 7 -8" fill="none" stroke="#009640" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="604" y="117" font-size="13" fill="var(--ink, #1b1b1d)">Scores right</text>
+  </g>
+  <text x="635" y="172" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink, #1b1b1d)">Checks pass</text>
+</svg>
+</div><section id="running-the-tests">
+<h2>Running the tests<a class="headerlink" href="#running-the-tests" title="Link to this heading">¶</a></h2>
+<p>Every PsyNet experiment contains a <code class="docutils literal notranslate"><span class="pre">test.py</span></code> file, which is the same in
+every experiment. To run it, enter the following in the experiment
+directory:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span><span class="nb">test</span><span class="w"> </span><span class="nb">local</span>
+</pre></div>
+</div>
+<p>This starts a local server and sends one bot through the whole experiment,
+one page at a time. The test passes if the bot reaches the end without
+errors and every check passes; otherwise it prints a traceback. To send
+more bots, set <code class="docutils literal notranslate"><span class="pre">test_n_bots</span></code> on the experiment class.</p>
+</section>
+<section id="how-bots-answer">
+<h2>How bots answer<a class="headerlink" href="#how-bots-answer" title="Link to this heading">¶</a></h2>
+<p>By default, a bot gives a valid answer to each page, such as a random choice
+from the options or a number in the allowed range. Most built-in controls
+submit these default answers as the browser would, so they pass through the
+page’s and the control’s <code class="docutils literal notranslate"><span class="pre">format_answer</span></code> and are saved with the same type as
+a participant’s answer: a <code class="docutils literal notranslate"><span class="pre">NumberControl</span></code> bot answer is a number, and a
+<code class="docutils literal notranslate"><span class="pre">RatingControl</span></code> bot answer is the rating itself. The <code class="docutils literal notranslate"><span class="pre">bot_response</span></code>
+argument of a page or control overrides this, either with a fixed value or with a
+function called each time a bot reaches the page. The function can take any
+of these arguments, which PsyNet passes by name: <code class="docutils literal notranslate"><span class="pre">bot</span></code> (the
+<a class="reference internal" href="../reference/api/bot.html#psynet.bot.Bot" title="psynet.bot.Bot"><code class="xref py py-class docutils literal notranslate"><span class="pre">Bot</span></code></a>, also available as <code class="docutils literal notranslate"><span class="pre">participant</span></code>), <code class="docutils literal notranslate"><span class="pre">experiment</span></code>,
+<code class="docutils literal notranslate"><span class="pre">page</span></code>, <code class="docutils literal notranslate"><span class="pre">trial</span></code> and <code class="docutils literal notranslate"><span class="pre">trial_maker</span></code> (the bot’s current trial and its trial
+maker, inside a trial maker), and, for a control’s <code class="docutils literal notranslate"><span class="pre">bot_response</span></code>,
+<code class="docutils literal notranslate"><span class="pre">prompt</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">PushButtonControl</span><span class="p">(</span>
+    <span class="p">[</span><span class="s2">"1"</span><span class="p">,</span> <span class="s2">"2"</span><span class="p">,</span> <span class="s2">"3"</span><span class="p">],</span>
+    <span class="n">bot_response</span><span class="o">=</span><span class="k">lambda</span> <span class="n">trial</span><span class="p">:</span> <span class="n">trial</span><span class="o">.</span><span class="n">definition</span><span class="p">[</span><span class="s2">"correct_answer"</span><span class="p">],</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Custom pages and controls answer bots through <code class="docutils literal notranslate"><span class="pre">get_bot_response</span></code>. A plain
+value, whether from <code class="docutils literal notranslate"><span class="pre">bot_response</span></code> or <code class="docutils literal notranslate"><span class="pre">get_bot_response</span></code>, is saved as the
+final answer without passing through <code class="docutils literal notranslate"><span class="pre">format_answer</span></code>. <code class="docutils literal notranslate"><span class="pre">None</span></code> counts as a
+plain value: <code class="docutils literal notranslate"><span class="pre">bot_response=None</span></code> makes bots answer <code class="docutils literal notranslate"><span class="pre">None</span></code>, so leave
+<code class="docutils literal notranslate"><span class="pre">bot_response</span></code> unset to keep the default answer. To send the bot’s
+answer through <code class="docutils literal notranslate"><span class="pre">format_answer</span></code> like a browser response, return
+<a class="reference internal" href="../reference/api/bot.html#psynet.bot.BotResponse" title="psynet.bot.BotResponse"><code class="xref py py-class docutils literal notranslate"><span class="pre">BotResponse</span></code></a> with <code class="docutils literal notranslate"><span class="pre">raw_answer</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">get_bot_response</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">experiment</span><span class="p">,</span> <span class="n">bot</span><span class="p">,</span> <span class="n">page</span><span class="p">,</span> <span class="n">prompt</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">BotResponse</span><span class="p">(</span><span class="n">raw_answer</span><span class="o">=</span><span class="s2">"hello"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>To test what happens when a participant runs out of time on a page with a
+<code class="docutils literal notranslate"><span class="pre">time_limit</span></code> (see <a class="reference internal" href="../code/writing_a_timeline.html#time-limits"><span class="std std-ref">Time limits</span></a>), make the bot let the time limit run
+out with <code class="docutils literal notranslate"><span class="pre">BotResponse(time_limit_reached=True)</span></code>. The page records its
+<code class="docutils literal notranslate"><span class="pre">time_limit_answer</span></code> without validating it, as for a participant, so the
+answer needn’t be one of a <a class="reference internal" href="../reference/api/modular_page.html#psynet.modular_page.PushButtonControl" title="psynet.modular_page.PushButtonControl"><code class="xref py py-class docutils literal notranslate"><span class="pre">PushButtonControl</span></code></a>’s
+choices, and <a class="reference internal" href="../reference/api/timeline.html#psynet.timeline.Response.time_limit_reached" title="psynet.timeline.Response.time_limit_reached"><code class="xref py py-attr docutils literal notranslate"><span class="pre">time_limit_reached</span></code></a> is
+<code class="docutils literal notranslate"><span class="pre">True</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ModularPage</span><span class="p">(</span>
+    <span class="s2">"offer"</span><span class="p">,</span>
+    <span class="s2">"How many coins do you offer?"</span><span class="p">,</span>
+    <span class="n">PushButtonControl</span><span class="p">(</span><span class="n">choices</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">11</span><span class="p">))),</span>
+    <span class="n">time_limit</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span>
+    <span class="n">time_limit_answer</span><span class="o">=</span><span class="s2">"timeout"</span><span class="p">,</span>
+    <span class="n">bot_response</span><span class="o">=</span><span class="k">lambda</span> <span class="n">bot</span><span class="p">:</span> <span class="p">(</span>
+        <span class="n">BotResponse</span><span class="p">(</span><span class="n">time_limit_reached</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">if</span> <span class="n">bot</span><span class="o">.</span><span class="n">id</span> <span class="o">%</span> <span class="mi">2</span> <span class="k">else</span> <span class="mi">5</span>
+    <span class="p">),</span>
+    <span class="n">time_estimate</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>The server accepts a bot’s time-out at once, so the test doesn’t wait
+for the 15 seconds. To make the time actually pass, for example because a
+partner’s barrier counts from the deadline, use
+<a class="reference internal" href="../reference/api/bot.html#psynet.participant.ParticipantDriver.run_out_of_time" title="psynet.participant.ParticipantDriver.run_out_of_time"><code class="xref py py-meth docutils literal notranslate"><span class="pre">run_out_of_time()</span></code></a> instead. A page
+without a <code class="docutils literal notranslate"><span class="pre">time_limit</span></code> raises an error if its bot returns
+<code class="docutils literal notranslate"><span class="pre">BotResponse(time_limit_reached=True)</span></code>.</p>
+<p>Pages that collect recordings need a sample file for bots to submit:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">AudioRecordControl</span><span class="p">(</span><span class="n">duration</span><span class="o">=</span><span class="mf">3.0</span><span class="p">,</span> <span class="n">bot_response_media</span><span class="o">=</span><span class="s2">"example-bier.wav"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>For practice data and power analysis, bot answers can come from a
+<strong>response model</strong>: code, kept with the experiment, that generates answers
+from assumptions about how participants behave (the
+<a class="reference internal" href="../skills/participant-response-models.html"><span class="doc">Participant response models</span></a> skill describes how to write
+one). <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">audit</span> <span class="pre">simulate</span></code>
+runs bots and saves their export in the audit. The export has the same
+tables, columns and files as a real one, so the analysis can be written and
+tested before data collection, and it should recover the effects built into
+the response model.</p>
+</section>
+<section id="adding-checks">
+<h2>Adding checks<a class="headerlink" href="#adding-checks" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">Experiment.test_check_bot</span></code> runs when a bot finishes the experiment and can
+check its final state. For example, the <code class="docutils literal notranslate"><span class="pre">static_audio</span></code> demo checks that the
+bot took one trial per node:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_check_bot</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bot</span><span class="p">:</span> <span class="n">Bot</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+    <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">test_check_bot</span><span class="p">(</span><span class="n">bot</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">bot</span><span class="o">.</span><span class="n">alive_trials</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">nodes</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The base implementation asserts that the bot didn’t fail, unless it
+dropped out or the test said it may fail (see <a class="reference internal" href="#bots-that-drop-out"><span class="std std-ref">Bots that drop out</span></a>).</p>
+<p>PsyNet imports <code class="docutils literal notranslate"><span class="pre">experiment.py</span></code> before pytest starts, so a failed <code class="docutils literal notranslate"><span class="pre">assert</span></code>
+there reports only the line, not the values it compared. Give the assert a
+message that shows them:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">assert</span> <span class="n">bot</span><span class="o">.</span><span class="n">current_page_text</span> <span class="o">==</span> <span class="s2">"Round 2."</span><span class="p">,</span> <span class="n">bot</span><span class="o">.</span><span class="n">current_page_text</span>
+</pre></div>
+</div>
+<p>To check something across all bots, such as how trials were shared between
+them, override <code class="docutils literal notranslate"><span class="pre">Experiment.test_check_bots</span></code>. It runs once after every bot
+has finished, in serial and parallel mode, and receives the bots as
+<a class="reference internal" href="../reference/api/bot.html#psynet.bot.Bot" title="psynet.bot.Bot"><code class="xref py py-class docutils literal notranslate"><span class="pre">Bot</span></code></a> objects that can be queried like any other
+database model. The base implementation calls <code class="docutils literal notranslate"><span class="pre">test_check_bot</span></code> for each
+bot, so call <code class="docutils literal notranslate"><span class="pre">super()</span></code> to keep those checks. For example, the <code class="docutils literal notranslate"><span class="pre">gibbs</span></code>
+demo checks that the bots were split evenly between its two participant
+groups:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_check_bots</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bots</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Bot</span><span class="p">]):</span>
+    <span class="k">assert</span> <span class="nb">len</span><span class="p">([</span><span class="n">b</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">bots</span> <span class="k">if</span> <span class="n">b</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">participant_group</span> <span class="o">==</span> <span class="s2">"A"</span><span class="p">])</span> <span class="o">==</span> <span class="mi">3</span>
+    <span class="k">assert</span> <span class="nb">len</span><span class="p">([</span><span class="n">b</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">bots</span> <span class="k">if</span> <span class="n">b</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">participant_group</span> <span class="o">==</span> <span class="s2">"B"</span><span class="p">])</span> <span class="o">==</span> <span class="mi">3</span>
+    <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">test_check_bots</span><span class="p">(</span><span class="n">bots</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>For finer control in serial mode (the default), override
+<code class="docutils literal notranslate"><span class="pre">test_serial_run_bots</span></code>, which steps the bots
+through the experiment. The <code class="docutils literal notranslate"><span class="pre">rock_paper_scissors</span></code> demo uses it to have two
+bots play against each other and check each result:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Experiment</span><span class="p">(</span><span class="o">...</span><span class="p">):</span>
+    <span class="n">test_n_bots</span> <span class="o">=</span> <span class="mi">2</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_serial_run_bots</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bots</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">BotDriver</span><span class="p">]):</span>
+        <span class="n">advance_past_wait_pages</span><span class="p">(</span><span class="n">bots</span><span class="p">)</span>
+
+        <span class="n">bots</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">take_page</span><span class="p">(</span><span class="n">response</span><span class="o">=</span><span class="s2">"rock"</span><span class="p">)</span>
+        <span class="n">bots</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">take_page</span><span class="p">(</span><span class="n">response</span><span class="o">=</span><span class="s2">"paper"</span><span class="p">)</span>
+        <span class="n">advance_past_wait_pages</span><span class="p">(</span><span class="n">bots</span><span class="p">)</span>
+
+        <span class="k">assert</span> <span class="s2">"You chose rock, your partner chose paper. You lost."</span> <span class="ow">in</span> <span class="n">bots</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">current_page_text</span>
+        <span class="k">assert</span> <span class="s2">"You chose paper, your partner chose rock. You won!"</span> <span class="ow">in</span> <span class="n">bots</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">current_page_text</span>
+</pre></div>
+</div>
+<p>Each element of <code class="docutils literal notranslate"><span class="pre">bots</span></code> is a <a class="reference internal" href="../reference/api/bot.html#psynet.bot.BotDriver" title="psynet.bot.BotDriver"><code class="xref py py-class docutils literal notranslate"><span class="pre">BotDriver</span></code></a>. Its methods and
+properties, such as <code class="docutils literal notranslate"><span class="pre">take_page</span></code>, <code class="docutils literal notranslate"><span class="pre">current_page_label</span></code>,
+<code class="docutils literal notranslate"><span class="pre">current_page_text</span></code> and <code class="docutils literal notranslate"><span class="pre">is_waiting</span></code> (whether the bot is on a waiting
+page, for example at a barrier), are documented under
+<a class="reference internal" href="../reference/api/bot.html#psynet.participant.ParticipantDriver" title="psynet.participant.ParticipantDriver"><code class="xref py py-class docutils literal notranslate"><span class="pre">ParticipantDriver</span></code></a>.</p>
+</section>
+<section id="bots-that-fail-a-prescreener">
+<h2>Bots that fail a prescreener<a class="headerlink" href="#bots-that-fail-a-prescreener" title="Link to this heading">¶</a></h2>
+<p>To test the path for participants who fail a prescreener, make some bots
+answer it wrongly. <a class="reference internal" href="../reference/api/prescreen.html#psynet.prescreen.HugginsHeadphoneTest" title="psynet.prescreen.HugginsHeadphoneTest"><code class="xref py py-class docutils literal notranslate"><span class="pre">HugginsHeadphoneTest</span></code></a> and
+<a class="reference internal" href="../reference/api/prescreen.html#psynet.prescreen.AntiphaseHeadphoneTest" title="psynet.prescreen.AntiphaseHeadphoneTest"><code class="xref py py-class docutils literal notranslate"><span class="pre">AntiphaseHeadphoneTest</span></code></a> answer wrongly when the bot
+variable <code class="docutils literal notranslate"><span class="pre">is_good_bot</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code>. The <code class="docutils literal notranslate"><span class="pre">headphone_test</span></code> demo sets it in a
+code block, where the participant ID is known, and checks the outcome:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">timeline</span> <span class="o">=</span> <span class="n">Timeline</span><span class="p">(</span>
+    <span class="n">CodeBlock</span><span class="p">(</span>
+        <span class="k">lambda</span> <span class="n">participant</span><span class="p">:</span> <span class="n">participant</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="s2">"is_good_bot"</span><span class="p">,</span> <span class="n">participant</span><span class="o">.</span><span class="n">id</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="p">),</span>
+    <span class="n">VolumeCalibration</span><span class="p">(),</span>
+    <span class="n">HugginsHeadphoneTest</span><span class="p">(),</span>
+    <span class="n">AntiphaseHeadphoneTest</span><span class="p">(),</span>
+<span class="p">)</span>
+
+<span class="n">test_n_bots</span> <span class="o">=</span> <span class="mi">2</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_check_bot</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bot</span><span class="p">:</span> <span class="n">Bot</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">psynet.prescreen</span><span class="w"> </span><span class="kn">import</span> <span class="n">AntiphaseHeadphoneTrial</span><span class="p">,</span> <span class="n">HugginsHeadphoneTrial</span>
+
+    <span class="n">is_good_bot</span> <span class="o">=</span> <span class="n">bot</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">is_good_bot</span>
+    <span class="k">assert</span> <span class="n">bot</span><span class="o">.</span><span class="n">failed</span> <span class="o">==</span> <span class="p">(</span><span class="ow">not</span> <span class="n">is_good_bot</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Don’t call <code class="docutils literal notranslate"><span class="pre">super().test_check_bot</span></code> for bots that are meant to fail: it
+asserts that the bot didn’t fail.</p>
+<p>For other prescreeners, steer the bot through the prescreener’s pages in
+<code class="docutils literal notranslate"><span class="pre">test_serial_run_bots</span></code>, passing wrong answers to <code class="docutils literal notranslate"><span class="pre">take_page</span></code>, then let
+PsyNet finish the run:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_serial_run_bots</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bots</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">BotDriver</span><span class="p">]):</span>
+    <span class="k">for</span> <span class="n">bot</span> <span class="ow">in</span> <span class="n">bots</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">bot</span><span class="o">.</span><span class="n">id</span> <span class="o">%</span> <span class="mi">4</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">while</span> <span class="n">bot</span><span class="o">.</span><span class="n">current_page_label</span> <span class="o">!=</span> <span class="s2">"color_vocabulary_trial"</span><span class="p">:</span>
+                <span class="n">bot</span><span class="o">.</span><span class="n">take_page</span><span class="p">()</span>
+            <span class="k">while</span> <span class="n">bot</span><span class="o">.</span><span class="n">current_page_label</span> <span class="o">==</span> <span class="s2">"color_vocabulary_trial"</span><span class="p">:</span>
+                <span class="n">bot</span><span class="o">.</span><span class="n">take_page</span><span class="p">(</span><span class="n">response</span><span class="o">=</span><span class="s2">"wrong"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">run_bot</span><span class="p">(</span><span class="n">bot</span><span class="p">,</span> <span class="n">time_factor</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">test_time_factor</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">response</span></code> is saved as the final answer, like a plain <code class="docutils literal notranslate"><span class="pre">bot_response</span></code>
+value. Find the page label and the answer format in the prescreener’s source
+code or in the <code class="docutils literal notranslate"><span class="pre">response</span></code> table of a previous test run.</p>
+</section>
+<section id="bots-that-drop-out">
+<span id="id1"></span><h2>Bots that drop out<a class="headerlink" href="#bots-that-drop-out" title="Link to this heading">¶</a></h2>
+<p>In a group experiment, test what happens when a member leaves. Call
+<a class="reference internal" href="../reference/api/bot.html#psynet.participant.ParticipantDriver.drop_out" title="psynet.participant.ParticipantDriver.drop_out"><code class="xref py py-meth docutils literal notranslate"><span class="pre">drop_out()</span></code></a> for a participant who
+returns the study on the recruitment platform, and stop taking pages for a
+bot to simulate one who closes the tab, so that the barriers’ timeouts deal
+with them. Then check the others with <code class="docutils literal notranslate"><span class="pre">bot.failed</span></code>, <code class="docutils literal notranslate"><span class="pre">current_page_text</span></code>
+and <a class="reference internal" href="../reference/api/bot.html#psynet.participant.ParticipantDriver.current_notice" title="psynet.participant.ParticipantDriver.current_notice"><code class="xref py py-attr docutils literal notranslate"><span class="pre">current_notice</span></code></a>, the notice
+on their progress bar:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_serial_run_bots</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bots</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">BotDriver</span><span class="p">]):</span>
+    <span class="n">quitter</span><span class="p">,</span> <span class="n">stayer</span> <span class="o">=</span> <span class="n">bots</span>
+    <span class="k">for</span> <span class="n">bot</span> <span class="ow">in</span> <span class="n">bots</span><span class="p">:</span>
+        <span class="n">bot</span><span class="o">.</span><span class="n">take_page</span><span class="p">()</span>
+    <span class="n">advance_past_wait_pages</span><span class="p">(</span><span class="n">bots</span><span class="p">)</span>
+
+    <span class="n">quitter</span><span class="o">.</span><span class="n">drop_out</span><span class="p">()</span>
+    <span class="n">stayer</span><span class="o">.</span><span class="n">take_page</span><span class="p">()</span>
+    <span class="n">advance_past_wait_pages</span><span class="p">([</span><span class="n">stayer</span><span class="p">])</span>
+    <span class="k">assert</span> <span class="n">stayer</span><span class="o">.</span><span class="n">current_notice</span> <span class="o">==</span> <span class="p">(</span>
+        <span class="s2">"Your partner is no longer in your group. Please continue."</span>
+    <span class="p">)</span>
+    <span class="n">stayer</span><span class="o">.</span><span class="n">run_to_completion</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>The default <code class="docutils literal notranslate"><span class="pre">test_check_bot</span></code> accepts bots that dropped out, but not others
+that failed, such as a partner failed under the grouper’s
+<code class="docutils literal notranslate"><span class="pre">below_quorum=&quot;fail&quot;</span></code>. Call
+<a class="reference internal" href="../reference/api/bot.html#psynet.participant.ParticipantDriver.allow_failure" title="psynet.participant.ParticipantDriver.allow_failure"><code class="xref py py-meth docutils literal notranslate"><span class="pre">allow_failure()</span></code></a> for those bots.
+See <a class="reference internal" href="../code/multiplayer/synchronization.html#groups-below-quorum"><span class="std std-ref">Groups below quorum</span></a> for what happens to the members who stay.</p>
+<p>Other helpers ask about a bot’s group or act in it:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../reference/api/bot.html#psynet.participant.ParticipantDriver.with_participant" title="psynet.participant.ParticipantDriver.with_participant"><code class="xref py py-meth docutils literal notranslate"><span class="pre">with_participant()</span></code></a> calls a
+function with the bot’s participant, for example
+<code class="docutils literal notranslate"><span class="pre">bot.with_participant(lambda</span> <span class="pre">p:</span> <span class="pre">p.current_trial.sync_group_role)</span></code> for
+its role in the current round of a <a class="reference internal" href="../reference/api/sync.html#psynet.sync.Regrouper" title="psynet.sync.Regrouper"><code class="xref py py-class docutils literal notranslate"><span class="pre">Regrouper</span></code></a>, or
+<code class="docutils literal notranslate"><span class="pre">bot.with_participant(lambda</span> <span class="pre">p:</span> <span class="pre">p.sync_group_removal_reason(&quot;pair&quot;))</span></code> for
+why it left its pair.</p></li>
+<li><p><a class="reference internal" href="../reference/api/bot.html#psynet.participant.ParticipantDriver.send_chat_message" title="psynet.participant.ParticipantDriver.send_chat_message"><code class="xref py py-meth docutils literal notranslate"><span class="pre">send_chat_message()</span></code></a> posts a
+message to the <a class="reference internal" href="../reference/api/chatroom.html#psynet.chatroom.ChatRoom" title="psynet.chatroom.ChatRoom"><code class="xref py py-class docutils literal notranslate"><span class="pre">ChatRoom</span></code></a> on the bot’s current page.</p></li>
+<li><p><a class="reference internal" href="../reference/api/bot.html#psynet.participant.ParticipantDriver.run_out_of_time" title="psynet.participant.ParticipantDriver.run_out_of_time"><code class="xref py py-meth docutils literal notranslate"><span class="pre">run_out_of_time()</span></code></a> waits until
+the time limit of the bot’s current page has passed and submits no answer,
+as a participant who leaves a timed page open does. A page’s bot response
+<code class="docutils literal notranslate"><span class="pre">BotResponse(time_limit_reached=True)</span></code> does the same without waiting.</p></li>
+<li><p><a class="reference internal" href="../reference/api/bot.html#psynet.bot.bots_by_sync_group" title="psynet.bot.bots_by_sync_group"><code class="xref py py-func docutils literal notranslate"><span class="pre">bots_by_sync_group()</span></code></a> sorts bots into their current groups
+of a type, for example <code class="docutils literal notranslate"><span class="pre">for</span> <span class="pre">first,</span> <span class="pre">second</span> <span class="pre">in</span> <span class="pre">bots_by_sync_group(bots,</span>
+<span class="pre">&quot;pair&quot;)</span></code>, since a grouper can pair them in any order.</p></li>
+<li><p><a class="reference internal" href="../reference/api/bot.html#psynet.bot.run_bots_to_completion" title="psynet.bot.run_bots_to_completion"><code class="xref py py-func docutils literal notranslate"><span class="pre">run_bots_to_completion()</span></code></a> takes pages for several bots in
+turn until all have finished. Use it instead of <code class="docutils literal notranslate"><span class="pre">run_to_completion</span></code> on
+each bot while they still wait for each other, as players a
+<a class="reference internal" href="../reference/api/sync.html#psynet.sync.Regrouper" title="psynet.sync.Regrouper"><code class="xref py py-class docutils literal notranslate"><span class="pre">Regrouper</span></code></a> keeps pairing do: one bot run to the end
+alone would wait at the next barrier for the others.</p></li>
+</ul>
+<p>A group game has timers that a test would otherwise sleep through. Two
+helpers each pretend one timer has run out, then move the bots on, as
+<a class="reference internal" href="../reference/api/bot.html#psynet.bot.advance_past_wait_pages" title="psynet.bot.advance_past_wait_pages"><code class="xref py py-func docutils literal notranslate"><span class="pre">advance_past_wait_pages()</span></code></a> does:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../reference/api/bot.html#psynet.bot.regroup_now" title="psynet.bot.regroup_now"><code class="xref py py-func docutils literal notranslate"><span class="pre">regroup_now()</span></code></a> for a <a class="reference internal" href="../reference/api/sync.html#psynet.sync.Regrouper" title="psynet.sync.Regrouper"><code class="xref py py-class docutils literal notranslate"><span class="pre">Regrouper</span></code></a>’s
+<code class="docutils literal notranslate"><span class="pre">deadline</span></code> (or <code class="docutils literal notranslate"><span class="pre">every</span></code> tick): the bots’ pools split now, and the bots
+move on into their new groups. For example, <code class="docutils literal notranslate"><span class="pre">regroup_now(bots[:3],</span>
+<span class="pre">pairing)</span></code> starts a round without a fourth player who is still reading
+their results.</p></li>
+<li><p><a class="reference internal" href="../reference/api/bot.html#psynet.bot.make_late_now" title="psynet.bot.make_late_now"><code class="xref py py-func docutils literal notranslate"><span class="pre">make_late_now()</span></code></a> for a
+<a class="reference internal" href="../reference/api/sync.html#psynet.sync.GroupBarrier" title="psynet.sync.GroupBarrier"><code class="xref py py-class docutils literal notranslate"><span class="pre">GroupBarrier</span></code></a>’s <code class="docutils literal notranslate"><span class="pre">late_after</span></code>: members who haven’t
+reached the barrier are now late, so its <code class="docutils literal notranslate"><span class="pre">late_action</span></code> applies to them,
+and the bots waiting there move on. For example,
+<code class="docutils literal notranslate"><span class="pre">make_late_now(bots,</span> <span class="pre">&quot;round_finished&quot;)</span></code> after two of three players have
+answered.</p></li>
+</ul>
+<p>Without more, both move the bots past every wait. <code class="docutils literal notranslate"><span class="pre">stop_at</span></code>, as for
+<a class="reference internal" href="../reference/api/bot.html#psynet.bot.advance_past_wait_pages" title="psynet.bot.advance_past_wait_pages"><code class="xref py py-func docutils literal notranslate"><span class="pre">advance_past_wait_pages()</span></code></a>, names barriers to leave them
+waiting at instead, which a turn-taking game needs: for example
+<code class="docutils literal notranslate"><span class="pre">regroup_now(bots,</span> <span class="pre">pairing,</span> <span class="pre">stop_at=&quot;offer_made&quot;)</span></code> leaves the responders
+waiting for the proposers’ offers. In <code class="docutils literal notranslate"><span class="pre">story_chain</span></code>, every turn ends at
+one barrier, <code class="docutils literal notranslate"><span class="pre">&quot;turn_finished&quot;</span></code>, so <code class="docutils literal notranslate"><span class="pre">stop_at</span></code> names the barrier the bots
+are waiting at, and they stop at its next visit:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>turn 1   A: waiting at "turn_finished"
+         B: writing (goes quiet)
+         C: waiting at "turn_finished"
+
+make_late_now(bots, "turn_finished", stop_at="turn_finished")
+         B is late, so their group goes on without them; A and C are released
+
+turn 2   C: writing                        &lt;- the test plays C's turn next
+         A: waiting at "turn_finished"     &lt;- stopped at its next visit
+</pre></div>
+</div>
+<p>When several groups play in one test, finish one group’s story before driving
+the next: a barrier’s <code class="docutils literal notranslate"><span class="pre">late_after</span></code> clock keeps running for a group while the
+test drives another, and a group still accepting top-ups takes the next bot
+that reaches the grouper. A <a class="reference internal" href="../reference/api/sync.html#psynet.sync.Regrouper" title="psynet.sync.Regrouper"><code class="xref py py-class docutils literal notranslate"><span class="pre">Regrouper</span></code></a> forms new groups at each
+split and never dissolves them, so make a bot drop out before the split you
+want it to miss.</p>
+</section>
+<section id="several-bots-at-once">
+<span id="parallel-bot-tests"></span><h2>Several bots at once<a class="headerlink" href="#several-bots-at-once" title="Link to this heading">¶</a></h2>
+<p>To run several bots in parallel, set <code class="docutils literal notranslate"><span class="pre">test_n_bots</span></code> and <code class="docutils literal notranslate"><span class="pre">test_mode</span></code> on the
+experiment class, or pass options on the command line:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Experiment</span><span class="p">(</span><span class="o">...</span><span class="p">):</span>
+    <span class="n">test_n_bots</span> <span class="o">=</span> <span class="mi">5</span>
+    <span class="n">test_mode</span> <span class="o">=</span> <span class="s2">"parallel"</span>
+</pre></div>
+</div>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span><span class="nb">test</span><span class="w"> </span><span class="nb">local</span><span class="w"> </span>--n-bots<span class="w"> </span><span class="m">5</span><span class="w"> </span>--parallel
+</pre></div>
+</div>
+<p>Parallel runs check that the experiment behaves correctly with several
+participants at once. The bots run as threads in one process, so they share
+module-level state and the experiment instance, including its timeline: store
+per-bot traits on <code class="docutils literal notranslate"><span class="pre">bot.var</span></code> in <code class="docutils literal notranslate"><span class="pre">initialize_bot</span></code> rather than in globals or
+on <code class="docutils literal notranslate"><span class="pre">self</span></code>, and avoid calling <code class="docutils literal notranslate"><span class="pre">random.seed()</span></code> from experiment code. To
+measure how the server performs under load, see <a class="reference internal" href="scalability.html"><span class="doc">Testing scalability</span></a>.</p>
+<p>Bots answer pages instantly by default (<code class="docutils literal notranslate"><span class="pre">test_time_factor</span> <span class="pre">=</span> <span class="pre">0</span></code>),
+including the pages of a barrier’s <code class="docutils literal notranslate"><span class="pre">waiting_logic</span></code>, such as filler trials
+in a grouper’s lobby. Once the barrier is ready to release them, for
+example because the group is complete, waiting bots stop answering those
+pages until they are released (for at most 5 s). The release has to lock
+every waiter at once, which it can’t do while one of them is mid-request.</p>
+</section>
+<section id="testing-on-a-remote-server">
+<h2>Testing on a remote server<a class="headerlink" href="#testing-on-a-remote-server" title="Link to this heading">¶</a></h2>
+<p>To run the same test against a server, launch the experiment there in debug
+mode, then call <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span> <span class="pre">ssh</span></code> (experimental):</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>debug<span class="w"> </span>ssh<span class="w"> </span>--app<span class="w"> </span>my-experiment
+psynet<span class="w"> </span><span class="nb">test</span><span class="w"> </span>ssh<span class="w"> </span>--app<span class="w"> </span>my-experiment<span class="w"> </span>--n-bots<span class="w"> </span><span class="m">5</span><span class="w"> </span>--parallel
+</pre></div>
+</div>
+<p>Like <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">performance-test</span> <span class="pre">ssh</span></code>, it uses the server’s existing database;
+see <a class="reference internal" href="scalability.html#performance-testing-server"><span class="std std-ref">Testing on a server</span></a> for what that means for repeated runs.
+Because the bots join that database, <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span> <span class="pre">ssh</span></code> refuses an app
+deployed with <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">deploy</span> <span class="pre">ssh</span></code>, and one whose deployment mode it can’t
+read, unless you pass <code class="docutils literal notranslate"><span class="pre">--allow-live</span></code>.</p>
+</section>
+<section id="limitations">
+<h2>Limitations<a class="headerlink" href="#limitations" title="Link to this heading">¶</a></h2>
+<p>Bots don’t display pages, so they don’t detect layout problems or broken
+browser behavior; see <a class="reference internal" href="frontend.html"><span class="doc">Testing front-end logic</span></a>. Bot answers are generated, not
+collected from people, so simulated data can’t show whether participants
+understand the task or how they will respond.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>The <a class="reference internal" href="../skills/simulate-participants.html"><span class="doc">PsyNet simulated participants</span></a> skill describes how to design and
+check simulated participants.</p>
+</div>
+</section>
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="index.html" rel="prev"><span>Previous</span><b>Testing experiments</b></a><a class="next" href="frontend.html" rel="next"><span>Next</span><b>Testing front-end logic</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#running-the-tests">Running the tests</a></li>
+<li><a class="reference internal" href="#how-bots-answer">How bots answer</a></li>
+<li><a class="reference internal" href="#adding-checks">Adding checks</a></li>
+<li><a class="reference internal" href="#bots-that-fail-a-prescreener">Bots that fail a prescreener</a></li>
+<li><a class="reference internal" href="#bots-that-drop-out">Bots that drop out</a></li>
+<li><a class="reference internal" href="#several-bots-at-once">Several bots at once</a></li>
+<li><a class="reference internal" href="#testing-on-a-remote-server">Testing on a remote server</a></li>
+<li><a class="reference internal" href="#limitations">Limitations</a></li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/test/backend.rst">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../introduction/index.html">About</a>
+    <a href="../introduction/team.html">Team</a>
+    <a href="../introduction/citing.html">Cite</a>
+    <a href="../developer/index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

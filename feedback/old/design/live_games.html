@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Live games &#8212; PsyNet documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/demo_carousel.css?v=9d2f2d60" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=501727f4" />
+  
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=eef4a3d2"></script>
+    <script src="../_static/tabs.js?v=3ee01567"></script>
+    <script src="../_static/js/demo_carousel.js?v=30ba205a"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'design/live_games';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/js/custom.js?v=ca86d9ac"></script>
+    <link rel="icon" href="../_static/psynet.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Glossary" href="glossary.html" />
+    <link rel="prev" title="Round-based experiments" href="rounds.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">PsyNet documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="timeline.html">The timeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pages.html">Pages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="trials.html">Static trial makers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chains.html">Chains</a></li>
+<li class="toctree-l1"><a class="reference internal" href="presenting_trials.html">Trials and pages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stimuli.html">Stimuli and media</a></li>
+<li class="toctree-l1"><a class="reference internal" href="participants.html">Participants</a></li>
+<li class="toctree-l1"><a class="reference internal" href="groups.html">Groups</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rounds.html">Round-based experiments</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Live games</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">Glossary</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Designing experiments</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Live games</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="live-games">
+<span id="design-live-games"></span><h1>Live games<a class="headerlink" href="#live-games" title="Link to this heading">#</a></h1>
+<p>In a <strong>live game</strong>, a group plays together on one page in real time. Each
+move reaches the others as soon as it’s made, so players can react to each other
+while they act. That’s the reason to choose a live game. In contrast, a design
+in which each player decides and then sees everyone’s decisions is simpler
+played in <a class="reference internal" href="rounds.html"><span class="doc">rounds</span></a>. As in any <a class="reference internal" href="groups.html"><span class="doc">group experiment</span></a>, all the players need to be online at the same time.</p>
+<section id="how-it-works">
+<h2>How it works<a class="headerlink" href="#how-it-works" title="Link to this heading">#</a></h2>
+<p>A game is played from start to end like this:</p>
+<ol class="arabic simple">
+<li><p>A group reaches the game in the timeline and waits there until all its
+members have arrived, as at any group barrier.</p></li>
+<li><p>The server creates the game and its <strong>state</strong>: everything the game needs
+to know, such as each player’s position or the offers made so far. The
+game starts once every player’s page has opened, so that nobody misses
+the start.</p></li>
+<li><p>When a player acts, their page sends the game a <strong>message</strong>, such as
+“move to this square”. The game’s rules apply it to the state, or reject
+it with a reason the page shows.</p></li>
+<li><p>After each change, the server sends each player their <strong>view</strong>: the part
+of the state they may see. Their page updates itself from it, without
+moving to another page.</p></li>
+<li><p>A game can also change by itself on a clock, such as snakes that keep
+moving whether anyone presses a key. It then <strong>ticks</strong> several times a
+second, and sends new views after each tick.</p></li>
+<li><p>Players may close the page and come back, and in some games new players
+join while it runs, or a player finishes before the others.</p></li>
+<li><p>The game ends when its rules say so, when its time is up, or when too
+many players have left. Each player’s result is worked out from the state
+and saved, and their page moves on. If the game’s own code raises an
+error, the game <em>fails</em>, and its players leave through PsyNet’s error
+page, as for an error anywhere in the experiment.</p></li>
+</ol>
+<p>Only the server changes the state, so every player plays the same game, a
+participant can’t change the result by editing their page, and a page that
+reloads gets the game as it stands. Every time in a game is in seconds since
+it started, on a clock that the server and the pages share.</p>
+</section>
+<section id="designing-a-live-game">
+<h2>Designing a live game<a class="headerlink" href="#designing-a-live-game" title="Link to this heading">#</a></h2>
+<section id="messages-and-rules">
+<h3>Messages and rules<a class="headerlink" href="#messages-and-rules" title="Link to this heading">#</a></h3>
+<p>Each thing a player can do is a kind of message, with its own rule, so a
+game’s rules are split between its message types: “propose a split” and
+“accept the offer” in bargaining, “turn left” in snake. A message comes from
+a browser the participant controls, so its rule checks everything that
+matters to the result, such as that it’s the player’s turn.</p>
+<p>The server handles messages one at a time, even when players act at the same
+moment, so a rule that settles everything as each message arrives can favour
+whoever’s message happened to arrive first. Snake moves every snake on each
+tick before it works out any crashes, so no snake wins a contested square
+just by moving first.</p>
+</section>
+<section id="what-each-player-sees">
+<h3>What each player sees<a class="headerlink" href="#what-each-player-sees" title="Link to this heading">#</a></h3>
+<p>Whatever isn’t in a player’s view never reaches their browser, so the view
+decides what information is private. In rock, paper, scissors, a player sees
+that their partner has chosen, but not what, until both have. What players
+see of each other is often part of the design itself: in
+<code class="docutils literal notranslate"><span class="pre">public_goods_live</span></code>, each member sees the others’ contributions as they
+change, which invites them to follow each other, unlike the sealed
+contributions of the round-based <code class="docutils literal notranslate"><span class="pre">public_goods</span></code>.</p>
+<p>Players see each other by their pseudonyms, such as “Pink koala”, as on the
+group’s other pages, so they can recognise someone they’ve played before.
+If that could change how they play, such as by building a reputation, the
+game page can show everyone as the same anonymous figure instead (see
+<a class="reference internal" href="groups.html"><span class="doc">Groups</span></a>).</p>
+</section>
+<section id="delay">
+<h3>Delay<a class="headerlink" href="#delay" title="Link to this heading">#</a></h3>
+<p>Each move reaches the other players about a network round trip after it’s
+made, typically 20–150 ms, and only then does the player’s own page hear
+back from the server. In a fast game, the page hides this. It <strong>predicts</strong>
+the player’s own move, showing it at once, before the server has answered,
+and <strong>interpolates</strong> other players in a game that ticks, drawing them a
+moment in the past, moving smoothly between ticks rather than jumping from
+one to the next. A prediction repeats the game’s rule on the page, so keep it
+to rules that are easy to repeat.</p>
+<p>What the page can’t hide is that delay differs between players: someone on a
+slower connection sees others’ moves later, and their own moves arrive later.
+So a rule that rewards being first, such as the first to grab a coin, partly
+rewards the faster connection, and times measured on the server include each
+player’s network delay. Nor can a game keep players in step more closely than
+their round trip, which rules out tasks such as tapping together in time.</p>
+</section>
+<section id="who-plays">
+<h3>Who plays<a class="headerlink" href="#who-plays" title="Link to this heading">#</a></h3>
+<p>Most games are played from start to end by the group that started them. A
+player who closes the page or loses their connection is <strong>away</strong>, and counts
+as gone only after a grace period, long enough for a reload. The game then
+ends for everyone, carries on without them, or hands their part on, as its
+design says.</p>
+<p>Some games keep going while their members change. A newcomer who reaches the
+game while their group is playing joins it, and the game makes room for them,
+such as a new boat on the lake. Each player can also finish in their own
+time, such as after a set time on the lake, while the others play on. Such
+games suit designs about what a group passes on as its members change. A
+game can also take newcomers only for a while, such as until its first
+round: the group then takes no more, and a newcomer who arrives just too
+late is told so and moves on without playing. Once a game ends, its group
+takes no more newcomers, unless the experiment wants them for the next
+game.</p>
+</section>
+<section id="pay">
+<h3>Pay<a class="headerlink" href="#pay" title="Link to this heading">#</a></h3>
+<p>A game can pay each player from its result, or as they earn during the game,
+such as for each coin they collect. A player who leaves early keeps what they
+earned during the game, and is paid from the result too, once the game ends,
+or once their own game ends in a game that lets players finish early.</p>
+</section>
+</section>
+<section id="around-the-game">
+<h2>Around the game<a class="headerlink" href="#around-the-game" title="Link to this heading">#</a></h2>
+<p>A live game is one step in the timeline, between barriers like any other
+group step:</p>
+<ul class="simple">
+<li><p><strong>The wait before it</strong> is a group barrier, so everything <a class="reference internal" href="groups.html"><span class="doc">Groups</span></a> says
+about waiting applies, and it needs a limit: usually how long a member may
+keep the others waiting before they’re late and are failed, while the
+others play without them if the game allows it. A group
+that takes newcomers can’t wait for its slowest member, since it can’t tell
+a slow member from one who hasn’t joined yet, so there each member waits a
+set time and then moves on.</p></li>
+<li><p><strong>The end:</strong> a later barrier counts from when each player’s result is
+saved, so a long game doesn’t make its players late for the next step.</p></li>
+<li><p><strong>Games played as trials</strong>: a game can be each player’s trial in a round
+of a group’s trials, with the round’s barrier the game’s, each player’s
+result their trial’s answer, and what differs between games, such as the
+stake, in the trial’s definition.</p></li>
+</ul>
+</section>
+<section id="kinds-of-live-game">
+<h2>Kinds of live game<a class="headerlink" href="#kinds-of-live-game" title="Link to this heading">#</a></h2>
+<p>Live games differ in what moves them on (only the players’ messages, or a
+clock too), who plays (a fixed group, or one whose members change), and how
+they end (when the rules say so, or when the time is up). Start from the
+demo closest to your game:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 18.0%" />
+<col style="width: 20.0%" />
+<col style="width: 14.0%" />
+<col style="width: 24.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Demo</p></th>
+<th class="head"><p>What moves it on</p></th>
+<th class="head"><p>Who plays</p></th>
+<th class="head"><p>How it ends</p></th>
+<th class="head"><p>Start from it for</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/experiments/rock_paper_scissors_live">rock_paper_scissors_live</a></p></td>
+<td><p>players’ choices</p></td>
+<td><p>a fixed pair</p></td>
+<td><p>after its throws</p></td>
+<td><p>hidden choices revealed together, played as trials</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/experiments/bargaining_live">bargaining_live</a></p></td>
+<td><p>players’ offers</p></td>
+<td><p>pairs from a cohort, new each round</p></td>
+<td><p>a deal, or time’s up</p></td>
+<td><p>players responding to each other against a deadline</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/experiments/public_goods_live">public_goods_live</a></p></td>
+<td><p>players’ contributions</p></td>
+<td><p>a team that carries on if one leaves</p></td>
+<td><p>time’s up</p></td>
+<td><p>the same, for a team of three or more</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/experiments/snake_live">snake_live</a></p></td>
+<td><p>ticks, 8 a second</p></td>
+<td><p>a fixed group</p></td>
+<td><p>time’s up</p></td>
+<td><p>a game that moves by itself</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/experiments/shared_canvas_live">shared_canvas_live</a></p></td>
+<td><p>ticks, 20 a second</p></td>
+<td><p>a fixed group</p></td>
+<td><p>time’s up</p></td>
+<td><p>smooth movement, with prediction and interpolation</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/experiments/microsociety_live">microsociety_live</a></p></td>
+<td><p>catches, every 3 seconds</p></td>
+<td><p>a society that members join and leave while it plays</p></td>
+<td><p>once nobody’s left</p></td>
+<td><p>players joining and leaving while it runs, recording what happens</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="where-the-data-goes">
+<h2>Where the data goes<a class="headerlink" href="#where-the-data-goes" title="Link to this heading">#</a></h2>
+<p>Each game’s record is saved with the experiment’s data:</p>
+<ul class="simple">
+<li><p>its <strong>outcome</strong>, worked out from the state when it ends, such as each
+player’s score. Each player’s <strong>answer</strong> is their part of it, which their
+game page saves, so a game played as a trial gives the trial an answer
+like any other. The record works it out the same way for a player who
+closed the page, so an export has every player’s answer.</p></li>
+<li><p>its <strong>messages</strong>: every message a page sent, in order, with when it arrived
+and whether the game accepted it. This is the complete record of what each
+player did and when. A fast game can send many messages a second, so it can
+leave out those the analysis won’t need, such as every small movement.</p></li>
+<li><p>its <strong>moments</strong>: events the game records as they happen, such as each
+catch or each deal, with when they happened. An analysis of what happened
+during a long game reads these, rather than every message.</p></li>
+<li><p><strong>checkpoints</strong>: copies of the whole state, every few seconds and at the
+end, which help to check what a game did.</p></li>
+</ul>
+<p>When planning the analysis, check that the outcome holds how each game ended,
+and that what happened along the way is in its moments or its messages.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="../code/multiplayer/live_game_tutorial.html"><span class="doc">Building a live game</span></a> builds three of the demos step
+by step, and <a class="reference internal" href="../code/multiplayer/live_games.html"><span class="doc">the reference</span></a> is for looking things up.
+<a class="reference internal" href="../test/scalability.html#performance-testing-live-games"><span class="std std-ref">Testing live games</span></a> checks that the
+server keeps up with as many games as will run at once.</p>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="rounds.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Round-based experiments</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="glossary.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Glossary</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-it-works">How it works</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#designing-a-live-game">Designing a live game</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#messages-and-rules">Messages and rules</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-each-player-sees">What each player sees</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#delay">Delay</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#who-plays">Who plays</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pay">Pay</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#around-the-game">Around the game</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kinds-of-live-game">Kinds of live game</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-the-data-goes">Where the data goes</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/design/live_games.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitLab
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

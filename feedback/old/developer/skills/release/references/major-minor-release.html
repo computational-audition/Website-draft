@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" >
+
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Major and minor release path &#8212; PsyNet documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../../../../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/demo_carousel.css?v=9d2f2d60" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=501727f4" />
+  
+  
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../../../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../../../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../_static/copybutton.js?v=eef4a3d2"></script>
+    <script src="../../../../_static/tabs.js?v=3ee01567"></script>
+    <script src="../../../../_static/js/demo_carousel.js?v=30ba205a"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'developer/skills/release/references/major-minor-release';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../../../_static/js/custom.js?v=ca86d9ac"></script>
+    <link rel="icon" href="../../../../_static/psynet.ico"/>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Patch release path" href="patch-release.html" />
+    <link rel="prev" title="PsyNet release process" href="../../release.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../../_static/searchtools.js"></script>
+    <script src="../../../../_static/language_data.js"></script>
+    <script src="../../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">PsyNet documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="../../../index.html">
+    Contributing
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../../index.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting set up</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../additional_developer_installation.html">Setting up a development checkout</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Making changes</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing_a_feature_or_bugfix.html">Contributing a feature/bugfix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../branch_review.html">Branch review in Cursor</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../../index.html">Maintainer skills</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../announce-release.html">Announce a release</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../branch-review.html">Branch Review</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../branch-review-loop.html">Branch review loop</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../create-skill.html">Create a skill</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../deployment-test.html">Deployment test</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../deployment-test/references/browser-and-dashboard.html">Browser workflow and dashboard shortcuts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../deployment-test/references/deploy-from-test-branch.html">Deploy test experiments from the test branch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../deployment-test/references/dozzle-log-download.html">Dozzle full log download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../deployment-test/references/log-review-checklist.html">Log review checklist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../deployment-test/references/observe-prolific-completion.html">Observe until Prolific completion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../deployment-test/references/recruiter-variants.html">Prepare recruiter variants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../deployment-test/references/reporting.html">Reporting</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../refactor.html">Refactor</a></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="../../release.html">PsyNet release process</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3 current active"><a aria-current="page" class="current reference internal" href="#">Major and minor release path</a></li>
+<li class="toctree-l3"><a class="reference internal" href="patch-release.html">Patch release path</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-candidates.html">Release candidates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="shared-steps.html">Shared release steps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="version-reference.html">Version and naming reference</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../update-onto-target.html">Update Onto Target</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../running_tests.html">Running tests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../asv_performance_tests.html">ASV performance tests</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://psynetdev.gitlab.io/PsyNet/benchmarks/">Benchmarks</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">How PsyNet works</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../page_lifecycle.html">Page rendering and lifecycle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../failure_semantics.html">Failure semantics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../synchronization_internals.html">Synchronization internals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../timeline_hold_traces.html">Timeline-hold traces and invariants</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../sqlalchemy_performance.html">SQLAlchemy performance investigation notes</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Documentation and translation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../updating_documentation.html">Updating documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../translating_psynet.html">Translating PsyNet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../dashboards/translation.html">Translation dashboard</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Releases</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../making_a_release.html">Making a release</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Extending PsyNet</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../package_static_resources.html">Package-owned static resources</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Contributing</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Maintainer skills</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../../release.html" class="nav-link">PsyNet release process</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Major and minor release path</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="major-and-minor-release-path">
+<h1>Major and minor release path<a class="headerlink" href="#major-and-minor-release-path" title="Link to this heading">#</a></h1>
+<p>Use this path after the release manager has affirmed a <strong>major</strong> or
+<strong>minor</strong> type in the skill’s <a class="reference internal" href="../../release.html#choose-the-release-type"><span class="std std-ref">Choose the release type</span></a>
+step. The steps are the same; only the version numbers change.</p>
+<p>Example (minor): releasing <code class="docutils literal notranslate"><span class="pre">13.2.0</span></code> from <code class="docutils literal notranslate"><span class="pre">master</span></code> while <code class="docutils literal notranslate"><span class="pre">master</span></code> is at
+<code class="docutils literal notranslate"><span class="pre">13.2.0a0</span></code>. Branch <code class="docutils literal notranslate"><span class="pre">release-13.2</span></code>. After the release, bump <code class="docutils literal notranslate"><span class="pre">master</span></code> to
+<code class="docutils literal notranslate"><span class="pre">13.3.0a0</span></code>.</p>
+<p>Example (major): last final tag <code class="docutils literal notranslate"><span class="pre">v13.3.0</span></code>, committed <code class="docutils literal notranslate"><span class="pre">*.breaking.md</span></code>
+fragments, releasing <code class="docutils literal notranslate"><span class="pre">14.0.0</span></code> while <code class="docutils literal notranslate"><span class="pre">master</span></code> is at <code class="docutils literal notranslate"><span class="pre">14.0.0a0</span></code>. Branch
+<code class="docutils literal notranslate"><span class="pre">release-14.0</span></code>. After the release, bump <code class="docutils literal notranslate"><span class="pre">master</span></code> to <code class="docutils literal notranslate"><span class="pre">14.1.0a0</span></code>. What’s
+new is required on a major (see <a class="reference internal" href="shared-steps.html#update-what-s-new"><span class="std std-ref">Update What’s new</span></a>).</p>
+<p><strong>Default to a release candidate first.</strong> For major and minor releases,
+cut an RC (e.g. <code class="docutils literal notranslate"><span class="pre">13.2.0rc1</span></code> or <code class="docutils literal notranslate"><span class="pre">14.0.0rc1</span></code>) before the final version,
+unless the release manager explicitly instructs otherwise. After
+creating the release branch (step 1 below), switch to the
+<a class="reference internal" href="release-candidates.html"><span class="std std-doc">release candidate flow</span></a> instead of
+continuing with steps 2–7; return to the final-release steps via
+<a class="reference internal" href="release-candidates.html#promote-the-final-rc-to-the-official-release"><span class="std std-ref">Promote the final RC to the official release</span></a>
+once the RC has been validated.</p>
+<section id="create-the-release-branch">
+<span id="1-create-the-release-branch"></span><h2>1. Create the release branch<a class="headerlink" href="#create-the-release-branch" title="Link to this heading">#</a></h2>
+<p>Create a new release branch from <code class="docutils literal notranslate"><span class="pre">master</span></code>. The branch name uses
+<code class="docutils literal notranslate"><span class="pre">MAJOR.MINOR</span></code> (without the patch number):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>checkout<span class="w"> </span>master
+git<span class="w"> </span>pull<span class="w"> </span>origin<span class="w"> </span>master
+git<span class="w"> </span>checkout<span class="w"> </span>-b<span class="w"> </span>release-13.2
+</pre></div>
+</div>
+</section>
+<section id="prepare-the-release-commits">
+<span id="2-prepare-the-release-commits"></span><h2>2. Prepare the release commits<a class="headerlink" href="#prepare-the-release-commits" title="Link to this heading">#</a></h2>
+<p>Perform the shared steps, in this order:</p>
+<ol class="arabic simple">
+<li><p><a class="reference internal" href="shared-steps.html#update-the-changelog"><span class="std std-ref">Update the CHANGELOG</span></a></p></li>
+<li><p><a class="reference internal" href="shared-steps.html#bump-the-version"><span class="std std-ref">Bump the version</span></a> (from the alpha version, e.g.
+<code class="docutils literal notranslate"><span class="pre">13.2.0a0</span></code> → <code class="docutils literal notranslate"><span class="pre">13.2.0</span></code>)</p></li>
+<li><p><a class="reference internal" href="shared-steps.html#update-what-s-new"><span class="std std-ref">Update What’s new</span></a> when the release has
+experimenter-facing highlights or breaking changes</p></li>
+<li><p><a class="reference internal" href="shared-steps.html#update-package-translations"><span class="std std-ref">Update package translations</span></a></p></li>
+</ol>
+</section>
+<section id="push-the-release-branch">
+<span id="3-push-the-release-branch"></span><h2>3. Push the release branch<a class="headerlink" href="#push-the-release-branch" title="Link to this heading">#</a></h2>
+<blockquote>
+<div><p><strong>Human checkpoint:</strong> confirm with the release manager that the
+local commits (CHANGELOG and version bump) look
+correct before the release branch becomes visible on <code class="docutils literal notranslate"><span class="pre">origin</span></code>.</p>
+</div></blockquote>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>push<span class="w"> </span>--set-upstream<span class="w"> </span>origin<span class="w"> </span>release-13.2
+</pre></div>
+</div>
+</section>
+<section id="create-a-merge-request">
+<span id="4-create-a-merge-request"></span><h2>4. Create a merge request<a class="headerlink" href="#create-a-merge-request" title="Link to this heading">#</a></h2>
+<blockquote>
+<div><p><strong>Human checkpoint:</strong> the release manager must approve the MR title,
+description, and target branch before it is opened on GitLab.</p>
+</div></blockquote>
+<p>Create an MR on GitLab to merge the release branch into <code class="docutils literal notranslate"><span class="pre">master</span></code>, but
+<strong>do not merge it yet</strong>. The final release tag must be created from the
+release branch, not from a later merge commit on <code class="docutils literal notranslate"><span class="pre">master</span></code>, because <code class="docutils literal notranslate"><span class="pre">master</span></code>
+may have gained additional changes after the release branch was created.</p>
+<ul class="simple">
+<li><p><strong>Title:</strong> <code class="docutils literal notranslate"><span class="pre">Release</span> <span class="pre">version</span> <span class="pre">13.2.0</span></code></p></li>
+<li><p><strong>Label:</strong> apply the <code class="docutils literal notranslate"><span class="pre">Release</span></code> label, either at creation
+(<code class="docutils literal notranslate"><span class="pre">glab</span> <span class="pre">mr</span> <span class="pre">create</span> <span class="pre">...</span> <span class="pre">--label</span> <span class="pre">Release</span></code>) or afterwards
+(<code class="docutils literal notranslate"><span class="pre">glab</span> <span class="pre">mr</span> <span class="pre">update</span> <span class="pre">&lt;iid&gt;</span> <span class="pre">--label</span> <span class="pre">Release</span></code>).</p></li>
+<li><p>Review the changes one last time in the MR “Changes” tab.</p></li>
+<li><p>Use a <strong>merge commit</strong> (do not squash), so the individual release commits
+are preserved on <code class="docutils literal notranslate"><span class="pre">master</span></code>.</p></li>
+<li><p>Disable source-branch deletion. Release branches are long-lived maintenance
+branches and must remain available after they are merged back into <code class="docutils literal notranslate"><span class="pre">master</span></code>.</p></li>
+</ul>
+</section>
+<section id="publish">
+<span id="5-publish"></span><h2>5. Publish<a class="headerlink" href="#publish" title="Link to this heading">#</a></h2>
+<p>Perform the shared steps, in this order:</p>
+<ol class="arabic simple">
+<li><p><a class="reference internal" href="shared-steps.html#wait-for-ci-to-pass"><span class="std std-ref">Wait for CI to pass</span></a></p></li>
+<li><p><a class="reference internal" href="shared-steps.html#tag-the-release"><span class="std std-ref">Tag the release</span></a></p></li>
+<li><p><a class="reference internal" href="shared-steps.html#build-and-upload-to-pypi"><span class="std std-ref">Build and upload to PyPI</span></a></p></li>
+<li><p><a class="reference internal" href="shared-steps.html#verify-the-documentation-deployment"><span class="std std-ref">Verify the documentation deployment</span></a></p></li>
+<li><p><a class="reference internal" href="shared-steps.html#create-the-gitlab-release"><span class="std std-ref">Create the GitLab release</span></a></p></li>
+<li><p><a class="reference internal" href="shared-steps.html#announce-the-release-on-slack"><span class="std std-ref">Announce the release on Slack</span></a></p></li>
+</ol>
+</section>
+<section id="merge-the-release-branch-back-into-master">
+<span id="6-merge-the-release-branch-back-into-master"></span><h2>6. Merge the release branch back into master<a class="headerlink" href="#merge-the-release-branch-back-into-master" title="Link to this heading">#</a></h2>
+<blockquote>
+<div><p><strong>Human checkpoint:</strong> even after the release has been tagged and
+published, the release manager must explicitly approve merging the
+release branch back into <code class="docutils literal notranslate"><span class="pre">master</span></code>.</p>
+</div></blockquote>
+<p>Merge the release MR via the GitLab interface using a <strong>merge commit</strong> (not
+squash), and make sure the source branch is not deleted. This carries forward
+release bookkeeping such as the finalized <code class="docutils literal notranslate"><span class="pre">CHANGELOG.md</span></code> and version bump.
+It is not the commit that should be tagged
+for the release.</p>
+<section id="resolving-merge-conflicts-on-the-release-mr">
+<h3>Resolving merge conflicts on the release MR<a class="headerlink" href="#resolving-merge-conflicts-on-the-release-mr" title="Link to this heading">#</a></h3>
+<p>If <code class="docutils literal notranslate"><span class="pre">master</span></code> has moved since the release branch was cut, the release MR may
+report merge conflicts (typically in version files). <strong>Do not resolve them by
+merging <code class="docutils literal notranslate"><span class="pre">master</span></code> into the release
+branch.</strong> That pulls every unreleased <code class="docutils literal notranslate"><span class="pre">master</span></code> change onto the release
+branch, polluting it as the base for future patch releases (a later
+<code class="docutils literal notranslate"><span class="pre">X.Y.1</span></code> would silently include unvalidated work).</p>
+<p>If such a merge does land on the release branch anyway, repair it after
+the release MR has merged: the merge commit is preserved on <code class="docutils literal notranslate"><span class="pre">master</span></code>, so
+the release branch can safely be reset to the release tag
+(<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">checkout</span> <span class="pre">release-X.Y</span> <span class="pre">&amp;&amp;</span> <span class="pre">git</span> <span class="pre">reset</span> <span class="pre">--hard</span> <span class="pre">vX.Y.Z</span> <span class="pre">&amp;&amp;</span> <span class="pre">git</span> <span class="pre">push</span> <span class="pre">--force</span> <span class="pre">origin</span> <span class="pre">release-X.Y</span></code>), restoring a clean patch base.
+This force push needs explicit release-manager approval.</p>
+<p>Instead, resolve conflicts without contaminating the release branch —
+for example, merge the release branch into <code class="docutils literal notranslate"><span class="pre">master</span></code> locally, resolve the
+conflicts there (keeping the pinned release versions; the post-release
+alpha bump re-points <code class="docutils literal notranslate"><span class="pre">master</span></code>’s copies at <code class="docutils literal notranslate"><span class="pre">master</span></code> again), and push that
+merge commit to <code class="docutils literal notranslate"><span class="pre">master</span></code> in place of the MR-button merge.</p>
+</section>
+<section id="verify-fragments-after-the-merge-back">
+<h3>Verify fragments after the merge-back<a class="headerlink" href="#verify-fragments-after-the-merge-back" title="Link to this heading">#</a></h3>
+<p>After the release MR has merged, check <code class="docutils literal notranslate"><span class="pre">changelog.d/</span></code> on <code class="docutils literal notranslate"><span class="pre">master</span></code> for
+<strong>resurrected fragments</strong>. Fragments that were cherry-picked onto the
+release branch and consumed there by the CHANGELOG fold exist on both
+sides but were created after the branch point, so git’s merge treats the
+<code class="docutils literal notranslate"><span class="pre">master</span></code> copies as new additions and keeps them — leaving fragments on
+<code class="docutils literal notranslate"><span class="pre">master</span></code> whose text is already in the released CHANGELOG section. If the
+next release folds them again, the entries are duplicated.</p>
+<p>Check each remaining fragment against the just-released section:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="k">for</span><span class="w"> </span>f<span class="w"> </span><span class="k">in</span><span class="w"> </span>changelog.d/*.md<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>basename<span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span><span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"README.md"</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="k">continue</span>
+<span class="w">  </span><span class="nv">snippet</span><span class="o">=</span><span class="k">$(</span>head<span class="w"> </span>-c<span class="w"> </span><span class="m">60</span><span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span><span class="k">)</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">'/^## \[X.Y.Z\]/{f=1;next} /^## \[/{f=0} f'</span><span class="w"> </span>CHANGELOG.md<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-qF<span class="w"> </span><span class="s2">"</span><span class="nv">$snippet</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"DUPLICATE: </span><span class="nv">$f</span><span class="s2">"</span>
+<span class="w">  </span><span class="k">fi</span>
+<span class="k">done</span>
+</pre></div>
+</div>
+<p>Delete any duplicates on <code class="docutils literal notranslate"><span class="pre">master</span></code> in a small follow-up commit. Fragments
+that do not appear in the released section are genuinely unreleased and
+must stay for the next release.</p>
+</section>
+</section>
+<section id="bump-master-to-the-next-alpha">
+<span id="7-bump-master-to-the-next-alpha"></span><h2>7. Bump master to the next alpha<a class="headerlink" href="#bump-master-to-the-next-alpha" title="Link to this heading">#</a></h2>
+<p>After the release branch has been merged back into <code class="docutils literal notranslate"><span class="pre">master</span></code>, bump <code class="docutils literal notranslate"><span class="pre">master</span></code>
+to the next development version:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>checkout<span class="w"> </span>master
+git<span class="w"> </span>pull<span class="w"> </span>origin<span class="w"> </span>master
+git<span class="w"> </span>checkout<span class="w"> </span>-b<span class="w"> </span>bump-master-post-release
+</pre></div>
+</div>
+<p>Set the next development version in both version files:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>dev<span class="w"> </span>changelog<span class="w"> </span>next-alpha<span class="w"> </span>--write
+</pre></div>
+</div>
+<p>It prints the next minor alpha (<code class="docutils literal notranslate"><span class="pre">13.2.0</span></code> → <code class="docutils literal notranslate"><span class="pre">13.3.0a0</span></code>), or the next major
+alpha if breaking fragments missed the release. Use that version in the
+commit message, MR title and description below.</p>
+<p>New changes on <code class="docutils literal notranslate"><span class="pre">master</span></code> should be recorded as fragments in <code class="docutils literal notranslate"><span class="pre">changelog.d/</span></code>.</p>
+<p>Then commit the version bump:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>-A
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Bump version to 13.3.0a0"</span>
+</pre></div>
+</div>
+<p>Refresh the CI test durations in the same MR, so CI shards stay balanced as
+tests are added or change speed. Run the snippet under “Test parallelization”
+in <code class="docutils literal notranslate"><span class="pre">docs/developer/running_tests.rst</span></code> (anchor <code class="docutils literal notranslate"><span class="pre">refresh_test_durations</span></code>). It
+fetches timings from the latest passing <code class="docutils literal notranslate"><span class="pre">master</span></code> push pipeline and rewrites
+<code class="docutils literal notranslate"><span class="pre">ci/test_durations.json</span></code>. Then commit and push:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>ci/test_durations.json
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Refresh CI test durations"</span>
+git<span class="w"> </span>push<span class="w"> </span>--set-upstream<span class="w"> </span>origin<span class="w"> </span>bump-master-post-release
+</pre></div>
+</div>
+<ul>
+<li><p><strong>Title:</strong> <code class="docutils literal notranslate"><span class="pre">Bump</span> <span class="pre">version</span> <span class="pre">to</span> <span class="pre">13.3.0a0</span></code></p></li>
+<li><p><strong>Description</strong>, substituting the just-released version for <code class="docutils literal notranslate"><span class="pre">13.2.0</span></code>
+and the next development version for <code class="docutils literal notranslate"><span class="pre">13.3.0a0</span></code>:</p>
+<blockquote>
+<div><p>Post-release bump after the 13.2.0 release: sets <code class="docutils literal notranslate"><span class="pre">master</span></code> to the next
+development version <code class="docutils literal notranslate"><span class="pre">13.3.0a0</span></code> and refreshes <code class="docutils literal notranslate"><span class="pre">ci/test_durations.json</span></code>.</p>
+</div></blockquote>
+</li>
+</ul>
+<blockquote>
+<div><p><strong>Human checkpoint:</strong> the release manager must approve the
+<code class="docutils literal notranslate"><span class="pre">bump-master-post-release</span></code> MR before it is merged.</p>
+</div></blockquote>
+<p>Merge this MR promptly before any new feature branches land, so the version
+on <code class="docutils literal notranslate"><span class="pre">master</span></code> stays aligned with the CHANGELOG.</p>
+<p>Unlike release branches, <strong>delete <code class="docutils literal notranslate"><span class="pre">bump-master-post-release</span></code> when the MR
+merges</strong> (e.g. create the MR with <code class="docutils literal notranslate"><span class="pre">remove_source_branch=true</span></code>). It is a
+throwaway vehicle for the bookkeeping commits, recreated from fresh
+<code class="docutils literal notranslate"><span class="pre">master</span></code> each cycle; a stale leftover from the previous cycle otherwise
+forces the next release to force-push over it.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../../release.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">PsyNet release process</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="patch-release.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Patch release path</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#create-the-release-branch">1. Create the release branch</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prepare-the-release-commits">2. Prepare the release commits</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#push-the-release-branch">3. Push the release branch</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#create-a-merge-request">4. Create a merge request</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#publish">5. Publish</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#merge-the-release-branch-back-into-master">6. Merge the release branch back into master</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#resolving-merge-conflicts-on-the-release-mr">Resolving merge conflicts on the release MR</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#verify-fragments-after-the-merge-back">Verify fragments after the merge-back</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bump-master-to-the-next-alpha">7. Bump master to the next alpha</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/developer/skills/release/references/major-minor-release.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitLab
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

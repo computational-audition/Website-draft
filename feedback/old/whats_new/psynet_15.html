@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>PsyNet 15 &#8212; PsyNet documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/demo_carousel.css?v=9d2f2d60" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=501727f4" />
+  
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=eef4a3d2"></script>
+    <script src="../_static/tabs.js?v=3ee01567"></script>
+    <script src="../_static/js/demo_carousel.js?v=30ba205a"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'whats_new/psynet_15';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/js/custom.js?v=ca86d9ac"></script>
+    <link rel="icon" href="../_static/psynet.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="PsyNet 14" href="psynet_14.html" />
+    <link rel="prev" title="What’s new" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">PsyNet documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">PsyNet 15</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">PsyNet 15</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">PsyNet 14</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="psynet_14.html">PsyNet 14</a></li>
+<li class="toctree-l1"><a class="reference internal" href="upgrading_to_psynet_14.html">Upgrading to PsyNet 14</a></li>
+<li class="toctree-l1"><a class="reference internal" href="upgrading_deployment_file_selection.html">Migrating deployment file selection</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Earlier versions</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="psynet_10.html">Upgrading to PsyNet 10</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">What’s new</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">PsyNet 15</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="psynet-15">
+<h1>PsyNet 15<a class="headerlink" href="#psynet-15" title="Link to this heading">#</a></h1>
+<p>PsyNet 15 is in development. This page collects its highlights as they land.
+The <a class="reference external" href="https://gitlab.com/PsyNetDev/PsyNet/-/blob/master/CHANGELOG.md">changelog</a>
+lists every change.</p>
+<section id="pages-without-waiting-for-the-server">
+<h2>Pages without waiting for the server<a class="headerlink" href="#pages-without-waiting-for-the-server" title="Link to this heading">#</a></h2>
+<p><strong>The next page appears as soon as the participant answers</strong>, where PsyNet
+can tell what it is, and the answer is sent in the background:</p>
+<ul class="simple">
+<li><p>A page that comes straight after another page in the timeline, with no
+code in between, is rendered in advance. Nothing to change; opt a page out
+with <code class="docutils literal notranslate"><span class="pre">render_in_advance=False</span></code> if it shows something the previous answer
+changes (see <a class="reference internal" href="../code/writing_a_timeline.html#showing-the-next-page-without-waiting"><span class="std std-ref">Showing the next page without waiting</span></a>).</p></li>
+<li><p>Such pages get a <strong>Back</strong> button when the earlier page collects no answer,
+as in a run of instruction pages. Hide it with <code class="docutils literal notranslate"><span class="pre">show_back_button=False</span></code>
+(see <a class="reference internal" href="../code/writing_a_timeline.html#going-back-to-the-previous-page"><span class="std std-ref">Going back to the previous page</span></a>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">StaticTrialMaker(prepare_trials_in_advance=True)</span></code> prepares a
+participant’s trials in order, shows the next trial’s page as soon as the
+participant answers and downloads the next trials’ files early (see
+<a class="reference internal" href="../code/writing_a_trial_maker.html#showing-the-next-trials-without-waiting"><span class="std std-ref">Showing the next trials without waiting</span></a>).</p></li>
+<li><p>The new <a class="reference internal" href="../reference/api/page.html#psynet.page.JSPage" title="psynet.page.JSPage"><code class="xref py py-class docutils literal notranslate"><span class="pre">JSPage</span></code></a> is a page written as your own HTML
+and one JavaScript module. Consecutive trials share one page, which suits
+fast tasks such as reaction time tasks (see
+<a class="reference internal" href="../code/trials/keeping_a_task_on_one_page.html"><span class="doc">Keeping a task on one page</span></a>).</p></li>
+</ul>
+<p>Code that relied on the old behaviour may notice that page UUIDs now follow
+from the participant and the page rather than being random, and that the
+undocumented <code class="docutils literal notranslate"><span class="pre">psynet.nextPagePending</span></code> is now
+<code class="docutils literal notranslate"><span class="pre">psynet.pageState.submitting</span></code>.</p>
+</section>
+<section id="page-configuration">
+<h2>Page configuration<a class="headerlink" href="#page-configuration" title="Link to this heading">#</a></h2>
+<p><strong>``js_vars`` is now ``page_config``.</strong> A page’s JavaScript gets three kinds
+of data, each with its own name:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">page_config</span></code>, read as <code class="docutils literal notranslate"><span class="pre">psynet.pageConfig</span></code>, configures the page, such as
+a task’s timings or a slider’s range. It is the same for every trial the
+page shows.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">contents</span></code>, read as <code class="docutils literal notranslate"><span class="pre">psynet.page.contents</span></code>, holds what the page shows,
+such as a trial’s stimulus, and can change from trial to trial; on a page
+that shows several trials, each <code class="docutils literal notranslate"><span class="pre">update()</span></code> receives it (see
+<a class="reference internal" href="../code/trials/keeping_a_task_on_one_page.html"><span class="doc">Keeping a task on one page</span></a>).</p></li>
+<li><p>PsyNet’s own state for the page, such as its page UUID, is internal and no
+longer mixed into the page’s configuration.</p></li>
+</ul>
+<p>Rename these in your experiment:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Before</p></th>
+<th class="head"><p>Now</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Page(js_vars=...)</span></code>, <code class="docutils literal notranslate"><span class="pre">ModularPage(js_vars=...)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">page_config=...</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_js_vars()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">get_page_config()</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">psynet.var</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">psynet.pageConfig</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">vars</span></code> in a page module’s <code class="docutils literal notranslate"><span class="pre">activate()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">config</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The old names keep working until PsyNet 16, with a warning in Python that
+points at the line to change, and a console warning when <code class="docutils literal notranslate"><span class="pre">psynet.var</span></code>
+reads one of PsyNet’s internal values. See <a class="reference internal" href="../code/pages/custom_front_ends.html"><span class="doc">Custom front ends</span></a>.</p>
+<p>While renaming, check what you pass: a value that differs from trial to
+trial, such as a stimulus or a condition’s parameter, belongs in the page’s
+<code class="docutils literal notranslate"><span class="pre">contents</span></code>, and one that differs between rounds of a live game belongs in
+the game’s settings and views. The page’s configuration is for what stays
+the same.</p>
+</section>
+<section id="cpu-heavy-async-jobs">
+<h2>CPU-heavy async jobs<a class="headerlink" href="#cpu-heavy-async-jobs" title="Link to this heading">#</a></h2>
+<p><strong>CPU-heavy async jobs, such as recording analyses, run in their own CPU
+workers.</strong> A worker process runs many jobs at once, but they only take turns
+while they wait, so a job that computes for seconds used to stall the others,
+including jobs holding a participant’s database lock. Each worker process now
+starts <code class="docutils literal notranslate"><span class="pre">cpu_processes_per_worker</span></code> CPU workers beside it (default <code class="docutils literal notranslate"><span class="pre">1</span></code>),
+which run CPU-heavy jobs one at a time (see <a class="reference internal" href="../reference/api/async_job.html#async-job-cpu-heavy"><span class="std std-ref">CPU-heavy jobs</span></a>).</p>
+<p>This is a breaking change: <strong>say whether each of your async jobs is
+CPU-heavy</strong>, i.e. computes for long, as an audio analysis or model fit does,
+rather than mostly waiting, as a web API call does. Without the declaration,
+PsyNet raises an error that explains the choice. Search for
+<code class="docutils literal notranslate"><span class="pre">AsyncCodeBlock(</span></code>, <code class="docutils literal notranslate"><span class="pre">WorkerAsyncJob(</span></code>, <code class="docutils literal notranslate"><span class="pre">WorkerAsyncProcess(</span></code>,
+<code class="docutils literal notranslate"><span class="pre">def</span> <span class="pre">async_post_trial</span></code>, <code class="docutils literal notranslate"><span class="pre">def</span> <span class="pre">async_post_grow_network</span></code> and
+<code class="docutils literal notranslate"><span class="pre">def</span> <span class="pre">async_on_deploy</span></code>, then:</p>
+<ul>
+<li><p>pass <code class="docutils literal notranslate"><span class="pre">cpu_heavy=True</span></code> or <code class="docutils literal notranslate"><span class="pre">cpu_heavy=False</span></code> to each <code class="docutils literal notranslate"><span class="pre">WorkerAsyncJob</span></code>,
+<code class="docutils literal notranslate"><span class="pre">AsyncCodeBlock</span></code> and deprecated <code class="docutils literal notranslate"><span class="pre">WorkerAsyncProcess</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">psynet.async_job</span><span class="w"> </span><span class="kn">import</span> <span class="n">WorkerAsyncJob</span>
+
+<span class="n">WorkerAsyncJob</span><span class="p">(</span>
+    <span class="n">function</span><span class="o">=</span><span class="n">analyse</span><span class="p">,</span> <span class="n">arguments</span><span class="o">=</span><span class="p">{</span><span class="s2">"trial"</span><span class="p">:</span> <span class="n">trial</span><span class="p">},</span> <span class="n">cpu_heavy</span><span class="o">=</span><span class="kc">True</span>
+<span class="p">)</span><span class="o">.</span><span class="n">enqueue</span><span class="p">()</span>
+</pre></div>
+</div>
+</li>
+<li><p>set <code class="docutils literal notranslate"><span class="pre">async_post_trial_cpu_heavy</span> <span class="pre">=</span> <span class="pre">True</span></code> or <code class="docutils literal notranslate"><span class="pre">False</span></code> on each trial class
+that defines <code class="docutils literal notranslate"><span class="pre">async_post_trial</span></code>, unless it inherits it from a recording
+trial such as <code class="docutils literal notranslate"><span class="pre">AudioRecordTrial</span></code>, which declares <code class="docutils literal notranslate"><span class="pre">True</span></code>;</p></li>
+<li><p>set <code class="docutils literal notranslate"><span class="pre">async_post_grow_network_cpu_heavy</span></code> on each network class that
+defines <code class="docutils literal notranslate"><span class="pre">async_post_grow_network</span></code>, and <code class="docutils literal notranslate"><span class="pre">async_on_deploy_cpu_heavy</span></code> on
+each node class that defines <code class="docutils literal notranslate"><span class="pre">async_on_deploy</span></code>. Media imitation-chain and
+media Gibbs nodes, which synthesize stimuli there, declare <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span> <span class="pre">local</span></code> warns when a job’s measured CPU time contradicts its
+declaration. CPU workers need a Dallinger version with
+<code class="docutils literal notranslate"><span class="pre">cpu_processes_per_worker</span></code>; the performance test counts them and sizes
+<code class="docutils literal notranslate"><span class="pre">worker_processes</span></code> for them too (see <a class="reference internal" href="../test/scalability.html"><span class="doc">Testing scalability</span></a>).</p>
+</section>
+<section id="timeline-constructs-without-labels">
+<h2>Timeline constructs without labels<a class="headerlink" href="#timeline-constructs-without-labels" title="Link to this heading">#</a></h2>
+<p><strong>Timeline constructs no longer need labels.</strong> The old forms keep working,
+with a warning that names the arguments to delete:</p>
+<ul class="simple">
+<li><p>Delete the label that <code class="docutils literal notranslate"><span class="pre">conditional</span></code> and <code class="docutils literal notranslate"><span class="pre">switch</span></code> took as their first
+argument, so that <code class="docutils literal notranslate"><span class="pre">conditional(&quot;is_adult&quot;,</span> <span class="pre">lambda</span> <span class="pre">participant:</span> <span class="pre">...,</span>
+<span class="pre">logic)</span></code> becomes <code class="docutils literal notranslate"><span class="pre">conditional(lambda</span> <span class="pre">participant:</span> <span class="pre">...,</span> <span class="pre">logic)</span></code>, and
+delete <code class="docutils literal notranslate"><span class="pre">label=</span></code> from <code class="docutils literal notranslate"><span class="pre">for_loop</span></code>, <code class="docutils literal notranslate"><span class="pre">sequence</span></code> and <code class="docutils literal notranslate"><span class="pre">randomize</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">while_loop</span></code> still accepts a label, as <code class="docutils literal notranslate"><span class="pre">label=...</span></code>, which names its
+<code class="docutils literal notranslate"><span class="pre">while_loop:&lt;label&gt;</span></code> failure tag on timeout. If an analysis reads that
+tag, change <code class="docutils literal notranslate"><span class="pre">while_loop(&quot;rounds&quot;,</span> <span class="pre">...)</span></code> to
+<code class="docutils literal notranslate"><span class="pre">while_loop(...,</span> <span class="pre">label=&quot;rounds&quot;)</span></code>; otherwise delete the label. Without
+one, a lambda condition gives a tag such as
+<code class="docutils literal notranslate"><span class="pre">while_loop:lambda&#64;experiment.py:42</span></code>, which changes when the file is
+edited.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">participant.branch_log</span></code> is gone, and <code class="docutils literal notranslate"><span class="pre">log_chosen_branch</span></code> is ignored
+with a warning; delete it, whether passed by keyword or by position. By
+position it is the third <code class="docutils literal notranslate"><span class="pre">True</span></code>/<code class="docutils literal notranslate"><span class="pre">False</span></code> after the branches, so
+<code class="docutils literal notranslate"><span class="pre">conditional(condition,</span> <span class="pre">a,</span> <span class="pre">b,</span> <span class="pre">True,</span> <span class="pre">True,</span> <span class="pre">False,</span> <span class="pre">7)</span></code> becomes
+<code class="docutils literal notranslate"><span class="pre">conditional(condition,</span> <span class="pre">a,</span> <span class="pre">b,</span> <span class="pre">True,</span> <span class="pre">True,</span> <span class="pre">7)</span></code>. If an analysis needs to
+know which branch a participant took, store it with <code class="docutils literal notranslate"><span class="pre">participant.var</span></code> in
+a <code class="docutils literal notranslate"><span class="pre">CodeBlock</span></code>.</p></li>
+</ul>
+<p>See <a class="reference internal" href="../code/writing_a_timeline.html"><span class="doc">Writing a timeline</span></a>.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">What’s new</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="psynet_14.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">PsyNet 14</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pages-without-waiting-for-the-server">Pages without waiting for the server</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#page-configuration">Page configuration</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cpu-heavy-async-jobs">CPU-heavy async jobs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#timeline-constructs-without-labels">Timeline constructs without labels</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/whats_new/psynet_15.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitLab
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

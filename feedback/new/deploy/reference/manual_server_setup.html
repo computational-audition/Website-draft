@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Manual server setup | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=c601f6da" />
+<script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../../_static/site.js" defer></script>
+<script src="../../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../../genindex.html">
+<link rel="search" title="Search" href="../../search.html">
+<link rel="next" title="Deploy tokens" href="deploy_tokens.html">
+<link rel="prev" title="AWS automatic provisioning" href="aws_automatic_provisioning.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../../learn.html">Learn</a>
+    <a href="../../build.html">Build</a>
+    <a href="../../run.html" aria-current="true">Run</a>
+    <a href="../../demos/index.html">Demos</a>
+    <a href="../../reference/index.html">Reference</a>
+    <a href="../../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="deploy/reference/manual_server_setup.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../../learn.html">Learn</a><a href="../../build.html">Build</a><a href="../../run.html">Run</a><a href="../../demos/index.html">Demos</a><a href="../../reference/index.html">Reference</a><a href="../../whats_new/index.html">What's new</a></div>
+  <div><a href="../../developer/index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Run<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Run"><a class="top" href="../../run.html">Run</a><ul>
+      <li class="open"><a href="../index.html">Deploy</a><ul>
+      <li><a href="../how_deployment_works.html">How deployment works</a></li>
+      <li><a href="../setting_up_a_server.html">Setting up a server</a></li>
+      <li><a href="../running_a_study.html">Running a study</a></li>
+      <li><a href="../recruiters/index.html">Choosing a recruiter</a></li>
+      <li class="open"><a href="index.html">Deployment reference</a><ul>
+      <li><a href="ssh_server.html">SSH servers</a></li>
+      <li><a href="aws_automatic_provisioning.html">AWS automatic provisioning</a></li>
+      <li><a href="#" aria-current="page">Manual server setup</a></li>
+      <li><a href="deploy_tokens.html">Deploy tokens</a></li>
+      <li><a href="deploy_from_archive.html">Deploying from archive</a></li>
+      <li><a href="ad_page.html">The ad page</a></li>
+      <li><a href="deployment_monitor.html">Deployment monitor</a></li>
+      <li><a href="errors.html">Error logging</a></li>
+      <li><a href="setting_up_slack.html">Setting up Slack notifications</a></li>
+      <li><a href="troubleshooting.html">Troubleshooting deployments</a></li></ul></li></ul></li>
+      <li><a href="../../data/index.html">Data</a></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../../run.html">Run</a><span aria-hidden="true">/</span><a href="../index.html">Deploying experiments</a><span aria-hidden="true">/</span><a href="index.html">Deployment reference</a></nav>
+  <article class="doc" role="main">
+  <section id="id1">
+<h1>Manual server setup<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">ec2</span> <span class="pre">provision</span></code> creates a server, its DNS records and its
+registration in one step. Any other server, whether an EC2 instance created in
+the AWS console, a virtual machine from another provider or a physical
+machine, needs the preparation below before it meets the requirements in
+<a class="reference internal" href="../setting_up_a_server.html"><span class="doc">Setting up a server</span></a>. Register it as described there once it
+does.</p>
+<section id="key-based-ssh-login">
+<h2>Key-based SSH login<a class="headerlink" href="#key-based-ssh-login" title="Link to this heading">¶</a></h2>
+<p>Dallinger logs in with the private key set as <code class="docutils literal notranslate"><span class="pre">server_pem</span></code> and cannot use
+passwords. If you log in to the server with a password, create a key on your
+computer if you don’t have one, copy it to the server, and check that you can
+log in without a password:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh-keygen
+ssh-copy-id<span class="w"> </span>your-username@my-server.example.org
+ssh<span class="w"> </span>your-username@my-server.example.org
+</pre></div>
+</div>
+<p>Then set <code class="docutils literal notranslate"><span class="pre">server_pem</span></code> to the private key, for example <code class="docutils literal notranslate"><span class="pre">~/.ssh/id_ed25519</span></code>.
+Use an Ed25519, RSA, or ECDSA key. A DSA key cannot be used; see
+<a class="reference internal" href="../setting_up_a_server.html#replacing-a-dsa-key"><span class="std std-ref">Replacing a DSA key</span></a>.</p>
+<p>The account also needs passwordless <code class="docutils literal notranslate"><span class="pre">sudo</span></code> the first time the server is
+registered, if Docker is not yet installed or the account is not yet in the
+<code class="docutils literal notranslate"><span class="pre">docker</span></code> group.</p>
+</section>
+<section id="dns-records">
+<h2>DNS records<a class="headerlink" href="#dns-records" title="Link to this heading">¶</a></h2>
+<p>The server needs a name, and every subdomain of that name must resolve to the
+server as well, because each experiment is served at
+<code class="docutils literal notranslate"><span class="pre">https://&lt;app&gt;.&lt;server-name&gt;</span></code>. Create two records with your DNS provider:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">my-server.example.org</span></code>, pointing at the server;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">*.my-server.example.org</span></code>, pointing at the same place.</p></li>
+</ul>
+<p>Use A records with the server’s IP address, or, for an EC2 instance, CNAME
+records with the instance’s Public IPv4 DNS name
+(<code class="docutils literal notranslate"><span class="pre">ec2-18-170-115-131.eu-west-2.compute.amazonaws.com</span></code>). Before each
+deployment, Dallinger checks that the experiment’s address resolves to the
+same IP address as the server, and stops with a <code class="docutils literal notranslate"><span class="pre">DNS</span> <span class="pre">resolution</span> <span class="pre">error</span></code> if it
+doesn’t.</p>
+<p>In Route 53, open <strong>Hosted zones</strong>, select the domain and click <strong>Create
+record</strong>. Enter <code class="docutils literal notranslate"><span class="pre">my-server</span></code> as the record name, choose the record type and
+value, and click <strong>Create records</strong>. Repeat with <code class="docutils literal notranslate"><span class="pre">*.my-server</span></code>. <strong>View
+status</strong> shows when a change has taken effect, usually within a minute. If you
+don’t have a domain yet, register one from the Route 53 dashboard; this can
+take from a few minutes to several hours.</p>
+<p>An EC2 instance gets a new Public IPv4 DNS name each time it is stopped and
+started. Records you created by hand then point at the old name and must be
+updated. Given <code class="docutils literal notranslate"><span class="pre">--dns-host</span></code>, <code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">ec2</span> <span class="pre">stop</span></code> and <code class="docutils literal notranslate"><span class="pre">start</span></code> do this
+for CNAME records in a Route 53 hosted zone, such as those that <code class="docutils literal notranslate"><span class="pre">dallinger</span>
+<span class="pre">ec2</span> <span class="pre">provision</span> <span class="pre">--dns-host</span></code> creates (see
+<a class="reference internal" href="aws_automatic_provisioning.html"><span class="doc">AWS automatic provisioning</span></a>).</p>
+<p>If the name was used before by another machine, SSH refuses to connect with
+<code class="docutils literal notranslate"><span class="pre">REMOTE</span> <span class="pre">HOST</span> <span class="pre">IDENTIFICATION</span> <span class="pre">HAS</span> <span class="pre">CHANGED</span></code>; see
+<a class="reference internal" href="troubleshooting.html#deploy-troubleshooting-host-key"><span class="std std-ref">Remote host identification has changed</span></a>.</p>
+<div class="lab-note admonition">
+<p class="admonition-title">In a lab</p>
+<p>A research group can share one domain, with a subdomain for each
+researcher’s server, for example <code class="docutils literal notranslate"><span class="pre">alice.&lt;lab-domain&gt;</span></code> with apps at
+<code class="docutils literal notranslate"><span class="pre">my-app.alice.&lt;lab-domain&gt;</span></code>.</p>
+</div>
+</section>
+<section id="creating-an-ec2-instance-in-the-aws-console">
+<h2>Creating an EC2 instance in the AWS console<a class="headerlink" href="#creating-an-ec2-instance-in-the-aws-console" title="Link to this heading">¶</a></h2>
+<ol class="arabic">
+<li><p>In the EC2 console, switch to the region closest to your participants
+with the menu in the top-right corner, then open <strong>Instances</strong> and click
+<strong>Launch instances</strong>.</p></li>
+<li><p>Name the instance and choose the Ubuntu image.</p></li>
+<li><p>Choose an x86 instance type, such as <code class="docutils literal notranslate"><span class="pre">m7i.large</span></code> for a pilot or
+<code class="docutils literal notranslate"><span class="pre">m7i.xlarge</span></code> for a live study (<code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">ec2</span> <span class="pre">provision</span></code> defaults to
+<code class="docutils literal notranslate"><span class="pre">m5.xlarge</span></code>). See <a class="reference external" href="https://aws.amazon.com/ec2/instance-types/">EC2 instance types</a>
+and <a class="reference external" href="https://aws.amazon.com/ec2/pricing/on-demand/">On-Demand pricing</a>.</p></li>
+<li><p>Click <strong>Create key pair</strong>, choose RSA, and download the PEM file. Move it
+to <code class="docutils literal notranslate"><span class="pre">~/.ssh</span></code> and set it as <code class="docutils literal notranslate"><span class="pre">server_pem</span></code> as described in
+<a class="reference internal" href="../setting_up_a_server.html"><span class="doc">Setting up a server</span></a>.</p></li>
+<li><p>Click <strong>Create security group</strong> and allow SSH, HTTP and HTTPS traffic. If
+your IP address is fixed, you can restrict SSH to it; you then have to
+update the rule whenever your address changes.</p></li>
+<li><p>Set the storage to at least 32 GB, the <code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">ec2</span> <span class="pre">provision</span></code>
+default, and click <strong>Launch instance</strong>.</p></li>
+<li><p>Wait until the <strong>Status check</strong> column no longer says <em>Initializing</em>, then
+select the instance and copy its <strong>Public IPv4 DNS</strong>. Check that you can log
+in as <code class="docutils literal notranslate"><span class="pre">ubuntu</span></code>, the default user on AWS Ubuntu images:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh<span class="w"> </span>-i<span class="w"> </span>~/.ssh/test-psynet.pem<span class="w"> </span>ubuntu@ec2-18-170-115-131.eu-west-2.compute.amazonaws.com
+</pre></div>
+</div>
+<p>Accept the host key when SSH asks. If the command hangs without output,
+check that the security group allows SSH from your IP address.</p>
+</li>
+</ol>
+<p>Then create the DNS records and register the server with <code class="docutils literal notranslate"><span class="pre">--user</span> <span class="pre">ubuntu</span></code>.
+The instance costs money until you terminate it in the console; stopping it
+pauses the compute charge but not the storage charge.</p>
+</section>
+<section id="physical-servers">
+<h2>Physical servers<a class="headerlink" href="#physical-servers" title="Link to this heading">¶</a></h2>
+<p>A physical server avoids ongoing cloud costs and keeps the hardware and data
+under your control. In exchange, someone has to maintain it on site, including
+restarting it after power cuts, and the network setup has to be agreed with
+your institution’s IT department.</p>
+<section id="hardware">
+<h3>Hardware<a class="headerlink" href="#hardware" title="Link to this heading">¶</a></h3>
+<p>These recommendations date from late 2024:</p>
+<ul class="simple">
+<li><p>a modern multi-core CPU, such as a 16-core AMD Ryzen, to run several
+experiments at once;</p></li>
+<li><p>at least 32 GB of RAM;</p></li>
+<li><p>one SSD (for example 1 TB NVMe) for the operating system and experiment
+code, and a second SSD (for example 4 TB) for databases and data;</p></li>
+<li><p>no dedicated GPU.</p></li>
+</ul>
+<p>Manuel Anglada-Tort compiled these recommendations.</p>
+</section>
+<section id="software">
+<h3>Software<a class="headerlink" href="#software" title="Link to this heading">¶</a></h3>
+<p>Install Ubuntu 22.04 LTS or 24.04 LTS. Nothing else needs installing by hand:
+registration installs Docker if it is missing, and PostgreSQL, Redis and the
+web server run in Docker containers.</p>
+</section>
+<section id="network">
+<h3>Network<a class="headerlink" href="#network" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Ports 80 and 443 must accept incoming traffic from anywhere. The server’s
+web server, Caddy, listens on both, serves experiments over HTTPS and
+obtains their certificates from Let’s Encrypt, so no manual certificate
+setup is needed.</p></li>
+<li><p>SSH (port 22) only needs to be reachable from the computers you deploy
+from. Restricting it to an internal network or a VPN is safer; connect to
+the VPN before each deployment command.</p></li>
+<li><p>If the institution’s firewall doesn’t allow direct incoming traffic on
+ports 80 and 443, ask IT whether an institutional reverse proxy can forward
+it to the server.</p></li>
+</ul>
+</section>
+</section>
+<section id="using-the-server-from-another-computer">
+<h2>Using the server from another computer<a class="headerlink" href="#using-the-server-from-another-computer" title="Link to this heading">¶</a></h2>
+<p>To deploy to an existing server from another computer, copy the server’s
+private key to <code class="docutils literal notranslate"><span class="pre">~/.ssh</span></code> on that computer, run <code class="docutils literal notranslate"><span class="pre">chmod</span> <span class="pre">600</span></code> on it and set
+<code class="docutils literal notranslate"><span class="pre">server_pem</span></code> to it. If SSH is restricted to certain IP addresses, check that
+the computer uses one of them. Then log in once with <code class="docutils literal notranslate"><span class="pre">ssh</span></code> to check the
+connection, and register the server with <code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">docker-ssh</span> <span class="pre">servers</span> <span class="pre">add</span></code>.
+Pass the same <code class="docutils literal notranslate"><span class="pre">--host</span></code>, <code class="docutils literal notranslate"><span class="pre">--user</span></code> and, if the original registration had
+them, <code class="docutils literal notranslate"><span class="pre">--dns-host</span></code> and <code class="docutils literal notranslate"><span class="pre">--default-ingress</span></code>, because each computer keeps
+its own server record. Pass <code class="docutils literal notranslate"><span class="pre">--contact-email</span></code> too, unless that computer’s
+<code class="docutils literal notranslate"><span class="pre">~/.dallingerconfig</span></code> sets a real <code class="docutils literal notranslate"><span class="pre">contact_email_on_error</span></code>. On a server
+that is already set up, this leaves the shared services alone. That computer
+needs a Dallinger version with <code class="docutils literal notranslate"><span class="pre">servers</span> <span class="pre">upgrade</span></code>, because older versions
+can’t deploy to an upgraded server (see <a class="reference internal" href="../setting_up_a_server.html#upgrading-an-existing-server"><span class="std std-ref">Upgrading an existing server</span></a>).</p>
+</section>
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="aws_automatic_provisioning.html" rel="prev"><span>Previous</span><b>AWS automatic provisioning</b></a><a class="next" href="deploy_tokens.html" rel="next"><span>Next</span><b>Deploy tokens</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#key-based-ssh-login">Key-based SSH login</a></li>
+<li><a class="reference internal" href="#dns-records">DNS records</a></li>
+<li><a class="reference internal" href="#creating-an-ec2-instance-in-the-aws-console">Creating an EC2 instance in the AWS console</a></li>
+<li><a class="reference internal" href="#physical-servers">Physical servers</a><ul>
+<li><a class="reference internal" href="#hardware">Hardware</a></li>
+<li><a class="reference internal" href="#software">Software</a></li>
+<li><a class="reference internal" href="#network">Network</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#using-the-server-from-another-computer">Using the server from another computer</a></li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/deploy/reference/manual_server_setup.rst">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../../introduction/index.html">About</a>
+    <a href="../../introduction/team.html">Team</a>
+    <a href="../../introduction/citing.html">Cite</a>
+    <a href="../../developer/index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

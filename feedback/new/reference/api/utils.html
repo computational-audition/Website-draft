@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Utils | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=c601f6da" />
+<script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../../_static/site.js" defer></script>
+<script src="../../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../../genindex.html">
+<link rel="search" title="Search" href="../../search.html">
+<link rel="next" title="Error" href="error.html">
+<link rel="prev" title="Command-line implementation" href="command_line.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../../learn.html">Learn</a>
+    <a href="../../build.html">Build</a>
+    <a href="../../run.html">Run</a>
+    <a href="../../demos/index.html">Demos</a>
+    <a href="../index.html" aria-current="true">Reference</a>
+    <a href="../../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="reference/api/utils.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../../learn.html">Learn</a><a href="../../build.html">Build</a><a href="../../run.html">Run</a><a href="../../demos/index.html">Demos</a><a href="../index.html">Reference</a><a href="../../whats_new/index.html">What's new</a></div>
+  <div><a href="../../developer/index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Reference<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Reference"><a class="top" href="../index.html">Reference</a><ul>
+      <li><a href="../configuration.html">Configuration</a></li>
+      <li><a href="../command_line.html">Command line</a></li>
+      <li class="open"><a href="index.html">API reference</a><p class="caption">Project</p><ul>
+      <li><a href="experiment.html">Experiment</a></li>
+      <li><a href="command_line.html">Command-line implementation</a></li>
+      <li><a href="#" aria-current="page">Utils</a></li>
+      <li><a href="error.html">Error</a></li>
+      <li><a href="version.html">Version</a></li>
+      <li><a href="artifact.html">Artifact storage</a></li></ul><p class="caption">Timeline</p><ul>
+      <li><a href="timeline.html">Timeline</a></li>
+      <li><a href="end.html">End logic</a></li>
+      <li><a href="consent.html">Consent</a></li></ul><p class="caption">Pages</p><ul>
+      <li><a href="page.html">Page</a></li>
+      <li><a href="modular_page.html">ModularPage</a></li>
+      <li><a href="graphics.html">Graphics</a></li>
+      <li><a href="js_synth.html">JSSynth</a></li>
+      <li><a href="audio_mixer.html">AudioMixer</a></li>
+      <li><a href="static_resources.html">Static resources</a></li>
+      <li><a href="equipment.html">Equipment</a></li>
+      <li><a href="server_api.html">Server API</a></li></ul><p class="caption">Trials</p><ul>
+      <li><a href="trial/index.html">Trial</a></li></ul><p class="caption">Stimuli and media</p><ul>
+      <li><a href="asset.html">Asset</a></li>
+      <li><a href="media.html">Media</a></li></ul><p class="caption">Participants</p><ul>
+      <li><a href="participant.html">Participant</a></li>
+      <li><a href="exit.html">Participant exit</a></li>
+      <li><a href="prescreen.html">Prescreen</a></li>
+      <li><a href="demography.html">Demography</a></li>
+      <li><a href="recruiters.html">Recruiters</a></li>
+      <li><a href="lucid.html">Cint/Lucid</a></li>
+      <li><a href="capacity.html">Capacity</a></li></ul><p class="caption">Groups</p><ul>
+      <li><a href="sync.html">Sync</a></li>
+      <li><a href="live_game.html">Live games</a></li>
+      <li><a href="chatroom.html">Chatroom</a></li>
+      <li><a href="pseudonym.html">Pseudonyms</a></li>
+      <li><a href="group_prompt.html">Group prompt</a></li></ul><p class="caption">Database</p><ul>
+      <li><a href="data.html">Data</a></li>
+      <li><a href="field.html">Field</a></li>
+      <li><a href="serialize.html">Serialize</a></li>
+      <li><a href="redis.html">Redis</a></li>
+      <li><a href="async_job.html">Async jobs</a></li></ul><p class="caption">Testing</p><ul>
+      <li><a href="bot.html">Bot</a></li></ul></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../index.html">Reference</a><span aria-hidden="true">/</span><a href="index.html">API reference</a></nav>
+  <article class="doc" role="main">
+  <section id="utils">
+<h1>Utils<a class="headerlink" href="#utils" title="Link to this heading">¶</a></h1>
+<dl class="py exception" id="module-psynet.utils">
+<dt class="sig sig-object py" id="psynet.utils.DuplicateKeyError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">DuplicateKeyError</span></span><a class="reference internal" href="../../_modules/psynet/utils.html#DuplicateKeyError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.DuplicateKeyError" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ValueError</span></code></p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.utils.NoArgumentProvided">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">NoArgumentProvided</span></span><a class="reference internal" href="../../_modules/psynet/utils.html#NoArgumentProvided"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.NoArgumentProvided" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>We use this class as a replacement for <code class="docutils literal notranslate"><span class="pre">None</span></code> as a default argument,
+to distinguish cases where the user doesn’t provide an argument
+from cases where they intentionally provide <code class="docutils literal notranslate"><span class="pre">None</span></code> as an argument.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.utils.PatternDir">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">PatternDir</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pattern</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">glob_dir</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#PatternDir"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.PatternDir" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="psynet.utils.TranslationNotFoundError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">TranslationNotFoundError</span></span><a class="reference internal" href="../../_modules/psynet/utils.html#TranslationNotFoundError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.TranslationNotFoundError" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">KeyError</span></code></p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.as_plain_text">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">as_plain_text</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">html</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#as_plain_text"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.as_plain_text" title="Link to this definition">¶</a></dt>
+<dd><p>Convert HTML to readable text using <code class="docutils literal notranslate"><span class="pre">html2text</span></code>, collapsing whitespace to single spaces.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>html</strong> (<em>str</em><em> or </em><em>markupsafe.Markup</em>) – HTML to convert.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.call_function">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">call_function</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">function</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#call_function"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.call_function" title="Link to this definition">¶</a></dt>
+<dd><p>Calls a function with <code class="docutils literal notranslate"><span class="pre">*args</span></code> and <code class="docutils literal notranslate"><span class="pre">**kwargs</span></code>, but omits any <code class="docutils literal notranslate"><span class="pre">**kwargs</span></code> that are
+not requested explicitly.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.call_if_callable">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">call_if_callable</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#call_if_callable"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.call_if_callable" title="Link to this definition">¶</a></dt>
+<dd><p>Return <code class="docutils literal notranslate"><span class="pre">value</span></code>, or the result of calling it with context if it is a function.</p>
+<p>Used for settings such as time limits that may be a number or a function of
+<code class="docutils literal notranslate"><span class="pre">participant</span></code> and/or <code class="docutils literal notranslate"><span class="pre">experiment</span></code>; see <code class="xref py py-func docutils literal notranslate"><span class="pre">call_function_with_context()</span></code>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.check_for_login_errors">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">check_for_login_errors</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">response</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#check_for_login_errors"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.check_for_login_errors" title="Link to this definition">¶</a></dt>
+<dd><p>Raise <code class="docutils literal notranslate"><span class="pre">RuntimeError</span></code> with the form’s messages if a dashboard login failed.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.content_object_path">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">content_object_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">digest</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#content_object_path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.content_object_path" title="Link to this definition">¶</a></dt>
+<dd><p>Return the canonical relative object path for a content digest.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.finalize_template_value">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">finalize_template_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#finalize_template_value"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.finalize_template_value" title="Link to this definition">¶</a></dt>
+<dd><p>Mark dominate tags as safe HTML before Jinja autoescapes template output.</p>
+<p>Dominate escapes the text it is given, so a rendered tag is trusted HTML.
+Plain strings are still escaped; wrap trusted HTML in <code class="docutils literal notranslate"><span class="pre">markupsafe.Markup</span></code>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.find_git_repo">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">find_git_repo</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#find_git_repo"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.find_git_repo" title="Link to this definition">¶</a></dt>
+<dd><p>Finds the origin of the git repository of the current directory.</p>
+<p>Any credentials embedded in the remote URL are removed, because the
+result is stored in deployment records and exports.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.format_bytes">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">format_bytes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#format_bytes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.format_bytes" title="Link to this definition">¶</a></dt>
+<dd><p>Formats bytes into a human-readable string.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>num</strong> (<em>float</em>) – The number of bytes to format.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The formatted string.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">format_bytes</span><span class="p">(</span><span class="mi">1024</span><span class="p">)</span>
+<span class="go">'1.0KB'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">format_bytes</span><span class="p">(</span><span class="mi">1048576</span><span class="p">)</span>
+<span class="go">'1.0MB'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">format_bytes</span><span class="p">(</span><span class="mi">1073741824</span><span class="p">)</span>
+<span class="go">'1.0GB'</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.format_timedelta">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">format_timedelta</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">timedelta_obj</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#format_timedelta"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.format_timedelta" title="Link to this definition">¶</a></dt>
+<dd><p>Formats a timedelta object as a human-readable string.
+Source: <a class="reference external" href="https://stackoverflow.com/questions/538666/format-timedelta-to-string">https://stackoverflow.com/questions/538666/format-timedelta-to-string</a></p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.get_authenticated_session">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">get_authenticated_session</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">base_url</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">username</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">password</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#get_authenticated_session"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.get_authenticated_session" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a requests.Session authenticated with the dashboard login.</p>
+<p>Handles CSRF tokens automatically by fetching the login page first.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>base_url</strong> (<em>str</em>) – The root URL of the server (e.g., ‘<a class="reference external" href="http://localhost:5000">http://localhost:5000</a>’).</p></li>
+<li><p><strong>username</strong> (<em>str</em><em>, </em><em>optional</em>) – Dashboard username. If None, will use config.</p></li>
+<li><p><strong>password</strong> (<em>str</em><em>, </em><em>optional</em>) – Dashboard password. If None, will use config.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>session</strong> – Authenticated session for making further requests.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>requests.Session</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>RuntimeError</strong> – If login fails due to invalid credentials.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">psynet.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_authenticated_session</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">session</span> <span class="o">=</span> <span class="n">get_authenticated_session</span><span class="p">(</span><span class="s1">'http://localhost:5000'</span><span class="p">,</span> <span class="s1">'admin'</span><span class="p">,</span> <span class="s1">'secret'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">response</span> <span class="o">=</span> <span class="n">session</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'http://localhost:5000/bot/1'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">response</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.get_config">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">get_config</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#get_config"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.get_config" title="Link to this definition">¶</a></dt>
+<dd><p>Return the Dallinger configuration object, loading it first if needed.</p>
+<p>Read values with <code class="docutils literal notranslate"><span class="pre">get_config().get(key)</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dallinger.config.Configuration</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.get_custom_sql_classes">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">get_custom_sql_classes</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#get_custom_sql_classes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.get_custom_sql_classes" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li></li>
+<li><p><em>A dictionary of all custom SQLAlchemy classes defined in the local experiment</em></p></li>
+<li><p><em>(excluding any which are defined within packages).</em></p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.get_descendent_class_by_name">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">get_descendent_class_by_name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent_class</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#get_descendent_class_by_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.get_descendent_class_by_name" title="Link to this definition">¶</a></dt>
+<dd><p>Attempt to return a subclass by name.</p>
+<p>Actual class names and known nicknames are both supported.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.get_experiment_url">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">get_experiment_url</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">app</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">server</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#get_experiment_url"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.get_experiment_url" title="Link to this definition">¶</a></dt>
+<dd><p>Return the experiment’s URL.</p>
+<p>Without <code class="docutils literal notranslate"><span class="pre">app</span></code> or <code class="docutils literal notranslate"><span class="pre">server</span></code>, this is the URL the running experiment
+registered in Redis, unless the <code class="docutils literal notranslate"><span class="pre">PSYNET_EXPERIMENT_URL</span></code> environment
+variable gives another address for this process to reach it by.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.get_fitting_font_size">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">get_fitting_font_size</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">font_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_height</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_font_size</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_font_size</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#get_fitting_font_size"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.get_fitting_font_size" title="Link to this definition">¶</a></dt>
+<dd><p>Find the largest font size that allows the text to fit within the given width and height.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.get_installed_package_source_directory">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">get_installed_package_source_directory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">package_name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#get_installed_package_source_directory"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.get_installed_package_source_directory" title="Link to this definition">¶</a></dt>
+<dd><p>Get the source directory of an installed package.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>package_name</strong> (<em>str</em>) – The name of the package.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The path to the package root directory.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="graphics.html#psynet.graphics.Path" title="psynet.graphics.Path">Path</a></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>FileNotFoundError</strong> – If the package root directory cannot be found.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.get_logger">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">get_logger</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'psynet'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#get_logger"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.get_logger" title="Link to this definition">¶</a></dt>
+<dd><p>Return a standard-library logger, by default the shared <code class="docutils literal notranslate"><span class="pre">psynet</span></code> logger.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> (<em>str</em>) – Logger name passed to <code class="xref py py-func docutils literal notranslate"><span class="pre">logging.getLogger()</span></code>.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>logging.Logger</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.get_object_from_module">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">get_object_from_module</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">module_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">object_name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#get_object_from_module"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.get_object_from_module" title="Link to this definition">¶</a></dt>
+<dd><p>Finds and returns an object from a module.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>module_name</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span>) – The name of the module.</p></li>
+<li><p><strong>object_name</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span>) – The name of the object.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.get_package_name">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">get_package_name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'.'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#get_package_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.get_package_name" title="Link to this definition">¶</a></dt>
+<dd><p>Find the package name by inspecting a directory.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<em>str</em><em> or </em><a class="reference internal" href="graphics.html#psynet.graphics.Path" title="psynet.graphics.Path"><em>Path</em></a><em>, </em><em>optional</em>) – Path to the directory containing <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> or <code class="docutils literal notranslate"><span class="pre">setup.py</span></code>.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The package name from the configuration file.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>FileNotFoundError</strong> – If neither <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> nor <code class="docutils literal notranslate"><span class="pre">setup.py</span></code> is present in <code class="docutils literal notranslate"><span class="pre">path</span></code>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.get_package_name_from_pyproject">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">get_package_name_from_pyproject</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'.'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#get_package_name_from_pyproject"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.get_package_name_from_pyproject" title="Link to this definition">¶</a></dt>
+<dd><p>Get package name from pyproject.toml file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<em>str</em><em> or </em><a class="reference internal" href="graphics.html#psynet.graphics.Path" title="psynet.graphics.Path"><em>Path</em></a><em>, </em><em>optional</em>) – Path to the directory containing pyproject.toml.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The package name from pyproject.toml.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.get_package_name_from_setup">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">get_package_name_from_setup</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'.'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#get_package_name_from_setup"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.get_package_name_from_setup" title="Link to this definition">¶</a></dt>
+<dd><p>Get package name from setup.py file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<em>str</em><em> or </em><a class="reference internal" href="graphics.html#psynet.graphics.Path" title="psynet.graphics.Path"><em>Path</em></a><em>, </em><em>optional</em>) – Path to the directory containing setup.py.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The package name from setup.py.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.get_package_source_directory">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">get_package_source_directory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'.'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#get_package_source_directory"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.get_package_source_directory" title="Link to this definition">¶</a></dt>
+<dd><p>Get the source directory of the package by inspecting pyproject.toml or setup.py.
+Does not assume that the package is installed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<em>str</em>) – The path to the package source directory.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The path to the package source directory.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>FileNotFoundError</strong> – If the package source directory cannot be found.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.get_translator">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">get_translator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">locale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">namespace</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">locales_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#get_translator"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.get_translator" title="Link to this definition">¶</a></dt>
+<dd><p>Return a translator.</p>
+<p>In most cases this function should be called with no arguments, in which case
+the locale will be taken from the config.txt file,
+the namespace will be inferred from the context in which the function was called,
+and the locales directory will be inferred from the namespace.</p>
+<p>The default translator is context-free, which means that it only takes a message argument.
+We recommend using this in most cases.
+You can obtain a context-aware translator by setting <code class="docutils literal notranslate"><span class="pre">context</span> <span class="pre">=</span> <span class="pre">True</span></code>;
+such a translator takes both a context and a message argument.</p>
+<p>PsyNet uses automated code inspection tools to extract all translatable strings from your code.
+In order for these tools to work properly, you should save the returned translator
+with the name <code class="docutils literal notranslate"><span class="pre">_</span></code> if <code class="docutils literal notranslate"><span class="pre">context</span> <span class="pre">=</span> <span class="pre">False</span></code> or <code class="docutils literal notranslate"><span class="pre">_p</span></code> if <code class="docutils literal notranslate"><span class="pre">context</span> <span class="pre">=</span> <span class="pre">True</span></code>.</p>
+<p>Once you have marked up your code with the <code class="docutils literal notranslate"><span class="pre">_</span></code> and <code class="docutils literal notranslate"><span class="pre">_p</span></code> functions,
+you can then run <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">translate</span></code> to generate automatically translated versions of your strings.</p>
+<section id="example-usage">
+<h2>Example usage<a class="headerlink" href="#example-usage" title="Link to this heading">¶</a></h2>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">get_translator</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span><span class="p">(</span><span class="s2">"Hello"</span><span class="p">)</span>  <span class="c1"># Translate "Hello" into the current locale.</span>
+</pre></div>
+</div>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">_p</span> <span class="o">=</span> <span class="n">get_translator</span><span class="p">(</span><span class="n">context</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">_p</span><span class="p">(</span><span class="s2">"welcome message"</span><span class="p">,</span> <span class="s2">"Hello"</span><span class="p">)</span>  <span class="c1"># Translate "Hello" into the current locale, with context "welcome message".</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">type context<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
+<dt class="field-even">param context<span class="colon">:</span></dt>
+<dd class="field-even"><p>Whether to use the context argument. If True, the translator will be a function that takes a context argument and
+a message argument. If False, the translator will be a function that just takes a message argument.</p>
+</dd>
+<dt class="field-odd">type context<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool, optional</p>
+</dd>
+<dt class="field-even">type locale<span class="colon">:</span></dt>
+<dd class="field-even"><p></p></dd>
+<dt class="field-odd">param locale<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The locale to use for translations. If not provided, the locale will be taken from the experiment config.</p>
+</dd>
+<dt class="field-even">type locale<span class="colon">:</span></dt>
+<dd class="field-even"><p>str, optional</p>
+</dd>
+<dt class="field-odd">type namespace<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
+<dt class="field-even">param namespace<span class="colon">:</span></dt>
+<dd class="field-even"><p>The namespace to use for translations. If not provided, the namespace will be inferred from the context
+in which the function was called. The experiment directory has a namespace of “experiment”, and the package
+directory has a namespace of the package name.</p>
+</dd>
+<dt class="field-odd">type namespace<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str, optional</p>
+</dd>
+<dt class="field-even">type locales_dir<span class="colon">:</span></dt>
+<dd class="field-even"><p></p></dd>
+<dt class="field-odd">param locales_dir<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The directory to use for translations. If not provided, the locales directory will be inferred from the namespace.
+In the case of an experiment, the locales directory will be the “locales” directory of the experiment’s source directory.
+In the case of a package, the locales directory will be the “locales” directory of the package’s source directory.</p>
+</dd>
+<dt class="field-even">type locales_dir<span class="colon">:</span></dt>
+<dd class="field-even"><p>str, optional</p>
+</dd>
+</dl>
+</section>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.in_python_package">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">in_python_package</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#in_python_package"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.in_python_package" title="Link to this definition">¶</a></dt>
+<dd><p>Test whether the current directory is the root of a Python package.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>See <a class="reference internal" href="#psynet.utils.is_a_package" title="psynet.utils.is_a_package"><code class="xref py py-func docutils literal notranslate"><span class="pre">is_a_package()</span></code></a>.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.is_a_package">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">is_a_package</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#is_a_package"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.is_a_package" title="Link to this definition">¶</a></dt>
+<dd><p>Test whether a directory is the root of a Python package rather than an experiment.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<em>str</em><em> or </em><a class="reference internal" href="graphics.html#psynet.graphics.Path" title="psynet.graphics.Path"><em>Path</em></a>) – Directory to inspect.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True if the directory contains <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> or <code class="docutils literal notranslate"><span class="pre">setup.py</span></code> and no
+<code class="docutils literal notranslate"><span class="pre">experiment.py</span></code>. Experiment directories may carry their own
+<code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> (for example from <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">init</span></code>).</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.is_method_overridden">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">is_method_overridden</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ancestor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#is_method_overridden"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.is_method_overridden" title="Link to this definition">¶</a></dt>
+<dd><p>Test whether a method has been overridden.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>obj</strong> – Object to test.</p></li>
+<li><p><strong>ancestor</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Type</span></code></span>) – Ancestor class to test against.</p></li>
+<li><p><strong>method</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span>) – Method name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li></li>
+<li><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the object shares a method with its ancestor,</p></li>
+<li><p>or <code class="docutils literal notranslate"><span class="pre">False</span></code> if that method has been overridden.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.is_release_branch">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">is_release_branch</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#is_release_branch"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.is_release_branch" title="Link to this definition">¶</a></dt>
+<dd><p>Return whether the current CI job is on a <code class="docutils literal notranslate"><span class="pre">release-*</span></code> branch.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.is_test_or_debug_run">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">is_test_or_debug_run</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#is_test_or_debug_run"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.is_test_or_debug_run" title="Link to this definition">¶</a></dt>
+<dd><p>Return whether PsyNet runs under pytest, in debug mode or from a source folder.</p>
+<p>Debug mode includes <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code> and <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span> <span class="pre">local</span></code>.
+Code that downgrades an unexpected error to a warning in deployments can
+re-raise it here instead, where a logged warning would go unnoticed.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.keep_alive_session">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">keep_alive_session</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">retry_posts</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#keep_alive_session"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.keep_alive_session" title="Link to this definition">¶</a></dt>
+<dd><p>Return a <code class="docutils literal notranslate"><span class="pre">requests.Session</span></code> that reuses connections and retries dropped ones.</p>
+<p>A server or proxy may close an idle keep-alive connection just as the
+client reuses it (gunicorn’s default keep-alive is 2 seconds), which shows
+up as “Connection reset by peer”. The session retries such a request once.
+Responses with error statuses are never retried.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>retry_posts</strong> (<em>bool</em>) – Also retry POST and other non-idempotent requests. The server may
+already have handled a request whose connection then dropped, so only
+enable this when a repeat is harmless, as for bots’ <code class="docutils literal notranslate"><span class="pre">/response</span></code>
+POSTs, which the server rejects for a page the participant has left.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.linspace">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">linspace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lower</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">upper</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">length</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#linspace"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.linspace" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of equally spaced numbers between two closed bounds.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>lower</strong> (<em>float</em>) – The lower bound.</p></li>
+<li><p><strong>upper</strong> (<em>float</em>) – The upper bound.</p></li>
+<li><p><strong>length</strong> (<em>int</em>) – The length of the resulting list.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.list_experiment_dirs">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">list_experiment_dirs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">for_ci_tests</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#list_experiment_dirs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.list_experiment_dirs" title="Link to this definition">¶</a></dt>
+<dd><p>List in-repo experiment directories under <code class="xref py py-data docutils literal notranslate"><span class="pre">_IN_REPO_EXPERIMENT_ROOTS</span></code>.</p>
+<p>Skips hidden directories while walking so leftover virtualenvs under a demo
+(e.g. <code class="docutils literal notranslate"><span class="pre">.venv</span></code>) are not mistaken for experiments when they contain an
+<code class="docutils literal notranslate"><span class="pre">experiment.py</span></code> inside <code class="docutils literal notranslate"><span class="pre">site-packages</span></code>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.load_runtime_server_config">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">load_runtime_server_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deployment_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#load_runtime_server_config"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.load_runtime_server_config" title="Link to this definition">¶</a></dt>
+<dd><p>Return the configuration of the running server, including runtime values.</p>
+<p>Runtime values such as dashboard credentials come from the config of the
+running debug server, or else from the launch info of <code class="docutils literal notranslate"><span class="pre">deployment_id</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>config</strong> (<em>dallinger.config.Configuration</em><em>, </em><em>optional</em>) – The configuration to extend; by default Dallinger’s configuration.</p></li>
+<li><p><strong>deployment_id</strong> (<em>str</em><em>, </em><em>optional</em>) – The deployment whose saved launch info to read when no debug server is
+running.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dallinger.config.Configuration</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.loading_experiment_classes">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">loading_experiment_classes</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#loading_experiment_classes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.loading_experiment_classes" title="Link to this definition">¶</a></dt>
+<dd><p>Suppress SQLAlchemy warnings about redeclaring the experiment’s classes.</p>
+<p>Wrap any call that may execute <code class="docutils literal notranslate"><span class="pre">experiment.py</span></code>. Other warnings raised
+while loading the experiment are left alone.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.make_parents">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">make_parents</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#make_parents"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.make_parents" title="Link to this definition">¶</a></dt>
+<dd><p>Creates the parent directories for a specified file if they don’t exist already.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li></li>
+<li><p><em>The original path.</em></p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.md5_file">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">md5_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#md5_file"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.md5_file" title="Link to this definition">¶</a></dt>
+<dd><p>Return the MD5 hex digest of a single file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.md5_update_from_dir">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">md5_update_from_dir</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">directory</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hash</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#md5_update_from_dir"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.md5_update_from_dir" title="Link to this definition">¶</a></dt>
+<dd><p>Recursively update <em>hash</em> with all non-hidden files under <em>directory</em>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">HASH</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.md5_update_from_file">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">md5_update_from_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hash</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#md5_update_from_file"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.md5_update_from_file" title="Link to this definition">¶</a></dt>
+<dd><p>Update <em>hash</em> with the contents of <em>filename</em> and return it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">HASH</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.merge_dicts">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">merge_dicts</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">overwrite</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#merge_dicts"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.merge_dicts" title="Link to this definition">¶</a></dt>
+<dd><p>Merges a collection of dictionaries, with later dictionaries
+taking precedence when the same key appears twice.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>*args</strong> – Dictionaries to merge.</p></li>
+<li><p><strong>overwrite</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></span>) – If <code class="docutils literal notranslate"><span class="pre">True</span></code>, when the same key appears twice in multiple dictionaries,
+the key from the latter dictionary takes precedence.
+If <code class="docutils literal notranslate"><span class="pre">False</span></code>, an error is thrown if such duplicates occur.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.merge_two_dicts">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">merge_two_dicts</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">overwrite</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#merge_two_dicts"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.merge_two_dicts" title="Link to this definition">¶</a></dt>
+<dd><p>Merges two dictionaries.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></span>) – First dictionary.</p></li>
+<li><p><strong>y</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></span>) – Second dictionary.</p></li>
+<li><p><strong>overwrite</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></span>) – If <code class="docutils literal notranslate"><span class="pre">True</span></code>, when the same key appears twice in the two dictionaries,
+the key from the latter dictionary takes precedence.
+If <code class="docutils literal notranslate"><span class="pre">False</span></code>, an error is thrown if such duplicates occur.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.negate">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">negate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">f</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#negate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.negate" title="Link to this definition">¶</a></dt>
+<dd><p>Negates a function.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>f</strong> – Function to negate.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.null_translator">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">null_translator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#null_translator"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.null_translator" title="Link to this definition">¶</a></dt>
+<dd><p>A translator that returns the message unchanged.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.null_translator_with_context">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">null_translator_with_context</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#null_translator_with_context"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.null_translator_with_context" title="Link to this definition">¶</a></dt>
+<dd><p>A translator that returns the message unchanged.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.organize_by_key">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">organize_by_key</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lst</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">key</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sort_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#organize_by_key"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.organize_by_key" title="Link to this definition">¶</a></dt>
+<dd><p>Sorts a list of items into groups.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>lst</strong> – List to sort.</p></li>
+<li><p><strong>key</strong> – Function applied to elements of <code class="docutils literal notranslate"><span class="pre">lst</span></code> which defines the grouping key.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li></li>
+<li><p>A dictionary keyed by the outputs of <code class="docutils literal notranslate"><span class="pre">key</span></code>.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.patch_yaspin_jupyter_detection">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">patch_yaspin_jupyter_detection</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#patch_yaspin_jupyter_detection"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.patch_yaspin_jupyter_detection" title="Link to this definition">¶</a></dt>
+<dd><p>Patch yaspin’s is_jupyter detection to be more accurate.
+The default implementation just checks if stdout is not a TTY,
+which is not reliable as there are many cases where stdout might not be a TTY
+that are not Jupyter.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.psynet_source_prefixes">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">psynet_source_prefixes</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#psynet_source_prefixes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.psynet_source_prefixes" title="Link to this definition">¶</a></dt>
+<dd><p>Return path prefixes for PsyNet’s own source files.</p>
+<p><a class="reference internal" href="#psynet.utils.warn_from_caller" title="psynet.utils.warn_from_caller"><code class="xref py py-func docutils literal notranslate"><span class="pre">warn_from_caller()</span></code></a> uses these so a warning issued behind PsyNet
+wrappers refers to the first caller outside this package. Uses the
+<code class="docutils literal notranslate"><span class="pre">psynet</span></code> package directory, not the repository root, so demos and
+tests still count as caller code.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A one-element tuple suitable for <code class="docutils literal notranslate"><span class="pre">warnings.warn</span></code>.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>tuple of str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.require_exp_directory">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">require_exp_directory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">f</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#require_exp_directory"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.require_exp_directory" title="Link to this definition">¶</a></dt>
+<dd><p>Decorator to verify that a command is run inside a valid PsyNet experiment directory.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.require_requirements_txt">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">require_requirements_txt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">f</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#require_requirements_txt"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.require_requirements_txt" title="Link to this definition">¶</a></dt>
+<dd><p>Decorator to verify that a command is run inside a directory which contains a requirements.txt file.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.safe">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">safe</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">func</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#safe"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.safe" title="Link to this definition">¶</a></dt>
+<dd><p>Decorator to catch exceptions, log them, and continue execution.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>func</strong> (<em>Callable</em>) – The function to wrap.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The wrapped function.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>callable</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.serialise">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">serialise</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obj</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#serialise"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.serialise" title="Link to this definition">¶</a></dt>
+<dd><p>Serialise objects not serialisable by default</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.serialise_datetime">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">serialise_datetime</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#serialise_datetime"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.serialise_datetime" title="Link to this definition">¶</a></dt>
+<dd><p>Return a datetime as an ISO 8601 string, or <code class="docutils literal notranslate"><span class="pre">None</span></code> for <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.sha256_directory">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">sha256_directory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">directory</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#sha256_directory"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.sha256_directory" title="Link to this definition">¶</a></dt>
+<dd><p>Return a SHA-256 hex digest of a directory’s names and file contents.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.sha256_file">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">sha256_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#sha256_file"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.sha256_file" title="Link to this definition">¶</a></dt>
+<dd><p>Return a SHA-256 hex digest of a file’s contents.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.sha256_object">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">sha256_object</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#sha256_object"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.sha256_object" title="Link to this definition">¶</a></dt>
+<dd><p>Return a SHA-256 hex digest of a JSON-pickled object.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.shuffle_with_max_run">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">shuffle_with_max_run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">items</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">key</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_run</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_attempts</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#shuffle_with_max_run"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.shuffle_with_max_run" title="Link to this definition">¶</a></dt>
+<dd><p>Return a shuffled copy of <code class="docutils literal notranslate"><span class="pre">items</span></code> with at most <code class="docutils literal notranslate"><span class="pre">max_run</span></code> consecutive items sharing a key.</p>
+<p>Useful for planned trial orders, for example
+<code class="docutils literal notranslate"><span class="pre">node_order=lambda</span> <span class="pre">nodes:</span> <span class="pre">shuffle_with_max_run(nodes,</span> <span class="pre">key=lambda</span> <span class="pre">n:</span> <span class="pre">n.definition[&quot;condition&quot;],</span> <span class="pre">max_run=2)</span></code>.
+<code class="docutils literal notranslate"><span class="pre">key</span></code> must return a hashable value. The order is built item by item,
+choosing at random among the keys allowed next, weighted by how many
+items each has left. Raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> if no order is found within
+<code class="docutils literal notranslate"><span class="pre">max_attempts</span></code> attempts, which in practice means none exists.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.suppress_stdout">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">suppress_stdout</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#suppress_stdout"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.suppress_stdout" title="Link to this definition">¶</a></dt>
+<dd><p>Context manager to suppress stdout within its context.
+Useful for silencing noisy third-party library output.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.time_logger">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">time_logger</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">label</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#time_logger"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.time_logger" title="Link to this definition">¶</a></dt>
+<dd><p>Log the time taken by the enclosed block if it exceeds <code class="docutils literal notranslate"><span class="pre">threshold</span></code> seconds.</p>
+<p>The line is at INFO if the block took at least a second, otherwise at DEBUG.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.wait_until">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">wait_until</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">condition</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_wait</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">poll_interval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">error_message</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#wait_until"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.wait_until" title="Link to this definition">¶</a></dt>
+<dd><p>Poll <code class="docutils literal notranslate"><span class="pre">condition</span></code> until it returns a truthy value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>condition</strong> (<em>callable</em>) – Called as <code class="docutils literal notranslate"><span class="pre">condition(*args,</span> <span class="pre">**kwargs)</span></code>.</p></li>
+<li><p><strong>max_wait</strong> (<em>float</em>) – Maximum time to wait, in seconds.</p></li>
+<li><p><strong>poll_interval</strong> (<em>float</em>) – Time between checks, in seconds.</p></li>
+<li><p><strong>error_message</strong> (<em>str</em><em>, </em><em>optional</em>) – Message for the error raised on timeout.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> once the condition is satisfied.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>RuntimeError</strong> – If the condition is not satisfied within <code class="docutils literal notranslate"><span class="pre">max_wait</span></code> seconds.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.utils.warn_from_caller">
+<span class="sig-prename descclassname"><span class="pre">psynet.utils.</span></span><span class="sig-name descname"><span class="pre">warn_from_caller</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">category</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/utils.html#warn_from_caller"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.utils.warn_from_caller" title="Link to this definition">¶</a></dt>
+<dd><p>Issue a warning located at the first caller outside PsyNet.</p>
+<p>Works on every supported Python version, unlike
+<code class="docutils literal notranslate"><span class="pre">warnings.warn(skip_file_prefixes=...)</span></code>, which needs Python 3.12.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>message</strong> (<em>str</em>) – The warning text.</p></li>
+<li><p><strong>category</strong> (<em>Warning subclass</em>) – The warning class, such as <code class="docutils literal notranslate"><span class="pre">DeprecationWarning</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="command_line.html" rel="prev"><span>Previous</span><b>Command-line implementation</b></a><a class="next" href="error.html" rel="next"><span>Next</span><b>Error</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#psynet.utils.DuplicateKeyError"><code class="docutils literal notranslate"><span class="pre">DuplicateKeyError</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.NoArgumentProvided"><code class="docutils literal notranslate"><span class="pre">NoArgumentProvided</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.PatternDir"><code class="docutils literal notranslate"><span class="pre">PatternDir</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.TranslationNotFoundError"><code class="docutils literal notranslate"><span class="pre">TranslationNotFoundError</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.as_plain_text"><code class="docutils literal notranslate"><span class="pre">as_plain_text()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.call_function"><code class="docutils literal notranslate"><span class="pre">call_function()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.call_if_callable"><code class="docutils literal notranslate"><span class="pre">call_if_callable()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.check_for_login_errors"><code class="docutils literal notranslate"><span class="pre">check_for_login_errors()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.content_object_path"><code class="docutils literal notranslate"><span class="pre">content_object_path()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.finalize_template_value"><code class="docutils literal notranslate"><span class="pre">finalize_template_value()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.find_git_repo"><code class="docutils literal notranslate"><span class="pre">find_git_repo()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.format_bytes"><code class="docutils literal notranslate"><span class="pre">format_bytes()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.format_timedelta"><code class="docutils literal notranslate"><span class="pre">format_timedelta()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.get_authenticated_session"><code class="docutils literal notranslate"><span class="pre">get_authenticated_session()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.get_config"><code class="docutils literal notranslate"><span class="pre">get_config()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.get_custom_sql_classes"><code class="docutils literal notranslate"><span class="pre">get_custom_sql_classes()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.get_descendent_class_by_name"><code class="docutils literal notranslate"><span class="pre">get_descendent_class_by_name()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.get_experiment_url"><code class="docutils literal notranslate"><span class="pre">get_experiment_url()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.get_fitting_font_size"><code class="docutils literal notranslate"><span class="pre">get_fitting_font_size()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.get_installed_package_source_directory"><code class="docutils literal notranslate"><span class="pre">get_installed_package_source_directory()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.get_logger"><code class="docutils literal notranslate"><span class="pre">get_logger()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.get_object_from_module"><code class="docutils literal notranslate"><span class="pre">get_object_from_module()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.get_package_name"><code class="docutils literal notranslate"><span class="pre">get_package_name()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.get_package_name_from_pyproject"><code class="docutils literal notranslate"><span class="pre">get_package_name_from_pyproject()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.get_package_name_from_setup"><code class="docutils literal notranslate"><span class="pre">get_package_name_from_setup()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.get_package_source_directory"><code class="docutils literal notranslate"><span class="pre">get_package_source_directory()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.get_translator"><code class="docutils literal notranslate"><span class="pre">get_translator()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.in_python_package"><code class="docutils literal notranslate"><span class="pre">in_python_package()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.is_a_package"><code class="docutils literal notranslate"><span class="pre">is_a_package()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.is_method_overridden"><code class="docutils literal notranslate"><span class="pre">is_method_overridden()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.is_release_branch"><code class="docutils literal notranslate"><span class="pre">is_release_branch()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.is_test_or_debug_run"><code class="docutils literal notranslate"><span class="pre">is_test_or_debug_run()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.keep_alive_session"><code class="docutils literal notranslate"><span class="pre">keep_alive_session()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.linspace"><code class="docutils literal notranslate"><span class="pre">linspace()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.list_experiment_dirs"><code class="docutils literal notranslate"><span class="pre">list_experiment_dirs()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.load_runtime_server_config"><code class="docutils literal notranslate"><span class="pre">load_runtime_server_config()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.loading_experiment_classes"><code class="docutils literal notranslate"><span class="pre">loading_experiment_classes()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.make_parents"><code class="docutils literal notranslate"><span class="pre">make_parents()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.md5_file"><code class="docutils literal notranslate"><span class="pre">md5_file()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.md5_update_from_dir"><code class="docutils literal notranslate"><span class="pre">md5_update_from_dir()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.md5_update_from_file"><code class="docutils literal notranslate"><span class="pre">md5_update_from_file()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.merge_dicts"><code class="docutils literal notranslate"><span class="pre">merge_dicts()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.merge_two_dicts"><code class="docutils literal notranslate"><span class="pre">merge_two_dicts()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.negate"><code class="docutils literal notranslate"><span class="pre">negate()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.null_translator"><code class="docutils literal notranslate"><span class="pre">null_translator()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.null_translator_with_context"><code class="docutils literal notranslate"><span class="pre">null_translator_with_context()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.organize_by_key"><code class="docutils literal notranslate"><span class="pre">organize_by_key()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.patch_yaspin_jupyter_detection"><code class="docutils literal notranslate"><span class="pre">patch_yaspin_jupyter_detection()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.psynet_source_prefixes"><code class="docutils literal notranslate"><span class="pre">psynet_source_prefixes()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.require_exp_directory"><code class="docutils literal notranslate"><span class="pre">require_exp_directory()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.require_requirements_txt"><code class="docutils literal notranslate"><span class="pre">require_requirements_txt()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.safe"><code class="docutils literal notranslate"><span class="pre">safe()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.serialise"><code class="docutils literal notranslate"><span class="pre">serialise()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.serialise_datetime"><code class="docutils literal notranslate"><span class="pre">serialise_datetime()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.sha256_directory"><code class="docutils literal notranslate"><span class="pre">sha256_directory()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.sha256_file"><code class="docutils literal notranslate"><span class="pre">sha256_file()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.sha256_object"><code class="docutils literal notranslate"><span class="pre">sha256_object()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.shuffle_with_max_run"><code class="docutils literal notranslate"><span class="pre">shuffle_with_max_run()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.suppress_stdout"><code class="docutils literal notranslate"><span class="pre">suppress_stdout()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.time_logger"><code class="docutils literal notranslate"><span class="pre">time_logger()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.wait_until"><code class="docutils literal notranslate"><span class="pre">wait_until()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.utils.warn_from_caller"><code class="docutils literal notranslate"><span class="pre">warn_from_caller()</span></code></a></li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/reference/api/utils.rst">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../../introduction/index.html">About</a>
+    <a href="../../introduction/team.html">Team</a>
+    <a href="../../introduction/citing.html">Cite</a>
+    <a href="../../developer/index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Troubleshooting local development &#8212; PsyNet documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="_static/css/demo_carousel.css?v=9d2f2d60" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=501727f4" />
+  
+  
+  <script defer src="_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=eef4a3d2"></script>
+    <script src="_static/tabs.js?v=3ee01567"></script>
+    <script src="_static/js/demo_carousel.js?v=30ba205a"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'troubleshooting';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="_static/js/custom.js?v=ca86d9ac"></script>
+    <link rel="icon" href="_static/psynet.ico"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="WSL troubleshooting" href="wsl_troubleshooting.html" />
+    <link rel="prev" title="Install" href="install.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">PsyNet documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="reference/index.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="developer/index.html">
+    Contributing
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="developer/index.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Troubleshooting local development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="wsl_troubleshooting.html">WSL troubleshooting</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="install.html" class="nav-link">Install</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Troubleshooting local development</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="troubleshooting-local-development">
+<h1>Troubleshooting local development<a class="headerlink" href="#troubleshooting-local-development" title="Link to this heading">#</a></h1>
+<section id="docker-no-space-left-on-device">
+<span id="develop-troubleshooting-docker-space"></span><h2>Docker no space left on device<a class="headerlink" href="#docker-no-space-left-on-device" title="Link to this heading">#</a></h2>
+<p>Suppose you see an error message like this when trying to run an experiment using Docker:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ERROR:<span class="w"> </span>failed<span class="w"> </span>to<span class="w"> </span>solve:<span class="w"> </span>failed<span class="w"> </span>to<span class="w"> </span>copy:<span class="w"> </span>write<span class="w"> </span>/var/lib/docker/buildkit/content/ingest/ae8153b11f4d4f00d8b937b5de83ad657bae8a815251f89f9476de4147382577/data:<span class="w"> </span>no<span class="w"> </span>space<span class="w"> </span>left<span class="w"> </span>on<span class="w"> </span>device
+</pre></div>
+</div>
+<p>This means too many old Docker images have accumulated on your system. This can be fixed by running the following command:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>system<span class="w"> </span>prune
+</pre></div>
+</div>
+<p>If the error is on a remote SSH server rather than your laptop, also prune volumes and see
+<a class="reference internal" href="deploy/reference/troubleshooting.html#deploy-troubleshooting"><span class="std std-ref">Troubleshooting deployments</span></a>.</p>
+</section>
+<section id="docker-connection-errors">
+<h2>Docker connection errors<a class="headerlink" href="#docker-connection-errors" title="Link to this heading">#</a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>docker.errors.DockerException: Error while fetching server API version:
+('Connection aborted.', ConnectionRefusedError(61, 'Connection refused'))
+</pre></div>
+</div>
+<p>The Docker daemon on your computer is not running; start Docker Desktop.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>docker.errors.DockerException: Error while fetching server API
+version: ('Connection aborted.', PermissionError(13, 'Permission denied'))
+</pre></div>
+</div>
+<p>Your user cannot access the Docker socket. On Linux, add your user to the
+<code class="docutils literal notranslate"><span class="pre">docker</span></code> group and log in again; otherwise, change the socket’s
+permissions.</p>
+</section>
+<section id="port-5000-is-already-in-use">
+<h2>Port 5000 is already in use<a class="headerlink" href="#port-5000-is-already-in-use" title="Link to this heading">#</a></h2>
+<p>On macOS, turn off AirPlay Receiver (<strong>System Settings &gt; General &gt; AirDrop &amp;
+Handoff</strong>), which uses port 5000. Otherwise, stop any other experiment running
+in another terminal or IDE window.</p>
+<p>By default, <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code> sessions share port 5000, the PostgreSQL
+database, Redis and Dallinger’s development folder. A second <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span>
+<span class="pre">local</span></code> or <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">deploy</span> <span class="pre">local</span></code> therefore refuses to start, without
+touching the running one, while another uses the same port, or the same
+database on another port, even when another user started it. It also refuses
+while a PsyNet test session (<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span> <span class="pre">local</span></code> or pytest) has claimed the
+port, or while tests or another <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span></code> (for example an
+<code class="docutils literal notranslate"><span class="pre">--isolated</span></code> one) use the same directory. (Leftover
+worker processes from a server that was killed are stopped
+automatically.) Stop the other experiment (Ctrl+C in its terminal) first; to
+see what is using the port, run <code class="docutils literal notranslate"><span class="pre">lsof</span> <span class="pre">-nP</span> <span class="pre">-iTCP:5000</span> <span class="pre">-sTCP:LISTEN</span></code>. The
+check reads <code class="docutils literal notranslate"><span class="pre">base_port</span></code> from the environment, <code class="docutils literal notranslate"><span class="pre">config.txt</span></code> and
+<code class="docutils literal notranslate"><span class="pre">~/.dallingerconfig</span></code>, not from the experiment class’s <code class="docutils literal notranslate"><span class="pre">config</span></code>
+dictionary, and <code class="docutils literal notranslate"><span class="pre">--docker</span></code> always uses port 5000. To keep both running,
+start the second with <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span> <span class="pre">--isolated</span></code>, or give one of them
+its own database, Redis server and port as described in
+<a class="reference internal" href="code/project/running_and_debugging.html#running-several-local-experiments"><span class="std std-ref">Run several experiments at once</span></a>. <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span> <span class="pre">local</span></code> already uses
+its own, so it can run alongside.</p>
+<p>Remote launches (<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">deploy</span> <span class="pre">ssh</span></code>, <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">ssh</span></code> and
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">performance-test</span> <span class="pre">ssh</span></code>) prepare the experiment in a
+scratch database and Redis of their own, so they leave a running local
+experiment alone. Because they replace the experiment directory’s generated
+files, they don’t run at the same time as a local server or test session in
+the same directory: whichever starts second refuses to.</p>
+</section>
+<section id="database-connection-refused">
+<h2>Database connection refused<a class="headerlink" href="#database-connection-refused" title="Link to this heading">#</a></h2>
+<p>Suppose you see an error message like this:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>connection<span class="w"> </span>to<span class="w"> </span>server<span class="w"> </span>at<span class="w"> </span><span class="s2">"localhost"</span><span class="w"> </span><span class="o">(</span>::1<span class="o">)</span>,<span class="w"> </span>port<span class="w"> </span><span class="m">5432</span><span class="w"> </span>failed:<span class="w"> </span>Connection<span class="w"> </span>refused
+<span class="w">    </span>Is<span class="w"> </span>the<span class="w"> </span>server<span class="w"> </span>running<span class="w"> </span>on<span class="w"> </span>that<span class="w"> </span>host<span class="w"> </span>and<span class="w"> </span>accepting<span class="w"> </span>TCP/IP<span class="w"> </span>connections?
+</pre></div>
+</div>
+<p>PostgreSQL isn’t running. If you use the Docker services that
+<a class="reference internal" href="install.html"><span class="doc">Install</span></a> sets up, check and start them from the experiment directory:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>services<span class="w"> </span>check
+psynet<span class="w"> </span>services<span class="w"> </span>ensure
+</pre></div>
+</div>
+<p>The rest of this section applies only to a PostgreSQL installed with Homebrew
+on a Mac. Check the status of your database by running this command:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>brew<span class="w"> </span>services
+</pre></div>
+</div>
+<p>If you don’t see a line with <code class="docutils literal notranslate"><span class="pre">postgresql</span></code>, PostgreSQL isn’t installed with
+Homebrew; use the Docker services above instead.</p>
+<p>If you do see a line with <code class="docutils literal notranslate"><span class="pre">postgresql</span></code>, it probably has <code class="docutils literal notranslate"><span class="pre">error</span></code> written next to it.
+You need to get access to the logs to debug this error.
+To do so, look at the <code class="docutils literal notranslate"><span class="pre">File</span></code> column of the <code class="docutils literal notranslate"><span class="pre">brew</span> <span class="pre">services</span></code> output,
+find the value corresponding to <code class="docutils literal notranslate"><span class="pre">postgresql</span></code>. Print that file in your terminal using <code class="docutils literal notranslate"><span class="pre">cat</span></code>,
+for example:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>~/Library/LaunchAgents/homebrew.mxcl.postgresql@14.plist
+</pre></div>
+</div>
+<p>Look for a line like this:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>&lt;key&gt;StandardErrorPath&lt;/key&gt;
+</pre></div>
+</div>
+<p>The error log path is contained underneath it, between the <code class="docutils literal notranslate"><span class="pre">&lt;string&gt;</span></code> identifiers.
+View the last few lines of that file in your terminal using <code class="docutils literal notranslate"><span class="pre">tail</span></code>, for example:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>tail<span class="w"> </span>/usr/local/var/log/postgresql@14.log
+</pre></div>
+</div>
+<p>Have a look at the error message.
+One possible message is something like this:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="m">2023</span>-04-25<span class="w"> </span><span class="m">16</span>:53:51.224<span class="w"> </span>BST<span class="w"> </span><span class="o">[</span><span class="m">28527</span><span class="o">]</span><span class="w"> </span>FATAL:<span class="w">  </span>lock<span class="w"> </span>file<span class="w"> </span><span class="s2">"postmaster.pid"</span><span class="w"> </span>already<span class="w"> </span>exists
+<span class="m">2023</span>-04-25<span class="w"> </span><span class="m">16</span>:53:51.224<span class="w"> </span>BST<span class="w"> </span><span class="o">[</span><span class="m">28527</span><span class="o">]</span><span class="w"> </span>HINT:<span class="w">  </span>Is<span class="w"> </span>another<span class="w"> </span>postmaster<span class="w"> </span><span class="o">(</span>PID<span class="w"> </span><span class="m">716</span><span class="o">)</span><span class="w"> </span>running<span class="w"> </span><span class="k">in</span><span class="w"> </span>data<span class="w"> </span>directory<span class="w"> </span><span class="s2">"/usr/local/var/postgresql@14"</span>?
+</pre></div>
+</div>
+<p>If you see this error message, try restarting your computer and trying again.</p>
+<p>Another possible error message is this:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>Reason:<span class="w"> </span>tried:<span class="w"> </span><span class="s1">'/usr/local/opt/icu4c/lib/libicui18n.72.dylib'</span><span class="w"> </span><span class="o">(</span>no<span class="w"> </span>such<span class="w"> </span>file<span class="o">)</span>
+</pre></div>
+</div>
+<p>It has proved possible in the past to fix this problem by running the following:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>brew<span class="w"> </span>reinstall<span class="w"> </span>postgresql@14
+brew<span class="w"> </span>services<span class="w"> </span>restart<span class="w"> </span>postgresql@14
+</pre></div>
+</div>
+<p>where <code class="docutils literal notranslate"><span class="pre">postgresql&#64;14</span></code> should be replaced with the exact name for the Postgres service that you saw in <code class="docutils literal notranslate"><span class="pre">brew</span> <span class="pre">services</span></code>.</p>
+<p>If that doesn’t work, try searching Google for help. If you find another solution,
+please share your experience here.</p>
+</section>
+<section id="misconf-redis-is-configured-to-save-rdb-snapshots">
+<h2>MISCONF Redis is configured to save RDB snapshots<a class="headerlink" href="#misconf-redis-is-configured-to-save-rdb-snapshots" title="Link to this heading">#</a></h2>
+<p>If you you see an error beginning ‘MISCONF Redis is configured to save RDB snapshots’,
+and you are using MacOS, then you may be able to fix your problem by running the following command:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>brew<span class="w"> </span>services<span class="w"> </span>restart<span class="w"> </span>redis
+</pre></div>
+</div>
+</section>
+<section id="postgres-stops-working-after-a-homebrew-upgrade">
+<h2>Postgres stops working after a Homebrew upgrade<a class="headerlink" href="#postgres-stops-working-after-a-homebrew-upgrade" title="Link to this heading">#</a></h2>
+<p>If you find that Postgres stops working after upgrading via Homebrew,
+you might need to delete your local Postgres files and try again.
+This can be done as follows
+(these instructions are from <a class="reference external" href="https://www.moncefbelyamani.com/how-to-upgrade-postgresql-with-homebrew/">Moncef Belyamani’s tutorial</a>):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>brew<span class="w"> </span>remove<span class="w"> </span>--force<span class="w"> </span>postgresql
+</pre></div>
+</div>
+<p>Or if you had previously a versioned form of Postgres, for example Postgres 14:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>brew<span class="w"> </span>remove<span class="w"> </span>--force<span class="w"> </span>postgresql@14
+</pre></div>
+</div>
+<p>Delete the Postgres folders:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rm<span class="w"> </span>-rf<span class="w"> </span>/usr/local/var/postgres/
+rm<span class="w"> </span>-rf<span class="w"> </span>/usr/local/var/postgresql@14/
+</pre></div>
+</div>
+<p>Or if you’re on an Apple Silicon Mac:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rm<span class="w"> </span>-rf<span class="w"> </span>/opt/homebrew/var/postgres
+rm<span class="w"> </span>-rf<span class="w"> </span>/opt/homebrew/var/postgresql@14
+</pre></div>
+</div>
+<p>Finally you can reinstall Postgres:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>brew<span class="w"> </span>install<span class="w"> </span>postgresql@14
+brew<span class="w"> </span>services<span class="w"> </span>start<span class="w"> </span>postgresql@14
+</pre></div>
+</div>
+</section>
+<section id="local-server-processes-local-tests">
+<h2>Local server processes (local tests)<a class="headerlink" href="#local-server-processes-local-tests" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span> <span class="pre">local</span></code> and <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">performance-test</span> <span class="pre">local</span></code> start the
+experiment’s Procfile processes (web server, worker and clock) with
+<a class="reference external" href="https://github.com/nickstenning/honcho">honcho</a>, which is installed with
+Dallinger. They don’t use the Heroku CLI.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="install.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Install</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="wsl_troubleshooting.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">WSL troubleshooting</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#docker-no-space-left-on-device">Docker no space left on device</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#docker-connection-errors">Docker connection errors</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#port-5000-is-already-in-use">Port 5000 is already in use</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#database-connection-refused">Database connection refused</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#misconf-redis-is-configured-to-save-rdb-snapshots">MISCONF Redis is configured to save RDB snapshots</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#postgres-stops-working-after-a-homebrew-upgrade">Postgres stops working after a Homebrew upgrade</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#local-server-processes-local-tests">Local server processes (local tests)</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/troubleshooting.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitLab
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" >
+
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Deploy test experiments from the test branch &#8212; PsyNet documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../../../../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/demo_carousel.css?v=9d2f2d60" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=501727f4" />
+  
+  
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../../../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../../../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../_static/copybutton.js?v=eef4a3d2"></script>
+    <script src="../../../../_static/tabs.js?v=3ee01567"></script>
+    <script src="../../../../_static/js/demo_carousel.js?v=30ba205a"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'developer/skills/deployment-test/references/deploy-from-test-branch';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../../../_static/js/custom.js?v=ca86d9ac"></script>
+    <link rel="icon" href="../../../../_static/psynet.ico"/>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Dozzle full log download" href="dozzle-log-download.html" />
+    <link rel="prev" title="Browser workflow and dashboard shortcuts" href="browser-and-dashboard.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../../_static/searchtools.js"></script>
+    <script src="../../../../_static/language_data.js"></script>
+    <script src="../../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">PsyNet documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="../../../index.html">
+    Contributing
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../../index.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting set up</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../additional_developer_installation.html">Setting up a development checkout</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Making changes</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing_a_feature_or_bugfix.html">Contributing a feature/bugfix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../branch_review.html">Branch review in Cursor</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../../index.html">Maintainer skills</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../announce-release.html">Announce a release</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../branch-review.html">Branch Review</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../branch-review-loop.html">Branch review loop</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../create-skill.html">Create a skill</a></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="../../deployment-test.html">Deployment test</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="browser-and-dashboard.html">Browser workflow and dashboard shortcuts</a></li>
+<li class="toctree-l3 current active"><a aria-current="page" class="current reference internal" href="#">Deploy test experiments from the test branch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dozzle-log-download.html">Dozzle full log download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="log-review-checklist.html">Log review checklist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="observe-prolific-completion.html">Observe until Prolific completion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="recruiter-variants.html">Prepare recruiter variants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reporting.html">Reporting</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../refactor.html">Refactor</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../release.html">PsyNet release process</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../release/references/major-minor-release.html">Major and minor release path</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../release/references/patch-release.html">Patch release path</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../release/references/release-candidates.html">Release candidates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../release/references/shared-steps.html">Shared release steps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../release/references/version-reference.html">Version and naming reference</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../update-onto-target.html">Update Onto Target</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../running_tests.html">Running tests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../asv_performance_tests.html">ASV performance tests</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://psynetdev.gitlab.io/PsyNet/benchmarks/">Benchmarks</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">How PsyNet works</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../page_lifecycle.html">Page rendering and lifecycle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../failure_semantics.html">Failure semantics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../synchronization_internals.html">Synchronization internals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../timeline_hold_traces.html">Timeline-hold traces and invariants</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../sqlalchemy_performance.html">SQLAlchemy performance investigation notes</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Documentation and translation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../updating_documentation.html">Updating documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../translating_psynet.html">Translating PsyNet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../dashboards/translation.html">Translation dashboard</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Releases</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../making_a_release.html">Making a release</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Extending PsyNet</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../package_static_resources.html">Package-owned static resources</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Contributing</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Maintainer skills</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../../deployment-test.html" class="nav-link">Deployment test</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Deploy test experiments from the test branch</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="deploy-test-experiments-from-the-test-branch">
+<h1>Deploy test experiments from the test branch<a class="headerlink" href="#deploy-test-experiments-from-the-test-branch" title="Link to this heading">#</a></h1>
+<p>A full deployment test covers two experiments in <code class="docutils literal notranslate"><span class="pre">tests/deployment</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">tests/deployment/payment_flows_prolific</span></code>: the basic Prolific recruiter test,
+exercising payment flows (base payment, screen-out compensation, and
+performance rewards). It has a single <code class="docutils literal notranslate"><span class="pre">experiment.py</span></code>; the recruiter is
+selected via the config file. The default <code class="docutils literal notranslate"><span class="pre">config.txt</span></code> sets
+<code class="docutils literal notranslate"><span class="pre">recruiter</span> <span class="pre">=</span> <span class="pre">devprolific</span></code> (a simulated Prolific API — requests are logged,
+not sent), and the paid variant <code class="docutils literal notranslate"><span class="pre">config.txt.prolific</span></code> sets
+<code class="docutils literal notranslate"><span class="pre">recruiter</span> <span class="pre">=</span> <span class="pre">prolific</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tests/deployment/audio_gibbs</span></code>: an audio Gibbs sampler experiment that
+additionally exercises audio synthesis (parselmouth), asset
+generation/storage, async worker processes, and a headphone prescreen.
+Like <code class="docutils literal notranslate"><span class="pre">payment_flows_prolific</span></code>, it has a single <code class="docutils literal notranslate"><span class="pre">experiment.py</span></code> and selects
+the Prolific recruiter via the config file (<code class="docutils literal notranslate"><span class="pre">config.txt</span></code> defaults to
+<code class="docutils literal notranslate"><span class="pre">recruiter</span> <span class="pre">=</span> <span class="pre">devprolific</span></code>; <code class="docutils literal notranslate"><span class="pre">config.txt.prolific</span></code> sets
+<code class="docutils literal notranslate"><span class="pre">recruiter</span> <span class="pre">=</span> <span class="pre">prolific</span></code>). The Lucid variant remains a separate
+<code class="docutils literal notranslate"><span class="pre">experiment.py.lucid</span></code> (with <code class="docutils literal notranslate"><span class="pre">config.txt.lucid</span></code>) because its timeline and
+Experiment class genuinely differ; the paid variants are deployed from
+temporary worktrees.</p></li>
+</ul>
+<p>A third experiment, <code class="docutils literal notranslate"><span class="pre">tests/deployment/auto_recruit_prolific</span></code>, is <strong>not part of
+a full deployment test</strong>. Deploy it on demand when you specifically need to
+check sequential automatic recruitment: it opens a Prolific study with one
+place and tops up one place per completion until ten participants finish.
+It follows the same config-file recruiter pattern as the other two
+(<code class="docutils literal notranslate"><span class="pre">config.txt</span></code> defaults to <code class="docutils literal notranslate"><span class="pre">recruiter</span> <span class="pre">=</span> <span class="pre">devprolific</span></code>; <code class="docutils literal notranslate"><span class="pre">config.txt.prolific</span></code>
+sets <code class="docutils literal notranslate"><span class="pre">recruiter</span> <span class="pre">=</span> <span class="pre">prolific</span></code>) and needs no worktree, so the preparation steps
+below apply to it unchanged — just add it to the <code class="docutils literal notranslate"><span class="pre">for</span> <span class="pre">exp</span> <span class="pre">in</span> <span class="pre">...</span></code> loops and
+give it its own app name.</p>
+<p>Every experiment above defaults to <code class="docutils literal notranslate"><span class="pre">recruiter</span> <span class="pre">=</span> <span class="pre">devprolific</span></code>, which simulates
+the Prolific API locally (requests are logged, not sent), so running a directory
+directly cannot accidentally start paid recruitment; every paid deployment
+swaps in an explicit recruiter variant first. Each <code class="docutils literal notranslate"><span class="pre">experiment.py</span></code> also aborts
+in <code class="docutils literal notranslate"><span class="pre">on_launch</span></code> unless the configured recruiter matches that file. All paid
+variants show the approved cultural-foundation consent (vendored
+<code class="docutils literal notranslate"><span class="pre">consents_cococo</span></code> package in each experiment directory): the Prolific variants
+use the <code class="docutils literal notranslate"><span class="pre">MAIN</span></code> consent and the Lucid variant uses the <code class="docutils literal notranslate"><span class="pre">CINT</span></code> consent.</p>
+<p>By default a full deployment test produces <strong>three apps</strong>: the two Prolific
+experiments plus the Lucid variant of <code class="docutils literal notranslate"><span class="pre">audio_gibbs</span></code>. Start the three
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">deploy</span> <span class="pre">ssh</span></code> commands together so that the long remote image builds
+overlap. The paid <code class="docutils literal notranslate"><span class="pre">audio_gibbs</span></code> variants deploy from
+temporary git worktrees; see “Prepare The Recruiter Variants”.
+Deploy a subset only when the user explicitly asks for it.
+Prepare both experiment directories on a <strong>single fresh deployment branch
+created for this deployment</strong> (the preparation steps below are shared).
+Do not reuse or rebase a long-lived deployment branch; each deployment
+gets its own branch so its exact code is preserved for later auditing.</p>
+<p><strong>Base the branch on the latest PsyNet release tag by default</strong> (including
+release candidates, e.g. <code class="docutils literal notranslate"><span class="pre">v13.3.0rc0</span></code>), so the test exercises what users
+actually install. Base it on <code class="docutils literal notranslate"><span class="pre">master</span></code> only when the user explicitly asks for
+a master-based deployment. Always fetch tags first and confirm the chosen
+base tag with the user if there is any ambiguity (e.g. an RC and a final tag
+for the same version).</p>
+<p>Deployment tests against an RC tag are the validation gate in the release
+process: the <code class="docutils literal notranslate"><span class="pre">release</span></code> skill (<code class="docutils literal notranslate"><span class="pre">.cursor/skills/release/SKILL.md</span></code>) requires a
+successful RC deployment test before the RC is promoted to the final
+release. For RC-based deployments, end each app’s <code class="docutils literal notranslate"><span class="pre">analysis.md</span></code> with an
+explicit verdict line — either recommending promotion to the final release
+or recommending another RC, naming the blocking findings.</p>
+<p>Name the branch after the <strong>PsyNet version the base commit carries</strong>,
+then the commit hash when the base is not that version’s git tag.
+Read the version from that commit’s <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> (this includes
+alpha versions such as <code class="docutils literal notranslate"><span class="pre">13.4.0a0</span></code>). Do <strong>not</strong> use
+<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">describe</span> <span class="pre">--abbrev=0</span></code> — that returns the previous <em>released</em> tag
+(<code class="docutils literal notranslate"><span class="pre">v13.3.0</span></code>) and hides that the test ran on the current alpha.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">PSYNET_VERSION</span><span class="o">=</span><span class="k">$(</span>git<span class="w"> </span>show<span class="w"> </span>&lt;base-commit&gt;:pyproject.toml<span class="w"> </span><span class="p">|</span><span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"import sys, tomllib; print(tomllib.loads(sys.stdin.read())['project']['version'])"</span><span class="k">)</span>
+<span class="nv">PSYNET_TAG</span><span class="o">=</span>v<span class="nv">$PSYNET_VERSION</span>
+<span class="nv">SHORT_HASH</span><span class="o">=</span><span class="k">$(</span>git<span class="w"> </span>rev-parse<span class="w"> </span>--short<span class="o">=</span><span class="m">9</span><span class="w"> </span>&lt;base-commit&gt;<span class="k">)</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Base <strong>is</strong> the git tag <code class="docutils literal notranslate"><span class="pre">v$PSYNET_VERSION</span></code>: <code class="docutils literal notranslate"><span class="pre">deployment-tests/v13.3.0rc1</span></code></p></li>
+<li><p>Base is any other commit (master, a feature branch, a pin, including
+unreleased alpha): <code class="docutils literal notranslate"><span class="pre">deployment-tests/v13.4.0a0-7e0c52c31</span></code>
+(<code class="docutils literal notranslate"><span class="pre">&lt;version-tag&gt;-&lt;short-hash&gt;</span></code>)</p></li>
+</ul>
+<p>The version tag must come <strong>before</strong> the hash so a later reader can see
+which PsyNet version the test was run on (stable, RC, or alpha).
+Do not use <code class="docutils literal notranslate"><span class="pre">master-&lt;hash&gt;</span></code> or <code class="docutils literal notranslate"><span class="pre">issue-&lt;n&gt;-&lt;hash&gt;</span></code> as the version-bearing
+name. Append <code class="docutils literal notranslate"><span class="pre">-2</span></code>, <code class="docutils literal notranslate"><span class="pre">-3</span></code>, … for repeat deployments from the same base.
+(Older branches used <code class="docutils literal notranslate"><span class="pre">master-&lt;hash&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">issue-1049-&lt;hash&gt;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">v13.3.0-&lt;hash&gt;</span></code> on an alpha commit, or a per-experiment suffix such as
+<code class="docutils literal notranslate"><span class="pre">-prolific</span></code>; new branches cover both experiments and drop the suffix.)</p>
+<p>Before deploying:</p>
+<ol class="arabic simple">
+<li><p>Verify the deployment server is reachable before doing any preparation
+work, so connectivity problems surface immediately rather than after the
+branch and pins are already set up. Check both SSH login and the Docker
+daemon on the server:</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh<span class="w"> </span>-i<span class="w"> </span>&lt;ssh-key&gt;<span class="w"> </span>-o<span class="w"> </span><span class="nv">BatchMode</span><span class="o">=</span>yes<span class="w"> </span>-o<span class="w"> </span><span class="nv">ConnectTimeout</span><span class="o">=</span><span class="m">10</span><span class="w"> </span>&lt;ssh-user&gt;@&lt;ssh-host&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"docker info --format '{{.ServerVersion}}'"</span>
+</pre></div>
+</div>
+<p>Success prints the server’s Docker version. If the SSH login or the Docker
+check fails, stop and report the failure to the user instead of starting
+the deployment preparation.
+2. Verify the recruiter credentials are set up for <strong>both Prolific and
+Lucid</strong> before deploying anything. The Prolific token and the Lucid
+API/hashing keys must be present (typically in <code class="docutils literal notranslate"><span class="pre">~/.dallingerconfig</span></code>);
+commented-out entries count as missing. Check presence without printing
+any values:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
+<span class="s">from dallinger.config import get_config</span>
+
+<span class="s">config = get_config()</span>
+<span class="s">config.load()</span>
+<span class="s">for key in ["prolific_api_token", "lucid_api_key", "lucid_sha1_hashing_key"]:</span>
+<span class="s">    try:</span>
+<span class="s">        status = "set" if config.get(key) else "EMPTY"</span>
+<span class="s">    except KeyError:</span>
+<span class="s">        status = "MISSING"</span>
+<span class="s">    print(f"{key}: {status}")</span>
+<span class="s">PY</span>
+</pre></div>
+</div>
+<p>If any credential is missing or empty, stop and ask the user to set it
+before deploying (a missing Lucid key otherwise only surfaces after the
+Lucid app’s Docker image is already built, wasting a deploy cycle).
+3. Check both repositories for local changes. Do not discard or overwrite user
+work. If either checkout is dirty in a way that affects deployment, stop and
+ask the user how to proceed.
+4. Create the deployment branch from the base and import both experiment
+directories from the most recent previous deployment branch, or from
+<code class="docutils literal notranslate"><span class="pre">master</span></code> if it is newer or no previous deployment branch exists (the
+<code class="docutils literal notranslate"><span class="pre">tests/deployment</span></code> directories carry deployment settings that are
+typically not on release tags):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>&lt;psynet-root&gt;
+git<span class="w"> </span>fetch<span class="w"> </span>origin<span class="w"> </span>master<span class="w"> </span>--tags
+<span class="nv">BASE_COMMIT</span><span class="o">=</span><span class="k">$(</span>git<span class="w"> </span>tag<span class="w"> </span>--list<span class="w"> </span><span class="s1">'v*'</span><span class="w"> </span>--sort<span class="o">=</span>-v:refname<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-1<span class="k">)</span><span class="w">  </span><span class="c1"># or the commit the user specifies</span>
+<span class="nv">PSYNET_VERSION</span><span class="o">=</span><span class="k">$(</span>git<span class="w"> </span>show<span class="w"> </span><span class="s2">"</span><span class="nv">$BASE_COMMIT</span><span class="s2">:pyproject.toml"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"import sys, tomllib; print(tomllib.loads(sys.stdin.read())['project']['version'])"</span><span class="k">)</span>
+<span class="nv">PSYNET_TAG</span><span class="o">=</span>v<span class="nv">$PSYNET_VERSION</span>
+<span class="nv">SHORT_HASH</span><span class="o">=</span><span class="k">$(</span>git<span class="w"> </span>rev-parse<span class="w"> </span>--short<span class="o">=</span><span class="m">9</span><span class="w"> </span><span class="s2">"</span><span class="nv">$BASE_COMMIT</span><span class="s2">"</span><span class="k">)</span>
+<span class="k">if</span><span class="w"> </span>git<span class="w"> </span>rev-parse<span class="w"> </span>-q<span class="w"> </span>--verify<span class="w"> </span><span class="s2">"refs/tags/</span><span class="nv">$PSYNET_TAG</span><span class="s2">"</span><span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>git<span class="w"> </span>rev-parse<span class="w"> </span><span class="s2">"</span><span class="nv">$BASE_COMMIT</span><span class="s2">"</span><span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>git<span class="w"> </span>rev-parse<span class="w"> </span><span class="s2">"</span><span class="nv">$PSYNET_TAG</span><span class="s2">"</span><span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">  </span><span class="nv">BASE_NAME</span><span class="o">=</span><span class="nv">$PSYNET_TAG</span>
+<span class="k">else</span>
+<span class="w">  </span><span class="nv">BASE_NAME</span><span class="o">=</span><span class="nv">$PSYNET_TAG</span>-<span class="nv">$SHORT_HASH</span>
+<span class="k">fi</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"Base: </span><span class="nv">$BASE_NAME</span><span class="s2"> (</span><span class="nv">$BASE_COMMIT</span><span class="s2">)"</span>
+git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>deployment-tests/<span class="nv">$BASE_NAME</span><span class="w"> </span><span class="s2">"</span><span class="nv">$BASE_COMMIT</span><span class="s2">"</span>
+git<span class="w"> </span>checkout<span class="w"> </span>&lt;previous-deployment-branch&gt;<span class="w"> </span>--<span class="w"> </span>tests/deployment/payment_flows_prolific<span class="w"> </span>tests/deployment/audio_gibbs
+</pre></div>
+</div>
+<p>GitLab runs no pipeline for <code class="docutils literal notranslate"><span class="pre">deployment-tests/*</span></code> branches, so do not wait
+for CI after pushing one; the base tag or branch carries the test results.</p>
+<p>For an explicitly requested master-based deployment, update local <code class="docutils literal notranslate"><span class="pre">master</span></code>
+(<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">switch</span> <span class="pre">master</span> <span class="pre">&amp;&amp;</span> <span class="pre">git</span> <span class="pre">pull</span> <span class="pre">--ff-only</span> <span class="pre">origin</span> <span class="pre">master</span></code>) and branch from
+<code class="docutils literal notranslate"><span class="pre">master</span></code> instead.</p>
+<p>Verify the imported experiment configuration includes the standing
+deployment settings:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">payment_flows_prolific/config.txt</span></code>: <code class="docutils literal notranslate"><span class="pre">recruiter</span> <span class="pre">=</span> <span class="pre">devprolific</span></code> (safe
+simulated default).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">payment_flows_prolific/experiment.py</span></code> (shared by both recruiters):
+<code class="docutils literal notranslate"><span class="pre">prolific_is_custom_screening=False</span></code>, <code class="docutils literal notranslate"><span class="pre">auto_recruit=True</span></code>,
+<code class="docutils literal notranslate"><span class="pre">initial_recruitment_size=12</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">payment_flows_prolific/config.txt.prolific</span></code>: <code class="docutils literal notranslate"><span class="pre">recruiter</span> <span class="pre">=</span> <span class="pre">prolific</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">audio_gibbs/config.txt</span></code>: <code class="docutils literal notranslate"><span class="pre">recruiter</span> <span class="pre">=</span> <span class="pre">devprolific</span></code> (safe simulated
+default).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">audio_gibbs/experiment.py</span></code> (shared by both Prolific recruiters):
+<code class="docutils literal notranslate"><span class="pre">auto_recruit=True</span></code>, <code class="docutils literal notranslate"><span class="pre">initial_recruitment_size=3</span></code>,
+<code class="docutils literal notranslate"><span class="pre">target_n_participants=5</span></code>, <code class="docutils literal notranslate"><span class="pre">prolific_screen_out_slots</span></code> set.
+<code class="docutils literal notranslate"><span class="pre">on_launch</span></code> aborts unless the recruiter is <code class="docutils literal notranslate"><span class="pre">prolific</span></code> or
+<code class="docutils literal notranslate"><span class="pre">devprolific</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">audio_gibbs/config.txt.prolific</span></code>: <code class="docutils literal notranslate"><span class="pre">recruiter</span> <span class="pre">=</span> <span class="pre">prolific</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">audio_gibbs/experiment.py.lucid</span></code>: <code class="docutils literal notranslate"><span class="pre">initial_recruitment_size=10</span></code> equal to
+<code class="docutils literal notranslate"><span class="pre">target_n_participants=10</span></code>, so the Lucid survey is created with its full
+quota (the marketplace UI shows the full expected completes and fields
+to target without PsyNet-side quota top-ups). It also sets
+<code class="docutils literal notranslate"><span class="pre">wage_per_hour=18</span></code> (Lucid’s <code class="docutils literal notranslate"><span class="pre">QuotaCPI</span></code> is derived from
+<code class="docutils literal notranslate"><span class="pre">estimated_max_reward(wage_per_hour)</span></code>; the default wage yielded a CPI of
+~0.5, which converted poorly) and opens with a short plain-language
+welcome page (“4-minute listening study, headphones required, …”)
+before consent to reduce voluntary bounces at entry. It does not
+close the survey itself: <code class="docutils literal notranslate"><span class="pre">LucidRecruiter.close_recruitment</span></code> pauses
+entry once finished plus working participants cover the target, and
+completes the survey when nobody is still working.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">audio_gibbs/lucid_recruitment_config.json</span></code> carries marketplace
+qualifications that prescreen panelists before they enter PsyNet:
+desktop-only (<code class="docutils literal notranslate"><span class="pre">MS_is_mobile</span></code>/<code class="docutils literal notranslate"><span class="pre">MS_is_tablet</span></code> excluded) and audio
+capability (<code class="docutils literal notranslate"><span class="pre">HAS_AUDIO</span> <span class="pre">v1</span></code>). This shifts ineligible participants from
+entry bounces to marketplace screen-outs.</p></li>
+<li><p>All <code class="docutils literal notranslate"><span class="pre">config.txt</span></code> files, including <code class="docutils literal notranslate"><span class="pre">config.txt.lucid</span></code>:
+<code class="docutils literal notranslate"><span class="pre">publish_experiment</span> <span class="pre">=</span> <span class="pre">true</span></code>.</p></li>
+</ul>
+<ol class="arabic simple" start="5">
+<li><p>Match Dallinger to the SHA or tag that the PsyNet base pins in
+<code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> (a git SHA for current master/alpha pins, or a
+<code class="docutils literal notranslate"><span class="pre">vX.Y.Z</span></code> tag on a release). Do not assume a different Dallinger
+<code class="docutils literal notranslate"><span class="pre">master</span></code> tip than that pin.</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>&lt;dallinger-root&gt;
+git<span class="w"> </span>fetch<span class="w"> </span>origin<span class="w"> </span>--tags
+git<span class="w"> </span>checkout<span class="w"> </span>&lt;dallinger-sha-or-tag-from-psynet-pyproject&gt;
+<span class="nv">DALLINGER_SHA</span><span class="o">=</span><span class="k">$(</span>git<span class="w"> </span>rev-parse<span class="w"> </span>HEAD<span class="k">)</span>
+</pre></div>
+</div>
+<ol class="arabic simple" start="6">
+<li><p>Activate the PsyNet virtual environment and install both local checkouts in
+editable mode so the deployment command is run from the latest local code:</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>&lt;psynet-root&gt;
+<span class="nb">source</span><span class="w"> </span>&lt;venv&gt;/bin/activate
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$VIRTUAL_ENV</span><span class="s2">"</span>
+uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>&lt;dallinger-root&gt;
+uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[dev]"</span>
+</pre></div>
+</div>
+<ol class="arabic simple" start="7">
+<li><p>Prepare deployable experiment boilerplate from the installed PsyNet (which
+matches the base after step 6). In-repo experiments under
+<code class="docutils literal notranslate"><span class="pre">tests/deployment/</span></code> track authored files only, so the deployment branch must
+materialize scaffold templates (Dockerfile, <code class="docutils literal notranslate"><span class="pre">deploy.toml</span></code>, <code class="docutils literal notranslate"><span class="pre">pytest.ini</span></code>,
+etc.) before deploy. Run this in <strong>each</strong> experiment directory being
+deployed:</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="k">for</span><span class="w"> </span>exp<span class="w"> </span><span class="k">in</span><span class="w"> </span>payment_flows_prolific<span class="w"> </span>audio_gibbs<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span><span class="o">(</span><span class="nb">cd</span><span class="w"> </span>&lt;psynet-root&gt;/tests/deployment/<span class="nv">$exp</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>psynet<span class="w"> </span>scripts<span class="w"> </span>update<span class="o">)</span>
+<span class="w">  </span><span class="c1"># If boilerplate is missing entirely, use:</span>
+<span class="w">  </span><span class="c1"># psynet scripts scaffold --skip-constraints</span>
+<span class="k">done</span>
+<span class="c1"># Scaffold paths are gitignored under tests/deployment/; force-add so the</span>
+<span class="c1"># deployment branch records the exact deployable tree.</span>
+git<span class="w"> </span>add<span class="w"> </span>-f<span class="w"> </span>tests/deployment
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Refresh experiment scripts via psynet scripts update"</span>
+</pre></div>
+</div>
+<p>Review the diff before committing; template changes should be plausible for
+the base version (e.g. pinned image tags matching the base tag).</p>
+<ol class="arabic" start="8">
+<li><p>Pin the packages in each experiment’s <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code>
+to match the base (keep the extra <code class="docutils literal notranslate"><span class="pre">audio_gibbs</span></code> dependencies such as
+<code class="docutils literal notranslate"><span class="pre">praat-parselmouth</span></code> and <code class="docutils literal notranslate"><span class="pre">scipy</span></code> in place):</p>
+<ul>
+<li><p><strong>Release-tag deployment (default)</strong>: pin PsyNet to the base tag and
+Dallinger to its matching tag, e.g.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>dallinger[docker] @ git+https://github.com/Dallinger/Dallinger.git@v12.4.0
+psynet[experiment] @ git+https://gitlab.com/PsyNetDev/PsyNet.git@v14.0.0rc2
+</pre></div>
+</div>
+<p>Keep the <code class="docutils literal notranslate"><span class="pre">[experiment]</span></code> extra in every PsyNet pin, including the
+master-based one. Since PsyNet 14 the base package only bootstraps the
+CLI, so without the extra the image has no Dallinger runtime. PsyNet’s
+deploy pre-check refuses such a pin; if it is bypassed, the <code class="docutils literal notranslate"><span class="pre">clock</span></code>
+container fails with <code class="docutils literal notranslate"><span class="pre">dallinger_heroku_clock:</span> <span class="pre">executable</span> <span class="pre">file</span> <span class="pre">not</span> <span class="pre">found</span></code>.</p>
+</li>
+<li><p><strong>Master-based deployment</strong>: pin PsyNet to the latest pushed <code class="docutils literal notranslate"><span class="pre">master</span></code>
+commit hash, and Dallinger to the SHA that <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> declares.
+Never pin to a branch name; PsyNet’s deploy pre-check rejects
+branch-name requirements as ambiguous.</p></li>
+</ul>
+<p>Commit the imported/updated experiment configuration and pins, push the
+deployment branch (for auditability), and record the base tag (or master
+commit), the deployment-branch commit, and the Dallinger pin in the final
+report.</p>
+</li>
+<li><p>Generate <code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code> from the pinned <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code> in each
+experiment directory before deploying, and commit them. Authored-only
+in-repo layouts omit constraints by design; the experiment Dockerfile
+installs from <code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code> when it exists, so deployable branches need
+a fresh file matching the pins:</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="k">for</span><span class="w"> </span>exp<span class="w"> </span><span class="k">in</span><span class="w"> </span>payment_flows_prolific<span class="w"> </span>audio_gibbs<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span><span class="o">(</span><span class="nb">cd</span><span class="w"> </span>&lt;psynet-root&gt;/tests/deployment/<span class="nv">$exp</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>psynet<span class="w"> </span>generate-constraints<span class="o">)</span>
+<span class="k">done</span>
+<span class="c1"># constraints.txt is gitignored under tests/deployment/; force-add for the</span>
+<span class="c1"># deployment-branch audit trail.</span>
+git<span class="w"> </span>add<span class="w"> </span>-f<span class="w"> </span>tests/deployment/*/constraints.txt
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Generate constraints from pinned requirements"</span>
+</pre></div>
+</div>
+<ol class="arabic simple" start="10">
+<li><p>Ensure neither experiment enables <code class="docutils literal notranslate"><span class="pre">prolific_is_custom_screening</span></code>
+(<code class="docutils literal notranslate"><span class="pre">payment_flows_prolific/experiment.py</span></code> sets it to <code class="docutils literal notranslate"><span class="pre">False</span></code>
+explicitly;
+<code class="docutils literal notranslate"><span class="pre">audio_gibbs</span></code> relies on the <code class="docutils literal notranslate"><span class="pre">False</span></code> default). Prolific no longer supports
+the older custom-screening study creation flow; a launch payload with
+<code class="docutils literal notranslate"><span class="pre">&quot;is_custom_screening&quot;:</span> <span class="pre">true</span></code> fails with Prolific error <code class="docutils literal notranslate"><span class="pre">140003</span></code>.</p></li>
+</ol>
+<p>Deploy all three apps from their own directories with their own app names:
+<code class="docutils literal notranslate"><span class="pre">payment_flows_prolific</span></code> from the main checkout (after its Prolific-variant
+swap is committed on the deployment branch), and the two paid <code class="docutils literal notranslate"><span class="pre">audio_gibbs</span></code>
+variants from temporary worktrees (both swaps prepared as described in
+“Prepare The Recruiter Variants” below). Start each deploy as a background
+process (or in a separate terminal) and monitor all launch outputs. Each
+deploy prepares its starting database in a scratch database and Redis of its
+own, so they can start at the same time.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>&lt;psynet-root&gt;/&lt;venv&gt;/bin/activate
+
+<span class="o">(</span><span class="nb">cd</span><span class="w"> </span>&lt;psynet-root&gt;/tests/deployment/payment_flows_prolific<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>psynet<span class="w"> </span>deploy<span class="w"> </span>ssh<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--server<span class="w"> </span>&lt;ssh-host&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--dns-host<span class="w"> </span>&lt;dns-host&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--app<span class="w"> </span>&lt;payment-flows-prolific-app-name&gt;<span class="o">)</span><span class="w"> </span><span class="p">&amp;</span>
+
+<span class="o">(</span><span class="nb">cd</span><span class="w"> </span>&lt;prolific-worktree&gt;/tests/deployment/audio_gibbs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>psynet<span class="w"> </span>deploy<span class="w"> </span>ssh<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--server<span class="w"> </span>&lt;ssh-host&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--dns-host<span class="w"> </span>&lt;dns-host&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--app<span class="w"> </span>&lt;audio-gibbs-prolific-app-name&gt;<span class="o">)</span><span class="w"> </span><span class="p">&amp;</span>
+
+<span class="o">(</span><span class="nb">cd</span><span class="w"> </span>&lt;lucid-worktree&gt;/tests/deployment/audio_gibbs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>psynet<span class="w"> </span>deploy<span class="w"> </span>ssh<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--server<span class="w"> </span>&lt;ssh-host&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--dns-host<span class="w"> </span>&lt;dns-host&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--app<span class="w"> </span>&lt;audio-gibbs-lucid-app-name&gt;<span class="o">)</span><span class="w"> </span><span class="p">&amp;</span>
+</pre></div>
+</div>
+<p>Do not let one deployment’s failure silently abort the others: check each
+launch output separately, and report per-app success/failure.</p>
+<p>Name each app after the same <code class="docutils literal notranslate"><span class="pre">&lt;base-name&gt;</span></code> as the deployment branch
+(tag, or <code class="docutils literal notranslate"><span class="pre">tag-hash</span></code>), then the experiment and recruiter:
+<code class="docutils literal notranslate"><span class="pre">test-&lt;base-name&gt;-payment-flows-prolific</span></code> and
+<code class="docutils literal notranslate"><span class="pre">test-&lt;base-name&gt;-audio-gibbs-prolific</span></code>, appending <code class="docutils literal notranslate"><span class="pre">-2</span></code>, <code class="docutils literal notranslate"><span class="pre">-3</span></code>, … for
+repeat deployments. App names only allow <code class="docutils literal notranslate"><span class="pre">a-z</span></code>, <code class="docutils literal notranslate"><span class="pre">0-9</span></code>, and <code class="docutils literal notranslate"><span class="pre">-</span></code> (the deploy
+command rejects anything else), so replace the dots in the tag with dashes
+and keep the hash after the tag:</p>
+<ul class="simple">
+<li><p>Tag base <code class="docutils literal notranslate"><span class="pre">v13.3.0rc1</span></code> → <code class="docutils literal notranslate"><span class="pre">test-v13-3-0rc1-payment-flows-prolific-1</span></code></p></li>
+<li><p>Alpha commit <code class="docutils literal notranslate"><span class="pre">13.4.0a0</span></code> + <code class="docutils literal notranslate"><span class="pre">7e0c52c31</span></code> →
+<code class="docutils literal notranslate"><span class="pre">test-v13-4-0a0-7e0c52c31-payment-flows-prolific-1</span></code></p></li>
+</ul>
+<p>Never put the hash before the tag, and never omit the tag on a
+commit-based app (<code class="docutils literal notranslate"><span class="pre">test-master-8ece25f0-...</span></code> and
+<code class="docutils literal notranslate"><span class="pre">test-issue-1049-7e0c52c31-...</span></code> are the old forms). Because the
+per-deployment folder under <code class="docutils literal notranslate"><span class="pre">deployment-tests/</span></code> is named after the app,
+the archive path also shows the version. (Older deployments used
+<code class="docutils literal notranslate"><span class="pre">test-&lt;base-tag&gt;-prolific</span></code> and <code class="docutils literal notranslate"><span class="pre">test-&lt;base-tag&gt;-audio-gibbs</span></code> before the
+recruiter suffix became part of the convention.) After deployment, inspect
+each launch output for the experiment URL, dashboard URL, and Dozzle URL.
+For <code class="docutils literal notranslate"><span class="pre">audio_gibbs</span></code> variants, also run the post-launch container source check
+in <code class="docutils literal notranslate"><span class="pre">recruiter-variants.md</span></code> before calling the deploy a success. A matching
+git branch is not enough: Dallinger can reuse a Docker image that still
+contains the other variant’s <code class="docutils literal notranslate"><span class="pre">experiment.py</span></code>.</p>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="browser-and-dashboard.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Browser workflow and dashboard shortcuts</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="dozzle-log-download.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Dozzle full log download</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/developer/skills/deployment-test/references/deploy-from-test-branch.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitLab
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

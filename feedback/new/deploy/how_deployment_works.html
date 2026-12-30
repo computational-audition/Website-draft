@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>How deployment works | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=c601f6da" />
+<script src="../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../_static/site.js" defer></script>
+<script src="../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../genindex.html">
+<link rel="search" title="Search" href="../search.html">
+<link rel="next" title="Setting up a server" href="setting_up_a_server.html">
+<link rel="prev" title="Deploying experiments" href="index.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../learn.html">Learn</a>
+    <a href="../build.html">Build</a>
+    <a href="../run.html" aria-current="true">Run</a>
+    <a href="../demos/index.html">Demos</a>
+    <a href="../reference/index.html">Reference</a>
+    <a href="../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="deploy/how_deployment_works.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../learn.html">Learn</a><a href="../build.html">Build</a><a href="../run.html">Run</a><a href="../demos/index.html">Demos</a><a href="../reference/index.html">Reference</a><a href="../whats_new/index.html">What's new</a></div>
+  <div><a href="../developer/index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Run<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Run"><a class="top" href="../run.html">Run</a><ul>
+      <li class="open"><a href="index.html">Deploy</a><ul>
+      <li><a href="#" aria-current="page">How deployment works</a></li>
+      <li><a href="setting_up_a_server.html">Setting up a server</a></li>
+      <li><a href="running_a_study.html">Running a study</a></li>
+      <li><a href="recruiters/index.html">Choosing a recruiter</a></li>
+      <li><a href="reference/index.html">Deployment reference</a></li></ul></li>
+      <li><a href="../data/index.html">Data</a></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../run.html">Run</a><span aria-hidden="true">/</span><a href="index.html">Deploying experiments</a></nav>
+  <article class="doc" role="main">
+  <section id="how-deployment-works">
+<h1>How deployment works<a class="headerlink" href="#how-deployment-works" title="Link to this heading">¶</a></h1>
+<p>A deployed experiment runs on a web server so that participants can take part
+over the internet. You run every deployment command on your own computer, from
+the experiment directory; PsyNet and Dallinger connect to the server over SSH.</p>
+<div class="illustration"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 292" class="wide" role="img" aria-label="Your computer sends the experiment to a server over SSH. There, each app has its own containers and database, and participants open its web address" font-family="Inter, system-ui, sans-serif">
+  <defs><path id="docs-person" d="M0-13.9a5.9 5.9 0 1 0 .01 0ZM0-2.2C4.2-2.2 6-.2 7.2 3 8 5.4 8.6 7.2 8.6 9.2 8.6 11.2 8 12 6.4 12H-6.4C-8 12-8.6 11.2-8.6 9.2-8.6 7.2-8 5.4-7.2 3-6-.2-4.2-2.2 0-2.2Z"/></defs>
+  <g class="in" style="--i:0">
+    <rect x="44" y="86" width="100" height="66" rx="8" fill="var(--ink, #1b1b1d)"/>
+    <rect x="50" y="92" width="88" height="54" rx="4" fill="var(--raised, #fff)"/>
+    <rect x="30" y="156" width="128" height="8" rx="4" fill="var(--ink, #1b1b1d)"/>
+    <text x="62" y="116" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="var(--ink, #1b1b1d)">psynet</text>
+    <text x="62" y="132" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="var(--ink, #1b1b1d)">deploy</text>
+    <text x="94" y="196" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink, #1b1b1d)">Your computer</text>
+    <text x="94" y="216" font-size="13.5" text-anchor="middle" fill="var(--soft, #626266)">the experiment folder</text>
+  </g>
+  <g class="in" style="--i:1">
+    <path d="M176 122L240 122M234.4 117.8L240 122L234.4 126.2" fill="none" stroke="var(--faint, #8a8a8f)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="208" y="110" font-size="13.5" text-anchor="middle" fill="var(--soft, #626266)">SSH</text>
+  </g>
+  <g class="in" style="--i:2">
+    <rect x="254" y="14" width="262" height="216" rx="22" fill="var(--raised, #fff)"/>
+    <rect x="270" y="30" width="230" height="100" rx="14" fill="var(--pale, #f5f5f5)"/>
+    <text x="286" y="54" font-size="14" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="var(--ink, #1b1b1d)">chords</text>
+    <rect x="284" y="68" width="62" height="44" rx="10" fill="#009fe3"/>
+    <text x="315" y="95" font-size="13" font-weight="600" text-anchor="middle" fill="#fff">web</text>
+    <rect x="354" y="68" width="62" height="44" rx="10" fill="#f9b233"/>
+    <text x="385" y="95" font-size="13" font-weight="600" text-anchor="middle" fill="#1b1b1d">worker</text>
+    <rect x="424" y="68" width="62" height="44" rx="10" fill="#009640"/>
+    <text x="455" y="95" font-size="13" font-weight="600" text-anchor="middle" fill="#fff">clock</text>
+    <rect x="270" y="142" width="110" height="72" rx="14" fill="var(--pale, #f5f5f5)"/>
+    <path d="M284 161.1V192.9A16 5.1 0 0 0 316 192.9V161.1A16 5.1 0 0 0 284 161.1Z" fill="var(--ink, #1b1b1d)"/>
+    <path d="M284 161.1A16 5.1 0 0 0 316 161.1M284 171.7A16 5.1 0 0 0 316 171.7M284 182.3A16 5.1 0 0 0 316 182.3" fill="none" stroke="var(--pale, #f5f5f5)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="324" y="182" font-size="13" font-weight="500" fill="var(--ink, #1b1b1d)">Data</text>
+    <rect x="390" y="142" width="110" height="72" rx="14" fill="var(--pale, #f5f5f5)"/>
+    <text x="445" y="170" font-size="13" text-anchor="middle" fill="var(--soft, #626266)">another</text>
+    <text x="445" y="186.9" font-size="13" text-anchor="middle" fill="var(--soft, #626266)">app</text>
+  </g>
+  <text x="385" y="256" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink, #1b1b1d)">Server</text>
+  <text x="385" y="276" font-size="13.5" text-anchor="middle" fill="var(--soft, #626266)">can host several experiments</text>
+  <g class="go" style="--i:3;--x:40px;--y:0px"><use href="#docs-person" transform="translate(604 128.4) scale(1.8)" fill="#009fe3"/></g>
+  <g class="go" style="--i:3.3;--x:40px;--y:0px"><use href="#docs-person" transform="translate(642 128.4) scale(1.8)" fill="#be1622"/></g>
+  <g class="go" style="--i:3.6;--x:40px;--y:0px"><use href="#docs-person" transform="translate(680 128.4) scale(1.8)" fill="#f9b233"/></g>
+  <g class="in" style="--i:3">
+    <path d="M582 122L528 122M533.6 126.2L528 122L533.6 117.8" fill="none" stroke="var(--faint, #8a8a8f)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="642" y="180" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink, #1b1b1d)">Participants</text>
+  <text x="622" y="202" font-size="12.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" fill="var(--soft, #626266)">https://chords.</text>
+  <text x="622" y="219" font-size="12.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" fill="var(--soft, #626266)">my-server.org</text>
+</svg>
+</div><section id="what-gets-deployed">
+<span id="deployment-build-context"></span><h2>What gets deployed<a class="headerlink" href="#what-gets-deployed" title="Link to this heading">¶</a></h2>
+<p>PsyNet packages the experiment directory, leaving out the files that
+<code class="docutils literal notranslate"><span class="pre">deploy.toml</span></code> excludes. Docker on the server builds this package into an
+image that contains the experiment code and its Python dependencies. The image
+is built on the server itself, so no Docker registry is involved. Running
+<code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">build</span></code> by hand in the experiment directory ignores <code class="docutils literal notranslate"><span class="pre">deploy.toml</span></code>
+and can send files such as <code class="docutils literal notranslate"><span class="pre">.env</span></code> and <code class="docutils literal notranslate"><span class="pre">.venv</span></code> to Docker; use
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span> <span class="pre">--docker</span></code> or a deploy command instead.</p>
+<p>The same list of files, the <strong>deployment plan</strong>, is used for local debug
+staging and for every deployment. Only <code class="docutils literal notranslate"><span class="pre">deploy.toml</span></code> decides what is in it;
+<code class="docutils literal notranslate"><span class="pre">.gitignore</span></code> doesn’t, so Git-ignored files under <code class="docutils literal notranslate"><span class="pre">static/</span></code> are still
+deployed. To see the plan, run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dallinger<span class="w"> </span>deployment-files<span class="w"> </span>list
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">deploy.toml</span></code> has an <code class="docutils literal notranslate"><span class="pre">[exclude]</span></code> table with three lists: <code class="docutils literal notranslate"><span class="pre">paths</span></code> are
+prefixes relative to the experiment directory, <code class="docutils literal notranslate"><span class="pre">names</span></code> are file or
+directory names excluded wherever they appear, and <code class="docutils literal notranslate"><span class="pre">suffixes</span></code> are literal
+filename endings such as <code class="docutils literal notranslate"><span class="pre">.db</span></code>. The stock file excludes, among others,
+<code class="docutils literal notranslate"><span class="pre">data</span></code>, <code class="docutils literal notranslate"><span class="pre">audit</span></code>, <code class="docutils literal notranslate"><span class="pre">exports</span></code>, <code class="docutils literal notranslate"><span class="pre">.cursor/skills/psynet</span></code>, <code class="docutils literal notranslate"><span class="pre">.venv</span></code> and
+<code class="docutils literal notranslate"><span class="pre">.env</span></code>. Dallinger’s
+<a class="reference external" href="https://github.com/Dallinger/Dallinger/blob/master/docs/source/deploy_toml.rst">deploy.toml guide</a>
+describes the full format. PsyNet creates the file when it is missing and
+never overwrites it. When PsyNet creates it for an existing experiment whose
+<code class="docutils literal notranslate"><span class="pre">.gitignore</span></code> ignores files that <code class="docutils literal notranslate"><span class="pre">deploy.toml</span></code> does not exclude, the next
+debug, test or deploy command stops once and lists those files, because they
+would now be deployed. Add any that should not be deployed to <code class="docutils literal notranslate"><span class="pre">[exclude]</span></code>
+and rerun. Experiments that still have a
+<code class="docutils literal notranslate"><span class="pre">.dockerignore</span></code> or <code class="docutils literal notranslate"><span class="pre">docker/</span></code> helper scripts need migrating first; see
+<a class="reference internal" href="../whats_new/upgrading_deployment_file_selection.html"><span class="doc">Migrating deployment file selection</span></a>.</p>
+<p>By default, the plan may be at most 1024 MB. Before raising the limit with the
+<code class="docutils literal notranslate"><span class="pre">EXP_MAX_SIZE_MB</span></code> environment variable, check the plan for exports, virtual
+environments and private data.</p>
+<p>Remote deployments need a Git repository with at least one commit. PsyNet
+records the deployed commit and whether any file in the deployment plan had
+uncommitted changes, including untracked or Git-ignored files. Changes to
+files outside the plan, or elsewhere in a parent repository, don’t count.
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">export</span></code> compares this record with your local checkout and, if they
+differ, lists the differences and asks you to confirm before exporting
+(without a terminal it refuses unless you pass <code class="docutils literal notranslate"><span class="pre">--allow-project-mismatch</span></code>;
+see <a class="reference internal" href="../data/exporting_data.html"><span class="doc">Exporting data</span></a>). Commit your changes before a live deployment so that the
+recorded commit matches what was deployed.</p>
+</section>
+<section id="the-server">
+<h2>The server<a class="headerlink" href="#the-server" title="Link to this heading">¶</a></h2>
+<p>The server is a Linux machine that you can reach over SSH, such as an AWS EC2
+instance that Dallinger provisions for you, a virtual machine from another
+cloud provider, or a machine run by you or your institution. You register it
+with Dallinger once; after that, deployment, export and destroy commands
+select it with <code class="docutils literal notranslate"><span class="pre">--server</span></code>. Registration installs Docker if needed. With
+classic ingress, the server also runs services that all experiments on it
+share: a PostgreSQL database server, a Caddy web server that routes each
+experiment’s address to it and obtains HTTPS certificates, and a Dozzle log
+viewer. <code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">docker-ssh</span> <span class="pre">servers</span> <span class="pre">add</span></code> and <code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">ec2</span> <span class="pre">provision</span></code>
+start them when they set up a new server. Deployments only add their own
+address to Caddy, so they don’t interrupt the other experiments (see
+<a class="reference internal" href="reference/ssh_server.html#ssh-server-shared-services"><span class="std std-ref">Setting up and upgrading the shared services</span></a>).
+With Cloudflare ingress, each experiment instead has its own
+database and tunnel, and there is no Dozzle (see <a class="reference internal" href="reference/ssh_server.html#ssh-server-cloudflare"><span class="std std-ref">Cloudflare tunnels (optional)</span></a>).
+One server can host several experiments at once.</p>
+<p>To collect data on a single computer, for example in the lab or in the field,
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">deploy</span> <span class="pre">local</span></code> runs the experiment on your own computer instead. It
+supports only the generic recruiter.</p>
+</section>
+<section id="apps">
+<h2>Apps<a class="headerlink" href="#apps" title="Link to this heading">¶</a></h2>
+<p>Each deployed experiment is an <strong>app</strong>, named with <code class="docutils literal notranslate"><span class="pre">--app</span></code>. An app has its
+own Docker containers, its own database on the server’s PostgreSQL instance,
+and its own address, <code class="docutils literal notranslate"><span class="pre">https://&lt;app&gt;.&lt;domain&gt;</span></code>, where <code class="docutils literal notranslate"><span class="pre">&lt;domain&gt;</span></code> is the
+server’s DNS name. Participants see the app name in the address. PsyNet
+refuses to deploy a new app whose name is already in use on the server. To
+ship a fix to a running app, update it in place with <code class="docutils literal notranslate"><span class="pre">--update</span></code> (see
+<a class="reference internal" href="reference/ssh_server.html#ssh-server-updating"><span class="std std-ref">Updating a running app</span></a>); otherwise use a new name or destroy the old app
+first.</p>
+</section>
+<section id="security-headers">
+<span id="deployment-security-headers"></span><h2>Security headers<a class="headerlink" href="#security-headers" title="Link to this heading">¶</a></h2>
+<p>Every response from the experiment server, including error pages, sends:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Referrer-Policy:</span> <span class="pre">strict-origin-when-cross-origin</span></code>, so other sites see
+only the experiment’s address, never a participant URL with its
+<code class="docutils literal notranslate"><span class="pre">unique_id</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">X-Content-Type-Options:</span> <span class="pre">nosniff</span></code>, so browsers refuse a script or
+stylesheet served with the wrong content type; give such files standard
+extensions such as <code class="docutils literal notranslate"><span class="pre">.js</span></code> and <code class="docutils literal notranslate"><span class="pre">.css</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">X-Frame-Options:</span> <span class="pre">SAMEORIGIN</span></code>, so other sites cannot show the experiment
+in a frame.</p></li>
+</ul>
+<p>An experiment that must be framed by another site can remove the header in
+its own <code class="docutils literal notranslate"><span class="pre">after_request</span></code>. Dallinger calls this method on the experiment
+class, so define it as a class method:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Exp</span><span class="p">(</span><span class="n">psynet</span><span class="o">.</span><span class="n">experiment</span><span class="o">.</span><span class="n">Experiment</span><span class="p">):</span>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">after_request</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">request</span><span class="p">,</span> <span class="n">response</span><span class="p">):</span>
+        <span class="n">response</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">after_request</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">response</span><span class="p">)</span>
+        <span class="n">response</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"X-Frame-Options"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">response</span>
+</pre></div>
+</div>
+</section>
+<section id="recruiters">
+<h2>Recruiters<a class="headerlink" href="#recruiters" title="Link to this heading">¶</a></h2>
+<p>The <strong>recruiter</strong>, set with <code class="docutils literal notranslate"><span class="pre">recruiter</span></code> in the experiment’s configuration,
+decides how participants reach the experiment and how they are paid:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">generic</span></code> prints a single recruitment link when the deployment finishes.
+Anyone with the link can take part. It suits pilots with colleagues and
+studies that recruit through your own channels.</p></li>
+<li><p><a class="reference internal" href="recruiters/prolific.html#lab-deployment-prolific"><span class="std std-ref">Prolific</span></a> creates a study on Prolific and
+pays participants there.</p></li>
+<li><p><a class="reference internal" href="recruiters/cint.html#lab-deployment-cint"><span class="std std-ref">CINT</span></a> creates a survey on CINT (formerly
+Lucid).</p></li>
+<li><p><a class="reference internal" href="recruiters/lab_recruiter.html#lab-deployment-lab-recruiter"><span class="std std-ref">Lab Recruiter</span></a> recruits from
+participant groups that you manage on the Lab Recruiter platform.</p></li>
+</ul>
+</section>
+<section id="the-dashboard">
+<h2>The dashboard<a class="headerlink" href="#the-dashboard" title="Link to this heading">¶</a></h2>
+<p>Each app has a <strong>dashboard</strong> at <code class="docutils literal notranslate"><span class="pre">https://&lt;app&gt;.&lt;domain&gt;/dashboard</span></code> for
+following participants’ progress, reading logs, browsing the database and
+exporting data (see <a class="reference internal" href="reference/deployment_monitor.html#experiment-dashboard"><span class="std std-ref">The experiment dashboard</span></a>). It uses the
+<code class="docutils literal notranslate"><span class="pre">dashboard_user</span></code> and <code class="docutils literal notranslate"><span class="pre">dashboard_password</span></code> from your configuration; if no
+password is set, a random one is generated for each deployment. <code class="docutils literal notranslate"><span class="pre">psynet</span>
+<span class="pre">deploy</span> <span class="pre">ssh</span></code> prints the dashboard address and user, and saves them with the
+password under <code class="docutils literal notranslate"><span class="pre">~/psynet-data/launch-data</span></code> (see <a class="reference internal" href="reference/ssh_server.html#ssh-server-launch-info"><span class="std std-ref">Launch information</span></a>).</p>
+</section>
+<section id="debug-and-live-deployments">
+<h2>Debug and live deployments<a class="headerlink" href="#debug-and-live-deployments" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">ssh</span></code> makes a pilot deployment and <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">deploy</span> <span class="pre">ssh</span></code> makes
+a live one for real data collection. Both build and serve the experiment in
+the same way, at the same kind of address, with the same dashboard. PsyNet
+records the mode, <code class="docutils literal notranslate"><span class="pre">sandbox</span></code> or <code class="docutils literal notranslate"><span class="pre">live</span></code>, in the deployment ID, and in live
+mode:</p>
+<ul class="simple">
+<li><p>Slack notifications are sent, if they are configured.</p></li>
+<li><p>A missing translation shows the English text and reports an error, instead
+of failing the page.</p></li>
+<li><p>A CINT survey can be published as soon as it is created.</p></li>
+</ul>
+<p>Both modes use the recruiter set in the configuration. A pilot with
+<code class="docutils literal notranslate"><span class="pre">recruiter</span> <span class="pre">=</span> <span class="pre">prolific</span></code> therefore creates a real Prolific study, so pilot with
+<code class="docutils literal notranslate"><span class="pre">recruiter</span> <span class="pre">=</span> <span class="pre">generic</span></code> unless you are testing the recruiter itself.</p>
+</section>
+<section id="what-happens-to-the-data">
+<h2>What happens to the data<a class="headerlink" href="#what-happens-to-the-data" title="Link to this heading">¶</a></h2>
+<p>Participants’ responses are stored in the app’s database on the server, and
+any files they create are stored in the experiment’s asset storage.
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">export</span> <span class="pre">ssh</span></code> downloads the data to your computer (see
+<a class="reference internal" href="../data/exporting_data.html"><span class="doc">Exporting data</span></a>); export regularly while the study runs. <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">destroy</span>
+<span class="pre">ssh</span></code> stops the app and removes its folder from the server, after which
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">export</span></code> no longer works, and tearing down an EC2 server deletes the
+machine with every database on it. Export before either step, and treat data
+you haven’t exported as lost.</p>
+</section>
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="index.html" rel="prev"><span>Previous</span><b>Deploying experiments</b></a><a class="next" href="setting_up_a_server.html" rel="next"><span>Next</span><b>Setting up a server</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#what-gets-deployed">What gets deployed</a></li>
+<li><a class="reference internal" href="#the-server">The server</a></li>
+<li><a class="reference internal" href="#apps">Apps</a></li>
+<li><a class="reference internal" href="#security-headers">Security headers</a></li>
+<li><a class="reference internal" href="#recruiters">Recruiters</a></li>
+<li><a class="reference internal" href="#the-dashboard">The dashboard</a></li>
+<li><a class="reference internal" href="#debug-and-live-deployments">Debug and live deployments</a></li>
+<li><a class="reference internal" href="#what-happens-to-the-data">What happens to the data</a></li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/deploy/how_deployment_works.rst">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../introduction/index.html">About</a>
+    <a href="../introduction/team.html">Team</a>
+    <a href="../introduction/citing.html">Cite</a>
+    <a href="../developer/index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

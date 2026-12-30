@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Populate an experiment audit &#8212; PsyNet documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../../../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/demo_carousel.css?v=9d2f2d60" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=501727f4" />
+  
+  
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=eef4a3d2"></script>
+    <script src="../../../_static/tabs.js?v=3ee01567"></script>
+    <script src="../../../_static/js/demo_carousel.js?v=30ba205a"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'skills/produce-experiment-audit/references/populating-an-audit';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../../_static/js/custom.js?v=ca86d9ac"></script>
+    <link rel="icon" href="../../../_static/psynet.ico"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Psychophysics experiments" href="../../psychophysics.html" />
+    <link rel="prev" title="Produce an experiment audit" href="../../produce-experiment-audit.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">PsyNet documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../basic-data.html">Basic data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../basic-data-group-experiment.html">Process group experiment data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deploy-experiment.html">PsyNet Deployment Ops</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../develop-experiment-back-end.html">Develop experiment back end</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../develop-experiment-front-end.html">Develop experiment front end</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../explore-psynet-repository.html">Explore PsyNet repository</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../filter-participants.html">Implement task-specific pre-screening</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../filter-participants/references/recruitment-platform-notes.html">Recruitment platform notes for pre-screening</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../implement-experiment.html">Implement PsyNet experiments</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../implement-experiment/references/validation.html">Validation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../make-experiment-adaptive.html">Make an experiment adaptive</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../make-experiment-adaptive/references/adaptive-design.html">Adaptive designs: concepts and specification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../make-experiment-adaptive/references/adaptive-implementation.html">Adaptive designs: implementation patterns</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../make-experiment-adaptive/references/benchmark-adaptive-procedure.html">Benchmark an adaptive procedure</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../monitor-experiment.html">PsyNet experiment monitoring</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../participant-quality-telemetry.html">PsyNet participant quality telemetry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../participant-response-models.html">Participant response models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../plan-server-resources.html">Plan server resources</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../playwright-testing.html">Playwright testing</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../power-analysis.html">Power analysis</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../power-analysis/references/design-simulation-method.html">Design simulation: the method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../power-analysis/references/design-simulation-setup.html">Design simulation: recommended setup</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../precision-estimation.html">Precision estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../prepare-for-cint.html">Prepare for Cint</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../prepare-for-translation.html">Prepare for translation</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../prepare-for-translation/references/translation-workflow.html">Translation preparation workflow</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../../produce-experiment-audit.html">Produce an experiment audit</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Populate an experiment audit</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../psychophysics.html">Psychophysics experiments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../public-tunnel.html">Public tunnel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../realtime-synchronous-experiments.html">Implement real-time synchronous PsyNet experiments</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../record-participant-video.html">Record participant visual evidence</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../record-participant-video/references/linux-recording.html">Linux participant recording</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../record-participant-video/references/macos-recording.html">macOS participant recording</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../simulate-participants.html">PsyNet simulated participants</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../synchronous-experiments.html">Implement synchronous PsyNet experiments</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../synchronous-experiments/references/source-notes.html">Source notes for synchronous PsyNet experiments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../synchronous-experiments/references/test-dropouts.html">Testing dropouts: worked example</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tapping-experiments.html">Tapping experiments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../turn-pure-experiment-to-ai-hybrid.html">Turn a pure-human experiment into an AI hybrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../upgrade-to-psynet-14.html">Upgrade to PsyNet 14</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../verify-ai-model-usability.html">Verify AI model usability</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../verify-ai-model-usability/references/ai-call-fallbacks.html">AI-call fallbacks and stability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../verify-ai-model-usability/references/provider-verification.html">Provider verification reference</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Agent Skills</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../../produce-experiment-audit.html" class="nav-link">Produce an experiment audit</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Populate an experiment audit</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="populate-an-experiment-audit">
+<h1>Populate an experiment audit<a class="headerlink" href="#populate-an-experiment-audit" title="Link to this heading">#</a></h1>
+<p>Use this reference whenever populating a PsyNet experiment audit under the
+experiment’s <code class="docutils literal notranslate"><span class="pre">audit/</span></code> directory.</p>
+<p>Let <code class="docutils literal notranslate"><span class="pre">AUDIT_ROOT</span></code> mean <code class="docutils literal notranslate"><span class="pre">audit/</span></code> relative to the experiment root (the directory
+that contains <code class="docutils literal notranslate"><span class="pre">experiment.py</span></code>). Paths below are relative to <code class="docutils literal notranslate"><span class="pre">AUDIT_ROOT</span></code> unless
+noted otherwise.</p>
+<section id="ownership">
+<h2>Ownership<a class="headerlink" href="#ownership" title="Link to this heading">#</a></h2>
+<p>Implementation and validation skills <strong>produce</strong> audit artifacts as they run.
+This reference owns paths, statuses, blockers, inventory, validate, and render.</p>
+<p>Do <strong>not</strong> treat audit population as a second evidence campaign. If
+<code class="docutils literal notranslate"><span class="pre">artifacts/performance.json</span></code> (or another required output) is already present
+from implementation, mark it present and move on. Re-run an expensive check only
+when the existing file is missing, invalid, or no longer represents the final
+implementation.</p>
+</section>
+<section id="path-cheat-sheet">
+<h2>Path cheat-sheet<a class="headerlink" href="#path-cheat-sheet" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">audit</span></code> uses <code class="docutils literal notranslate"><span class="pre">./audit/</span></code> from the experiment directory:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Working directory</p></th>
+<th class="head"><p>Typical command</p></th>
+<th class="head"><p>Resolved packet</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Experiment root</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">audit</span> <span class="pre">validate</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">./audit</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Run from the experiment root. Running from inside <code class="docutils literal notranslate"><span class="pre">audit/</span></code> is an error.</p>
+<p>For <code class="docutils literal notranslate"><span class="pre">mark-present</span></code> / <code class="docutils literal notranslate"><span class="pre">render</span></code>, the same rule applies.</p>
+</section>
+<section id="early-audit-aware-habit">
+<h2>Early audit-aware habit<a class="headerlink" href="#early-audit-aware-habit" title="Link to this heading">#</a></h2>
+<p>Initialize the packet before meaningful runs. From the first useful command
+onward, write outputs into the audit layout even when they are interim:</p>
+<ul class="simple">
+<li><p>Prefer canonical paths such as <code class="docutils literal notranslate"><span class="pre">artifacts/performance.json</span></code>,
+<code class="docutils literal notranslate"><span class="pre">simulate/analysis/simulated_export/</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">simulate/analysis/analysis.ipynb</span></code>.</p></li>
+<li><p>Overwrite the same path when a later run supersedes an interim result.</p></li>
+<li><p>Mark artifacts <code class="docutils literal notranslate"><span class="pre">present</span></code> when the file is the evidence you intend to hand
+off (including smoke runs used for infrastructure testing).</p></li>
+<li><p>Update <code class="docutils literal notranslate"><span class="pre">audit.json</span></code> as files land (<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">audit</span> <span class="pre">mark-present</span> <span class="pre">...</span></code>).</p></li>
+</ul>
+</section>
+<section id="workflow-pathways">
+<h2>Workflow pathways<a class="headerlink" href="#workflow-pathways" title="Link to this heading">#</a></h2>
+<p>Choose the pathway that matches how the experiment was built:</p>
+<section id="agent-led-implementation">
+<h3>Agent-led implementation<a class="headerlink" href="#agent-led-implementation" title="Link to this heading">#</a></h3>
+<p>Use when an agent (or team) implements the experiment and collects evidence as
+work proceeds.</p>
+<ol class="arabic simple">
+<li><p>From the experiment directory, run <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">audit</span> <span class="pre">init</span></code> <strong>before</strong> meaningful
+implementation runs.</p></li>
+<li><p>Fill <code class="docutils literal notranslate"><span class="pre">PLAN.md</span></code> as the implementation plan takes shape.</p></li>
+<li><p>Produce evidence during implementation/validation into <code class="docutils literal notranslate"><span class="pre">audit/</span></code> paths as you
+go (see below). Prefer overwriting interim canonical files rather than
+regenerating later.</p></li>
+<li><p>Close the packet with <code class="docutils literal notranslate"><span class="pre">mark-present</span></code>, <code class="docutils literal notranslate"><span class="pre">validate</span></code>, and <code class="docutils literal notranslate"><span class="pre">render</span></code>.</p></li>
+</ol>
+</section>
+<section id="retrospective-audit">
+<h3>Retrospective audit<a class="headerlink" href="#retrospective-audit" title="Link to this heading">#</a></h3>
+<p>Use when a human (or team) implemented the experiment first and is creating the
+audit packet afterward to document and hand off what was built.</p>
+<ol class="arabic simple">
+<li><p>From the experiment directory, run <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">audit</span> <span class="pre">init</span></code> once you are ready to
+package evidence.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PLAN.md</span></code> is optional. You may:</p>
+<ul class="simple">
+<li><p>leave the starter placeholder,</p></li>
+<li><p>write a short retrospective plan,</p></li>
+<li><p>remove the <code class="docutils literal notranslate"><span class="pre">plan</span></code> section from <code class="docutils literal notranslate"><span class="pre">audit.json</span></code>, or</p></li>
+<li><p>hide it with <code class="docutils literal notranslate"><span class="pre">&quot;display&quot;:</span> <span class="pre">false</span></code>.</p></li>
+</ul>
+</li>
+<li><p>Focus on <code class="docutils literal notranslate"><span class="pre">REPORT.md</span></code>, <code class="docutils literal notranslate"><span class="pre">TIMELINE.md</span></code>, evidence artifacts, and honest
+blockers for anything still missing.</p></li>
+<li><p>Close the packet with <code class="docutils literal notranslate"><span class="pre">mark-present</span></code>, <code class="docutils literal notranslate"><span class="pre">validate</span></code>, and <code class="docutils literal notranslate"><span class="pre">render</span></code>.</p></li>
+</ol>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">audit</span> <span class="pre">validate</span></code> warns (non-fatal) when the core profile has no plan
+section. That warning is expected for retrospective audits.</p>
+</section>
+</section>
+<section id="workflow">
+<h2>Workflow<a class="headerlink" href="#workflow" title="Link to this heading">#</a></h2>
+<ol class="arabic">
+<li><p>Initialize the packet before collecting evidence: from the experiment
+directory, run <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">audit</span> <span class="pre">init</span></code>.</p></li>
+<li><p>Fill the core section files:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">PLAN.md</span></code>: implementation plan (<strong>recommended</strong> for agent-led audits;
+optional for retrospective audits — see <strong>Workflow pathways</strong> above);</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">REPORT.md</span></code>: implementation, validation, analysis, and limitations;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">TIMELINE.md</span></code>: notable implementation and evidence events. Use list items
+of the form <code class="docutils literal notranslate"><span class="pre">-</span> <span class="pre">T+HH:MM:SS</span> <span class="pre">[actor]</span> <span class="pre">description</span></code>. The actor must be one of
+<code class="docutils literal notranslate"><span class="pre">agent-start</span></code>, <code class="docutils literal notranslate"><span class="pre">agent</span></code>, <code class="docutils literal notranslate"><span class="pre">agent-stop</span></code>, <code class="docutils literal notranslate"><span class="pre">manual</span></code>, or <code class="docutils literal notranslate"><span class="pre">system</span></code>. Extra tags
+such as <code class="docutils literal notranslate"><span class="pre">[evidence]</span></code> go <em>after</em> the actor (<code class="docutils literal notranslate"><span class="pre">-</span> <span class="pre">T+00:05:12</span> <span class="pre">[agent]</span> <span class="pre">[evidence]</span> <span class="pre">Ran</span> <span class="pre">simulate.</span></code>). <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">audit</span> <span class="pre">validate</span></code> warns on lines that
+look like entries but were ignored.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PROMPT.md</span></code>: original prompt or brief when useful.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">audit.json</span></code> <code class="docutils literal notranslate"><span class="pre">implementation.summary</span></code>: one-sentence subtitle for the
+rendered page. Leave the starter TODO only until you have a real summary;
+validate warns, and the page omits it until rewritten.</p></li>
+</ul>
+</li>
+<li><p>Collect reviewable outputs under:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">artifacts/</span></code> for participant flow, real-data exports, monitor snapshots, performance
+results, and other primary evidence;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">logs/</span></code> for concise command logs;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">simulate/analysis/</span></code> for the simulated export and its analysis;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">simulate/design/</span></code> for an optional design-simulation campaign.</p></li>
+</ul>
+</li>
+<li><p>Keep evidence-generation scripts with the implementation source. Evidence
+should be reproducible, not just a manually assembled folder.</p></li>
+<li><p>After an artifact exists, run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>audit<span class="w"> </span>mark-present<span class="w"> </span>&lt;artifact_id&gt;
+</pre></div>
+</div>
+<p>Add a manifest entry first when the artifact is not already declared.</p>
+</li>
+<li><p>Record checks and blockers honestly in <code class="docutils literal notranslate"><span class="pre">audit.json</span></code> (fields, statuses and
+severities: “Checks and blockers” in <code class="docutils literal notranslate"><span class="pre">test/audit_reference</span></code>). A coherent
+packet may still have blockers; validate success means structure is OK, not
+that the experiment is ready.</p></li>
+<li><p>Before handoff, run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>audit<span class="w"> </span>validate
+psynet<span class="w"> </span>audit<span class="w"> </span>render
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section id="evidence-checklist">
+<h2>Evidence checklist<a class="headerlink" href="#evidence-checklist" title="Link to this heading">#</a></h2>
+<p>Choose evidence that matches the experiment. Common artifacts are:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">artifacts/participant.mp4</span></code>: concise participant walkthrough;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">artifacts/screenshots/*.png</span></code>: targeted participant-facing states;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">artifacts/screenshots/manifest.json</span></code>: optional screenshot captions, keyed by
+paths relative to <code class="docutils literal notranslate"><span class="pre">artifacts/</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;screenshots/01-consent.png&quot;</span></code>);</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">artifacts/performance.json</span></code>: sustained performance-test output;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">artifacts/monitor.html</span></code>: static monitor snapshot;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">artifacts/data.zip</span></code>: exported local or real-run data;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">simulate/analysis/simulated_export/</span></code>: simulated-participant export;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">simulate/analysis/analysis.ipynb</span></code>: executed analysis of that export;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">simulate/design/simulation.ipynb</span></code> and <code class="docutils literal notranslate"><span class="pre">simulate/design/run.json</span></code>: optional
+design simulation;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">logs/*.log</span></code>: concise logs that explain commands and failures.
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code> prints the dashboard password; replace it (for example
+with <code class="docutils literal notranslate"><span class="pre">&lt;redacted&gt;</span></code>) before saving that output.</p></li>
+</ul>
+<p>Use <code class="docutils literal notranslate"><span class="pre">record-participant-video</span></code> for screenshot and video production. Keep videos
+at most 3 minutes and 1280×720. Audit notebooks may be up to 10 MB, but avoid
+unnecessary inline output so the rendered audit remains quick to load.</p>
+<p>Rendering gives screenshots, participant video, monitor snapshot, performance
+test, design simulation, and analysis their own top-level sections, so each of
+those artifacts is reviewed on its own rather than inside one combined evidence
+panel.</p>
+<section id="power-analysis">
+<h3>Power analysis<a class="headerlink" href="#power-analysis" title="Link to this heading">#</a></h3>
+<p>The Power analysis section follows the Plan. The optional <code class="docutils literal notranslate"><span class="pre">simulate/design/simulation.ipynb</span></code> contains a <strong>Power analysis</strong>
+section and, for adaptive experiments, may contain an <strong>Adaptive procedure</strong>
+section. Follow <code class="docutils literal notranslate"><span class="pre">power-analysis/SKILL.md</span></code>, then mark <code class="docutils literal notranslate"><span class="pre">simulation_notebook</span></code>,
+<code class="docutils literal notranslate"><span class="pre">simulation_run</span></code>, and <code class="docutils literal notranslate"><span class="pre">simulation_results</span></code> present.</p>
+</section>
+<section id="monitor-snapshot">
+<h3>Monitor snapshot<a class="headerlink" href="#monitor-snapshot" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">artifacts/monitor.html</span></code> is a <strong>static HTML snapshot of <code class="docutils literal notranslate"><span class="pre">/dashboard/monitoring</span></code></strong>
+from a running experiment (local debug or deployed). In the dashboard nav this
+is the <strong>Monitor</strong> tab (it opens on the Networks visualization). Capture that
+page. Do not substitute <strong>Basic data</strong> (<code class="docutils literal notranslate"><span class="pre">/dashboard/data</span></code>).</p>
+<p>Capture it while the server is up and at least one participant (or bot) has
+progressed far enough that the network graph shows useful state:</p>
+<ol class="arabic simple">
+<li><p>Start or reuse <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span> <span class="pre">--no-browsers</span></code> (or a deployed app).</p></li>
+<li><p>Read dashboard credentials from the launch info PsyNet writes under
+<code class="docutils literal notranslate"><span class="pre">~/psynet-data/launch-data/&lt;deployment_id&gt;/launch-info.json</span></code> (or the
+equivalent printed at launch). Do not invent credentials.</p></li>
+<li><p>Open the authenticated Monitor page at <code class="docutils literal notranslate"><span class="pre">/dashboard/monitoring</span></code>.</p></li>
+<li><p>Save the page HTML to <code class="docutils literal notranslate"><span class="pre">audit/artifacts/monitor.html</span></code> (for example
+Playwright <code class="docutils literal notranslate"><span class="pre">page.content()</span></code> after HTTP basic auth). Prefer capturing via the
+same participant-flow script that already talks to the running server.</p></li>
+<li><p>Mark present: <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">audit</span> <span class="pre">mark-present</span> <span class="pre">monitor_snapshot</span></code>.</p></li>
+</ol>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">audit</span> <span class="pre">render</span></code> rewrites <code class="docutils literal notranslate"><span class="pre">/static/...</span></code> links and copies Dallinger frontend
+assets so the snapshot is viewable offline. You do not need to vendor those
+assets by hand.</p>
+<p>Mark <code class="docutils literal notranslate"><span class="pre">monitor_snapshot</span></code> <strong><code class="docutils literal notranslate"><span class="pre">not_applicable</span></code></strong> only when the work never had a
+running PsyNet server/dashboard to snapshot (for example pure docs or
+offline-only packaging). Local debug without a paid deployment is still a valid
+source—do not mark N/A just because the app was not deployed remotely.</p>
+<p>There is no dedicated <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">audit</span></code> subcommand for N/A yet; set
+<code class="docutils literal notranslate"><span class="pre">status:</span> <span class="pre">not_applicable</span></code> on the artifact in <code class="docutils literal notranslate"><span class="pre">audit.json</span></code>, remove its required
+blocker (or replace it with an N/A note in <code class="docutils literal notranslate"><span class="pre">REPORT.md</span></code>), then re-validate.</p>
+</section>
+<section id="simulated-export">
+<h3>Simulated export<a class="headerlink" href="#simulated-export" title="Link to this heading">#</a></h3>
+<p>Run from the experiment root:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>audit<span class="w"> </span>simulate
+</pre></div>
+</div>
+<p>Add <code class="docutils literal notranslate"><span class="pre">--n-bots</span> <span class="pre">N</span></code> to override <code class="docutils literal notranslate"><span class="pre">Exp.test_n_bots</span></code> for this run. The command writes the only copy to
+<code class="docutils literal notranslate"><span class="pre">audit/simulate/analysis/simulated_export/</span></code> and marks <code class="docutils literal notranslate"><span class="pre">simulate_export</span></code>
+present.</p>
+</section>
+<section id="performance-evidence">
+<h3>Performance evidence<a class="headerlink" href="#performance-evidence" title="Link to this heading">#</a></h3>
+<p>For review-ready performance evidence, prefer a sustained test (typically
+<code class="docutils literal notranslate"><span class="pre">--n-bots</span> <span class="pre">40</span> <span class="pre">--duration-minutes</span> <span class="pre">5</span></code>). Use the audit-scoped command so PsyNet
+writes the canonical path. From the experiment root:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>audit<span class="w"> </span>performance-test<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--n-bots<span class="w"> </span><span class="m">40</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--duration-minutes<span class="w"> </span><span class="m">5</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--time-factor<span class="w"> </span><span class="m">1</span>.0
+</pre></div>
+</div>
+<p>The command writes <code class="docutils literal notranslate"><span class="pre">&lt;experiment&gt;/audit/artifacts/performance.json</span></code>
+and marks <code class="docutils literal notranslate"><span class="pre">performance_result</span></code> present. Judge the run by median and p95
+<code class="docutils literal notranslate"><span class="pre">/timeline</span></code> and <code class="docutils literal notranslate"><span class="pre">/response</span></code> times, not by how many bots finished. Zero
+finished bots is expected when the window is shorter than the experiment. If
+those percentiles are high, profile SQL with <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span> <span class="pre">local</span> <span class="pre">--sql-profile</span></code>
+before changing the scientific policy. Use top-level
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">performance-test</span> <span class="pre">local</span> <span class="pre">--json-output</span> <span class="pre">&lt;path&gt;</span></code> for a non-audit file.</p>
+<p>Shorter smoke runs are fine for a first pass or infrastructure testing; use
+top-level <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">performance-test</span> <span class="pre">local</span></code> so they do not become packet evidence.
+When the experiment is nearing finalizing, prefer a sustained run (and a
+window on the order of the estimated duration if you want completions). Skip
+an expensive re-run when a suitable <code class="docutils literal notranslate"><span class="pre">artifacts/performance.json</span></code> already
+exists for the current implementation.</p>
+</section>
+</section>
+<section id="manifest-rules">
+<h2>Manifest rules<a class="headerlink" href="#manifest-rules" title="Link to this heading">#</a></h2>
+<p>For every review-relevant artifact, declare a stable lowercase snake-case id,
+kind, relative path, title, description, whether it is required, status, and
+creator.</p>
+<p>Use statuses consistently:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">present</span></code>: the declared file exists and is ready to inspect;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">missing</span></code>: no completed artifact exists yet;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">blocked</span></code>: a real attempt failed or cannot proceed;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">not_applicable</span></code>: the experiment design does not need the artifact.</p></li>
+</ul>
+<p>Every required non-present artifact needs a matching blocker. A useful blocker
+states what was attempted, what prevented completion, and the next concrete
+step. Never turn a skipped or failed check into passing evidence.</p>
+<p>Declare screenshots either as individual artifacts or in the <code class="docutils literal notranslate"><span class="pre">captions</span></code> map of
+the present <code class="docutils literal notranslate"><span class="pre">screenshots</span></code> manifest artifact. Rendering publishes safe image
+paths referenced by that manifest and builds the screenshot carousel.</p>
+</section>
+<section id="writing-notebooks-for-readers">
+<h2>Writing notebooks for readers<a class="headerlink" href="#writing-notebooks-for-readers" title="Link to this heading">#</a></h2>
+<p>The audit’s notebooks (the analysis and the power analysis) are read by
+someone who knows the study but not the code or the statistics, such as the
+experimenter’s supervisor. The audit collapses code behind a “Show code”
+toggle, so the reader sees prose, figures and tables.</p>
+<ul>
+<li><p><strong>Answer first.</strong> Start with a summary of what the notebook shows, then one
+section per question, headed by the question in plain words (“How pleasant
+is each chord?”). Put data checks, definitions and full tables last.</p></li>
+<li><p><strong>Compute the summary.</strong> Load the data and compute the headline numbers in
+the first code cell, and write the summary from them with
+<code class="docutils literal notranslate"><span class="pre">display(Markdown(f&quot;...&quot;))</span></code>. Numbers typed into Markdown go stale when the
+data or simulation change. Later sections can then show the details of
+loading and cleaning.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">display</span><span class="p">(</span><span class="n">Markdown</span><span class="p">(</span><span class="sa">f</span><span class="s2">"""</span>
+<span class="s2">**</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> participants passed the headphone check; </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">screened_out</span><span class="p">)</span><span class="si">}</span><span class="s2"> were screened out.**</span>
+<span class="s2">Each chord's average is known to within ±</span><span class="si">{</span><span class="n">rms</span><span class="p">(</span><span class="n">half_width</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> points (95% confidence interval).</span>
+<span class="s2">"""</span><span class="p">))</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Keep the numbers.</strong> Plain words go with the values, not instead of them:
+“noisier raters (SD 1.3)” rather than “noisier raters”, in text, legends and
+tables. Add the technical term in brackets after a plain description, such
+as “known to within ±0.18 points (95% confidence interval)”. Use readable
+column names and round numbers in the text to two decimals.</p></li>
+<li><p><strong>Execute before rendering.</strong> The audit shows only the outputs saved in the
+notebook, so run it after every change, for example with
+<code class="docutils literal notranslate"><span class="pre">jupyter</span> <span class="pre">nbconvert</span> <span class="pre">--to</span> <span class="pre">notebook</span> <span class="pre">--execute</span> <span class="pre">--inplace</span> <span class="pre">analysis.ipynb</span></code>.
+Neither <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">audit</span> <span class="pre">validate</span></code> nor <code class="docutils literal notranslate"><span class="pre">mark-present</span></code> checks for saved outputs.</p></li>
+<li><p><strong>Read it back.</strong> Open the rendered section and read it as that reader
+would. Check that every figure and table appears, that headings aren’t
+repeated, and that the summary matches the figures.</p></li>
+</ul>
+</section>
+<section id="analysis-and-reporting">
+<h2>Analysis and reporting<a class="headerlink" href="#analysis-and-reporting" title="Link to this heading">#</a></h2>
+<p>The canonical analysis is <code class="docutils literal notranslate"><span class="pre">simulate/analysis/analysis.ipynb</span></code>. Follow “Writing
+notebooks for readers” above. It should:</p>
+<ul class="simple">
+<li><p>read exported data directly;</p></li>
+<li><p>describe data loading and cleaning in a section after the main results
+(the code itself runs in the first cell, behind the summary);</p></li>
+<li><p>display useful summary tables or plots. Prefer Plotly with
+<code class="docutils literal notranslate"><span class="pre">pio.renderers.default</span> <span class="pre">=</span> <span class="pre">&quot;plotly_mimetype&quot;</span></code> for offline interactive figures
+and <code class="docutils literal notranslate"><span class="pre">pio.templates.default</span> <span class="pre">=</span> <span class="pre">&quot;plotly_white&quot;</span></code> for consistent presentation;
+inline SVG/PNG is also supported. Call <code class="docutils literal notranslate"><span class="pre">fig.show()</span></code>, <code class="docutils literal notranslate"><span class="pre">plt.show()</span></code>, or the
+appropriate equivalent so figures are stored in the executed notebook;</p></li>
+<li><p>write equations with normal MathJax delimiters: <code class="docutils literal notranslate"><span class="pre">$...$</span></code> or <code class="docutils literal notranslate"><span class="pre">\(...\)</span></code> inline,
+and <code class="docutils literal notranslate"><span class="pre">$$...$$</span></code> or <code class="docutils literal notranslate"><span class="pre">\[...\]</span></code> on their own line for display mathematics. MathJax
+is packaged with the rendered audit and works offline. Write a literal
+currency symbol as <code class="docutils literal notranslate"><span class="pre">\$</span></code> when another dollar sign occurs later in the block;</p></li>
+<li><p>distinguish technical validation from scientific conclusions.</p></li>
+</ul>
+</section>
+<section id="figure-layout-for-rendered-audits">
+<h2>Figure layout for rendered audits<a class="headerlink" href="#figure-layout-for-rendered-audits" title="Link to this heading">#</a></h2>
+<p>The audit renders notebooks inside a column roughly 700-900 px wide, narrower
+than a JupyterLab window. That width is deliberate: code and prose stay
+readable, and a wider page would not help because Python lines are short.
+Figures that look fine while authoring routinely collide once rendered: facet
+titles overlap each other, in-plot annotations land on the data, and long
+legends wrap into the title.</p>
+<p>Fix crowding by changing the layout, not by dropping data. A reviewer needs to
+see every condition that was simulated or measured, so hiding series to make a
+figure tidy is the wrong trade: it silently narrows the question the figure can
+answer. Two encodings in one panel (colour for one factor, <code class="docutils literal notranslate"><span class="pre">line_dash</span></code> for
+another) usually fit comfortably once the labels are short and the legend has
+its own column.</p>
+<p>Follow these rules.</p>
+<ul>
+<li><p><strong>Use <code class="docutils literal notranslate"><span class="pre">plotly_white</span></code> by default.</strong> Set
+<code class="docutils literal notranslate"><span class="pre">pio.templates.default</span> <span class="pre">=</span> <span class="pre">&quot;plotly_white&quot;</span></code> beside the MIME renderer so figures
+have a consistent, print-friendly background.</p></li>
+<li><p><strong>Keep all the series.</strong> Prefer one panel showing every condition over
+several panels that each show a subset. Split a figure only when it genuinely
+covers separate analyses, never to reduce line count.</p></li>
+<li><p><strong>Facet by row, not by column.</strong> <code class="docutils literal notranslate"><span class="pre">facet_col</span></code> divides the already narrow
+width, and three columns leave about 250 px per panel, which is where facet
+titles start overlapping. <code class="docutils literal notranslate"><span class="pre">facet_row</span></code> keeps the full width for every panel
+and spends vertical space instead, which the page has plenty of. Use it when
+the panels have different y ranges or would otherwise be an unreadable
+tangle; otherwise encode the extra factor with colour or <code class="docutils literal notranslate"><span class="pre">line_dash</span></code> in one
+panel.</p></li>
+<li><p><strong>When faceting by row</strong>, scale the height with the number of panels
+(<code class="docutils literal notranslate"><span class="pre">height=260</span> <span class="pre">*</span> <span class="pre">n_rows</span> <span class="pre">+</span> <span class="pre">140</span></code>), strip the <code class="docutils literal notranslate"><span class="pre">variable=</span></code> prefix Plotly Express
+puts in facet titles, and leave right margin for the rotated row labels:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="o">.</span><span class="n">for_each_annotation</span><span class="p">(</span><span class="k">lambda</span> <span class="n">a</span><span class="p">:</span> <span class="n">a</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="n">a</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"="</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]))</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">update_layout</span><span class="p">(</span><span class="n">height</span><span class="o">=</span><span class="mi">260</span> <span class="o">*</span> <span class="n">n_rows</span> <span class="o">+</span> <span class="mi">140</span><span class="p">,</span> <span class="n">margin</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">l</span><span class="o">=</span><span class="mi">70</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="mi">90</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="mi">90</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="mi">60</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>Row labels sit on the right edge, so pair <code class="docutils literal notranslate"><span class="pre">facet_row</span></code> with the horizontal
+legend above the plot rather than a right-hand legend column.</p>
+</li>
+<li><p><strong>Shorten every label.</strong> Map database-style ids
+(<code class="docutils literal notranslate"><span class="pre">well_specified_2pl</span></code>) to display labels (<code class="docutils literal notranslate"><span class="pre">Matching</span> <span class="pre">2PL</span></code>) before plotting,
+and strip the <code class="docutils literal notranslate"><span class="pre">variable=</span></code> prefix Plotly Express adds to facet titles.
+Relabel the encoding columns too, not just the axes: anything missing from
+<code class="docutils literal notranslate"><span class="pre">labels</span></code> shows up as a raw column name in the hover text.</p></li>
+<li><p><strong>Put explanations in Markdown, not in the plot.</strong> A <code class="docutils literal notranslate"><span class="pre">display(Markdown(...))</span></code>
+caption above the figure has unlimited room; an <code class="docutils literal notranslate"><span class="pre">annotation_text</span></code> inside the
+axes does not, and will sit on top of a line.</p></li>
+<li><p><strong>Give the legend its own space.</strong> A horizontal legend above the plot works
+while it fits on one row. Two encodings produce one entry per combination,
+which wraps and pushes into the title, so those figures need a right-hand
+legend column and a matching right margin.</p></li>
+<li><p><strong>Set an explicit height.</strong> A figure without one falls back to the 20 rem
+container, which squashes it; 420 px or more is a safe floor. The audit holds
+a figure to its authored height when the window is resized, so the height you
+choose is the height reviewers see.</p></li>
+<li><p><strong>Set explicit tick values</strong> for a handful of design points, rather than
+letting Plotly choose ticks that repeat or crowd.</p></li>
+<li><p><strong>Use translucent confidence ribbons for dense curves.</strong> Repeated error bars
+become a picket fence at single-unit resolution. Draw upper and lower bounds
+as a low-opacity filled polygon behind each line and put exact bounds in the
+line’s hover text. Keep error bars for sparse, unrelated design points.</p></li>
+</ul>
+<p>Use this reference layout, adjusting the numbers rather than inventing a new
+scheme per figure:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">AUDIT_FIGURE_LAYOUT</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span>
+    <span class="n">height</span><span class="o">=</span><span class="mi">420</span><span class="p">,</span>
+    <span class="n">margin</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">l</span><span class="o">=</span><span class="mi">70</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="mi">90</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="mi">60</span><span class="p">),</span>
+    <span class="n">title</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">xanchor</span><span class="o">=</span><span class="s2">"left"</span><span class="p">),</span>
+    <span class="n">legend</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span>
+        <span class="n">orientation</span><span class="o">=</span><span class="s2">"h"</span><span class="p">,</span> <span class="n">yanchor</span><span class="o">=</span><span class="s2">"bottom"</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">1.02</span><span class="p">,</span> <span class="n">xanchor</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">title_text</span><span class="o">=</span><span class="s2">""</span>
+    <span class="p">),</span>
+<span class="p">)</span>
+<span class="c1"># Many series, or two encodings: move the legend into its own column.</span>
+<span class="n">AUDIT_FIGURE_LAYOUT_SIDE_LEGEND</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span>
+    <span class="n">AUDIT_FIGURE_LAYOUT</span><span class="p">,</span>
+    <span class="n">margin</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">l</span><span class="o">=</span><span class="mi">70</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="mi">210</span><span class="p">,</span> <span class="n">t</span><span class="o">=</span><span class="mi">70</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="mi">60</span><span class="p">),</span>
+    <span class="n">legend</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span>
+        <span class="n">orientation</span><span class="o">=</span><span class="s2">"v"</span><span class="p">,</span> <span class="n">yanchor</span><span class="o">=</span><span class="s2">"top"</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">xanchor</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">1.02</span><span class="p">,</span> <span class="n">title_text</span><span class="o">=</span><span class="s2">""</span>
+    <span class="p">),</span>
+<span class="p">)</span>
+
+<span class="n">SCENARIO_LABELS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"well_specified_2pl"</span><span class="p">:</span> <span class="s2">"Matching 2PL"</span><span class="p">,</span> <span class="s2">"three_pl_guessing"</span><span class="p">:</span> <span class="s2">"3PL guessing"</span><span class="p">}</span>
+<span class="n">results</span><span class="p">[</span><span class="s2">"scenario"</span><span class="p">]</span> <span class="o">=</span> <span class="n">results</span><span class="p">[</span><span class="s2">"response_scenario"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">SCENARIO_LABELS</span><span class="p">)</span>
+<span class="c1"># Hover text shows the raw column name unless it is relabelled here too.</span>
+<span class="n">AXIS_LABELS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"rmse"</span><span class="p">:</span> <span class="s2">"Ability RMSE"</span><span class="p">,</span> <span class="s2">"scenario"</span><span class="p">:</span> <span class="s2">"Scenario"</span><span class="p">,</span> <span class="s2">"policy"</span><span class="p">:</span> <span class="s2">"Policy"</span><span class="p">}</span>
+
+<span class="n">display</span><span class="p">(</span><span class="n">Markdown</span><span class="p">(</span><span class="s2">"""## Operational performance</span>
+
+<span class="s2">Solid lines are adaptive selection, dashed lines are random. Error bars are</span>
+<span class="s2">Monte Carlo 95</span><span class="si">% i</span><span class="s2">ntervals; the dashed red line is the RMSE requirement of</span>
+<span class="s2">0.45."""</span><span class="p">))</span>
+
+<span class="c1"># Every simulated condition stays in the panel: colour separates the response</span>
+<span class="c1"># scenario, line_dash separates the selection policy.</span>
+<span class="n">fig</span> <span class="o">=</span> <span class="n">px</span><span class="o">.</span><span class="n">line</span><span class="p">(</span>
+    <span class="n">results</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s2">"max_trials"</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s2">"rmse"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"scenario"</span><span class="p">,</span> <span class="n">line_dash</span><span class="o">=</span><span class="s2">"policy"</span><span class="p">,</span>
+    <span class="n">error_y</span><span class="o">=</span><span class="s2">"rmse_mc95_half_width"</span><span class="p">,</span> <span class="n">markers</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">labels</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">AXIS_LABELS</span><span class="p">,</span> <span class="n">max_trials</span><span class="o">=</span><span class="s2">"Maximum CAT items"</span><span class="p">),</span>
+    <span class="n">title</span><span class="o">=</span><span class="s2">"Operational ability recovery"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">add_hline</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="mf">0.45</span><span class="p">,</span> <span class="n">line_dash</span><span class="o">=</span><span class="s2">"dash"</span><span class="p">,</span> <span class="n">line_color</span><span class="o">=</span><span class="s2">"firebrick"</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">update_xaxes</span><span class="p">(</span><span class="n">tickvals</span><span class="o">=</span><span class="nb">sorted</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s2">"max_trials"</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()))</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">update_layout</span><span class="p">(</span><span class="o">**</span><span class="n">AUDIT_FIGURE_LAYOUT_SIDE_LEGEND</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Use <code class="docutils literal notranslate"><span class="pre">AUDIT_FIGURE_LAYOUT</span></code> for the simpler case of a single encoding with a few
+short labels, where a legend row above the plot reads better than a side
+column.</p>
+<p>Both layouts contain a <code class="docutils literal notranslate"><span class="pre">title</span></code> key, so set the title text in the Plotly Express
+call, as above, or in a separate <code class="docutils literal notranslate"><span class="pre">fig.update_layout(title_text=...)</span></code> call.
+<code class="docutils literal notranslate"><span class="pre">fig.update_layout(title=&quot;...&quot;,</span> <span class="pre">**AUDIT_FIGURE_LAYOUT)</span></code> raises <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>.</p>
+<section id="metric-controls">
+<h3>Metric controls<a class="headerlink" href="#metric-controls" title="Link to this heading">#</a></h3>
+<p>Use Plotly <code class="docutils literal notranslate"><span class="pre">updatemenus</span></code> buttons, not page-level or ipywidget tabs, when one
+diagnostic figure needs several y metrics. Tabs outside Plotly are not preserved
+by the static notebook renderer. Keep the primary decision metric in a
+permanently visible figure and put secondary views (for example correlation,
+model SEM, bias, and coverage) behind the buttons. Also render a summary table
+so printed and screenshotted audits retain the values.</p>
+<p>Keep the metric data long-form. Build one trace per scenario/policy for the
+initial metric, then have each button restyle those traces’ <code class="docutils literal notranslate"><span class="pre">y</span></code>, error, and
+hover arrays. Do not add a hidden duplicate trace for every metric: Plotly
+serializes all hidden traces into the notebook, which can make the MIME bundle
+large enough to exhaust the bounded audit preview.</p>
+</section>
+<section id="check-the-rendered-figures-for-overlapping-text">
+<h3>Check the rendered figures for overlapping text<a class="headerlink" href="#check-the-rendered-figures-for-overlapping-text" title="Link to this heading">#</a></h3>
+<p>Judging a figure in the authoring window is not enough, and neither is one
+glance at a screenshot. Render the audit (<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">audit</span> <span class="pre">render</span></code>, then
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">audit</span> <span class="pre">serve</span></code>), open it, and inspect every figure at the real column
+width, in every metric-button state, and after resizing the browser window.
+Resizing matters because it forces Plotly to redraw at a new size, which is when
+a figure that was laid out generously can suddenly crowd itself.</p>
+<p>Overlapping text is the failure to watch for: facet titles running into the
+legend, y-axis titles from stacked panels colliding, tick labels merging, the
+modebar sitting on top of the metric buttons. It is easy to miss by eye when the
+labels are small, so check it directly in the browser console (or from
+Playwright) rather than trusting a visual scan:</p>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="nb">Array</span><span class="p">.</span><span class="kr">from</span><span class="p">(</span><span class="nb">document</span><span class="p">.</span><span class="nx">querySelectorAll</span><span class="p">(</span><span class="s2">".notebook-plotly-target"</span><span class="p">)).</span><span class="nx">flatMap</span><span class="p">((</span><span class="nx">figure</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">labels</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Array</span><span class="p">.</span><span class="kr">from</span><span class="p">(</span><span class="nx">figure</span><span class="p">.</span><span class="nx">querySelectorAll</span><span class="p">(</span><span class="s2">"text"</span><span class="p">))</span>
+<span class="w">    </span><span class="p">.</span><span class="nx">filter</span><span class="p">((</span><span class="nx">node</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">node</span><span class="p">.</span><span class="nx">textContent</span><span class="p">.</span><span class="nx">trim</span><span class="p">()</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">node</span><span class="p">.</span><span class="nx">getBoundingClientRect</span><span class="p">().</span><span class="nx">width</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0</span><span class="p">);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">labels</span><span class="p">.</span><span class="nx">flatMap</span><span class="p">((</span><span class="nx">a</span><span class="p">,</span><span class="w"> </span><span class="nx">i</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span>
+<span class="w">    </span><span class="nx">labels</span><span class="p">.</span><span class="nx">slice</span><span class="p">(</span><span class="nx">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1</span><span class="p">)</span>
+<span class="w">      </span><span class="p">.</span><span class="nx">filter</span><span class="p">((</span><span class="nx">b</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">boxA</span><span class="p">,</span><span class="w"> </span><span class="nx">boxB</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="nx">a</span><span class="p">.</span><span class="nx">getBoundingClientRect</span><span class="p">(),</span><span class="w"> </span><span class="nx">b</span><span class="p">.</span><span class="nx">getBoundingClientRect</span><span class="p">()];</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">Math</span><span class="p">.</span><span class="nx">min</span><span class="p">(</span><span class="nx">boxA</span><span class="p">.</span><span class="nx">right</span><span class="p">,</span><span class="w"> </span><span class="nx">boxB</span><span class="p">.</span><span class="nx">right</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">Math</span><span class="p">.</span><span class="nx">max</span><span class="p">(</span><span class="nx">boxA</span><span class="p">.</span><span class="nx">left</span><span class="p">,</span><span class="w"> </span><span class="nx">boxB</span><span class="p">.</span><span class="nx">left</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">1</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+<span class="w">          </span><span class="nb">Math</span><span class="p">.</span><span class="nx">min</span><span class="p">(</span><span class="nx">boxA</span><span class="p">.</span><span class="nx">bottom</span><span class="p">,</span><span class="w"> </span><span class="nx">boxB</span><span class="p">.</span><span class="nx">bottom</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">Math</span><span class="p">.</span><span class="nx">max</span><span class="p">(</span><span class="nx">boxA</span><span class="p">.</span><span class="nx">top</span><span class="p">,</span><span class="w"> </span><span class="nx">boxB</span><span class="p">.</span><span class="nx">top</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">1</span><span class="p">;</span>
+<span class="w">      </span><span class="p">})</span>
+<span class="w">      </span><span class="p">.</span><span class="nx">map</span><span class="p">((</span><span class="nx">b</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">[</span><span class="nx">a</span><span class="p">.</span><span class="nx">textContent</span><span class="p">.</span><span class="nx">trim</span><span class="p">(),</span><span class="w"> </span><span class="nx">b</span><span class="p">.</span><span class="nx">textContent</span><span class="p">.</span><span class="nx">trim</span><span class="p">()]),</span>
+<span class="w">  </span><span class="p">);</span>
+<span class="p">});</span>
+</pre></div>
+</div>
+<p>Open collapsed audit sections before running it: on a closed section the
+check returns an empty result without checking anything. Run it at full width
+and again in a window about 900 px wide, where legends start wrapping into
+titles. An empty result is the standard to hold each figure to. Anything reported is a
+layout bug to fix by shortening labels, adding margin, moving the legend, or
+increasing the figure height, not something to leave for the reviewer.</p>
+<p><code class="docutils literal notranslate"><span class="pre">REPORT.md</span></code> should state:</p>
+<ul class="simple">
+<li><p>what was implemented;</p></li>
+<li><p>which commands and procedures ran;</p></li>
+<li><p>where the important evidence lives;</p></li>
+<li><p>what export and analysis showed;</p></li>
+<li><p>which checks remain blocked, missing, or not applicable;</p></li>
+<li><p>how a reviewer can reproduce or extend the checks.</p></li>
+</ul>
+<p>Do not claim an experiment is fully validated unless every required artifact
+and check supports that claim.</p>
+</section>
+</section>
+<section id="local-preview">
+<h2>Local preview<a class="headerlink" href="#local-preview" title="Link to this heading">#</a></h2>
+<p>When handing the audit to a human for review, offer to open it in a browser.
+If they agree, from the experiment root run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>audit<span class="w"> </span>serve<span class="w"> </span>--render
+</pre></div>
+</div>
+<p>Share the local URL and leave the server running. Do not ask the human to
+remember or type that command. Use <code class="docutils literal notranslate"><span class="pre">public-tunnel</span></code> when a remote URL is needed.</p>
+</section>
+<section id="safety">
+<h2>Safety<a class="headerlink" href="#safety" title="Link to this heading">#</a></h2>
+<p>Use only safe local credentials and redact secrets from logs and artifacts.
+Never commit production tokens, custom service credentials, or participant
+secrets.</p>
+<p>Notebook HTML and SVG in the rendered audit can include executable script.
+Treat the audit as trusted author content: do not bind <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">audit</span> <span class="pre">serve</span></code>
+beyond localhost unless every viewer is trusted with that notebook content.
+Markdown reports still do not interpret raw HTML.</p>
+<p>When a requirement depends on an external service, collect evidence that the
+real integration worked end to end. Mocks and simulated payloads support
+development but do not prove the real integration unless the task explicitly
+defines simulation as acceptable. If safe access is unavailable, record a
+blocker that says exactly what remains unverified.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../../produce-experiment-audit.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Produce an experiment audit</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../../psychophysics.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Psychophysics experiments</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ownership">Ownership</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#path-cheat-sheet">Path cheat-sheet</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#early-audit-aware-habit">Early audit-aware habit</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#workflow-pathways">Workflow pathways</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#agent-led-implementation">Agent-led implementation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#retrospective-audit">Retrospective audit</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#workflow">Workflow</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#evidence-checklist">Evidence checklist</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#power-analysis">Power analysis</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#monitor-snapshot">Monitor snapshot</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#simulated-export">Simulated export</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#performance-evidence">Performance evidence</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#manifest-rules">Manifest rules</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#writing-notebooks-for-readers">Writing notebooks for readers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analysis-and-reporting">Analysis and reporting</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#figure-layout-for-rendered-audits">Figure layout for rendered audits</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#metric-controls">Metric controls</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#check-the-rendered-figures-for-overlapping-text">Check the rendered figures for overlapping text</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#local-preview">Local preview</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#safety">Safety</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/skills/produce-experiment-audit/references/populating-an-audit.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitLab
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

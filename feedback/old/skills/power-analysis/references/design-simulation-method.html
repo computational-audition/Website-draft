@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Design simulation: the method &#8212; PsyNet documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../../../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/demo_carousel.css?v=9d2f2d60" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=501727f4" />
+  
+  
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=eef4a3d2"></script>
+    <script src="../../../_static/tabs.js?v=3ee01567"></script>
+    <script src="../../../_static/js/demo_carousel.js?v=30ba205a"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'skills/power-analysis/references/design-simulation-method';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../../_static/js/custom.js?v=ca86d9ac"></script>
+    <link rel="icon" href="../../../_static/psynet.ico"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Design simulation: recommended setup" href="design-simulation-setup.html" />
+    <link rel="prev" title="Power analysis" href="../../power-analysis.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">PsyNet documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../basic-data.html">Basic data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../basic-data-group-experiment.html">Process group experiment data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deploy-experiment.html">PsyNet Deployment Ops</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../develop-experiment-back-end.html">Develop experiment back end</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../develop-experiment-front-end.html">Develop experiment front end</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../explore-psynet-repository.html">Explore PsyNet repository</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../filter-participants.html">Implement task-specific pre-screening</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../filter-participants/references/recruitment-platform-notes.html">Recruitment platform notes for pre-screening</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../implement-experiment.html">Implement PsyNet experiments</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../implement-experiment/references/validation.html">Validation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../make-experiment-adaptive.html">Make an experiment adaptive</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../make-experiment-adaptive/references/adaptive-design.html">Adaptive designs: concepts and specification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../make-experiment-adaptive/references/adaptive-implementation.html">Adaptive designs: implementation patterns</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../make-experiment-adaptive/references/benchmark-adaptive-procedure.html">Benchmark an adaptive procedure</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../monitor-experiment.html">PsyNet experiment monitoring</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../participant-quality-telemetry.html">PsyNet participant quality telemetry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../participant-response-models.html">Participant response models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../plan-server-resources.html">Plan server resources</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../playwright-testing.html">Playwright testing</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../../power-analysis.html">Power analysis</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Design simulation: the method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="design-simulation-setup.html">Design simulation: recommended setup</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../precision-estimation.html">Precision estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../prepare-for-cint.html">Prepare for Cint</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../prepare-for-translation.html">Prepare for translation</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../prepare-for-translation/references/translation-workflow.html">Translation preparation workflow</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../produce-experiment-audit.html">Produce an experiment audit</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../produce-experiment-audit/references/populating-an-audit.html">Populate an experiment audit</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../psychophysics.html">Psychophysics experiments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../public-tunnel.html">Public tunnel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../realtime-synchronous-experiments.html">Implement real-time synchronous PsyNet experiments</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../record-participant-video.html">Record participant visual evidence</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../record-participant-video/references/linux-recording.html">Linux participant recording</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../record-participant-video/references/macos-recording.html">macOS participant recording</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../simulate-participants.html">PsyNet simulated participants</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../synchronous-experiments.html">Implement synchronous PsyNet experiments</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../synchronous-experiments/references/source-notes.html">Source notes for synchronous PsyNet experiments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../synchronous-experiments/references/test-dropouts.html">Testing dropouts: worked example</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tapping-experiments.html">Tapping experiments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../turn-pure-experiment-to-ai-hybrid.html">Turn a pure-human experiment into an AI hybrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../upgrade-to-psynet-14.html">Upgrade to PsyNet 14</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../verify-ai-model-usability.html">Verify AI model usability</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../verify-ai-model-usability/references/ai-call-fallbacks.html">AI-call fallbacks and stability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../verify-ai-model-usability/references/provider-verification.html">Provider verification reference</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Agent Skills</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../../power-analysis.html" class="nav-link">Power analysis</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Design simulation: the method</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="design-simulation-the-method">
+<h1>Design simulation: the method<a class="headerlink" href="#design-simulation-the-method" title="Link to this heading">#</a></h1>
+<p>A <strong>design simulation</strong> runs the planned experiment many times on
+computer-generated participants before any real data are collected. Each
+simulated experiment is analyzed with the planned analysis, and the results
+show how well each candidate design would answer the research question and, if
+the experiment pays participants, what each design would cost. Use it to choose
+the number of participants, stimuli and trials. A design simulation is
+optional; when there is one, it goes in the experiment’s audit.</p>
+<p>This page explains the ideas and the recommended defaults. The files and code
+are in <a class="reference internal" href="design-simulation-setup.html"><span class="std std-doc">design-simulation-setup.md</span></a>.</p>
+<section id="designs-assumptions-and-scenarios">
+<h2>Designs, assumptions and scenarios<a class="headerlink" href="#designs-assumptions-and-scenarios" title="Link to this heading">#</a></h2>
+<p>Keep three things apart: what the experimenter chooses, what is assumed about
+the world, and what the analysis tries to learn.</p>
+<ul class="simple">
+<li><p>A <strong>design</strong> is an experiment that could be run: the number of participants,
+stimuli and trials per participant, the allocation across conditions, or the
+budget of an adaptive procedure.</p></li>
+<li><p><strong>Assumptions</strong> describe the world the design is tested in: how noisy single
+responses are, how much participants and stimuli differ, how strong an effect
+is, and how many responses go missing. They are uncertain before data
+collection. The number of stimuli is a design choice; the population the
+stimuli are drawn from is an assumption.</p></li>
+<li><p>A <strong>scenario</strong> is one design combined with one complete set of assumptions.
+Five participant counts, two trial counts and three noise levels give 30
+scenarios.</p></li>
+<li><p>A <strong>replicate</strong> is one complete simulated experiment under a scenario, with
+newly drawn participants and responses. Many replicates per scenario show how
+much the results would vary between repeated real experiments.</p></li>
+<li><p>An <strong>analysis target</strong> is one scientific quantity evaluated in each scenario,
+such as a condition effect or a set of stimulus profiles. Several targets are
+analyzed from the same simulated experiments; they don’t need separate
+simulated worlds.</p></li>
+<li><p>A <strong>decision criterion</strong> is the rule that says whether a design is good
+enough for a target, such as an upper limit on the margin of error.</p></li>
+</ul>
+<p>Test several plausible assumption sets when the choice of design depends on
+them. A design that works only under optimistic assumptions is less convincing
+than one that stays adequate across a reasonable range.</p>
+</section>
+<section id="response-models">
+<h2>Response models<a class="headerlink" href="#response-models" title="Link to this heading">#</a></h2>
+<p>A <strong>response model</strong> generates simulated answers from assumptions about how
+participants behave. For a rating task it might say that a rating is the
+participant’s usual level, plus the effect of the condition, plus random noise,
+rounded to the rating scale. Its parameter values come from pilot data, the
+literature, or judgment, and the simulation records which.</p>
+<p>Use one response model for both the design simulation and the experiment’s
+bots, so that the bots’ practice data and the design simulation describe the
+same simulated world. The response model applies the same rounding and limits
+as the real response controls. The <code class="docutils literal notranslate"><span class="pre">participant-response-models</span></code> skill builds
+it.</p>
+<p>Keep the response model separate from two other models that may share its
+mathematics:</p>
+<ul class="simple">
+<li><p>the <strong>estimator</strong>, the planned analysis that tries to recover the quantities
+of interest from the responses;</p></li>
+<li><p>in an adaptive experiment, the <strong>learner</strong>, which uses its own model of
+participants to choose what to present next.</p></li>
+</ul>
+<p>In a simulation of an adaptive experiment, the response model can match the
+learner or deliberately differ from it, to test how the procedure copes when
+its assumptions are wrong. In the real experiment, participants supply the
+responses.</p>
+</section>
+<section id="precision-and-power">
+<h2>Precision and power<a class="headerlink" href="#precision-and-power" title="Link to this heading">#</a></h2>
+<p>A classical <strong>power analysis</strong> asks how often a hypothesis test would reject the
+null hypothesis if an effect of a given size were real. The recommended default
+is <strong>precision estimation</strong> instead: it asks how precisely the planned analysis
+would estimate each quantity of interest. Precision suits experiments that
+measure profiles, rankings or many stimulus-specific values, where there is no
+single test to power, and it still applies when there is one. The
+<code class="docutils literal notranslate"><span class="pre">precision-estimation</span></code> skill implements it.</p>
+<p>Use <strong>power</strong> as the decision metric when the question is whether an effect
+exists: the experimenter names a smallest effect worth detecting, or asks for
+a power analysis. Power is the share of replicates in which the planned test
+rejects the null hypothesis at the planned α, with the true effect set to that
+smallest size. Its Monte Carlo standard error is √(p(1 − p)/R) for power p over
+R replicates. Count a replicate whose fit fails as a non-rejection, and report
+how many failed in each scenario; more than a few percent suggests the
+estimator or design needs changing. The usual requirement is 80% or 90%;
+agree it with the experimenter. Report the margin of error alongside, so
+readers see what the study will estimate as well as whether it will
+detect. If the analysis tests several effects, apply the planned
+multiplicity procedure in every replicate, and state whether the requirement concerns one effect, any effect or all
+effects. Do not replace a stepwise or data-dependent procedure with a single
+“corrected α”. When the response model sets some effects to zero, also report
+the matching false-positive rate, such as each null effect’s rejection rate or
+the chance that any null effect is rejected. Compare it with the error rate
+the procedure controls: a Bonferroni family-wise error rate is at most its
+nominal α, not necessarily equal to it. Counting failed fits as
+non-rejections makes a false-positive rate look lower, so also report it
+among the fits that succeeded.</p>
+<p>Each quantity of interest is an <strong>estimand</strong>, such as a mean difference between
+conditions, a regression slope, or a stimulus’s response profile. Across
+replicates, the planned estimator gives a spread of estimates for each
+estimand:</p>
+<ul class="simple">
+<li><p>The <strong>sampling standard error</strong> is the standard deviation of these estimates.
+It approximates how much the estimate would vary between repeated real
+experiments.</p></li>
+<li><p>The <strong>margin of error</strong> is half the width of an approximate confidence
+interval, about 1.96 sampling standard errors at 95% confidence. State it in
+the estimand’s own units: a chord rated 4.7 with a margin of error of 0.2
+rating points is known to lie roughly between 4.5 and 4.9.</p></li>
+<li><p><strong>Bias</strong> is the average difference between the estimates and the true value
+built into the response model. A precise but biased estimator is not
+acceptable.</p></li>
+<li><p><strong>Coverage</strong> is how often the estimator’s own confidence intervals contain the
+true value, when the estimator produces intervals.</p></li>
+</ul>
+<p>When the estimand is a set of values, such as each stimulus’s mean rating,
+also report:</p>
+<ul class="simple">
+<li><p>The <strong>root mean square (RMS) margin of error</strong> across the set, the square
+root of the mean squared margin, and the <strong>largest</strong> margin. The RMS
+describes typical precision, not the precision of every value. With many
+values, the largest Monte Carlo estimate is inflated by Monte Carlo error,
+so it needs more replicates than the RMS to estimate stably. If the largest
+is much bigger than the RMS, say which values are least precise.</p></li>
+<li><p>The <strong>margin of error of a difference</strong>: how far apart two values must be
+for the study to order that pair reliably. Compute it from the replicates
+rather than as √2 times the margin of error of a single value. When every
+participant responds to every stimulus, shared variation such as a
+participant’s overall bias cancels in differences, so they are more precise
+than that approximation suggests. With negligible bias and an approximately
+normal difference estimate, two values one pointwise 95% difference margin
+apart come out in the right order in about 97.5% of studies, but their
+difference is significant in an unadjusted two-sided 5% test in only about
+half. To show that a particular pair differs, use power with the planned
+multiplicity procedure. These figures concern one specified pair; for
+every pair or the whole ranking, see “Choosing the required precision”.</p></li>
+<li><p>The <strong>profile correlation</strong>: in each replicate, the correlation between the
+estimated and the true values, averaged over replicates on the Fisher-z
+scale. It answers whether the study can tell the stimuli apart.</p></li>
+<li><p>The <strong>smallest spread for a target correlation</strong>: the smallest standard
+deviation of the true values across the set at which the design would still
+reach that correlation (0.9 by default). The expected squared correlation is
+about S² / (S² + SE²), where S is that standard deviation and SE is the root
+mean square sampling standard error of the estimates after subtracting each
+replicate’s mean across the set. The smallest spread for a correlation r is
+therefore SE × r / √(1 − r²). This approximation assumes negligible
+stimulus-specific bias, errors uncorrelated with the true values, and an SE
+that stays roughly constant as the spread changes. If scale bounds,
+heteroscedasticity or the estimator make precision depend on the true
+values, simulate several spreads instead of extrapolating the formula.</p></li>
+</ul>
+<p>These measures differ in how much they depend on the assumptions. The margin
+of error, including that of a difference, depends on every relevant variance
+component: response noise, differences between participants and stimuli,
+clustering, missingness and the estimator. Pilot data or earlier studies can
+estimate these, with uncertainty. The profile correlation also depends on how
+much the stimuli truly differ, which is what the study sets out to measure and
+usually the least certain assumption. Under the approximation above, the
+smallest spread for a target correlation depends on the estimation noise, not
+the assumed true spread, so it states the design’s resolving power without
+assuming the answer.</p>
+<p>For example, in a study where 160 participants each rate 40 chords on a 1–7
+scale, the design simulation might report that each chord’s mean is known to
+within about ±0.18 rating points, that chords more than about 0.22 points apart
+are reliably ordered, and that the estimated means correlate at least 0.9 with the
+true ones whenever the true means have a standard deviation of at least 0.16
+points. The response model assumes a spread of 0.71, which gives a profile
+correlation of 0.99. The last conclusion extends to other spreads only if the
+formula’s assumptions hold.</p>
+<p>Because the simulation uses a finite number of replicates, its own summaries are
+uncertain too. Report this <strong>Monte Carlo error</strong> alongside each result; if it
+could change which design is chosen, run more replicates.</p>
+<p>For adaptive experiments, the main measure is often how closely each
+participant’s final estimate matches their true value, reported as the root
+mean squared error (RMSE), with correlation, bias and coverage as diagnostics.</p>
+</section>
+<section id="choosing-the-required-precision">
+<h2>Choosing the required precision<a class="headerlink" href="#choosing-the-required-precision" title="Link to this heading">#</a></h2>
+<p>There is no default threshold: how precise an estimate must be depends on the
+research question. Agree the threshold with the experimenter before running the
+full simulation, state it in the response’s units, and record the reason with
+it.</p>
+<ol class="arabic simple">
+<li><p>Ask what precision the question needs: the smallest difference that would
+matter, or the precision of earlier estimates the study should match or
+improve on.</p></li>
+<li><p>If the experimenter has no view, propose a threshold derived from the
+question and explain the derivation:</p>
+<ul class="simple">
+<li><p>To detect an effect, use power, as in “Precision and power”. A
+margin-of-error requirement on the effect estimate itself (for a
+comparison of two conditions, the margin of error of their difference,
+not of each condition’s mean) is equivalent to a power requirement: 80%
+power at two-sided α = 0.05 needs a margin of error of about 0.7 times
+the smallest effect worth detecting, and 90% power about 0.6 times.
+Requiring half the effect amounts to about 97.5% power, which is much
+stricter than usual. These factors assume an approximately normal
+estimate, as in large samples; with few participants, simulate power
+directly.</p></li>
+<li><p>To rank or profile stimuli, choose the smallest difference between two
+stimuli that the study should order reliably, and apply it to the
+pointwise margin of error of a difference. Decide whether it must hold
+for a typical pair, every pair or the whole ranking. For every pair, the
+top k or the whole ranking, simulate the matching criterion directly
+(the largest difference margin, top-k success or whole-ranking success):
+pointwise 97.5% ordering does not make the complete ranking 97.5%
+reliable. The smallest spread for a 0.9 correlation describes recovery of
+the overall profile, not correct ordering of every pair.</p></li>
+</ul>
+</li>
+<li><p>If no value can be justified, make no pass/fail decision. Show precision and
+cost against the design, point out where more participants or trials bring
+little gain, and let the experimenter choose.</p></li>
+</ol>
+<p>Keep the threshold fixed across scenarios. Deriving it from each scenario’s own
+noise would relax the requirement as responses get noisier, so the noisiest
+assumptions would appear to need the fewest participants. For a typical-value
+or typical-pair requirement, apply it to the RMS margin across the set, of
+single values or of differences, and report the largest alongside; for a
+global requirement, use the criterion from step 2.</p>
+<p>Choose the design under the reference assumptions, and report the smallest
+design that meets the threshold under each alternative assumption set. If the
+chosen design fails under an alternative that the experimenter considers
+plausible, say so and give the design that alternative would need.</p>
+</section>
+<section id="what-to-simulate">
+<h2>What to simulate<a class="headerlink" href="#what-to-simulate" title="Link to this heading">#</a></h2>
+<p>Each replicate simulates every trial of the complete experiment: the planned
+allocation to conditions and stimuli, missing responses, the response scale and
+its rounding, and differences between participants and stimuli. The planned
+analysis then runs on each simulated dataset. Shortcuts such as analytical
+formulas or rejection rates of a simpler test are not substitutes for the
+planned analysis. The estimator and its test must account for dependence in
+the design: repeated observations from one participant are not independent,
+and a claim that generalizes over both participants and stimuli usually needs
+both variance components, as in a crossed mixed model. Naive
+observation-level standard errors can badly misstate power and achieved
+margins even when the point estimate is unbiased.</p>
+<p>Draw participants afresh for each replicate. Draw stimuli afresh too when the
+study aims to generalize beyond the particular stimuli used; keep them fixed
+when the claim is only about that set. The same reasoning applies to items,
+groups and networks.</p>
+<p>The experimenter may state the effect on the observed scale, such as a
+correlation of 0.15 between a questionnaire score and behaviour, while the
+response model generates it from latent quantities, measurement error and
+interaction. Calibrate the model’s parameter so that the observed effect, as
+the planned analysis measures it on a very large simulated sample, equals the
+stated size. Calibrate separately for each assumption set, and report the
+calibrated values.</p>
+<p>Run the design simulation as standalone code on the experimenter’s computer,
+not through PsyNet’s server, so that it can run thousands of replicates. In an
+adaptive experiment, simulate the full cycle of choosing a stimulus, generating
+a response and updating the estimates, and treat the adaptive procedure as one
+of the design factors compared.</p>
+<p>Make the set of candidate designs fine enough to show where the criterion is
+first met and where further participants or trials bring little gain.</p>
+</section>
+<section id="adaptive-stopping">
+<h2>Adaptive stopping<a class="headerlink" href="#adaptive-stopping" title="Link to this heading">#</a></h2>
+<p>An adaptive procedure that can stop early does not use its maximum number of
+trials, so comparing it with a fixed design at that maximum overstates its
+efficiency. First find a suitable fixed number of trials with stopping switched
+off, then report what the stopping rule saves against that baseline: the
+average number of trials, the saving in time and money, and the change in
+precision. Fewer trials are only a saving if the precision cost is shown
+alongside.</p>
+</section>
+<section id="participant-costs">
+<h2>Participant costs<a class="headerlink" href="#participant-costs" title="Link to this heading">#</a></h2>
+<p>If the experiment pays participants, compare each design’s precision with its
+cost. <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">estimate</span></code> gives the payment per participant from the timeline’s
+time estimates and the hourly wage, and the cost of other designs follows from
+the number of participants and trials. Before the timeline exists, take costs
+from planned page and trial durations and label them provisional. State the
+currency and whether the total includes performance bonuses, recruiter fees,
+or extra recruitment to replace participants who drop out.</p>
+</section>
+<section id="reporting-the-results">
+<h2>Reporting the results<a class="headerlink" href="#reporting-the-results" title="Link to this heading">#</a></h2>
+<p>Write the report for someone who knows the study but not the statistics, such
+as the experimenter’s supervisor. Give the answer first, then the assumptions
+behind it, and keep the statistical detail for the end:</p>
+<ol class="arabic simple">
+<li><p><strong>Summary.</strong> A few plain sentences: the chosen design and what it achieves,
+in the response’s units; the required precision and why; the smallest
+design that meets it under the reference assumptions and under each
+alternative; and what those designs cost.</p></li>
+<li><p><strong>Assumptions</strong> in everyday words, with the numbers in brackets: what the
+response model says, where its values come from and which are judgment,
+what each alternative assumption set represents, missing data, and the
+costs left out. For example: “a single rating varies by about 1 point
+around its typical value (standard deviation 1.0); the noisier-raters
+scenario assumes 1.3”.</p></li>
+<li><p><strong>What the results would look like.</strong> One simulated dataset at the chosen
+design, analyzed as planned: for example, each stimulus’s estimate with its
+interval. This shows what the precision means before any statistic is
+defined.</p></li>
+<li><p><strong>One section per question</strong>, headed by the question in plain words, such
+as “How many participants do we need?” or “How much does the ranking depend
+on our assumptions?”. Give each one figure with the required precision
+marked, and a sentence saying what it shows. Show the smallest adequate
+design under each assumption set, with its cost, in a small table.</p></li>
+<li><p><strong>Details for reviewers</strong>: definitions of the statistics, the numbers of
+replicates, Monte Carlo intervals, bias, coverage, failed fits, and a table
+of every metric with readable column names.</p></li>
+</ol>
+<p>Follow “Writing notebooks for readers” in
+<code class="docutils literal notranslate"><span class="pre">produce-experiment-audit/references/populating-an-audit.md</span></code>: compute the summary, and give numbers with
+the plain words, such as “noisier raters (rating noise SD 1.3)”. Plot only the
+factors that change the answer: if two assumption levels give the same result,
+show one and say so.</p>
+</section>
+<section id="after-data-collection">
+<h2>After data collection<a class="headerlink" href="#after-data-collection" title="Link to this heading">#</a></h2>
+<p>The real data can check the design simulation’s predictions without knowing
+the true values. Report, in the analysis:</p>
+<ul class="simple">
+<li><p>the achieved margin of error of each primary estimand, from the planned
+estimator’s own standard errors;</p></li>
+<li><p>for a profile, the <strong>split-half reliability</strong>: split the participants
+randomly into two halves, correlate the two halves’ estimates, apply the
+Spearman–Brown correction 2r / (1 + r), and average over many random
+splits. Under the classical parallel-halves model (independent
+participant-sampling errors, no shared stimulus-specific bias), the square
+root of the corrected reliability estimates the correlation between the
+full-sample profile and the true profile. Report unstable or negative
+split-half correlations instead of taking their square root, and skip this
+diagnostic when the profile has too few varying values. It measures
+precision for the observed stimuli, not uncertainty from sampling new
+stimuli.</p></li>
+</ul>
+<p>Put these beside the values the design simulation predicted for the chosen
+design. Before launch, the same code runs on the simulated export, so it has
+been tested when the real data arrive.</p>
+</section>
+<section id="review-checklist">
+<h2>Review checklist<a class="headerlink" href="#review-checklist" title="Link to this heading">#</a></h2>
+<p>Use these questions when you review a design simulation, whether you wrote it
+or an agent did:</p>
+<ul class="simple">
+<li><p>[ ] Are the estimands the quantities the research question is about, and is
+every primary estimand evaluated?</p></li>
+<li><p>[ ] Does the required precision follow from the research question, and did
+the experimenter confirm it and its rationale?</p></li>
+<li><p>[ ] Is the estimator the analysis that will be run on the real data?</p></li>
+<li><p>[ ] Does the estimator account for repeated observations and every
+participant, stimulus, item, group or network variance component over
+which the claim generalizes?</p></li>
+<li><p>[ ] With several tests, is the planned multiplicity procedure applied in
+each replicate, and is the power or false-positive event defined per
+effect or per family as the question needs?</p></li>
+<li><p>[ ] Where do the response model’s parameter values come from, and are values
+based on judgment identified as such?</p></li>
+<li><p>[ ] Do the alternative assumption sets cover the plausible range, and does
+the report give the smallest adequate design under each of them?</p></li>
+<li><p>[ ] Are margins of error stated in the response’s units, and, for a
+profile, are the difference margin, the profile correlation and the
+smallest spread for the target correlation reported?</p></li>
+<li><p>[ ] Does a profile criterion say whether it concerns a typical pair, every
+pair, the top k or the whole ranking?</p></li>
+<li><p>[ ] If the smallest-spread formula is extrapolated, are its bias,
+independence and constant-SE assumptions plausible?</p></li>
+<li><p>[ ] Are stimuli drawn afresh between replicates when the claim generalizes
+beyond the sampled stimuli?</p></li>
+<li><p>[ ] Is bias reported next to precision, and is the Monte Carlo error small
+enough not to change the chosen design?</p></li>
+<li><p>[ ] Were failed model fits counted rather than dropped?</p></li>
+<li><p>[ ] For an adaptive procedure that stops early, is it compared at its actual
+average number of trials?</p></li>
+<li><p>[ ] Are costs based on the current timeline, and does the report say what
+they include?</p></li>
+<li><p>[ ] Does the analysis report the achieved margin of error and, for a
+profile, the split-half reliability?</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../../power-analysis.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Power analysis</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="design-simulation-setup.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Design simulation: recommended setup</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#designs-assumptions-and-scenarios">Designs, assumptions and scenarios</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#response-models">Response models</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#precision-and-power">Precision and power</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choosing-the-required-precision">Choosing the required precision</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-to-simulate">What to simulate</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#adaptive-stopping">Adaptive stopping</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#participant-costs">Participant costs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reporting-the-results">Reporting the results</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#after-data-collection">After data collection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-checklist">Review checklist</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/skills/power-analysis/references/design-simulation-method.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitLab
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

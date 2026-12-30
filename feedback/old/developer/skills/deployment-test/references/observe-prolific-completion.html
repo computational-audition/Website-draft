@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" >
+
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Observe until Prolific completion &#8212; PsyNet documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../../../../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/demo_carousel.css?v=9d2f2d60" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=501727f4" />
+  
+  
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../../../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../../../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../_static/copybutton.js?v=eef4a3d2"></script>
+    <script src="../../../../_static/tabs.js?v=3ee01567"></script>
+    <script src="../../../../_static/js/demo_carousel.js?v=30ba205a"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'developer/skills/deployment-test/references/observe-prolific-completion';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../../../_static/js/custom.js?v=ca86d9ac"></script>
+    <link rel="icon" href="../../../../_static/psynet.ico"/>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Prepare recruiter variants" href="recruiter-variants.html" />
+    <link rel="prev" title="Log review checklist" href="log-review-checklist.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../../_static/searchtools.js"></script>
+    <script src="../../../../_static/language_data.js"></script>
+    <script src="../../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">PsyNet documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="../../../index.html">
+    Contributing
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../../index.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting set up</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../additional_developer_installation.html">Setting up a development checkout</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Making changes</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing_a_feature_or_bugfix.html">Contributing a feature/bugfix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../branch_review.html">Branch review in Cursor</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../../index.html">Maintainer skills</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../announce-release.html">Announce a release</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../branch-review.html">Branch Review</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../branch-review-loop.html">Branch review loop</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../create-skill.html">Create a skill</a></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="../../deployment-test.html">Deployment test</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="browser-and-dashboard.html">Browser workflow and dashboard shortcuts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="deploy-from-test-branch.html">Deploy test experiments from the test branch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dozzle-log-download.html">Dozzle full log download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="log-review-checklist.html">Log review checklist</a></li>
+<li class="toctree-l3 current active"><a aria-current="page" class="current reference internal" href="#">Observe until Prolific completion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="recruiter-variants.html">Prepare recruiter variants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="reporting.html">Reporting</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../refactor.html">Refactor</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../release.html">PsyNet release process</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../release/references/major-minor-release.html">Major and minor release path</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../release/references/patch-release.html">Patch release path</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../release/references/release-candidates.html">Release candidates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../release/references/shared-steps.html">Shared release steps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../release/references/version-reference.html">Version and naming reference</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../update-onto-target.html">Update Onto Target</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../running_tests.html">Running tests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../asv_performance_tests.html">ASV performance tests</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://psynetdev.gitlab.io/PsyNet/benchmarks/">Benchmarks</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">How PsyNet works</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../page_lifecycle.html">Page rendering and lifecycle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../failure_semantics.html">Failure semantics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../synchronization_internals.html">Synchronization internals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../timeline_hold_traces.html">Timeline-hold traces and invariants</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../sqlalchemy_performance.html">SQLAlchemy performance investigation notes</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Documentation and translation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../updating_documentation.html">Updating documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../translating_psynet.html">Translating PsyNet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../dashboards/translation.html">Translation dashboard</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Releases</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../making_a_release.html">Making a release</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Extending PsyNet</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../package_static_resources.html">Package-owned static resources</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Contributing</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Maintainer skills</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../../deployment-test.html" class="nav-link">Deployment test</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Observe until Prolific completion</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="observe-until-prolific-completion">
+<h1>Observe until Prolific completion<a class="headerlink" href="#observe-until-prolific-completion" title="Link to this heading">#</a></h1>
+<p>After deployment, observe the ongoing experiment until it completed on Prolific
+instead of stopping at launch success. Poll the dashboard participant table,
+recruiter state, and logs until the Prolific participant is complete, failed,
+returned, or otherwise reaches a terminal state. Record the participant status,
+completion flag, failure fields, payment fields, and any recruiter-state changes
+seen during the wait.</p>
+<p>Also check the Prolific study state directly from the deployed app/container.
+Do not print environment variables or config values, because they may include
+the Prolific API token. Instead, call <code class="docutils literal notranslate"><span class="pre">prolific_service_from_config()</span></code> inside
+the web container and print only the study status and submission status counts.
+The experiment is not complete while the Prolific study status is still
+<code class="docutils literal notranslate"><span class="pre">ACTIVE</span></code>, even if there are no currently <code class="docutils literal notranslate"><span class="pre">ACTIVE</span></code> submissions and even if all
+visible PsyNet participant rows are terminal. The study as a whole must be in
+state <code class="docutils literal notranslate"><span class="pre">COMPLETED</span></code>, not <code class="docutils literal notranslate"><span class="pre">ACTIVE</span></code>.</p>
+<p>Use the study id from the deployment output, Prolific study URL, or participant
+<code class="docutils literal notranslate"><span class="pre">hit_id</span></code>. If you need to read the <code class="docutils literal notranslate"><span class="pre">hit_id</span></code> from the database inside the
+container, use raw SQL (e.g.
+<code class="docutils literal notranslate"><span class="pre">SELECT</span> <span class="pre">DISTINCT</span> <span class="pre">hit_id</span> <span class="pre">FROM</span> <span class="pre">participant</span> <span class="pre">WHERE</span> <span class="pre">hit_id</span> <span class="pre">IS</span> <span class="pre">NOT</span> <span class="pre">NULL</span></code>) rather
+than the Dallinger ORM: querying <code class="docutils literal notranslate"><span class="pre">Participant</span></code> via the ORM from a plain
+container Python shell fails with
+<code class="docutils literal notranslate"><span class="pre">No</span> <span class="pre">such</span> <span class="pre">polymorphic_identity</span> <span class="pre">'psynet.participant.Participant'</span></code> because the
+PsyNet models are not imported in that context. Then query Prolific like this:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh<span class="w"> </span>-i<span class="w"> </span>&lt;ssh-key&gt;<span class="w"> </span>&lt;ssh-user&gt;@&lt;ssh-host&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"docker compose -f ~/dallinger/&lt;app-name&gt;/docker-compose.yml exec -T web python - &lt;&lt;'PY'</span>
+<span class="s2">import json</span>
+<span class="s2">from collections import Counter</span>
+
+<span class="s2">from dallinger.prolific import prolific_service_from_config</span>
+
+<span class="s2">study_id = '&lt;prolific-study-id&gt;'</span>
+<span class="s2">service = prolific_service_from_config(strict=False)</span>
+<span class="s2">study = service.get_study(study_id)</span>
+<span class="s2">submissions = service.get_submissions(study_id)</span>
+<span class="s2">counts = Counter(s.get('status') for s in submissions)</span>
+<span class="s2">active = [s.get('id') for s in submissions if s.get('status') == 'ACTIVE']</span>
+<span class="s2">print(json.dumps({</span>
+<span class="s2">    'study_status': study.get('status'),</span>
+<span class="s2">    'places_taken': study.get('places_taken'),</span>
+<span class="s2">    'total_available_places': study.get('total_available_places'),</span>
+<span class="s2">    'number_of_submissions': study.get('number_of_submissions'),</span>
+<span class="s2">    'submission_status_counts': dict(sorted(counts.items())),</span>
+<span class="s2">    'active_submission_count': len(active),</span>
+<span class="s2">}, sort_keys=True, indent=2))</span>
+<span class="s2">PY"</span>
+</pre></div>
+</div>
+<p>Do not declare completion from a single poll with <code class="docutils literal notranslate"><span class="pre">active_submission_count</span> <span class="pre">==</span> <span class="pre">0</span></code>.
+If the study is still <code class="docutils literal notranslate"><span class="pre">ACTIVE</span></code>, Prolific can still recruit replacement
+participants after returns or time-outs. Continue observing until
+<code class="docutils literal notranslate"><span class="pre">study_status</span> <span class="pre">==</span> <span class="pre">&quot;COMPLETED&quot;</span></code>. Treat all other study states as not completed
+unless the user explicitly asks to stop watching.</p>
+<section id="regular-polls-and-chat-news">
+<h2>Regular polls and chat news<a class="headerlink" href="#regular-polls-and-chat-news" title="Link to this heading">#</a></h2>
+<p>Silent background polling is not enough. The user should see progress without
+asking.</p>
+<ul class="simple">
+<li><p>Poll all watched apps every <strong>3 minutes</strong> (dashboard participant counts,
+Prolific study/submission counts, Lucid summary). Write each snapshot to a
+temp file (e.g. <code class="docutils literal notranslate"><span class="pre">/tmp/&lt;base-name&gt;-observe.jsonl</span></code>) so a later turn can resume.</p></li>
+<li><p>Post a short chat status at least every <strong>10 minutes</strong>, and <strong>immediately</strong>
+when any of these change: study/survey status, places taken / available
+places, submission-status counts, PsyNet approved/screened-out/complete
+counts, Lucid <code class="docutils literal notranslate"><span class="pre">total_completes</span></code>, or a new error class in logs.</p></li>
+<li><p>Each update is a few lines: app name, recruiter status, places or
+completes vs target, PsyNet row counts, and one sentence on what changed
+since the last post. Do not dump raw JSON or identifiers.</p></li>
+<li><p>Keep polling after a no-change interval. A quiet 10-minute window still
+gets a “no change” line so the user knows the watch is alive.</p></li>
+<li><p>When several apps are in flight, one combined status block is fine; do
+not skip an app because another did not move.</p></li>
+</ul>
+<p>Once the Prolific run reaches a terminal state, perform the post-completion
+Dozzle log download and review described below. Compare these logs against the
+initial deployment-time scan and call out errors that only appeared after
+completion.</p>
+<p>When several apps were deployed, observe them in parallel and apply this
+whole completion/audit workflow to each app independently: each has its own
+recruiter run, its own dashboard, and its own audit folder keyed by app name
+(the Lucid app follows the adapted observation described in “Deploy The
+Lucid Variant”). Do not stop observing one app because another completed
+first.</p>
+<p>After the study status is <code class="docutils literal notranslate"><span class="pre">COMPLETED</span></code>, record the deployment’s audit trail in
+a per-deployment folder under <code class="docutils literal notranslate"><span class="pre">&lt;psynet-root&gt;/deployment-tests/</span></code>.
+Do <strong>not</strong> commit <code class="docutils literal notranslate"><span class="pre">analysis.md</span></code>, <code class="docutils literal notranslate"><span class="pre">local/</span></code>, or any other audit artifacts to the
+deployment branch (or to <code class="docutils literal notranslate"><span class="pre">master</span></code>). The whole <code class="docutils literal notranslate"><span class="pre">deployment-tests/</span></code> tree is
+gitignored in the PsyNet repository; deployment branches remain for
+deploy-code provenance only. Instead, archive the finished audit folders in
+the dedicated private repository (see “Archive the audit trail” below).</p>
+<p>Each deployment gets one folder named after the study-completion date/time and
+app name:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>deployment-tests/&lt;YYYYMMDD-HHMMSS&gt;-&lt;app-name&gt;/
+  analysis.md                            # local-only Markdown analysis
+  local/                                 # raw data, never committed
+    logs.zip                             # full Dozzle logs download
+    logs/                                # extracted per-container logs
+    export/                              # psynet export output
+    prolific-study-and-submissions.json  # raw Prolific data
+</pre></div>
+</div>
+<p>Use local time for the timestamp unless the user requests UTC.</p>
+<p><strong>Keep sensitive data out of chat summaries.</strong> Prefer putting identifiers and
+raw excerpts in <code class="docutils literal notranslate"><span class="pre">local/</span></code> artifacts and the local <code class="docutils literal notranslate"><span class="pre">analysis.md</span></code>. When quoting
+in chat, avoid:</p>
+<ul class="simple">
+<li><p>Prolific worker/participant IDs (<code class="docutils literal notranslate"><span class="pre">worker_id</span></code> / <code class="docutils literal notranslate"><span class="pre">PROLIFIC_PID</span></code> values) or any
+other platform account identifiers.</p></li>
+<li><p>Participant personal data: names, demographics, free-text responses, or
+quoted answer content.</p></li>
+<li><p>Credentials, API tokens, or secret config values (including anything the
+user supplied for dashboard/Dozzle/SSH login).</p></li>
+</ul>
+<p>Referring to participants by their PsyNet row id (<code class="docutils literal notranslate"><span class="pre">participant</span> <span class="pre">16</span></code>) and to
+submissions by Prolific submission/assignment id is fine for cross-referencing.
+When log excerpts are quoted in chat, strip any worker IDs they contain. If in
+doubt, describe the evidence and point to the <code class="docutils literal notranslate"><span class="pre">local/</span></code> artifact instead of
+quoting it.</p>
+<p>Collect the <code class="docutils literal notranslate"><span class="pre">local/</span></code> artifacts as follows:</p>
+<ol class="arabic simple">
+<li><p><strong>Full Dozzle logs</strong>: save the downloaded ZIP as <code class="docutils literal notranslate"><span class="pre">local/logs.zip</span></code> and
+extract it to <code class="docutils literal notranslate"><span class="pre">local/logs/</span></code> (see the Dozzle section below).</p></li>
+<li><p><strong>Database/data export</strong>: run <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">export</span> <span class="pre">ssh</span></code> from the experiment
+directory into <code class="docutils literal notranslate"><span class="pre">local/export/</span></code>:</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>&lt;psynet-root&gt;/tests/deployment/&lt;experiment&gt;<span class="w">  </span><span class="c1"># the app's experiment dir</span>
+psynet<span class="w"> </span><span class="nb">export</span><span class="w"> </span>ssh<span class="w"> </span>--app<span class="w"> </span>&lt;app-name&gt;<span class="w"> </span>--server<span class="w"> </span>&lt;ssh-host&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--path<span class="w"> </span>&lt;psynet-root&gt;/deployment-tests/&lt;YYYYMMDD-HHMMSS&gt;-&lt;app-name&gt;/local/export
+</pre></div>
+</div>
+<p>This writes <code class="docutils literal notranslate"><span class="pre">export.zip</span></code> (or an extracted tree under <code class="docutils literal notranslate"><span class="pre">exports/latest/</span></code> when
+using the default path) containing <code class="docutils literal notranslate"><span class="pre">database/*.csv</span></code>, identifier sidecars,
+<code class="docutils literal notranslate"><span class="pre">manifest.json</span></code>, and optional <code class="docutils literal notranslate"><span class="pre">assets/</span></code>. Deployment provenance, including the
+Git commit and working-tree state, is recorded in <code class="docutils literal notranslate"><span class="pre">manifest.json</span></code>.</p>
+<ol class="arabic simple" start="3">
+<li><p><strong>Raw Prolific data</strong>: save the full study object and all submissions as
+JSON (run the <code class="docutils literal notranslate"><span class="pre">prolific_service_from_config()</span></code> snippet above with
+<code class="docutils literal notranslate"><span class="pre">print(json.dumps({'study':</span> <span class="pre">study,</span> <span class="pre">'submissions':</span> <span class="pre">submissions},</span> <span class="pre">...))</span></code>
+and redirect to <code class="docutils literal notranslate"><span class="pre">local/prolific-study-and-submissions.json</span></code>).</p></li>
+</ol>
+</section>
+<section id="post-completion-checklist">
+<h2>Post-completion checklist<a class="headerlink" href="#post-completion-checklist" title="Link to this heading">#</a></h2>
+<p>Work through all of these once <code class="docutils literal notranslate"><span class="pre">study_status</span> <span class="pre">==</span> <span class="pre">&quot;COMPLETED&quot;</span></code>:</p>
+<ol class="arabic simple">
+<li><p>Download the full Dozzle logs ZIP again and re-run the log review,
+comparing against the deployment-time scan; store it in <code class="docutils literal notranslate"><span class="pre">local/</span></code>.</p></li>
+<li><p>Export the database and data with <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">export</span> <span class="pre">ssh</span></code> into <code class="docutils literal notranslate"><span class="pre">local/export/</span></code>.</p></li>
+<li><p>Save the raw Prolific study and submissions JSON into <code class="docutils literal notranslate"><span class="pre">local/</span></code>.</p></li>
+<li><p>Review the previous comparable deployment’s <code class="docutils literal notranslate"><span class="pre">analysis.md</span></code> (e.g. the
+<code class="docutils literal notranslate"><span class="pre">*-1</span></code> run when auditing <code class="docutils literal notranslate"><span class="pre">*-2</span></code>, or the previous RC’s run for the same
+app) and check whether each issue found there is resolved, still
+present, or changed in the current deployment. Fetch it from the
+<code class="docutils literal notranslate"><span class="pre">psynet-deployment-tests</span></code> archive repository if it is not on disk.</p></li>
+<li><p>Write <code class="docutils literal notranslate"><span class="pre">analysis.md</span></code> locally, referencing the <code class="docutils literal notranslate"><span class="pre">local/</span></code> artifacts. Do not
+<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span></code>, commit, or push anything under <code class="docutils literal notranslate"><span class="pre">deployment-tests/</span></code> in the
+PsyNet repository.</p></li>
+<li><p>Offer to tear down the deployed app once the data is captured. Do not
+destroy it without explicit user confirmation:</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>&lt;psynet-root&gt;/tests/deployment/&lt;experiment&gt;<span class="w">  </span><span class="c1"># the app's experiment dir</span>
+psynet<span class="w"> </span>destroy<span class="w"> </span>ssh<span class="w"> </span>--server<span class="w"> </span>&lt;ssh-host&gt;<span class="w"> </span>--app<span class="w"> </span>&lt;app-name&gt;
+</pre></div>
+</div>
+<ol class="arabic simple" start="7">
+<li><p>Archive the audit trail (see below) once the <code class="docutils literal notranslate"><span class="pre">analysis.md</span></code> verdict is
+settled.</p></li>
+</ol>
+</section>
+<section id="archive-the-audit-trail">
+<h2>Archive the audit trail<a class="headerlink" href="#archive-the-audit-trail" title="Link to this heading">#</a></h2>
+<p>Finished audit folders are archived in the dedicated <strong>private</strong> repository
+<a class="gitlab reference external" href="https://gitlab.com/computational-audition-lab/psynet-deployment-tests">computational-audition-lab/psynet-deployment-tests</a>
+(<code class="docutils literal notranslate"><span class="pre">git&#64;gitlab.com:computational-audition-lab/psynet-deployment-tests.git</span></code>).
+It holds only artifacts; the deployment-test experiments themselves stay in
+the PsyNet repository under <code class="docutils literal notranslate"><span class="pre">tests/deployment/</span></code>.</p>
+<p>Its structure groups deployments by the base they were cut from:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>releases/&lt;base-name&gt;/&lt;YYYYMMDD-HHMMSS&gt;-&lt;app-name&gt;/
+# tag base:    releases/v13.3.0rc0/...
+# commit base: releases/v13.4.0a0-7e0c52c31/...   (version tag before hash)
+practice/&lt;...&gt;/                                 # workflow shakedown runs
+</pre></div>
+</div>
+<p>Each archived folder keeps the layout described above (<code class="docutils literal notranslate"><span class="pre">analysis.md</span></code> plus
+<code class="docutils literal notranslate"><span class="pre">local/</span></code>). To archive, clone the repository (or pull an existing clone),
+copy the finished per-deployment folder(s) into the matching
+<code class="docutils literal notranslate"><span class="pre">releases/&lt;base-name&gt;/</span></code> directory, and commit and push with a message
+naming the base and app(s). Ask the user before pushing.
+The repository must stay private: exports contain participant data. Large
+raw archives (e.g. <code class="docutils literal notranslate"><span class="pre">data.zip</span></code>) may be pruned after the corresponding release
+has shipped and the analysis conclusions are settled.</p>
+<p>This report should be more detailed than the chat summary. Include:</p>
+<ul class="simple">
+<li><p>Deployment metadata: app name, experiment URL, dashboard URL, PsyNet commit,
+Dallinger commit, Prolific study id, and final Prolific study status.</p></li>
+<li><p>Final Prolific counts by submission status, including <code class="docutils literal notranslate"><span class="pre">APPROVED</span></code>, <code class="docutils literal notranslate"><span class="pre">RETURNED</span></code>,
+<code class="docutils literal notranslate"><span class="pre">TIMED-OUT</span></code>, <code class="docutils literal notranslate"><span class="pre">AWAITING</span> <span class="pre">REVIEW</span></code>, and any unexpected statuses.</p></li>
+<li><p>The total cost of the run as reported by the recruiting platform itself.
+Fetch it inside the app’s web container: for Prolific apps use
+<code class="docutils literal notranslate"><span class="pre">ProlificService.get_total_cost(study_id)</span></code> (via
+<code class="docutils literal notranslate"><span class="pre">prolific_service_from_config()</span></code>); for Lucid apps use
+<code class="docutils literal notranslate"><span class="pre">LucidService.get_cost(survey_number)</span></code> (via <code class="docutils literal notranslate"><span class="pre">get_lucid_service()</span></code>). Report
+the amount with its currency and state which platform figure it is.</p></li>
+<li><p>Dashboard-vs-Prolific reconciliation: compare participant rows against
+Prolific submissions using assignment/submission id, worker id, status,
+completion flag, failure fields, payment fields, reward/bonus fields, and
+branch/failure logs. Highlight mismatches or explain why they are expected.</p></li>
+<li><p>Detailed log findings by container (<code class="docutils literal notranslate"><span class="pre">web</span></code>, <code class="docutils literal notranslate"><span class="pre">worker</span></code>, <code class="docutils literal notranslate"><span class="pre">clock</span></code>, <code class="docutils literal notranslate"><span class="pre">redis</span></code>,
+<code class="docutils literal notranslate"><span class="pre">pgbouncer</span></code>), including tracebacks, errors, warnings, repeated warning loops,
+unusual status transitions, and suspicious but non-fatal events.</p></li>
+<li><p>A concise timeline of important events: launch, study creation, recruitment,
+participant completions/returns/time-outs, approval attempts, bonus payments,
+study completion, and post-completion log download.</p></li>
+<li><p>A follow-up on the previous comparable deployment: list each issue from
+that run’s <code class="docutils literal notranslate"><span class="pre">analysis.md</span></code> and state whether it is resolved, still present,
+or superseded in this deployment, with evidence. If this is the first
+deployment of its kind, say so.</p></li>
+<li><p>Interpretation and severity for each finding, distinguishing confirmed bugs,
+likely harmless noise, expected Prolific edge cases, and unresolved questions.</p></li>
+</ul>
+<p>Reference the exact downloaded log directory and file names used for the
+analysis so the evidence can be rechecked later from the local ZIP.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="log-review-checklist.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Log review checklist</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="recruiter-variants.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Prepare recruiter variants</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#regular-polls-and-chat-news">Regular polls and chat news</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#post-completion-checklist">Post-completion checklist</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#archive-the-audit-trail">Archive the audit trail</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/developer/skills/deployment-test/references/observe-prolific-completion.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitLab
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

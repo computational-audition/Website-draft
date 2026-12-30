@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>What’s PsyNet for? &#8212; PsyNet documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/demo_carousel.css?v=9d2f2d60" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=501727f4" />
+  
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=eef4a3d2"></script>
+    <script src="../_static/tabs.js?v=3ee01567"></script>
+    <script src="../_static/js/demo_carousel.js?v=30ba205a"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'introduction/applications';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/js/custom.js?v=ca86d9ac"></script>
+    <link rel="icon" href="../_static/psynet.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="What’s it like to use PsyNet?" href="what_its_like.html" />
+    <link rel="prev" title="About PsyNet" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">PsyNet documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">What’s PsyNet for?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="what_its_like.html">What’s it like to use PsyNet?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="software_stack.html">PsyNet’s software stack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="research.html">Research using PsyNet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="citing.html">Citing PsyNet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="team.html">Team</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">About PsyNet</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">What’s PsyNet for?</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="what-s-psynet-for">
+<span id="applications"></span><h1>What’s PsyNet for?<a class="headerlink" href="#what-s-psynet-for" title="Link to this heading">#</a></h1>
+<p>PsyNet supports a great range of experiments, from simple to complex.</p>
+<div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm sd-mb-4 docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold sd-fs-5 docutils">
+Rating large stimulus sets</div>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-1 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-4 sd-g-xs-4 sd-g-sm-4 sd-g-md-4 sd-g-lg-4 docutils">
+<div class="sd-col sd-d-flex-column sd-col-12 sd-col-xs-12 sd-col-sm-12 sd-col-md-4 sd-col-lg-4 docutils">
+<div class="demo-carousel"><div class="demo-carousel-track"><a class="demo-carousel-slide" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/pipelines/simple_rating"><img class="demo-phone" src="../_static/images/gallery/pipelines__simple_rating.png" alt="Screenshot: Rating sounds (adjectives)" loading="lazy"><span class="demo-carousel-caption">Rating sounds (adjectives)</span></a><a class="demo-carousel-slide" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/pipelines/similarity"><img class="demo-phone" src="../_static/images/gallery/pipelines__similarity.png" alt="Screenshot: Rating sounds (similarity)" loading="lazy"><span class="demo-carousel-caption">Rating sounds (similarity)</span></a></div><div class="demo-carousel-controls"><button class="demo-carousel-prev" type="button" aria-label="Previous demo">&#8249;</button><button class="demo-carousel-dot" type="button" aria-label="Show demo 1"></button><button class="demo-carousel-dot" type="button" aria-label="Show demo 2"></button><button class="demo-carousel-next" type="button" aria-label="Next demo">&#8250;</button></div></div></div>
+<div class="sd-col sd-d-flex-column sd-col-12 sd-col-xs-12 sd-col-sm-12 sd-col-md-8 sd-col-lg-8 docutils">
+<p>Participants rate or compare sounds, images or videos, each seeing a different subset of a stimulus set that can run to thousands of items.</p>
+<p><strong>PsyNet handles:</strong> spreading ratings evenly across stimuli, serving media files, and screening out inattentive participants.</p>
+<p><strong>Docs:</strong> <a class="reference internal" href="../design/trials.html"><span class="doc">Static trial makers</span></a></p>
+<p><strong>Example publications:</strong> <a class="reference external" href="https://doi.org/10.1038/s41467-024-45812-z">Marjieh et al. (2024)</a></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm sd-mb-4 docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold sd-fs-5 docutils">
+Adaptive procedures</div>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-1 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-4 sd-g-xs-4 sd-g-sm-4 sd-g-md-4 sd-g-lg-4 docutils">
+<div class="sd-col sd-d-flex-column sd-col-12 sd-col-xs-12 sd-col-sm-12 sd-col-md-4 sd-col-lg-4 docutils">
+<div class="demo-carousel"><div class="demo-carousel-track"><a class="demo-carousel-slide" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/experiments/staircase_pitch_discrimination"><img class="demo-phone" src="../_static/images/gallery/experiments__staircase_pitch_discrimination.png" alt="Screenshot: Adaptive pitch discrimination task" loading="lazy"><span class="demo-carousel-caption">Adaptive pitch discrimination task</span></a><a class="demo-carousel-slide" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/features/trial_cue_adaptive"><img class="demo-phone" src="../_static/images/gallery/features__trial_cue_adaptive.png" alt="Screenshot: Custom adaptive paradigm" loading="lazy"><span class="demo-carousel-caption">Custom adaptive paradigm</span></a></div><div class="demo-carousel-controls"><button class="demo-carousel-prev" type="button" aria-label="Previous demo">&#8249;</button><button class="demo-carousel-dot" type="button" aria-label="Show demo 1"></button><button class="demo-carousel-dot" type="button" aria-label="Show demo 2"></button><button class="demo-carousel-next" type="button" aria-label="Next demo">&#8250;</button></div></div></div>
+<div class="sd-col sd-d-flex-column sd-col-12 sd-col-xs-12 sd-col-sm-12 sd-col-md-8 sd-col-lg-8 docutils">
+<p>Each trial is chosen based on the participant’s earlier answers, for example making a discrimination task harder after correct responses.</p>
+<p><strong>PsyNet handles:</strong> running the adaptive logic on the server between trials, and recording each decision alongside the responses.</p>
+<p><strong>Docs:</strong> <a class="reference internal" href="../design/chains.html"><span class="doc">Chains</span></a></p>
+<p><strong>Example publications:</strong> <a class="reference external" href="https://doi.org/10.48550/arXiv.2603.29003">Gautheron et al. (2026)</a></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm sd-mb-4 docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold sd-fs-5 docutils">
+Sampling with people</div>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-1 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-4 sd-g-xs-4 sd-g-sm-4 sd-g-md-4 sd-g-lg-4 docutils">
+<div class="sd-col sd-d-flex-column sd-col-12 sd-col-xs-12 sd-col-sm-12 sd-col-md-4 sd-col-lg-4 docutils">
+<div class="demo-carousel"><div class="demo-carousel-track"><a class="demo-carousel-slide" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/experiments/gibbs"><img class="demo-phone" src="../_static/images/gallery/experiments__gibbs.png" alt="Screenshot: Gibbs Sampling with People" loading="lazy"><span class="demo-carousel-caption">Gibbs Sampling with People</span></a><a class="demo-carousel-slide" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/experiments/mcmcp"><img class="demo-phone" src="../_static/images/gallery/experiments__mcmcp.png" alt="Screenshot: Markov Chain Monte Carlo with People" loading="lazy"><span class="demo-carousel-caption">Markov Chain Monte Carlo with People</span></a></div><div class="demo-carousel-controls"><button class="demo-carousel-prev" type="button" aria-label="Previous demo">&#8249;</button><button class="demo-carousel-dot" type="button" aria-label="Show demo 1"></button><button class="demo-carousel-dot" type="button" aria-label="Show demo 2"></button><button class="demo-carousel-next" type="button" aria-label="Next demo">&#8250;</button></div></div></div>
+<div class="sd-col sd-d-flex-column sd-col-12 sd-col-xs-12 sd-col-sm-12 sd-col-md-8 sd-col-lg-8 docutils">
+<p>Participants adjust a slider or choose between two stimuli, and each answer moves a shared chain toward the stimulus that best fits a description, such as “happy” or “beautiful”.</p>
+<p><strong>PsyNet handles:</strong> Gibbs sampling and Markov chain Monte Carlo with people, including creating each new stimulus from the chain’s current state.</p>
+<p><strong>Docs:</strong> <a class="reference internal" href="../design/chains.html"><span class="doc">Chains</span></a></p>
+<p><strong>Example publications:</strong> <a class="reference external" href="https://proceedings.neurips.cc/paper/2020/hash/7880d7226e872b776d8b9f23975e2a3d-Abstract.html">Harrison et al. (2020)</a></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm sd-mb-4 docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold sd-fs-5 docutils">
+Chains and cultural transmission</div>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-1 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-4 sd-g-xs-4 sd-g-sm-4 sd-g-md-4 sd-g-lg-4 docutils">
+<div class="sd-col sd-d-flex-column sd-col-12 sd-col-xs-12 sd-col-sm-12 sd-col-md-4 sd-col-lg-4 docutils">
+<div class="demo-carousel"><div class="demo-carousel-track"><a class="demo-carousel-slide" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/experiments/chain_trial_maker"><img class="demo-phone" src="../_static/images/gallery/experiments__chain_trial_maker.png" alt="Screenshot: Serial reproduction (stories)" loading="lazy"><span class="demo-carousel-caption">Serial reproduction (stories)</span></a><a class="demo-carousel-slide" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/experiments/imitation_chain"><img class="demo-phone" src="../_static/images/gallery/experiments__imitation_chain.png" alt="Screenshot: Serial reproduction (numbers)" loading="lazy"><span class="demo-carousel-caption">Serial reproduction (numbers)</span></a><a class="demo-carousel-slide" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/experiments/tapping_iterated"><img class="demo-phone" src="../_static/images/gallery/experiments__tapping_iterated.png" alt="Screenshot: Serial reproduction (rhythms)" loading="lazy"><span class="demo-carousel-caption">Serial reproduction (rhythms)</span></a></div><div class="demo-carousel-controls"><button class="demo-carousel-prev" type="button" aria-label="Previous demo">&#8249;</button><button class="demo-carousel-dot" type="button" aria-label="Show demo 1"></button><button class="demo-carousel-dot" type="button" aria-label="Show demo 2"></button><button class="demo-carousel-dot" type="button" aria-label="Show demo 3"></button><button class="demo-carousel-next" type="button" aria-label="Next demo">&#8250;</button></div></div></div>
+<div class="sd-col sd-d-flex-column sd-col-12 sd-col-xs-12 sd-col-sm-12 sd-col-md-8 sd-col-lg-8 docutils">
+<p>Participants reproduce what the previous participant produced: a story, a melody or a rhythm. Over many generations, the chains reveal the biases people bring to memory and perception.</p>
+<p><strong>PsyNet handles:</strong> assigning participants to chains, creating each new stimulus from the previous response, and keeping every chain’s history in the export.</p>
+<p><strong>Docs:</strong> <a class="reference internal" href="../design/chains.html"><span class="doc">Chains</span></a></p>
+<p><strong>Example publications:</strong> <a class="reference external" href="https://doi.org/10.1038/s41562-023-01800-9">Jacoby et al. (2024)</a>, <a class="reference external" href="https://doi.org/10.1016/j.cub.2023.02.070">Anglada-Tort et al. (2023)</a></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm sd-mb-4 docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold sd-fs-5 docutils">
+Recording and production</div>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-1 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-4 sd-g-xs-4 sd-g-sm-4 sd-g-md-4 sd-g-lg-4 docutils">
+<div class="sd-col sd-d-flex-column sd-col-12 sd-col-xs-12 sd-col-sm-12 sd-col-md-4 sd-col-lg-4 docutils">
+<div class="demo-carousel"><div class="demo-carousel-track"><a class="demo-carousel-slide" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/pipelines/tapping"><img class="demo-phone" src="../_static/images/gallery/pipelines__tapping.png" alt="Screenshot: Isochronous tapping and music entrainment" loading="lazy"><span class="demo-carousel-caption">Isochronous tapping and music entrainment</span></a><a class="demo-carousel-slide" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/experiments/vertical_processing"><img class="demo-phone" src="../_static/images/gallery/experiments__vertical_processing.png" alt="Screenshot: Singing back chords" loading="lazy"><span class="demo-carousel-caption">Singing back chords</span></a></div><div class="demo-carousel-controls"><button class="demo-carousel-prev" type="button" aria-label="Previous demo">&#8249;</button><button class="demo-carousel-dot" type="button" aria-label="Show demo 1"></button><button class="demo-carousel-dot" type="button" aria-label="Show demo 2"></button><button class="demo-carousel-next" type="button" aria-label="Next demo">&#8250;</button></div></div></div>
+<div class="sd-col sd-d-flex-column sd-col-12 sd-col-xs-12 sd-col-sm-12 sd-col-md-8 sd-col-lg-8 docutils">
+<p>Participants sing, speak or tap into their microphone or camera. The recording is analyzed as soon as it arrives, so the result can drive feedback, scoring or the next stimulus.</p>
+<p><strong>PsyNet handles:</strong> capturing and uploading recordings, running your analysis on the server, and exporting the files with the data.</p>
+<p><strong>Docs:</strong> <a class="reference internal" href="../design/stimuli.html"><span class="doc">Stimuli and media</span></a></p>
+<p><strong>Example publications:</strong> <a class="reference external" href="https://doi.org/10.1038/s41562-023-01800-9">Jacoby et al. (2024)</a>, <a class="reference external" href="https://doi.org/10.1016/j.cub.2023.02.070">Anglada-Tort et al. (2023)</a></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm sd-mb-4 docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold sd-fs-5 docutils">
+Create and rate</div>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-1 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-4 sd-g-xs-4 sd-g-sm-4 sd-g-md-4 sd-g-lg-4 docutils">
+<div class="sd-col sd-d-flex-column sd-col-12 sd-col-xs-12 sd-col-sm-12 sd-col-md-4 sd-col-lg-4 docutils">
+<div class="demo-carousel"><div class="demo-carousel-track"><a class="demo-carousel-slide" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/experiments/create_and_rate/basic"><img class="demo-phone" src="../_static/images/gallery/experiments__create_and_rate__basic.png" alt="Screenshot: Create and rate (basic)" loading="lazy"><span class="demo-carousel-caption">Create and rate (basic)</span></a><a class="demo-carousel-slide" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/experiments/create_and_rate/robot_voice"><img class="demo-phone" src="../_static/images/gallery/experiments__create_and_rate__robot_voice.png" alt="Screenshot: Create and rate (voices)" loading="lazy"><span class="demo-carousel-caption">Create and rate (voices)</span></a><a class="demo-carousel-slide" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/experiments/create_and_rate/picnic"><img class="demo-phone" src="../_static/images/gallery/experiments__create_and_rate__picnic.png" alt="Screenshot: Create and rate (rules)" loading="lazy"><span class="demo-carousel-caption">Create and rate (rules)</span></a></div><div class="demo-carousel-controls"><button class="demo-carousel-prev" type="button" aria-label="Previous demo">&#8249;</button><button class="demo-carousel-dot" type="button" aria-label="Show demo 1"></button><button class="demo-carousel-dot" type="button" aria-label="Show demo 2"></button><button class="demo-carousel-dot" type="button" aria-label="Show demo 3"></button><button class="demo-carousel-next" type="button" aria-label="Next demo">&#8250;</button></div></div></div>
+<div class="sd-col sd-d-flex-column sd-col-12 sd-col-xs-12 sd-col-sm-12 sd-col-md-8 sd-col-lg-8 docutils">
+<p>Some participants create stimuli, such as recordings or descriptions, and others rate them or pick the best. The winners can seed the next round of creation.</p>
+<p><strong>PsyNet handles:</strong> matching creators with raters, collecting enough ratings per creation, and passing the selected creations on.</p>
+<p><strong>Docs:</strong> <a class="reference internal" href="../code/trials/create_and_rate.html"><span class="doc">Create and rate</span></a></p>
+<p><strong>Example publications:</strong> <a class="reference external" href="https://escholarship.org/uc/item/59q714w6">van Rijn et al. (2022)</a></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm sd-mb-4 docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold sd-fs-5 docutils">
+Groups and interaction</div>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-1 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-4 sd-g-xs-4 sd-g-sm-4 sd-g-md-4 sd-g-lg-4 docutils">
+<div class="sd-col sd-d-flex-column sd-col-12 sd-col-xs-12 sd-col-sm-12 sd-col-md-4 sd-col-lg-4 docutils">
+<div class="demo-carousel"><div class="demo-carousel-track"><a class="demo-carousel-slide" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/experiments/chatroom_simple"><img class="demo-phone" src="../_static/images/gallery/experiments__chatroom_simple.png" alt="Screenshot: Chatroom" loading="lazy"><span class="demo-carousel-caption">Chatroom</span></a><a class="demo-carousel-slide" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/experiments/rock_paper_scissors"><img class="demo-phone" src="../_static/images/gallery/experiments__rock_paper_scissors.png" alt="Screenshot: Rock paper scissors" loading="lazy"><span class="demo-carousel-caption">Rock paper scissors</span></a><a class="demo-carousel-slide" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/experiments/unity_autoplay"><img class="demo-phone" src="../_static/images/gallery/experiments__unity_autoplay.png" alt="Screenshot: Unity game" loading="lazy"><span class="demo-carousel-caption">Unity game</span></a></div><div class="demo-carousel-controls"><button class="demo-carousel-prev" type="button" aria-label="Previous demo">&#8249;</button><button class="demo-carousel-dot" type="button" aria-label="Show demo 1"></button><button class="demo-carousel-dot" type="button" aria-label="Show demo 2"></button><button class="demo-carousel-dot" type="button" aria-label="Show demo 3"></button><button class="demo-carousel-next" type="button" aria-label="Next demo">&#8250;</button></div></div></div>
+<div class="sd-col sd-d-flex-column sd-col-12 sd-col-xs-12 sd-col-sm-12 sd-col-md-8 sd-col-lg-8 docutils">
+<p>Participants join the same session and interact in real time, by chatting, playing a game, or waiting for each other before moving on together.</p>
+<p><strong>PsyNet handles:</strong> forming groups as participants arrive, keeping them in step, and passing messages between their browsers.</p>
+<p><strong>Docs:</strong> <a class="reference internal" href="../code/multiplayer/synchronization.html"><span class="doc">Groups and barriers in detail</span></a></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm sd-mb-4 docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold sd-fs-5 docutils">
+Across languages and countries</div>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-1 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-4 sd-g-xs-4 sd-g-sm-4 sd-g-md-4 sd-g-lg-4 docutils">
+<div class="sd-col sd-d-flex-column sd-col-12 sd-col-xs-12 sd-col-sm-12 sd-col-md-4 sd-col-lg-4 docutils">
+<div class="demo-carousel"><div class="demo-carousel-track"><a class="demo-carousel-slide" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/experiments/translation"><img class="demo-phone" src="../_static/images/gallery/experiments__translation.png" alt="Screenshot: Translation" loading="lazy"><span class="demo-carousel-caption">Translation</span></a><a class="demo-carousel-slide" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/experiments/language_tests"><img class="demo-phone" src="../_static/images/gallery/experiments__language_tests.png" alt="Screenshot: Language tests" loading="lazy"><span class="demo-carousel-caption">Language tests</span></a></div><div class="demo-carousel-controls"><button class="demo-carousel-prev" type="button" aria-label="Previous demo">&#8249;</button><button class="demo-carousel-dot" type="button" aria-label="Show demo 1"></button><button class="demo-carousel-dot" type="button" aria-label="Show demo 2"></button><button class="demo-carousel-next" type="button" aria-label="Next demo">&#8250;</button></div></div></div>
+<div class="sd-col sd-d-flex-column sd-col-12 sd-col-xs-12 sd-col-sm-12 sd-col-md-8 sd-col-lg-8 docutils">
+<p>Participants take the same experiment in their own language, recruited from many countries at once.</p>
+<p><strong>PsyNet handles:</strong> translating participant-facing text, checking language proficiency, and recruiting through international panels.</p>
+<p><strong>Docs:</strong> <a class="reference internal" href="../code/participants/internationalization.html"><span class="doc">Internationalization</span></a></p>
+<p><strong>Example publications:</strong> <a class="reference external" href="https://doi.org/10.1073/pnas.2420179123">van Rijn et al. (2026)</a>, <a class="reference external" href="https://doi.org/10.1038/s41562-023-01800-9">Jacoby et al. (2024)</a></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<section id="when-psynet-isn-t-the-right-tool">
+<h2>When PsyNet isn’t the right tool<a class="headerlink" href="#when-psynet-isn-t-the-right-tool" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Fixed questionnaires with no adaptive logic are quicker to build in a
+survey platform.</p></li>
+<li><p>Tasks that need timing beyond what a web browser offers, such as response
+boxes, EEG triggers or displays timed to the exact screen refresh, are
+better suited to lab software. Ordinary reaction time tasks work well in
+PsyNet: see the flanker demo in <a class="reference internal" href="../demos/index.html"><span class="doc">Demos</span></a>.</p></li>
+<li><p>PsyNet has no visual experiment builder: experiments are written as
+Python code, although a coding agent can write much of that code from a
+description.</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">About PsyNet</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="what_its_like.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">What’s it like to use PsyNet?</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#when-psynet-isn-t-the-right-tool">When PsyNet isn’t the right tool</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/introduction/applications.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitLab
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

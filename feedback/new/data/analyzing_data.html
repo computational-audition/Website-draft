@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Analyzing data | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=c601f6da" />
+<script src="../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../_static/site.js" defer></script>
+<script src="../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../genindex.html">
+<link rel="search" title="Search" href="../search.html">
+<link rel="next" title="Basic data" href="basic_data.html">
+<link rel="prev" title="Exporting data" href="exporting_data.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../learn.html">Learn</a>
+    <a href="../build.html">Build</a>
+    <a href="../run.html" aria-current="true">Run</a>
+    <a href="../demos/index.html">Demos</a>
+    <a href="../reference/index.html">Reference</a>
+    <a href="../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="data/analyzing_data.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../learn.html">Learn</a><a href="../build.html">Build</a><a href="../run.html">Run</a><a href="../demos/index.html">Demos</a><a href="../reference/index.html">Reference</a><a href="../whats_new/index.html">What's new</a></div>
+  <div><a href="../developer/index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Run<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Run"><a class="top" href="../run.html">Run</a><ul>
+      <li><a href="../deploy/index.html">Deploy</a></li>
+      <li class="open"><a href="index.html">Data</a><ul>
+      <li><a href="what_an_export_contains.html">What an export contains</a></li>
+      <li><a href="exporting_data.html">Exporting data</a></li>
+      <li><a href="#" aria-current="page">Analyzing data</a></li>
+      <li><a href="basic_data.html">Basic data</a></li>
+      <li><a href="sharing_data.html">Sharing data</a></li></ul></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../run.html">Run</a><span aria-hidden="true">/</span><a href="index.html">Data</a></nav>
+  <article class="doc" role="main">
+  <section id="analyzing-data">
+<h1>Analyzing data<a class="headerlink" href="#analyzing-data" title="Link to this heading">¶</a></h1>
+<div class="illustration"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 236" class="wide" role="img" aria-label="A table of trials turns into a chart of the average rating of each chord" font-family="Inter, system-ui, sans-serif">
+  <defs><path id="docs-person" d="M0-13.9a5.9 5.9 0 1 0 .01 0ZM0-2.2C4.2-2.2 6-.2 7.2 3 8 5.4 8.6 7.2 8.6 9.2 8.6 11.2 8 12 6.4 12H-6.4C-8 12-8.6 11.2-8.6 9.2-8.6 7.2-8 5.4-7.2 3-6-.2-4.2-2.2 0-2.2Z"/></defs>
+  <g class="in" style="--i:0">
+    <rect x="24" y="16" width="280" height="172" rx="16" fill="var(--raised, #fff)"/>
+    <text x="42" y="44" font-size="13" font-weight="600" fill="var(--ink, #1b1b1d)">participant</text>
+    <text x="158" y="44" font-size="13" font-weight="600" fill="var(--ink, #1b1b1d)">chord</text>
+    <text x="236" y="44" font-size="13" font-weight="600" fill="var(--ink, #1b1b1d)">rating</text>
+    <path d="M42 54H286" fill="none" stroke="var(--button, #ececee)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <use href="#docs-person" transform="translate(52 65.4) scale(0.7)" fill="#009fe3"/>
+    <text x="158" y="70" font-size="13" fill="var(--ink, #1b1b1d)">C major</text>
+    <text x="260" y="70" font-size="13" text-anchor="middle" fill="var(--ink, #1b1b1d)">6</text>
+    <path d="M42 78H286" fill="none" stroke="var(--button, #ececee)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <use href="#docs-person" transform="translate(52 89.4) scale(0.7)" fill="#009fe3"/>
+    <text x="158" y="94" font-size="13" fill="var(--ink, #1b1b1d)">C minor</text>
+    <text x="260" y="94" font-size="13" text-anchor="middle" fill="var(--ink, #1b1b1d)">4</text>
+    <path d="M42 102H286" fill="none" stroke="var(--button, #ececee)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <use href="#docs-person" transform="translate(52 113.4) scale(0.7)" fill="#f9b233"/>
+    <text x="158" y="118" font-size="13" fill="var(--ink, #1b1b1d)">C major</text>
+    <text x="260" y="118" font-size="13" text-anchor="middle" fill="var(--ink, #1b1b1d)">7</text>
+    <path d="M42 126H286" fill="none" stroke="var(--button, #ececee)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <use href="#docs-person" transform="translate(52 137.4) scale(0.7)" fill="#f9b233"/>
+    <text x="158" y="142" font-size="13" fill="var(--ink, #1b1b1d)">cluster</text>
+    <text x="260" y="142" font-size="13" text-anchor="middle" fill="var(--ink, #1b1b1d)">1</text>
+    <path d="M42 150H286" fill="none" stroke="var(--button, #ececee)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <use href="#docs-person" transform="translate(52 161.4) scale(0.7)" fill="#be1622"/>
+    <text x="158" y="166" font-size="13" fill="var(--ink, #1b1b1d)">C minor</text>
+    <text x="260" y="166" font-size="13" text-anchor="middle" fill="var(--ink, #1b1b1d)">5</text>
+  </g>
+  <text x="164" y="216" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink, #1b1b1d)">The trials</text>
+  <path d="M320 100L366 100M360.4 95.8L366 100L360.4 104.2" fill="none" stroke="var(--faint, #8a8a8f)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g class="in" style="--i:1">
+    <rect x="382" y="16" width="314" height="172" rx="16" fill="var(--raised, #fff)"/>
+    <path d="M406 158H676" fill="none" stroke="var(--line, #c9c9cd)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M432 30.799999999999997v24" fill="none" stroke="var(--line, #c9c9cd)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="432" cy="42.8" r="6.5" fill="#009fe3"/>
+    <text x="432" y="177" font-size="11.5" text-anchor="middle" fill="var(--soft, #626266)">major</text>
+    <path d="M486 54.2v24" fill="none" stroke="var(--line, #c9c9cd)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="486" cy="66.2" r="6.5" fill="#009640"/>
+    <text x="486" y="177" font-size="11.5" text-anchor="middle" fill="var(--soft, #626266)">minor</text>
+    <path d="M540 75.8v24" fill="none" stroke="var(--line, #c9c9cd)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="540" cy="87.8" r="6.5" fill="#f9b233"/>
+    <text x="540" y="177" font-size="11.5" text-anchor="middle" fill="var(--soft, #626266)">sus4</text>
+    <path d="M594 95.6v24" fill="none" stroke="var(--line, #c9c9cd)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="594" cy="107.6" r="6.5" fill="#7a5bb5"/>
+    <text x="594" y="177" font-size="11.5" text-anchor="middle" fill="var(--soft, #626266)">dim</text>
+    <path d="M648 120.80000000000001v24" fill="none" stroke="var(--line, #c9c9cd)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="648" cy="132.8" r="6.5" fill="#be1622"/>
+    <text x="648" y="177" font-size="11.5" text-anchor="middle" fill="var(--soft, #626266)">cluster</text>
+  </g>
+  <text x="539" y="216" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink, #1b1b1d)">The average rating of each chord</text>
+</svg>
+</div><section id="in-the-dashboard">
+<h2>In the dashboard<a class="headerlink" href="#in-the-dashboard" title="Link to this heading">¶</a></h2>
+<p>The dashboard’s <strong>Database</strong> tab shows each type of database object in its
+own table. You can act on selected objects there, for example marking them
+as failed. The <strong>Basic data</strong> tab previews the experiment’s basic data (see
+<a class="reference internal" href="basic_data.html"><span class="doc">Basic data</span></a>).</p>
+</section>
+<section id="checking-data-during-collection">
+<h2>Checking data during collection<a class="headerlink" href="#checking-data-during-collection" title="Link to this heading">¶</a></h2>
+<p>Keep an analysis script (for example <code class="docutils literal notranslate"><span class="pre">export.py</span></code>) in the experiment
+directory and run it on every export. It should:</p>
+<ul class="simple">
+<li><p>check that participants progress through the whole experiment and
+complete the expected number of trials, using assertions so that
+problems stop the script;</p></li>
+<li><p>check the time estimates, for example with a histogram of trial
+durations;</p></li>
+<li><p>extract the demographic information you need, such as age and gender;</p></li>
+<li><p>convert the raw tables into the format you analyze, for example a CSV
+for R or MATLAB;</p></li>
+<li><p>plot the main results, so that unexpected effects show up early.</p></li>
+</ul>
+<p>Running it after the first batch of participants lets you stop a broken
+experiment early. For quick checks without a full export, read basic data
+from the dashboard or the <code class="docutils literal notranslate"><span class="pre">/basic_data</span></code> endpoint.</p>
+</section>
+<section id="reading-the-tables">
+<h2>Reading the tables<a class="headerlink" href="#reading-the-tables" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">psynet.export</span></code> has helpers for reading the exported tables:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">psynet.export</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">load_export_table</span><span class="p">,</span>
+    <span class="n">merge_participant_identifiers</span><span class="p">,</span>
+    <span class="n">unpack_json_column</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">trials</span> <span class="o">=</span> <span class="n">load_export_table</span><span class="p">(</span><span class="s2">"exports/latest"</span><span class="p">,</span> <span class="s2">"trial"</span><span class="p">)</span>
+<span class="c1"># Or the zip downloaded from the dashboard: load_export_table("export.zip", "trial")</span>
+<span class="n">trials</span> <span class="o">=</span> <span class="n">unpack_json_column</span><span class="p">(</span><span class="n">trials</span><span class="p">,</span> <span class="s2">"definition"</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s2">"definition_"</span><span class="p">)</span>
+<span class="n">participants</span> <span class="o">=</span> <span class="n">load_export_table</span><span class="p">(</span><span class="s2">"exports/latest"</span><span class="p">,</span> <span class="s2">"participant"</span><span class="p">)</span>
+<span class="n">participants</span> <span class="o">=</span> <span class="n">merge_participant_identifiers</span><span class="p">(</span>
+    <span class="n">participants</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">"id"</span><span class="p">:</span> <span class="s2">"participant_id"</span><span class="p">}),</span>
+    <span class="s2">"exports/latest/participant_identifiers.csv"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">export</span></code> leaves out tables with no rows, and <code class="docutils literal notranslate"><span class="pre">load_export_table</span></code>
+raises <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> for a table whose file is missing. Tables that only some
+experiments fill, such as the group tables below, may therefore be absent;
+<code class="docutils literal notranslate"><span class="pre">manifest.json</span></code> lists the row count of each table in <code class="docutils literal notranslate"><span class="pre">table_row_counts</span></code>.</p>
+<p>In JSON columns, PsyNet tags dictionary keys that are not strings with
+<code class="docutils literal notranslate"><span class="pre">json://</span></code>, so <code class="docutils literal notranslate"><span class="pre">{12:</span> <span class="pre">&quot;rock&quot;}</span></code> is stored as <code class="docutils literal notranslate"><span class="pre">{&quot;json://12&quot;:</span> <span class="pre">&quot;rock&quot;}</span></code>.
+<code class="docutils literal notranslate"><span class="pre">unpack_json_column</span></code> removes the tag and names the column <code class="docutils literal notranslate"><span class="pre">12</span></code>. If the
+same dictionary also has the string key <code class="docutils literal notranslate"><span class="pre">&quot;12&quot;</span></code>, the integer key keeps its
+tag, so the two become the columns <code class="docutils literal notranslate"><span class="pre">12</span></code> and <code class="docutils literal notranslate"><span class="pre">json://12</span></code>. Other
+non-string keys get their JSON form as the column name: the tuple key
+<code class="docutils literal notranslate"><span class="pre">(1,</span> <span class="pre">2)</span></code> becomes <code class="docutils literal notranslate"><span class="pre">{&quot;py/tuple&quot;:</span> <span class="pre">[1,</span> <span class="pre">2]}</span></code>, and the keys <code class="docutils literal notranslate"><span class="pre">None</span></code> and
+<code class="docutils literal notranslate"><span class="pre">True</span></code> become <code class="docutils literal notranslate"><span class="pre">null</span></code> and <code class="docutils literal notranslate"><span class="pre">true</span></code>. Which key keeps its tag is decided
+row by row, so if only some rows have both <code class="docutils literal notranslate"><span class="pre">12</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;12&quot;</span></code>, the column
+<code class="docutils literal notranslate"><span class="pre">12</span></code> holds the integer key’s value in the other rows. Column names can
+also clash: the float key <code class="docutils literal notranslate"><span class="pre">1.5</span></code> and the nested keys <code class="docutils literal notranslate"><span class="pre">{1:</span> <span class="pre">{5:</span> <span class="pre">...}}</span></code> both
+become the column <code class="docutils literal notranslate"><span class="pre">1.5</span></code>.</p>
+<p>An unfinished trial, abandoned or still running when the export was made,
+can have an <code class="docutils literal notranslate"><span class="pre">answer</span></code>: the answer given so far, before <code class="docutils literal notranslate"><span class="pre">format_answer</span></code>
+has run. So filter trials on <code class="docutils literal notranslate"><span class="pre">complete</span></code> as well as <code class="docutils literal notranslate"><span class="pre">failed</span></code> before
+analysing their answers:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">finished</span> <span class="o">=</span> <span class="n">trials</span><span class="p">[</span><span class="n">trials</span><span class="p">[</span><span class="s2">"complete"</span><span class="p">]</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">trials</span><span class="p">[</span><span class="s2">"failed"</span><span class="p">]]</span>
+</pre></div>
+</div>
+<p>In group experiments, each synchronized trial records its group and round
+in <code class="docutils literal notranslate"><span class="pre">sync_group_id</span></code> and <code class="docutils literal notranslate"><span class="pre">sync_group_round</span></code> (see <a class="reference internal" href="basic_data.html#basic-data-groups"><span class="std std-ref">Group experiments</span></a>).
+This example pairs each trial with the trials of the other group members in
+the same round:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">trials</span> <span class="o">=</span> <span class="n">load_export_table</span><span class="p">(</span><span class="s2">"exports/latest"</span><span class="p">,</span> <span class="s2">"trial"</span><span class="p">)</span>
+<span class="n">trials</span> <span class="o">=</span> <span class="n">trials</span><span class="p">[</span>
+    <span class="n">trials</span><span class="p">[</span><span class="s2">"sync_group_id"</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span> <span class="o">&amp;</span> <span class="n">trials</span><span class="p">[</span><span class="s2">"complete"</span><span class="p">]</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">trials</span><span class="p">[</span><span class="s2">"failed"</span><span class="p">]</span>
+<span class="p">]</span>
+
+<span class="n">round_</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"sync_group_id"</span><span class="p">,</span> <span class="s2">"sync_group_round"</span><span class="p">]</span>
+<span class="n">partners</span> <span class="o">=</span> <span class="n">trials</span><span class="p">[</span><span class="n">round_</span> <span class="o">+</span> <span class="p">[</span><span class="s2">"participant_id"</span><span class="p">,</span> <span class="s2">"answer"</span><span class="p">]]</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span>
+    <span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">"participant_id"</span><span class="p">:</span> <span class="s2">"partner_id"</span><span class="p">,</span> <span class="s2">"answer"</span><span class="p">:</span> <span class="s2">"partner_answer"</span><span class="p">}</span>
+<span class="p">)</span>
+<span class="n">player_rounds</span> <span class="o">=</span> <span class="n">trials</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">partners</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="n">round_</span><span class="p">)</span>
+<span class="n">player_rounds</span> <span class="o">=</span> <span class="n">player_rounds</span><span class="p">[</span>
+    <span class="n">player_rounds</span><span class="p">[</span><span class="s2">"participant_id"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">player_rounds</span><span class="p">[</span><span class="s2">"partner_id"</span><span class="p">]</span>
+<span class="p">]</span>
+</pre></div>
+</div>
+<p>A player who timed out has no answer of their own: in the
+<code class="docutils literal notranslate"><span class="pre">rock_paper_scissors</span></code> demo their <code class="docutils literal notranslate"><span class="pre">answer</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code>. The move actually played,
+including the random one given to a player who timed out, is in each
+trial’s vars (<code class="docutils literal notranslate"><span class="pre">action</span></code>), as the demo’s basic data shows (see
+<a class="reference internal" href="basic_data.html#basic-data-groups"><span class="std std-ref">Group experiments</span></a>).</p>
+<p>Group details such as <code class="docutils literal notranslate"><span class="pre">group_type</span></code> are in the <code class="docutils literal notranslate"><span class="pre">sync_group</span></code> table, and
+each member’s role and removal reason in <code class="docutils literal notranslate"><span class="pre">participant_link_sync_group</span></code>.
+The group’s results for each round are in the <code class="docutils literal notranslate"><span class="pre">sync_group_round</span></code> table:
+each trial’s <code class="docutils literal notranslate"><span class="pre">sync_group_round_id</span></code> points to its row, whose
+<code class="docutils literal notranslate"><span class="pre">sync_group_id</span></code> and <code class="docutils literal notranslate"><span class="pre">number</span></code> match the trial’s <code class="docutils literal notranslate"><span class="pre">sync_group_id</span></code> and
+<code class="docutils literal notranslate"><span class="pre">sync_group_round</span></code>.</p>
+</section>
+<section id="loading-an-export-into-a-local-database">
+<h2>Loading an export into a local database<a class="headerlink" href="#loading-an-export-into-a-local-database" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">load</span> <span class="pre">exports/latest</span></code> replaces the local database with an export,
+so you can query it directly. It takes the folder that <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">export</span></code>
+writes or a zip, such as the one the dashboard’s <strong>Export</strong> tab downloads
+(<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">load</span> <span class="pre">export.zip</span></code>). Stop
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span></code> and any other client using the same database role first:
+PsyNet refuses to drop tables while another client using that role is
+connected.</p>
+</section>
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="exporting_data.html" rel="prev"><span>Previous</span><b>Exporting data</b></a><a class="next" href="basic_data.html" rel="next"><span>Next</span><b>Basic data</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#in-the-dashboard">In the dashboard</a></li>
+<li><a class="reference internal" href="#checking-data-during-collection">Checking data during collection</a></li>
+<li><a class="reference internal" href="#reading-the-tables">Reading the tables</a></li>
+<li><a class="reference internal" href="#loading-an-export-into-a-local-database">Loading an export into a local database</a></li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/data/analyzing_data.rst">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../introduction/index.html">About</a>
+    <a href="../introduction/team.html">Team</a>
+    <a href="../introduction/citing.html">Cite</a>
+    <a href="../developer/index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

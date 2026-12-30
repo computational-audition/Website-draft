@@ -1,0 +1,1929 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Configuration &#8212; PsyNet documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/demo_carousel.css?v=9d2f2d60" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=501727f4" />
+  
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=eef4a3d2"></script>
+    <script src="../_static/tabs.js?v=3ee01567"></script>
+    <script src="../_static/js/demo_carousel.js?v=30ba205a"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/configuration';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/js/custom.js?v=ca86d9ac"></script>
+    <link rel="icon" href="../_static/psynet.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Command line" href="command_line.html" />
+    <link rel="prev" title="Reference" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">PsyNet documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="command_line.html">Command line</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="api/index.html">API reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="api/experiment.html">Experiment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/command_line.html">Command-line implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/utils.html">Utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/error.html">Error</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/version.html">Version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/artifact.html">Artifact storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/timeline.html">Timeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/end.html">End logic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/consent.html">Consent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/page.html">Page</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/modular_page.html">ModularPage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/graphics.html">Graphics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/js_synth.html">JSSynth</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/audio_mixer.html">AudioMixer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/static_resources.html">Static resources</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/equipment.html">Equipment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/server_api.html">Server API</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="api/trial/index.html">Trial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/trial/audio.html">Audio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trial/chain.html">Chain</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trial/create_and_rate.html">Create and rate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trial/dense.html">Dense</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trial/generic.html">Generic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trial/gibbs.html">Gibbs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trial/audio_gibbs.html">AudioGibbs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trial/graph.html">Graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trial/imitation_chain.html">ImitationChain</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trial/main.html">Main</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trial/media_gibbs.html">MediaGibbs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trial/mcmcp.html">MCMCP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trial/record.html">Record</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trial/staircase.html">Staircase paradigms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trial/static.html">Static</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trial/video.html">Video</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="api/asset.html">Asset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/media.html">Media</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/participant.html">Participant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/exit.html">Participant exit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/prescreen.html">Prescreen</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/demography.html">Demography</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/recruiters.html">Recruiters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/lucid.html">Cint/Lucid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/capacity.html">Capacity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/sync.html">Sync</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/live_game.html">Live games</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/chatroom.html">Chatroom</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/pseudonym.html">Pseudonyms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/group_prompt.html">Group prompt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/data.html">Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/field.html">Field</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/serialize.html">Serialize</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/redis.html">Redis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/async_job.html">Async jobs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/bot.html">Bot</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Configuration</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <span class="target" id="configuration"></span><section id="id1">
+<h1>Configuration<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
+<section id="setting-config-variables">
+<h2>Setting config variables<a class="headerlink" href="#setting-config-variables" title="Link to this heading">#</a></h2>
+<p>Setting config variables can be done in multiple ways depending on the type of a variable.</p>
+<section id="global-variables">
+<h3>Global variables<a class="headerlink" href="#global-variables" title="Link to this heading">#</a></h3>
+<p>Global variables should be set via the <cite>.dallingerconfig</cite> file in your home directory. This applies in particular to those which have to be keep secret and which should under no circumstances be added to Git. They are global in the sense that they apply to all experiments being developed and deployed by the user. Declaration of global variables allows for the grouping into freely to be chosen sections. For example:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[AWS]
+aws_access_key_id = your-secret-aws-access-key-id
+
+[Email]
+contact_email_on_error = some-email@provider.com
+</pre></div>
+</div>
+</section>
+<section id="experiment-specific-variables">
+<h3>Experiment-specific variables<a class="headerlink" href="#experiment-specific-variables" title="Link to this heading">#</a></h3>
+<p>Every experiment directory must include a <code class="docutils literal notranslate"><span class="pre">config.txt</span></code> file. The file may be
+empty. PsyNet still requires it to be present before local debug/test and
+deployment.</p>
+<p>Experiment-specific variables can be set in two ways – firstly via that
+<code class="docutils literal notranslate"><span class="pre">config.txt</span></code> file, which follows the same syntactic rules as the one for
+global variables above. For example:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[Custom settings]
+show_early_exit_button = true
+base_payment = 1.2
+currency = €
+</pre></div>
+</div>
+<p>Secondly, they can also be set by creating a config dictionary in the <code class="docutils literal notranslate"><span class="pre">Experiment</span></code> class like this:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Exp</span><span class="p">(</span><span class="n">Experiment</span><span class="p">):</span>
+    <span class="n">config</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"wage_per_hour"</span><span class="p">:</span> <span class="mf">12.0</span><span class="p">,</span>
+        <span class="s2">"show_early_exit_button"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="p">}</span>
+</pre></div>
+</div>
+<p>Do not set the same key in both places. If a variable appears in both
+<code class="docutils literal notranslate"><span class="pre">config.txt</span></code> and <code class="docutils literal notranslate"><span class="pre">Experiment.config</span></code>, PsyNet raises an error and asks you
+to keep just one location.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When setting variables via <cite>config.txt</cite> or <cite>.dallingerconfig</cite> boolean values can be assigned be either using <code class="docutils literal notranslate"><span class="pre">true</span></code>, <code class="docutils literal notranslate"><span class="pre">True</span></code>, <code class="docutils literal notranslate"><span class="pre">false</span></code>, or <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Upgrading an older experiment.</strong> Older PsyNet versions sometimes ran
+without a real <code class="docutils literal notranslate"><span class="pre">config.txt</span></code> (for example when all settings lived in
+<code class="docutils literal notranslate"><span class="pre">Experiment.config</span></code>). If you upgrade such an experiment and PsyNet
+complains that <code class="docutils literal notranslate"><span class="pre">config.txt</span></code> is missing, create an empty file in the
+experiment directory:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">touch</span> <span class="n">config</span><span class="o">.</span><span class="n">txt</span>
+</pre></div>
+</div>
+<p>Prefer that over <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">scripts</span> <span class="pre">scaffold</span></code> / <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">setup</span></code> if you
+already manage settings in Python: scaffolding writes a demo template with
+active keys (title, recruiter, and so on), which will conflict with any
+overlapping keys in <code class="docutils literal notranslate"><span class="pre">Experiment.config</span></code>. An existing <code class="docutils literal notranslate"><span class="pre">config.txt</span></code> —
+including an empty one — is never overwritten by scaffold or update.</p>
+</div>
+</section>
+</section>
+<section id="load-order-and-precedence">
+<h2>Load order and precedence<a class="headerlink" href="#load-order-and-precedence" title="Link to this heading">#</a></h2>
+<p>Config variables can be set via several sources. When the same variable is set
+in more than one source, the value from the higher-priority source wins.
+The sources are, from highest to lowest priority:</p>
+<ol class="arabic simple">
+<li><p><strong>Runtime writes</strong> — values set from code through <code class="docutils literal notranslate"><span class="pre">config.set()</span></code>,
+<code class="docutils literal notranslate"><span class="pre">config.extend()</span></code>, or <code class="docutils literal notranslate"><span class="pre">config.override()</span></code>.</p></li>
+<li><p><strong>Environment variables</strong> — variables named after config keys
+(e.g. <code class="docutils literal notranslate"><span class="pre">dashboard_user</span></code>).</p></li>
+<li><p><strong>config.txt</strong> — the experiment-specific config file in the experiment’s
+root directory.</p></li>
+<li><p><strong>The ``Experiment.config`` dictionary</strong> in <code class="docutils literal notranslate"><span class="pre">experiment.py</span></code>. Although
+<code class="docutils literal notranslate"><span class="pre">config.txt</span></code> formally takes precedence, PsyNet raises an error at
+deployment time if the same variable is set in both places.</p></li>
+<li><p><strong>~/.dallingerconfig</strong> — the global, per-user config file in your home
+directory.</p></li>
+<li><p><strong>PsyNet experiment defaults</strong> — values from
+<code class="docutils literal notranslate"><span class="pre">Experiment.config_defaults()</span></code>.</p></li>
+<li><p><strong>Dallinger package defaults</strong> — values from
+<code class="docutils literal notranslate"><span class="pre">local_config_defaults.txt</span></code> and <code class="docutils literal notranslate"><span class="pre">global_config_defaults.txt</span></code>.</p></li>
+</ol>
+<p>Note in particular that values set in the <code class="docutils literal notranslate"><span class="pre">Experiment.config</span></code> dictionary
+override values set in <code class="docutils literal notranslate"><span class="pre">~/.dallingerconfig</span></code>: they are the experiment’s
+explicit decisions, not defaults. Only environment variables (and runtime
+configuration writes) take precedence over them; PsyNet logs a warning at
+deployment time if that happens.</p>
+<p>After the experiment package has been initialized, web, worker, and clock
+processes continue loading its experiment-specific layers after changing into
+a non-experiment directory. Environment variables and runtime writes may still
+differ between processes.</p>
+</section>
+<section id="available-config-variables">
+<h2>Available config variables<a class="headerlink" href="#available-config-variables" title="Link to this heading">#</a></h2>
+<p>Config variables originate from either <em>PsyNet</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/> or <em>Dallinger</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/>, the latter being the software PsyNet is built upon. What follows is a list of the config variables that apply to PsyNet experiments, grouped into sections. Sensitive variables are marked with <img src="../_static/images/sensitive.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Sensitive"/>.</p>
+<p>Dallinger also registers variables that PsyNet experiments don’t use. Some
+are for Amazon Mechanical Turk, which PsyNet doesn’t support (<code class="docutils literal notranslate"><span class="pre">ad_group</span></code>,
+<code class="docutils literal notranslate"><span class="pre">approve_requirement</span></code>, <code class="docutils literal notranslate"><span class="pre">assign_qualifications</span></code>, <code class="docutils literal notranslate"><span class="pre">group_name</span></code>,
+<code class="docutils literal notranslate"><span class="pre">keywords</span></code>, <code class="docutils literal notranslate"><span class="pre">lifetime</span></code>, <code class="docutils literal notranslate"><span class="pre">mturk_qualification_blocklist</span></code>,
+<code class="docutils literal notranslate"><span class="pre">mturk_qualification_requirements</span></code> and <code class="docutils literal notranslate"><span class="pre">us_only</span></code>). Others have no effect
+(<code class="docutils literal notranslate"><span class="pre">organization_name</span></code>, <code class="docutils literal notranslate"><span class="pre">prolific_maximum_allowed_minutes</span></code> and
+<code class="docutils literal notranslate"><span class="pre">lock_table_when_creating_participant</span></code>).</p>
+<section id="general">
+<h3>General<a class="headerlink" href="#general" title="Link to this heading">#</a></h3>
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">base_port</span></code> <em>int</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>The port to be used to access the web application. Normally there should not be the need to change this from the default. Default <code class="docutils literal notranslate"><span class="pre">5000</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">check_dallinger_version</span></code> <em>bool</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/></dt><dd><p>Set this to <code class="docutils literal notranslate"><span class="pre">True</span></code> to check, when you launch an experiment, that the installed Dallinger is the version recommended for the current PsyNet release.
+Default: <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">check_participant_opened_devtools</span></code> <em>bool</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/></dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">True</span></code>, whenever a participant opens the developer tools in the web browser,
+this is logged as participant.var.opened_devtools = <code class="docutils literal notranslate"><span class="pre">True</span></code>,
+and the participant is shown a warning alert message.
+Default: <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Chrome does not currently expose an official way of checking whether
+the participant opens the developer tools. People therefore have to rely
+on hacks to detect it. These hacks can often be broken by updates to Chrome.
+We’ve therefore disabled this check by default, to reduce the risk of
+false positives. Experimenters wishing to enable the check for an individual
+experiment are recommended to verify that the check works appropriately
+before relying on it. We’d be grateful for any contributions of updated
+developer tools checks.</p>
+</div>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">color_mode</span></code> <em>str</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/></dt><dd><p>The color mode to be used. Must be one of <code class="docutils literal notranslate"><span class="pre">light</span></code>, <code class="docutils literal notranslate"><span class="pre">dark</span></code>, or <code class="docutils literal notranslate"><span class="pre">auto</span></code>. Default: <code class="docutils literal notranslate"><span class="pre">light</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">dallinger_develop_directory</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>The directory on your computer to be used to hold files and symlinks
+when running <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code>. PsyNet experiments default to
+<code class="docutils literal notranslate"><span class="pre">/tmp/psynet_develop/dallinger_develop</span></code>, and each <code class="docutils literal notranslate"><span class="pre">--isolated</span></code> server
+uses <code class="docutils literal notranslate"><span class="pre">dallinger_develop</span></code> inside a new private folder
+<code class="docutils literal notranslate"><span class="pre">/tmp/psynet_develop_&lt;port&gt;_&lt;random&gt;</span></code>. Keep it inside a folder
+that holds nothing else, because the auto-reloader watches every Python
+file under its parent folder.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">dashboard_password</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/> <img src="../_static/images/sensitive.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Sensitive"/></dt><dd><p>An optional password for accessing the Dallinger Dashboard interface. If not
+specified, a random password will be generated.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">dashboard_user</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/> <img src="../_static/images/sensitive.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Sensitive"/></dt><dd><p>An optional login name for accessing the Dallinger Dashboard interface. If not
+specified <code class="docutils literal notranslate"><span class="pre">admin</span></code> will be used.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">enable_global_experiment_registry</span></code> <em>bool</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>Enable a global experiment id registration. When enabled, the <code class="docutils literal notranslate"><span class="pre">collect</span></code> API
+check this registry to see if an experiment has already been run and reject
+re-running an experiment if it has been.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This concerns a Dallinger feature not currently used by PsyNet.</p>
+</div>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">inplace_timeline_transitions</span></code> <em>bool</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/></dt><dd><p>When <code class="docutils literal notranslate"><span class="pre">True</span></code> (default), PsyNet keeps the browser document open and swaps
+timeline page content in place. Custom pages must use fragment templates
+and managed asset arguments; see <a class="reference internal" href="../whats_new/upgrading_to_psynet_14.html"><span class="doc">Upgrading to PsyNet 14</span></a>
+and <a class="reference internal" href="../code/pages/custom_front_ends.html"><span class="doc">Custom front ends</span></a>. Prefer opting out for a
+single page with <code class="docutils literal notranslate"><span class="pre">requires_full_page_reload=True</span></code> on that page’s
+constructor. Set this config to <code class="docutils literal notranslate"><span class="pre">False</span></code> only as a temporary
+experiment-wide opt-out while migrating. Default: <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">label</span></code> <em>str</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/></dt><dd><p>This variable is used internally for data export.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This feature may be revised in the future.</p>
+</div>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">legacy_js_var_globals</span></code> <em>str</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/></dt><dd><p>Controls deprecated access to the page’s <code class="docutils literal notranslate"><span class="pre">page_config</span></code> through matching <code class="docutils literal notranslate"><span class="pre">window</span></code>
+properties. <code class="docutils literal notranslate"><span class="pre">warn</span></code> preserves access and reports each key once in the
+browser console, <code class="docutils literal notranslate"><span class="pre">error</span></code> raises an informative <code class="docutils literal notranslate"><span class="pre">ReferenceError</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">off</span></code> installs no compatibility properties. Accessors are never
+installed for names that already exist on <code class="docutils literal notranslate"><span class="pre">window</span></code> (for example
+<code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">status</span></code>, <code class="docutils literal notranslate"><span class="pre">event</span></code>, <code class="docutils literal notranslate"><span class="pre">history</span></code>); those page values remain
+available on <code class="docutils literal notranslate"><span class="pre">psynet.pageConfig</span></code>, and page construction warns for common
+collisions. New code should read <code class="docutils literal notranslate"><span class="pre">psynet.pageConfig</span></code> directly. Default:
+<code class="docutils literal notranslate"><span class="pre">warn</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">logfile</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>Where to write logs.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">loglevel</span></code> <em>int</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>A number between 0 and 4 that controls the verbosity of logs and maps to
+one of <code class="docutils literal notranslate"><span class="pre">debug</span></code> (0), <code class="docutils literal notranslate"><span class="pre">info</span></code> (1), <code class="docutils literal notranslate"><span class="pre">warning</span></code> (2), <code class="docutils literal notranslate"><span class="pre">error</span></code> (3), or
+<code class="docutils literal notranslate"><span class="pre">critical</span></code> (4). Note that <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span></code> ignores this setting and
+always runs at 0 (<code class="docutils literal notranslate"><span class="pre">debug</span></code>). Default: <code class="docutils literal notranslate"><span class="pre">1</span></code> (PsyNet overrides
+Dallinger’s default of <code class="docutils literal notranslate"><span class="pre">0</span></code>).</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">loglevel_worker</span></code> <em>int</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>A number between 0 and 4 that controls the verbosity of worker logs and maps to
+one of <code class="docutils literal notranslate"><span class="pre">debug</span></code> (0), <code class="docutils literal notranslate"><span class="pre">info</span></code> (1), <code class="docutils literal notranslate"><span class="pre">warning</span></code> (2), <code class="docutils literal notranslate"><span class="pre">error</span></code> (3), or
+<code class="docutils literal notranslate"><span class="pre">critical</span></code> (4). Default: <code class="docutils literal notranslate"><span class="pre">1</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">needs_internet_access</span></code> <em>bool</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/></dt><dd><p>Indicates whether the experiment needs internet access. Can be set to <code class="docutils literal notranslate"><span class="pre">False</span></code> for lab or field studies.
+Default: <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">protected_routes</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>An optional JSON array of Flask route rule names which should be made inaccessible
+to anyone not logged in to the dashboard. PsyNet always protects Dallinger’s
+routes that return database content, such as <code class="docutils literal notranslate"><span class="pre">/participant/&lt;participant_id&gt;</span></code>
+and <code class="docutils literal notranslate"><span class="pre">/network/&lt;network_id&gt;</span></code>; this setting adds routes to that list.
+Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">protected_routes</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"/my_experiment_data"</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>Accessing routes included in this list will raise a <code class="docutils literal notranslate"><span class="pre">PermissionError</span></code> and no data will be returned.
+This setting can’t remove a route from PsyNet’s list; to do that, override
+<code class="docutils literal notranslate"><span class="pre">Experiment.protected_routes</span></code> in your experiment class.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">show_early_exit_button</span></code> <em>bool</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/></dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">True</span></code>, participants may request to leave early. The timeline footer
+then includes <strong>Leave</strong> (a page may
+still hide it with <code class="docutils literal notranslate"><span class="pre">show_early_exit_button=False</span></code>). <strong>Leave</strong> opens an in-page
+confirmation, so choosing <strong>Cancel</strong> preserves the current page and
+response state. When an error makes continuation impossible, PsyNet
+follows the recruiter’s tracked recovery policy. Generic, local, and lab
+recruitment has nothing to ask, so PsyNet commits the plan on the server
+and still tells the participant that an error occurred, without a Finish
+or Submit control. Prolific and Lucid
+keep a recovery page with the platform action they need. The ad page does
+not provide an exit control.
+Confirming a paid leave marks the participant failed, so Prolific uses the
+unsuccessful/partial-payment route; Lucid terminates the panel session.
+<strong>Leave</strong> is never offered once the participant is finishing (the
+end-of-experiment pages, the release pages, or a participant who has
+already left), because leaving there could only reduce their payment.
+Default: <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Page(show_abort_button=...)</span></code> and <code class="docutils literal notranslate"><span class="pre">Page(show_termination_button=...)</span></code> are
+deprecated aliases for the per-page override; use
+<code class="docutils literal notranslate"><span class="pre">show_early_exit_button=...</span></code> on the page instead.</p>
+<p>Confirmation copy is outcome-based: it states whether the participant will
+be paid, with concrete amounts where PsyNet can compute them. Paid
+recruiters gate <em>paid</em> leave on <code class="docutils literal notranslate"><span class="pre">min_reward_for_paid_early_exit</span></code>. Below
+that threshold, Leave still opens a confirmation that offers
+<strong>Leave without payment</strong> (responses saved, no PsyNet payment, and
+platform-specific return instructions). Automatic error recovery ignores
+the voluntary payment threshold and uses the recruiter’s configured error
+outcome. Lucid always permits termination and never talks about PsyNet
+payment.</p>
+<p>PsyNet represents every terminal outcome with an
+<a class="reference internal" href="api/exit.html#psynet.exit.ExitPlan" title="psynet.exit.ExitPlan"><code class="xref py py-class docutils literal notranslate"><span class="pre">ExitPlan</span></code></a>: successful completion, unsuccessful
+completion, rejected consent, voluntary Leave, and fatal-error recovery.
+The plan records the outcome, recruiter path, and
+<a class="reference internal" href="api/exit.html#psynet.exit.PaymentDecision" title="psynet.exit.PaymentDecision"><code class="xref py py-class docutils literal notranslate"><span class="pre">PaymentDecision</span></code></a> that will be used when payment is
+processed. Its <a class="reference internal" href="api/exit.html#psynet.exit.PaymentState" title="psynet.exit.PaymentState"><code class="xref py py-class docutils literal notranslate"><span class="pre">PaymentState</span></code></a> distinguishes a complete
+decision, a decision deferred after an error, and recruiters for which
+PsyNet payment is not applicable. It is stored on
+<a class="reference internal" href="api/participant.html#psynet.participant.Participant.exit_plan" title="psynet.participant.Participant.exit_plan"><code class="xref py py-attr docutils literal notranslate"><span class="pre">exit_plan</span></code></a>, giving recruiter handoff
+and later payment settlement one source of truth.
+Spend caps are still applied immediately before transfer.</p>
+<p>Voluntary Leave prepares one stable plan when the participant enters a page
+and commits it only after the participant confirms. Rendering the page does
+not change the offer, and refreshing restores the same plan. Successful and
+unsuccessful timeline endings commit their plans as they enter their
+existing end branches. After a fatal error, PsyNet stores one recovery plan
+during the failing request. Recruiters with nothing to ask (generic,
+HotAir, and lab) commit that plan on the server, finalize the worker
+session, and still show that an error occurred, with no extra click.
+Recruiter exit is reserved for finished and voluntary-leave sessions.
+Prolific and Lucid still show a recovery
+page and commit when the participant continues (or Lucid’s redirect timer
+fires). If that recovery page is refreshed before the plan commits, PsyNet
+restores the same presentation so an unfinished platform handoff can
+resume.</p>
+<p>Experiments can customize voluntary Leave copy by overriding
+<a class="reference internal" href="api/experiment.html#psynet.experiment.Experiment.plan_exit" title="psynet.experiment.Experiment.plan_exit"><code class="xref py py-meth docutils literal notranslate"><span class="pre">plan_exit()</span></code></a> and replacing the
+confirmation while preserving the planned path:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">replace</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">psynet.exit</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExitContext</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Exp</span><span class="p">(</span><span class="n">Experiment</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">plan_exit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">participant</span><span class="p">,</span> <span class="n">context</span><span class="p">):</span>
+        <span class="n">plan</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">plan_exit</span><span class="p">(</span><span class="n">participant</span><span class="p">,</span> <span class="n">context</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">context</span> <span class="ow">is</span> <span class="n">ExitContext</span><span class="o">.</span><span class="n">VOLUNTARY</span><span class="p">:</span>
+            <span class="n">plan</span> <span class="o">=</span> <span class="n">replace</span><span class="p">(</span>
+                <span class="n">plan</span><span class="p">,</span>
+                <span class="n">confirmation</span><span class="o">=</span><span class="n">replace</span><span class="p">(</span>
+                    <span class="n">plan</span><span class="o">.</span><span class="n">confirmation</span><span class="p">,</span>
+                    <span class="n">message</span><span class="o">=</span><span class="s2">"Your responses so far will still be saved."</span><span class="p">,</span>
+                <span class="p">),</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="n">plan</span>
+</pre></div>
+</div>
+<p>The same hook receives <code class="docutils literal notranslate"><span class="pre">ExitContext.ERROR_RECOVERY</span></code> for fatal errors; the
+recruiter does not apply the voluntary paid-exit threshold in that context.
+If the detailed reward calculation itself fails, Prolific records a
+deferred payment decision, uses recovery copy without a reward quote, and
+calculates the unquoted remainder when payment is processed.</p>
+<p>Recruiters provide both tracked and untracked error-page content through
+<a class="reference internal" href="api/recruiters.html#psynet.recruiters.PsyNetRecruiterMixin.error_page_presentation" title="psynet.recruiters.PsyNetRecruiterMixin.error_page_presentation"><code class="xref py py-meth docutils literal notranslate"><span class="pre">error_page_presentation()</span></code></a>.
+The hook receives an optional participant and plan and always returns an
+<a class="reference internal" href="api/exit.html#psynet.exit.ErrorRecoveryPresentation" title="psynet.exit.ErrorRecoveryPresentation"><code class="xref py py-class docutils literal notranslate"><span class="pre">ErrorRecoveryPresentation</span></code></a>, which declares the
+copy and any POST, button, or redirect required by the platform. Whether
+tracked fatal recovery <em>shows</em> that page is a separate recruiter policy,
+<a class="reference internal" href="api/recruiters.html#psynet.recruiters.PsyNetRecruiterMixin.shows_error_recovery_page" title="psynet.recruiters.PsyNetRecruiterMixin.shows_error_recovery_page"><code class="xref py py-meth docutils literal notranslate"><span class="pre">shows_error_recovery_page()</span></code></a>,
+not an inference from a missing button. The mixin default is to skip that
+page; a custom recruiter that presents recovery UI must override the
+policy. Override
+<code class="docutils literal notranslate"><span class="pre">error_page_presentation</span></code> on a custom recruiter to customize error pages;
+<code class="docutils literal notranslate"><span class="pre">Experiment.error_page_content</span></code> and recruiter <code class="docutils literal notranslate"><span class="pre">error_page_content</span></code>
+overrides are no longer supported. A tracked participant is never treated
+as an unidentified session: if they already left through a voluntary plan,
+that plan’s presentation is reused; if they have no plan, the recruiter
+still addresses them     as a known participant. Fatal errors record the
+exception type on <code class="docutils literal notranslate"><span class="pre">failure_tags</span></code> and fail the session with
+<code class="docutils literal notranslate"><span class="pre">error_recovery</span></code> when a recovery plan is stored. Error-page Submit,
+Continue, and auto-redirect are armed only while that recovery plan is
+still prepared; a reused committed plan keeps its explanation copy without
+those controls.</p>
+<p>Once a participant has been created, PsyNet stores fatal recovery during
+the failing request. Recruiters that present recovery UI render it from
+<code class="docutils literal notranslate"><span class="pre">/timeline?unique_id=&lt;unique-id&gt;</span></code>; generic recovery is already committed
+by then, so <code class="docutils literal notranslate"><span class="pre">/timeline</span></code> finalizes the session and still renders the error
+page.
+Reloading therefore re-reads the stored plan instead of running it again.
+<code class="docutils literal notranslate"><span class="pre">/error-page</span></code> is reserved for untracked errors and never treats an
+enumerable participant ID as session authority. Errors encountered while
+creating the participant still use Dallinger’s error response so that
+specific refusal explanations remain available.</p>
+<p>Experiments may also override
+<a class="reference internal" href="api/experiment.html#psynet.experiment.Experiment.early_exit_allowed" title="psynet.experiment.Experiment.early_exit_allowed"><code class="xref py py-meth docutils literal notranslate"><span class="pre">early_exit_allowed()</span></code></a> to customize when
+paid leave is available.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">show_reward</span></code> <em>bool</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/></dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">True</span></code>, then the participant’s current estimated reward is displayed
+at the bottom of the page, and the end-of-experiment page reports it.
+If left unset, the recruiter decides: Prolific and the lab recruiters show
+the reward, while generic and local recruitment does not, because PsyNet
+cannot pay anyone in those cases. Lucid recruitment forbids showing rewards.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">show_footer</span></code> <em>bool</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/></dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">True</span></code> (default), then a footer may be displayed at the bottom of the
+page. It holds reward information if <code class="docutils literal notranslate"><span class="pre">show_reward</span></code> resolves to <code class="docutils literal notranslate"><span class="pre">True</span></code>, a
+<cite>Comment</cite> button if <code class="docutils literal notranslate"><span class="pre">leave_comments_on_every_page</span></code> is set, and <strong>Leave</strong> if
+<code class="docutils literal notranslate"><span class="pre">show_early_exit_button</span></code> is set or the recruiter requires one (Lucid). The
+footer is omitted when none of these apply, so that an empty bar does not
+take up space.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">show_progress_bar</span></code> <em>bool</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/></dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">True</span></code> (default), then a progress bar is displayed at the top of the page.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">timeline_lock_timeout_seconds</span></code> <em>float</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/></dt><dd><p>Maximum time participant-facing timeline writes wait for a database lock
+before returning a temporary-busy response. Set to <code class="docutils literal notranslate"><span class="pre">0</span></code> to disable the
+timeout. Default: <code class="docutils literal notranslate"><span class="pre">5.0</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">whimsical</span></code> <em>bool</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>When set to True, this config variable enables ‘whimsical’ tone on Dallinger email notifications
+to the experimenter. When <code class="docutils literal notranslate"><span class="pre">False</span></code> (default), the notifications have a matter-of-fact tone.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">window_height</span></code> <em>int</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/></dt><dd><p>Determines the width in pixels of the window that opens when the
+participant starts the experiment. Only active if
+recruiter.start_experiment_in_popup_window is True.
+Default: <code class="docutils literal notranslate"><span class="pre">768</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">window_width</span></code> <em>int</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/></dt><dd><p>Determines the width in pixels of the window that opens when the
+participant starts the experiment. Only active if
+recruiter.start_experiment_in_popup_window is True.
+Default: <code class="docutils literal notranslate"><span class="pre">1024</span></code>.</p>
+</dd>
+</dl>
+</section>
+<section id="payment">
+<h3>Payment<a class="headerlink" href="#payment" title="Link to this heading">#</a></h3>
+<p>The payment limits <code class="docutils literal notranslate"><span class="pre">max_participant_payment</span></code>,
+<code class="docutils literal notranslate"><span class="pre">soft_max_experiment_payment</span></code> and <code class="docutils literal notranslate"><span class="pre">hard_max_experiment_payment</span></code> are
+experiment variables, not configuration keys; see
+<a class="reference internal" href="../code/participants/payment.html"><span class="doc">Payment</span></a>.</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">base_payment</span></code> <em>float</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>Base payment in the currency set via the <code class="docutils literal notranslate"><span class="pre">currency</span></code> config variable.
+Successful participants receive this much compensation from the recruiter.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">big_base_payment</span></code> <em>bool</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/></dt><dd><p>Set this to <code class="docutils literal notranslate"><span class="pre">True</span></code> if you REALLY want to set <code class="docutils literal notranslate"><span class="pre">base_payment</span></code> to a value &gt; 20.
+Default: <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">currency</span></code> <em>str</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/></dt><dd><p>The currency in which the participant gets paid. Default: <code class="docutils literal notranslate"><span class="pre">$</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">min_reward_for_paid_early_exit</span></code> <em>float</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/></dt><dd><p>The minimum accumulated reward, in the currency set via the <code class="docutils literal notranslate"><span class="pre">currency</span></code>
+config variable, required before a paid recruiter offers <em>paid</em> footer <strong>Leave</strong>.
+Below this threshold, <strong>Leave</strong> still opens a confirmation that offers leaving
+without payment. Lucid termination is not gated by this value.
+Default: <code class="docutils literal notranslate"><span class="pre">0.20</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">wage_per_hour</span></code> <em>float</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/></dt><dd><p>The payment in currency the participant gets per hour. Default: <code class="docutils literal notranslate"><span class="pre">9.0</span></code>.</p>
+</dd>
+</dl>
+</section>
+<section id="recruitment">
+<h3>Recruitment<a class="headerlink" href="#recruitment" title="Link to this heading">#</a></h3>
+<section id="id2">
+<h4>General<a class="headerlink" href="#id2" title="Link to this heading">#</a></h4>
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">allow_repeat_worker_ids</span></code> <em>bool</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">True</span></code>, a recruitment-platform worker ID that has already taken
+part can start the experiment again as a new participant. Default:
+<code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">auto_recruit</span></code> <em>bool</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>A boolean on whether recruitment should be automatic.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">debug_recruiter</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>The recruiter that <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code> uses, by nickname or class
+name, when that command runs with <code class="docutils literal notranslate"><span class="pre">mode</span> <span class="pre">=</span> <span class="pre">debug</span></code>. A Prolific
+<code class="docutils literal notranslate"><span class="pre">recruiter</span></code> is replaced by Dallinger’s simulated <code class="docutils literal notranslate"><span class="pre">devprolific</span></code>
+recruiter, and a mock recruiter is used as configured. Any other
+supported recruiter is replaced by this value. <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">ssh</span></code> and
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">heroku</span></code> run with <code class="docutils literal notranslate"><span class="pre">mode</span> <span class="pre">=</span> <span class="pre">sandbox</span></code> and keep
+<code class="docutils literal notranslate"><span class="pre">recruiter</span></code>. Default: <code class="docutils literal notranslate"><span class="pre">HotAirRecruiter</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">description</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>A description of the study used in deployment metadata. The default Lab
+ad page does not render this value.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">initial_recruitment_size</span></code> <em>int</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>The number of participants initially to be recruited. This value is used during the
+experiment’s launch phase to start the recruitment process. Default: <code class="docutils literal notranslate"><span class="pre">1</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">recruiter</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>The recruiter class to use during the experiment run. While this can be a
+full class name, it is more common to use the class’s <code class="docutils literal notranslate"><span class="pre">nickname</span></code> property
+for this value; for example <code class="docutils literal notranslate"><span class="pre">prolific</span></code>, <code class="docutils literal notranslate"><span class="pre">generic</span></code>, <code class="docutils literal notranslate"><span class="pre">hotair</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">lucid-recruiter</span></code>. PsyNet does not support Dallinger’s <code class="docutils literal notranslate"><span class="pre">mturk</span></code>, <code class="docutils literal notranslate"><span class="pre">bots</span></code>,
+or <code class="docutils literal notranslate"><span class="pre">multi</span></code> recruiters.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code> runs with <code class="docutils literal notranslate"><span class="pre">mode</span> <span class="pre">=</span> <span class="pre">debug</span></code>. A Prolific
+recruiter is replaced by the simulated <code class="docutils literal notranslate"><span class="pre">devprolific</span></code> recruiter,
+a mock recruiter stays as configured, and any other supported
+recruiter is replaced by <code class="docutils literal notranslate"><span class="pre">debug_recruiter</span></code> (by default the HotAir recruiter,
+<code class="docutils literal notranslate"><span class="pre">hotair</span></code>). <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">ssh</span></code> and <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">heroku</span></code> run
+with <code class="docutils literal notranslate"><span class="pre">mode</span> <span class="pre">=</span> <span class="pre">sandbox</span></code> and keep the configured recruiter.
+PsyNet’s testing commands may use Dallinger’s BotRecruiter internally; this does not make <code class="docutils literal notranslate"><span class="pre">recruiter</span> <span class="pre">=</span> <span class="pre">bots</span></code> a
+supported deployment configuration.</p>
+</div>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">recruiters</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>A Dallinger configuration key for the <code class="docutils literal notranslate"><span class="pre">multi</span></code> recruiter. PsyNet does not
+support multi-recruiter deployments; deploy separate experiment instances
+for each recruitment platform instead.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">title</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>The participant-facing title of the study.</p>
+</dd>
+</dl>
+</section>
+<section id="allowed-browsers-and-devices">
+<h4>Allowed browsers and devices<a class="headerlink" href="#allowed-browsers-and-devices" title="Link to this heading">#</a></h4>
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">allow_mobile_devices</span></code> <em>bool</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/></dt><dd><p>Allows participants to take the experiment on a phone or tablet. If
+<code class="docutils literal notranslate"><span class="pre">False</span></code>, they are asked to switch to a computer.
+Default: <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">browser_capabilities</span></code> <em>set</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/> — <em>class attribute</em></dt><dd><p>Declares the browser features your experiment requires. PsyNet inserts a
+<a class="reference internal" href="api/prescreen.html#psynet.prescreen.BrowserCapabilityCheck" title="psynet.prescreen.BrowserCapabilityCheck"><code class="xref py py-class docutils literal notranslate"><span class="pre">BrowserCapabilityCheck</span></code></a> at the very start of
+your timeline, which screens out participants whose browsers lack a listed
+capability. The check runs before any consent page, so for <code class="docutils literal notranslate"><span class="pre">microphone</span></code>
+and <code class="docutils literal notranslate"><span class="pre">camera</span></code> the browser asks for device access before the participant
+has consented; place the check yourself (see below) if your consent
+procedure needs to come first.</p>
+<p>Valid tokens:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Token</p></th>
+<th class="head"><p>What is tested</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">microphone</span></code></p></td>
+<td><p>Microphone access via <code class="docutils literal notranslate"><span class="pre">getUserMedia</span></code> (triggers a permission prompt)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">camera</span></code></p></td>
+<td><p>Camera access via <code class="docutils literal notranslate"><span class="pre">getUserMedia</span></code> (triggers a permission prompt)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">screen_capture</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">navigator.mediaDevices.getDisplayMedia</span></code> is present</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">video_recording</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MediaRecorder</span></code> is available and can record WebM video, the only
+format PsyNet records answers in</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">audio_playback</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">AudioContext</span></code> is available</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Exp</span><span class="p">(</span><span class="n">psynet</span><span class="o">.</span><span class="n">experiment</span><span class="o">.</span><span class="n">Experiment</span><span class="p">):</span>
+    <span class="n">browser_capabilities</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"microphone"</span><span class="p">,</span> <span class="s2">"video_recording"</span><span class="p">}</span>
+</pre></div>
+</div>
+<p>To change the inserted module, override
+<a class="reference internal" href="api/experiment.html#psynet.experiment.Experiment.get_browser_capability_check" title="psynet.experiment.Experiment.get_browser_capability_check"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_browser_capability_check()</span></code></a>. To
+place the check somewhere else, for example after the consent page, make
+that method return <code class="docutils literal notranslate"><span class="pre">None</span></code> and add the check to your timeline yourself:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Exp</span><span class="p">(</span><span class="n">psynet</span><span class="o">.</span><span class="n">experiment</span><span class="o">.</span><span class="n">Experiment</span><span class="p">):</span>
+    <span class="n">browser_capabilities</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"microphone"</span><span class="p">}</span>
+
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_browser_capability_check</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">None</span>
+
+    <span class="n">timeline</span> <span class="o">=</span> <span class="n">Timeline</span><span class="p">(</span>
+        <span class="n">MainConsent</span><span class="p">(),</span>
+        <span class="n">BrowserCapabilityCheck</span><span class="p">(</span><span class="n">browser_capabilities</span><span class="p">),</span>
+        <span class="o">...</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+<p>A subclass whose effective <code class="docutils literal notranslate"><span class="pre">browser_capabilities</span></code> or
+<code class="docutils literal notranslate"><span class="pre">get_browser_capability_check</span></code> differs from its parent’s, for example
+through a second base class, must define its own <code class="docutils literal notranslate"><span class="pre">timeline</span></code>.</p>
+<p>PsyNet unconditionally enforces CSS <code class="docutils literal notranslate"><span class="pre">:has()</span></code> support (Chrome 105+,
+Firefox 121+, Safari 15.4+); you do not need to add a token for that.</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">frozenset()</span></code> (no additional requirements beyond the CSS check).</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">force_google_chrome</span></code> <em>bool</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/></dt><dd><p><em>Deprecated.</em> Forces the user to use a Chromium-based browser (Chrome,
+Edge, Brave, or Opera). If an incompatible browser is used, the participant
+sees instructions to install Google Chrome.
+Default: <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+<p>Setting this logs a deprecation warning at startup. For most
+use cases <code class="docutils literal notranslate"><span class="pre">browser_capabilities</span></code> is the better alternative — it
+screens for the specific browser features your experiment actually needs.
+Leave <code class="docutils literal notranslate"><span class="pre">force_google_chrome</span></code> unset to admit all modern browsers (Chrome,
+Edge, Firefox, Safari) that pass the CSS <code class="docutils literal notranslate"><span class="pre">:has()</span></code> check.</p>
+<p>If you use Lucid recruitment with this setting enabled, note that the
+Lucid qualification (QuestionID 1035) gates on the Chrome brand only, so
+Edge, Brave, and Opera participants are excluded at the recruitment stage
+even though PsyNet would admit them at the browser-check stage.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">leave_comments_on_every_page</span></code> <em>bool</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/></dt><dd><p>Adds a comment box for the experimenter, which is shown on the “Help” modal. This feature is particularly useful for lab or field experiments, where the experimenter can leave comments on every page of the experiment. This is an opt-in feature, and is not enabled by default.
+Default: <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">force_incognito_mode</span></code> <em>bool</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/></dt><dd><p>Forces the user to open the experiment in a private browsing (i.e. incognito mode). This is helpful as incognito
+mode prevents the user from accessing their browsing history, which could be used to influence the experiment.
+Furthermore it does not enable addons which can interfere with the experiment. If the user is not using
+incognito mode, it will give detailed instructions on how to open the experiment in incognito mode.
+Default: <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+</dd>
+</dl>
+</section>
+<section id="recruiters">
+<h4>Recruiters<a class="headerlink" href="#recruiters" title="Link to this heading">#</a></h4>
+<section id="id3">
+<h5>General<a class="headerlink" href="#id3" title="Link to this heading">#</a></h5>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">publish_experiment</span></code> <em>bool</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>Whether the experiment should be published when deploying. It is used by
+Prolific and CINT (Lucid) recruitment. With Prolific, <code class="docutils literal notranslate"><span class="pre">False</span></code> creates a
+draft study that you publish in the Prolific web interface; with CINT,
+<code class="docutils literal notranslate"><span class="pre">False</span></code> creates an awarded survey that you set live in the CINT web
+interface. Recruiters that support publishing later, such as Prolific,
+default to <code class="docutils literal notranslate"><span class="pre">False</span></code>; other recruiters default to <code class="docutils literal notranslate"><span class="pre">True</span></code>. CINT
+deployments must set it explicitly.</p>
+</dd>
+</dl>
+</section>
+<section id="general-infrastructure">
+<h5>General infrastructure<a class="headerlink" href="#general-infrastructure" title="Link to this heading">#</a></h5>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">aws_access_key_id</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/> <img src="../_static/images/sensitive.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Sensitive"/></dt><dd><p>AWS access key ID used for services such as EC2 and S3.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">aws_region</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>AWS region to use. Default: <code class="docutils literal notranslate"><span class="pre">us-east-1</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">aws_secret_access_key</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/> <img src="../_static/images/sensitive.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Sensitive"/></dt><dd><p>AWS access key secret.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">browser_exclude_rule</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>A set of rules you can apply to prevent participants with unsupported web
+browsers from participating in your experiment. Valid exclusion values are:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">mobile</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tablet</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">touchcapable</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pc</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bot</span></code></p></li>
+</ul>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">disable_when_duration_exceeded</span></code> <em>bool</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>Whether to disable recruiting when the duration has been exceeded. PsyNet
+requires this setting to be <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">duration</span></code> <em>float</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>Maximum experiment duration in hours.</p>
+</dd>
+</dl>
+</section>
+<section id="lab-recruiter">
+<h5>Lab Recruiter<a class="headerlink" href="#lab-recruiter" title="Link to this heading">#</a></h5>
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">lab_recruiter_auth_token</span></code> <em>str</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/> <img src="../_static/images/sensitive.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Sensitive"/></dt><dd><p>Authentication token for communication with the API of the Lab Recruiter web application.
+Store the raw key from <code class="docutils literal notranslate"><span class="pre">drf_create_token</span></code> (not the <code class="docutils literal notranslate"><span class="pre">Token</span> <span class="pre">``</span> <span class="pre">prefix)</span> <span class="pre">in</span>
+<span class="pre">``~/.dallingerconfig</span></code>. PsyNet sends it as <code class="docutils literal notranslate"><span class="pre">Authorization:</span> <span class="pre">Token</span> <span class="pre">&lt;value&gt;</span></code>
+when posting completion or failure. Deploying with the lab recruiter fails
+if it is unset; local debug still starts without it. In debug without a
+token, completion posts are skipped and treated as successful so
+participants are not left in payment review. Do not put this key in
+<code class="docutils literal notranslate"><span class="pre">config.txt</span></code>; it is marked sensitive and would fail the experiment config
+check. As with any config key, an environment variable of the same name
+(<code class="docutils literal notranslate"><span class="pre">lab_recruiter_auth_token</span></code>) overrides <code class="docutils literal notranslate"><span class="pre">~/.dallingerconfig</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">lab_recruiter_external_submission_url</span></code> <em>str</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/></dt><dd><p>Override the default external submission URL (where completion/failure outcomes are posted).</p>
+<p>Default URLs are:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">lab-recruiter</span></code>: <code class="docutils literal notranslate"><span class="pre">https://recruiter.cococo-lab.cornell.edu/tasks</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">staging-lab-recruiter</span></code>: <code class="docutils literal notranslate"><span class="pre">https://recruiter-staging.cococo-lab.cornell.edu/tasks</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dev-lab-recruiter</span></code>: <code class="docutils literal notranslate"><span class="pre">http://localhost:8000/tasks</span></code></p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code> uses <code class="docutils literal notranslate"><span class="pre">dev-lab-recruiter</span></code> when
+<code class="docutils literal notranslate"><span class="pre">debug_recruiter</span> <span class="pre">=</span> <span class="pre">dev-lab-recruiter</span></code>.</p>
+</dd>
+</dl>
+</section>
+<section id="lucid">
+<h5>Lucid<a class="headerlink" href="#lucid" title="Link to this heading">#</a></h5>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">lucid_api_key</span></code> <em>str</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/> <img src="../_static/images/sensitive.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Sensitive"/></dt><dd><p>The key used to access the Lucid/Cint API.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">lucid_sha1_hashing_key</span></code> <em>str</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/> <img src="../_static/images/sensitive.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Sensitive"/></dt><dd><p>The key used to create the HMAC used in the SHA1 hash function that generates the hash
+used when sending requests to the Lucid/Cint API.</p>
+</dd>
+</dl>
+<p><code class="docutils literal notranslate"><span class="pre">lucid_recruitment_config</span></code> <em>unicode – JSON formatted</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/></p>
+</section>
+<section id="prolific">
+<h5>Prolific<a class="headerlink" href="#prolific" title="Link to this heading">#</a></h5>
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">prolific_api_token</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/> <img src="../_static/images/sensitive.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Sensitive"/></dt><dd><p>A Prolific API token is requested from Prolific via email or some other non-programmatic
+channel, and should be stored in your <code class="docutils literal notranslate"><span class="pre">~/.dallingerconfig</span></code> file.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">prolific_api_version</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>The version of the Prolific API you’d like to use</p>
+<p>The default (<code class="docutils literal notranslate"><span class="pre">v1</span></code>) is defined in <em>global_config_defaults.txt</em>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">prolific_completion_config</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>A JSON object of extra Prolific completion codes to register when the
+study is created, keyed by code type, each with its Prolific
+<code class="docutils literal notranslate"><span class="pre">actions</span></code> and <code class="docutils literal notranslate"><span class="pre">actor</span></code>. The recruiter generates the code strings,
+and PsyNet completes submissions with its own researcher-actor codes
+(<code class="docutils literal notranslate"><span class="pre">DEFAULT_RESEARCHER</span></code>, and <code class="docutils literal notranslate"><span class="pre">UNSUCCESSFUL</span></code> when
+<code class="docutils literal notranslate"><span class="pre">prolific_pay_unsuccessful</span></code> is on). While that option is <code class="docutils literal notranslate"><span class="pre">True</span></code>,
+leave Prolific’s <code class="docutils literal notranslate"><span class="pre">FIXED_SCREEN_OUT_PAYMENT</span></code> action off these codes:
+Prolific allows one such code per study, and PsyNet registers its own.
+Like <code class="docutils literal notranslate"><span class="pre">prolific_recruitment_config</span></code>, the value can be read from a
+file with <code class="docutils literal notranslate"><span class="pre">file:</span></code>. Default: <code class="docutils literal notranslate"><span class="pre">{}</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">prolific_estimated_completion_minutes</span></code> <em>int</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>Estimated duration in minutes of the experiment or survey.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">prolific_is_custom_screening</span></code> <em>bool</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>Whether or not this study includes a custom screening. Default: <cite>False</cite>.
+See <a class="reference external" href="https://docs.prolific.com/api-reference/studies/create-study">https://docs.prolific.com/api-reference/studies/create-study</a> for more information.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">prolific_project</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>The Prolific project identifier.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">prolific_recruitment_config</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>JSON data to add additional recruitment parameters.
+Since some recruitment parameters are complex and are defined with relatively complex
+syntax, Dallinger allows you to define this configuration in raw JSON. The parameters
+you would typically specify this way <a class="reference internal" href="#json-config-disclaimer"><span class="std std-ref">include</span></a>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">device_compatibility</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">peripheral_requirements</span></code></p></li>
+</ul>
+<p>See the <a class="reference external" href="https://docs.prolific.com/api-reference/studies/create-study">Prolific API Documentation</a>
+for details.</p>
+<p>Configuration can also be stored in a separate JSON file, and included by using the
+filename, prefixed with <code class="docutils literal notranslate"><span class="pre">file:</span></code>, as the configuration value. For example, to use a
+JSON file called <code class="docutils literal notranslate"><span class="pre">prolific_config.json</span></code>, you would first create this file, with
+valid JSON as contents:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+    <span class="s2">"device_compatibility"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"desktop"</span><span class="p">],</span>
+    <span class="s2">"peripheral_requirements"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"audio"</span><span class="p">,</span> <span class="s2">"microphone"</span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Supported devices are <code class="docutils literal notranslate"><span class="pre">desktop</span></code>, <code class="docutils literal notranslate"><span class="pre">tablet</span></code>, and <code class="docutils literal notranslate"><span class="pre">mobile</span></code>.
+Supported peripherals are <code class="docutils literal notranslate"><span class="pre">audio</span></code>, <code class="docutils literal notranslate"><span class="pre">camera</span></code>, <code class="docutils literal notranslate"><span class="pre">download</span></code> (download additional software to run the experiment), and <code class="docutils literal notranslate"><span class="pre">microphone</span></code>.</p>
+<p>You would then include this file in your overall configuration by adding the following
+to your config.txt file:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">prolific_recruitment_config</span> <span class="o">=</span> <span class="n">file</span><span class="p">:</span><span class="n">prolific_config</span><span class="o">.</span><span class="n">json</span>
+</pre></div>
+</div>
+<div class="admonition caution" id="json-config-disclaimer">
+<p class="admonition-title">Caution</p>
+<p>While it is technically possible to specify other recruitment values this way
+(for example, <code class="docutils literal notranslate"><span class="pre">{&quot;title&quot;:</span> <span class="pre">&quot;My</span> <span class="pre">Experiment</span> <span class="pre">Title&quot;}</span></code>), we recommend that you stick to the standard
+<code class="docutils literal notranslate"><span class="pre">key</span> <span class="pre">=</span> <span class="pre">value</span></code> format of <code class="docutils literal notranslate"><span class="pre">config.txt</span></code> whenever possible, and leave <code class="docutils literal notranslate"><span class="pre">prolific_recruitment_config</span></code>
+for complex requirements which can’t be configured in this simpler way.</p>
+</div>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">prolific_workspace</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>The Prolific workspace identifier.</p>
+</dd>
+</dl>
+<section id="partial-payment">
+<h6>Partial payment<a class="headerlink" href="#partial-payment" title="Link to this heading">#</a></h6>
+<p>The following variables concern the situation in Prolific experiments where participants cannot
+proceed to a successful completion, for example because they fail a pre-screening test or hit an
+error. These settings do not apply to participants who reach a successful end page; successful
+participants are approved and receive the base payment even if their accumulated reward is lower
+than the base payment.</p>
+<p>By default (<code class="docutils literal notranslate"><span class="pre">prolific_pay_unsuccessful</span> <span class="pre">=</span> <span class="pre">true</span></code>), PsyNet registers an additional Prolific
+completion code (of type <code class="docutils literal notranslate"><span class="pre">UNSUCCESSFUL</span></code>) with a fixed screen-out payment action. That code is
+researcher-actor: when the participant clicks Submit, PsyNet completes the submission on Prolific
+on their behalf. Participants do not enter a completion code. Prolific automatically pays them
+this fixed amount; PsyNet additionally pays a bonus topping them up to their accumulated reward
+(see <code class="docutils literal notranslate"><span class="pre">prolific_unsuccessful_topup</span></code>). For participants who hit an error page, PsyNet finalizes
+the recovery plan automatically and then explains the payment outcome. <strong>Submit to Prolific</strong>
+sends the submission with the same completion code. Participants then see a confirmation
+page that the submission has been sent to Prolific, and do not enter a completion code.
+Successful participants click <strong>Finish</strong>, then <strong>Submit to Prolific</strong>; after Submit, recruiter-exit
+reloads that same confirmation rather than leaving the submit heading on a done page.
+Successful participants are completed with a researcher-actor
+copy of the DEFAULT auto-approve code. Because this feature spends money automatically, Prolific
+deployments must set <code class="docutils literal notranslate"><span class="pre">prolific_screen_out_slots</span></code> explicitly (see below); deployment fails with
+an explanatory error otherwise.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Prolific documents the fixed screen-out payment feature as only available to selected
+workspaces (in our testing it was available across all workspaces of our account). If your
+workspace lacks it, Prolific rejects study creation; in that case ask Prolific support to
+enable custom screening for your workspace, or set <code class="docutils literal notranslate"><span class="pre">prolific_pay_unsuccessful</span> <span class="pre">=</span> <span class="pre">false</span></code> to
+disable the feature and fall back to the return-for-bonus flow below.</p>
+</div>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">prolific_pay_unsuccessful</span></code> <em>bool</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/></dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">True</span></code> (default), unsuccessful participants are paid automatically via the screen-out
+completion code described above. Set to <code class="docutils literal notranslate"><span class="pre">False</span></code> to restore the previous return-for-bonus
+behavior (see <code class="docutils literal notranslate"><span class="pre">prolific_enable_return_for_bonus</span></code> below).</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">prolific_unsuccessful_base_payment</span></code> <em>float</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/></dt><dd><p>The fixed amount (in the currency of your Prolific account) that Prolific automatically pays
+participants who fail or error out of the experiment. Must be positive and less than
+<code class="docutils literal notranslate"><span class="pre">base_payment</span></code> (a Prolific requirement). Defaults to <code class="docutils literal notranslate"><span class="pre">0.25</span></code>; studies with
+<code class="docutils literal notranslate"><span class="pre">base_payment</span> <span class="pre">&lt;=</span> <span class="pre">0.25</span></code> must set it explicitly (or disable the feature).</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">prolific_unsuccessful_topup</span></code> <em>bool</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/></dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">True</span></code> (default), unsuccessful participants additionally receive a bonus equal to their
+accumulated reward minus <code class="docutils literal notranslate"><span class="pre">prolific_unsuccessful_base_payment</span></code> (never negative). If <code class="docutils literal notranslate"><span class="pre">False</span></code>,
+only their performance reward is paid as a bonus on top of the fixed payment.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">prolific_screen_out_slots</span></code> <em>int</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/></dt><dd><p>The maximum number of screen-out payments Prolific will make before automatically pausing the
+study (a budgeting safeguard imposed by Prolific). <strong>Required</strong> for Prolific deployments when
+<code class="docutils literal notranslate"><span class="pre">prolific_pay_unsuccessful</span></code> is enabled, since <code class="docutils literal notranslate"><span class="pre">prolific_screen_out_slots</span> <span class="pre">x</span>
+<span class="pre">prolific_unsuccessful_base_payment</span></code> bounds the study’s worst-case screen-out spend; a common
+choice is 10 times <code class="docutils literal notranslate"><span class="pre">initial_recruitment_size</span></code>. If the limit is reached, the study pauses and
+can be resumed by increasing the slot count via the Prolific interface or API.</p>
+</dd>
+</dl>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Screened-out submissions do not count towards the study’s places on Prolific: each screen-out
+releases its place and Prolific recruits a replacement participant. A study therefore only
+completes once enough participants finish <em>successfully</em>. If your experiment screens out a
+large proportion of participants, recruitment (and screen-out payments) will continue until
+the places are filled by successful participants or <code class="docutils literal notranslate"><span class="pre">prolific_screen_out_slots</span></code> is
+exhausted — this slot limit is the only budget backstop in the extreme case where almost all
+participants are screened out. Size <code class="docutils literal notranslate"><span class="pre">prolific_screen_out_slots</span></code> deliberately if you expect
+a high screen-out rate, and monitor the study’s spending via the Prolific interface.</p>
+</div>
+<p>If <code class="docutils literal notranslate"><span class="pre">prolific_pay_unsuccessful</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code> (or the workspace does not support screen-out
+payments), PsyNet falls back to the older return-for-bonus flow: PsyNet will check if
+<code class="docutils literal notranslate"><span class="pre">prolific_enable_return_for_bonus</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code> (default). If so, the
+participant will be asked to return the submission in order to receive their payment.
+PsyNet will wait for the submission return to be registered and only then make the payment.
+Note: The experiment server has to be online still for the payment to be made.
+If <code class="docutils literal notranslate"><span class="pre">prolific_enable_return_for_bonus</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code>, then PsyNet will instead ask the participant
+to return the submission and contact the experimenter for their bonus.</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">prolific_enable_return_for_bonus</span></code> <em>bool</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/></dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">True</span></code>, participants are eligible for a bonus and are asked to return their submission for bonus payment.
+If <code class="docutils literal notranslate"><span class="pre">False</span></code>, they are asked to return the submission and message the experimenter for their payment.
+Default: <code class="docutils literal notranslate"><span class="pre">True</span></code>. Only relevant when the screen-out payment flow is disabled
+(<code class="docutils literal notranslate"><span class="pre">prolific_pay_unsuccessful</span> <span class="pre">=</span> <span class="pre">false</span></code>) or unavailable for your workspace.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Prolific will use the currency of your researcher account and convert automatically
+to the participant’s currency.</p>
+</div>
+</section>
+</section>
+</section>
+<section id="monitoring">
+<h4>Monitoring<a class="headerlink" href="#monitoring" title="Link to this heading">#</a></h4>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">mute_same_warning_for_n_hours</span></code> <em>float</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/></dt><dd><p>To avoid resending the same error all the time, the same warning is muted for the next n hours. Default: <code class="docutils literal notranslate"><span class="pre">1</span></code> h.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">resource_warning_pct</span></code> <em>float</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/></dt><dd><p>If the percentage of the resource is above this value, the value is marked as a warning in the experiment dashboard
+and a warning is sent. Default: <code class="docutils literal notranslate"><span class="pre">0.9</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">resource_danger_pct</span></code> <em>float</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/></dt><dd><p>If the percentage of the resource is above this value, the value is marked as dangerous in the experiment dashboard
+(in red and an error icon) and the experimenter is informed via Slack. Default: <code class="docutils literal notranslate"><span class="pre">0.95</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">minimal_disk_space_warning_gb</span></code> <em>float</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/></dt><dd><p>While relative values are quite useful for memory and CPU, for disk space things become quite critical if values
+are too low. Therefore, we use absolute values for disk space. If the disk space is below this value, the value is
+marked as a warning in the experiment dashboard and a warning is sent. Default: <code class="docutils literal notranslate"><span class="pre">5</span></code> GB.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">minimal_disk_space_danger_gb</span></code> <em>float</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/></dt><dd><p>If the absolute disk space is below this value (see <code class="docutils literal notranslate"><span class="pre">minimal_disk_space_warning_gb</span></code> for a motivation), the value
+is marked as dangerous in the experiment dashboard (in red and an error icon) and the experimenter is informed via
+Slack. Default: <code class="docutils literal notranslate"><span class="pre">2</span></code> GB.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="deployment">
+<h3>Deployment<a class="headerlink" href="#deployment" title="Link to this heading">#</a></h3>
+<section id="id4">
+<h4>General<a class="headerlink" href="#id4" title="Link to this heading">#</a></h4>
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">clock_on</span></code> <em>bool</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>If the clock process is on, it will enable a task scheduler to run automated
+background tasks. By default, a single task is registered which performs a
+series of checks that ensure the integrity of the database. The configuration
+option <code class="docutils literal notranslate"><span class="pre">disable_when_duration_exceeded</span></code> configures the behavior of that task.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">host</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>IP address of the host.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">performance_test_app</span></code> <em>bool</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/></dt><dd><p>Marks an SSH app as one that <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">performance-test</span> <span class="pre">ssh</span></code> may fill
+with bots and reset. <code class="docutils literal notranslate"><span class="pre">performance-test</span> <span class="pre">ssh</span></code> sets
+it on the apps it deploys; set it yourself in <code class="docutils literal notranslate"><span class="pre">config.txt</span></code> to deploy
+a performance-test app from an export, for example from a pilot. See
+<a class="reference internal" href="../test/scalability.html"><span class="doc">Testing scalability</span></a>.
+Default: <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">port</span></code> <em>int</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>Port of the host.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">server_pem</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>Path to the PEM file for SSH authentication when deploying to a server using Docker SSH.
+This file will be used to authenticate SSH connections to the server.
+Ed25519, RSA, and ECDSA keys are accepted. A DSA key is not; see
+<a class="reference internal" href="../deploy/setting_up_a_server.html#replacing-a-dsa-key"><span class="std std-ref">Replacing a DSA key</span></a>.
+Can be set in either your experiment’s <cite>config.txt</cite> or in <cite>~/.dallingerconfig</cite>:</p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="k">[Parameters]</span>
+<span class="na">server_pem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">/path/to/your/key.pem</span>
+</pre></div>
+</div>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">cloudflare_account_id</span></code>, <code class="docutils literal notranslate"><span class="pre">cloudflare_zone_id</span></code> and <code class="docutils literal notranslate"><span class="pre">cloudflare_dns_zone</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>The Cloudflare account, zone and domain (for example
+<code class="docutils literal notranslate"><span class="pre">science-of-music.org</span></code>) for SSH deployments with
+<code class="docutils literal notranslate"><span class="pre">--ingress</span> <span class="pre">cloudflare</span></code>. Set them in <code class="docutils literal notranslate"><span class="pre">~/.dallingerconfig</span></code>; see
+<a class="reference internal" href="../deploy/reference/ssh_server.html#ssh-server-cloudflare"><span class="std std-ref">Cloudflare tunnels (optional)</span></a>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">cloudflare_api_token</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/> <img src="../_static/images/sensitive.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Sensitive"/></dt><dd><p>The Cloudflare API token for <code class="docutils literal notranslate"><span class="pre">--ingress</span> <span class="pre">cloudflare</span></code>. It is read from
+the <code class="docutils literal notranslate"><span class="pre">CLOUDFLARE_API_TOKEN</span></code> environment variable, then
+<code class="docutils literal notranslate"><span class="pre">~/.dallingerconfig</span></code>, then the macOS Keychain, and is never sent to
+the server.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">cloudflare_keychain_service</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>The macOS Keychain item that holds the Cloudflare API token. Default:
+<code class="docutils literal notranslate"><span class="pre">dallinger-cloudflare-api-token</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">docker_ssh_idle_hibernate</span></code> <em>bool</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">True</span></code>, an SSH deployment goes to sleep after
+<code class="docutils literal notranslate"><span class="pre">docker_ssh_idle_hibernate_minutes</span></code> without participant activity.
+It stays awake while participants are still working, while
+<code class="docutils literal notranslate"><span class="pre">auto_recruit</span></code> is on, or while async jobs are pending; see
+<a class="reference internal" href="../deploy/reference/ssh_server.html"><span class="doc">SSH servers</span></a>. Default: <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">docker_ssh_idle_hibernate_minutes</span></code> <em>int</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>How long an SSH deployment waits without activity before it goes to
+sleep, when <code class="docutils literal notranslate"><span class="pre">docker_ssh_idle_hibernate</span></code> is on. Default: <code class="docutils literal notranslate"><span class="pre">60</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">docker_ssh_monitoring_kind</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>The monitoring kind recorded in an SSH deployment’s manifest
+(<code class="docutils literal notranslate"><span class="pre">~/dallinger/&lt;app&gt;/deployment.json</span></code> on the server). Default: <code class="docutils literal notranslate"><span class="pre">psynet</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">docker_ssh_monitoring_path</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>The availability path recorded in an SSH deployment’s manifest; see
+<a class="reference internal" href="../deploy/reference/deployment_monitor.html"><span class="doc">Deployment monitor</span></a>. Default: <code class="docutils literal notranslate"><span class="pre">/health</span></code>.</p>
+</dd>
+</dl>
+</section>
+<section id="ec2">
+<h4>EC2<a class="headerlink" href="#ec2" title="Link to this heading">#</a></h4>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">ec2_default_pem</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>Default PEM file for EC2 instances. Default: <code class="docutils literal notranslate"><span class="pre">dallinger</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">ec2_default_security_group</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>Default security group for EC2 instances. Default: <code class="docutils literal notranslate"><span class="pre">dallinger</span></code>.</p>
+</dd>
+</dl>
+</section>
+<section id="web-server">
+<h4>Web server<a class="headerlink" href="#web-server" title="Link to this heading">#</a></h4>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">database_url</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/> <img src="../_static/images/sensitive.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Sensitive"/></dt><dd><p>URI of the Postgres database.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">num_dynos_web</span></code> <em>int</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>Number of web dynos on Heroku, and of web processes started by the
+legacy local process manager (<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span> <span class="pre">local</span></code> and
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span> <span class="pre">--legacy</span></code>). SSH Docker deployments run a single
+web service, so this does not scale the remote web container.
+Default: <code class="docutils literal notranslate"><span class="pre">1</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">worker_processes</span></code> <em>int</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>Number of worker processes for async jobs and other background
+jobs in Docker deployments: SSH deployments create <code class="docutils literal notranslate"><span class="pre">worker_1</span></code> …
+<code class="docutils literal notranslate"><span class="pre">worker_N</span></code>, and <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span> <span class="pre">--docker</span></code> runs this many worker
+containers. Increase this for live experiments that run many
+background jobs; see <a class="reference internal" href="../test/scalability.html#performance-testing-async-workers"><span class="std std-ref">Async workers</span></a>.
+Heroku and the legacy local process manager use <code class="docutils literal notranslate"><span class="pre">num_dynos_worker</span></code>
+instead, and plain <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code> runs one worker.
+Default: <code class="docutils literal notranslate"><span class="pre">1</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">num_dynos_worker</span></code> <em>int</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>Number of worker dynos on Heroku, and of worker processes started by
+the legacy local process manager. Docker deployments use it, with a
+warning, only if <code class="docutils literal notranslate"><span class="pre">worker_processes</span></code> is not set. Default: <code class="docutils literal notranslate"><span class="pre">1</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">worker_startup_timeout</span></code> <em>int</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>Seconds a worker process may take to start. A worker that hasn’t
+started by then exits, and Docker or Heroku restarts it. <code class="docutils literal notranslate"><span class="pre">0</span></code>
+disables the limit. Default: <code class="docutils literal notranslate"><span class="pre">120</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">worker_greenlets_per_process</span></code> <em>int</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>Number of jobs each worker process runs at once. Jobs only overlap
+while they wait on I/O, so a CPU-heavy job stalls the other jobs in its
+process; such jobs run in CPU workers instead (see
+<code class="docutils literal notranslate"><span class="pre">cpu_processes_per_worker</span></code>). Default: <code class="docutils literal notranslate"><span class="pre">20</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">cpu_processes_per_worker</span></code> <em>int</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>Number of CPU workers that each worker process starts beside it. They
+run the async jobs declared CPU-heavy, such as recording analyses, one at
+a time (see <a class="reference internal" href="api/async_job.html#async-job-cpu-heavy"><span class="std std-ref">CPU-heavy jobs</span></a>). With <code class="docutils literal notranslate"><span class="pre">0</span></code>, those jobs run in
+the worker processes with the others.
+Default in PsyNet: <code class="docutils literal notranslate"><span class="pre">1</span></code>.</p>
+</dd>
+</dl>
+<p>Dallinger still accepts <code class="docutils literal notranslate"><span class="pre">worker_multiplier</span></code> and <code class="docutils literal notranslate"><span class="pre">docker_worker_cpu_shares</span></code>
+but deprecates them: set <code class="docutils literal notranslate"><span class="pre">web_processes</span></code> to a number instead of
+<code class="docutils literal notranslate"><span class="pre">worker_multiplier</span></code>, and <code class="docutils literal notranslate"><span class="pre">docker_worker_cpu_shares</span></code> has no effect.</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">web_processes</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>The number of gunicorn web processes to start. The default, <code class="docutils literal notranslate"><span class="pre">auto</span></code>,
+starts <code class="docutils literal notranslate"><span class="pre">round(1.5</span> <span class="pre">*</span> <span class="pre">multiprocessing.cpu_count())</span> <span class="pre">+</span> <span class="pre">1</span></code>. Replaces the
+deprecated <code class="docutils literal notranslate"><span class="pre">threads</span></code>. <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span> <span class="pre">--legacy</span></code> starts four
+processes rather than <code class="docutils literal notranslate"><span class="pre">auto</span></code>. Plain <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code> runs the
+Flask reloader as one web process and ignores this setting.
+Default: <code class="docutils literal notranslate"><span class="pre">auto</span></code>.</p>
+</dd>
+</dl>
+<p>For help on choosing appropriate configuration variables, also see this Dallinger documentation page at <a class="reference external" href="https://dallinger.readthedocs.io/latest/configuration.html#choosing-configuration-values">https://dallinger.readthedocs.io/latest/configuration.html#choosing-configuration-values</a></p>
+</section>
+<section id="heroku">
+<span id="configuration-heroku"></span><h4>Heroku<a class="headerlink" href="#heroku" title="Link to this heading">#</a></h4>
+<p>These apply to <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">heroku</span></code> and <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">deploy</span> <span class="pre">heroku</span></code>.</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">database_size</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>The Heroku Postgres plan, for example <code class="docutils literal notranslate"><span class="pre">essential-0</span></code> or
+<code class="docutils literal notranslate"><span class="pre">standard-0</span></code>. No default; a Heroku deployment requires it.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">dyno_type</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>The Heroku dyno type for the app’s processes, for example <code class="docutils literal notranslate"><span class="pre">basic</span></code> or
+<code class="docutils literal notranslate"><span class="pre">standard-2x</span></code>. No default; a Heroku deployment requires it.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">dyno_type_web</span></code> and <code class="docutils literal notranslate"><span class="pre">dyno_type_worker</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>Dyno types for the web and worker processes, overriding <code class="docutils literal notranslate"><span class="pre">dyno_type</span></code>.
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">deploy</span> <span class="pre">heroku</span></code> and <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">heroku</span></code> use them with or
+without <code class="docutils literal notranslate"><span class="pre">--docker</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">heroku_python_version</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>The Python version Heroku’s Python buildpack runs, written to the
+app’s <code class="docutils literal notranslate"><span class="pre">runtime.txt</span></code>. <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">deploy</span> <span class="pre">heroku</span> <span class="pre">--docker</span></code> and
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">heroku</span> <span class="pre">--docker</span></code> use the image’s Python and ignore
+this value.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">heroku_region</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>The Heroku region to create the app in, for example <code class="docutils literal notranslate"><span class="pre">eu</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">heroku_team</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>The Heroku team that owns the app. Without it, the app belongs to your
+personal account.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">redis_size</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>The Heroku Redis plan. Default: <code class="docutils literal notranslate"><span class="pre">premium-0</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">sentry</span></code> <em>bool</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">True</span></code>, add the Sentry error-tracking add-on to the app. Default:
+<code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+</dd>
+</dl>
+<p>The number of web dynos is set with <code class="docutils literal notranslate"><span class="pre">num_dynos_web</span></code> and the number of
+worker dynos with <code class="docutils literal notranslate"><span class="pre">num_dynos_worker</span></code>.</p>
+</section>
+<section id="docker">
+<h4>Docker<a class="headerlink" href="#docker" title="Link to this heading">#</a></h4>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">docker_image_base_name</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>A string that will be used to name the docker image generated by this experiment.
+Optional for <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">ssh</span></code>, <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">deploy</span> <span class="pre">ssh</span></code> and <code class="docutils literal notranslate"><span class="pre">psynet</span>
+<span class="pre">performance-test</span> <span class="pre">ssh</span></code>, which build the image on the server without pushing
+it. If unset, they name the image after the app (<code class="docutils literal notranslate"><span class="pre">--app</span></code>).
+To enable repeatability a generated docker image can be pushed to a registry.
+To this end the registry needs to be specified in the <code class="docutils literal notranslate"><span class="pre">docker_image_base_name</span></code>.
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">deploy</span> <span class="pre">heroku</span> <span class="pre">--docker</span></code> and <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">heroku</span> <span class="pre">--docker</span></code> push
+the image, so they require it, and stop before preparing the experiment if
+it is unset or has no registry or namespace (no <code class="docutils literal notranslate"><span class="pre">/</span></code>).
+For example:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ghcr.io/&lt;GITHUB_USERNAME&gt;/&lt;GITHUB_REPOSITORY&gt;/&lt;EXPERIMENT_NAME&gt;</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">docker.io/&lt;DOCKERHUB_USERNAME&gt;/&lt;EXPERIMENT_NAME&gt;</span></code></p></li>
+</ul>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">docker_image_name</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>The docker image name to use for this experiment.
+If present, the code in the current directory will not be used when deploying.
+The specified image will be used instead. Example:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ghcr.io/dallinger/dallinger/bartlett1932&#64;sha256:ad3c7b376e23798438c18aae6e0136eb97f5627ddde6baafe1958d40274fa478</span></code></p></li>
+</ul>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">docker_volumes</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>Additional list of volumes to mount when deploying using docker.
+Example:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">/host/path:/container_path,/another-path:/another-container-path</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</section>
+</section>
+<section id="internationalization">
+<h3>Internationalization<a class="headerlink" href="#internationalization" title="Link to this heading">#</a></h3>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">default_translator</span></code> <em>str</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/></dt><dd><p>The default translator to use for translations. Default: <code class="docutils literal notranslate"><span class="pre">chat_gpt</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">google_translate_json_path</span></code> and <code class="docutils literal notranslate"><span class="pre">google_translate_project_id</span></code> <em>str</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/> <img src="../_static/images/sensitive.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Sensitive"/></dt><dd><p>Ignored: PsyNet no longer supports Google Translate; see
+<a class="reference internal" href="../code/participants/internationalization.html"><span class="doc">Internationalization</span></a>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">disable_browser_autotranslate</span></code> <em>bool</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>Disable browser autotranslate feature. Default: <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">language</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>A <code class="docutils literal notranslate"><span class="pre">gettext</span></code> language code to be used for the experiment.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">locale</span></code> <em>str</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/></dt><dd><p>The locale participants see. Default: <code class="docutils literal notranslate"><span class="pre">en</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">openai_api_key</span></code> <em>str</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/> <img src="../_static/images/sensitive.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Sensitive"/></dt><dd><p>The OpenAI API key for machine translation. Default: <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">openai_default_model</span></code> <em>str</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/></dt><dd><p>The default OpenAI model to use for translations. Default: <code class="docutils literal notranslate"><span class="pre">gpt-6-luna</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">openai_default_temperature</span></code> <em>str</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/></dt><dd><p>The temperature setting for OpenAI translations. Default: not set, so the
+model’s own default is used. Do not set it when using <code class="docutils literal notranslate"><span class="pre">gpt-6-luna</span></code>,
+which only accepts its own default; if it is set, PsyNet prints that the
+model rejected it and leaves it out. Set it for models that accept it,
+such as <code class="docutils literal notranslate"><span class="pre">gpt-4o</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">supported_locales</span></code> <em>list</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/></dt><dd><p>Locales (ISO language codes) that the experiment is translated into, e.g.,
+<code class="docutils literal notranslate"><span class="pre">[&quot;de&quot;,</span> <span class="pre">&quot;nl&quot;]</span></code>. Each deployment runs in the single locale set by <code class="docutils literal notranslate"><span class="pre">locale</span></code>.
+Default: <code class="docutils literal notranslate"><span class="pre">[]</span></code>.</p>
+</dd>
+</dl>
+</section>
+<section id="email-notifications">
+<h3>Email Notifications<a class="headerlink" href="#email-notifications" title="Link to this heading">#</a></h3>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">contact_email_on_error</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>The email address used as the recipient for error report emails, and the email displayed to workers when there is an error.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">dallinger_email_address</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>An email address for use by Dallinger to send status emails.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">smtp_host</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>Hostname and port of a mail server for outgoing mail. Default: <code class="docutils literal notranslate"><span class="pre">smtp.gmail.com:587</span></code></p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">smtp_username</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>Username for outgoing mail host.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">smtp_password</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/> <img src="../_static/images/sensitive.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Sensitive"/></dt><dd><p>Password for the outgoing mail host.</p>
+</dd>
+</dl>
+<p>See <a class="reference external" href="https://dallinger.readthedocs.io/latest/email_setup.html">Email Notification Setup</a> in the Dallinger documentation for a much more detailed explanation of above config variables and their use.</p>
+</section>
+<section id="notifications">
+<h3>Notifications<a class="headerlink" href="#notifications" title="Link to this heading">#</a></h3>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">notifier</span></code> <em>str</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/></dt><dd><p>The notifier class to use for experiment notifications. Set to <code class="docutils literal notranslate"><span class="pre">slack</span></code> to use Slack for notifications.
+Default: <code class="docutils literal notranslate"><span class="pre">logger</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">experimenter_name</span></code> <em>str</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/></dt><dd><p>The name of the experimenter for notifications and contact information.
+Default: the name of the user account that runs the command.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">slack_bot_token</span></code> <em>str</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/> <img src="../_static/images/sensitive.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Sensitive"/></dt><dd><p>The Slack bot token for notifications. Default: <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">slack_channel_name</span></code> <em>str</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/></dt><dd><p>The Slack channel name for notifications. Default: <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+</dd>
+</dl>
+</section>
+<section id="experiment-debugging">
+<h3>Experiment debugging<a class="headerlink" href="#experiment-debugging" title="Link to this heading">#</a></h3>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">enable_google_search_console</span></code> <em>bool</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/></dt><dd><p>Used to enable a special route allowing the site to be claimed in the Google Search Console
+dashboard of the <a class="reference external" href="mailto:computational&#46;audition&#37;&#52;&#48;gmail&#46;com">computational<span>&#46;</span>audition<span>&#64;</span>gmail<span>&#46;</span>com</a> Google account.
+This allows the account to investigate and debug Chrome warnings
+(e.g. ‘Deceptive website ahead’). See <a class="reference external" href="https://search.google.com/u/4/search-console">Google Search Console</a>.
+The route is disabled by default, but can be enabled by assigning <code class="docutils literal notranslate"><span class="pre">True</span></code>. Default: <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+</dd>
+</dl>
+</section>
+<section id="misc-internal-variables">
+<h3>Misc (internal) variables<a class="headerlink" href="#misc-internal-variables" title="Link to this heading">#</a></h3>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">chrome-path</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>Used for darwin (macOS) only.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">EXPERIMENT_CLASS_NAME</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>Config variable to manually set an experiment class name.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">id</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>Internally used only.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">infrastructure_debug_details</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>Redis debug info details.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">question_max_length</span></code> <em>int</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>Dallinger-only variable when using questionnaires. Default: <code class="docutils literal notranslate"><span class="pre">1000</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">replay</span></code> <em>bool</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>Support for replaying experiments from exported data. Set internally when using the optional <code class="docutils literal notranslate"><span class="pre">--replay</span></code> flag to start the experiment locally in replay mode. Default: <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">webdriver_type</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>The webdriver type to use when using bots (e.g. when writing tests).
+Possible values are <code class="docutils literal notranslate"><span class="pre">chrome</span></code>, <code class="docutils literal notranslate"><span class="pre">chrome_headless</span></code>, and <code class="docutils literal notranslate"><span class="pre">firefox</span></code>. Default: <code class="docutils literal notranslate"><span class="pre">chrome_headless</span></code>.
+Also see Dallinger’s documentation on writing bots at <a class="reference external" href="https://dallinger.readthedocs.io/latest/writing_bots.html#selenium-bots">https://dallinger.readthedocs.io/latest/writing_bots.html#selenium-bots</a>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">webdriver_url</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>Used to provide a URL to a Selenium WebDriver instance.
+Also see Dallinger’s documentation on scaling Selenium bots at <a class="reference external" href="https://dallinger.readthedocs.io/latest/writing_bots.html#scaling-selenium-bots">https://dallinger.readthedocs.io/latest/writing_bots.html#scaling-selenium-bots</a>.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="config-variables-not-to-be-set-manually">
+<h2>Config variables not to be set manually<a class="headerlink" href="#config-variables-not-to-be-set-manually" title="Link to this heading">#</a></h2>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Below variables are set automatically and should never be set manually!</p>
+</div>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">mode</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>The value for <code class="docutils literal notranslate"><span class="pre">mode</span></code> is determined by the invoking command-line command
+and is set to <code class="docutils literal notranslate"><span class="pre">debug</span></code> for local development, <code class="docutils literal notranslate"><span class="pre">sandbox</span></code> for a remote
+test deployment, or <code class="docutils literal notranslate"><span class="pre">live</span></code> for a production deployment.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">debug_ssh_app</span></code> <em>bool</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/></dt><dd><p>Set on apps deployed by <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">ssh</span></code> and
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">performance-test</span> <span class="pre">ssh</span></code>. When <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">destroy</span> <span class="pre">ssh</span></code> cannot
+check such an app for pending async jobs, for example because the web
+container is down, it destroys the app instead of refusing. When the
+check runs, pending jobs are handled as for any other app.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">performance_test_local_packages</span></code> <em>str</em> <img src="../_static/images/psynet.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="PsyNet"/></dt><dd><p>Records which local PsyNet or Dallinger checkouts a performance-test
+app was built with, so that later <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">performance-test</span> <span class="pre">ssh</span></code> runs
+build them in again.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">prolific_completion_codes</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>The Prolific completion codes that the Prolific recruiter generated for
+the study.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">heroku_app_id_root</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/></dt><dd><p>The experiment id Dallinger stores when a local debug session or a
+remote deployment starts. On Heroku deployments the dashboard uses it
+to link to the app. Dallinger’s MTurk recruiter, which PsyNet does not
+support, uses it when turning off <code class="docutils literal notranslate"><span class="pre">auto_recruit</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">heroku_auth_token</span></code> <em>str</em> <img src="../_static/images/dallinger.jpg" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Dallinger"/> <img src="../_static/images/sensitive.png" width="15" style="margin-bottom: -1px; margin-left: 3px; cursor: pointer;" title="Sensitive"/></dt><dd><p>The Heroku CLI token Dallinger stores on a Heroku deployment. SSH
+deployments omit it. Dallinger’s MTurk recruiter, which PsyNet does
+not support, uses it when turning off <code class="docutils literal notranslate"><span class="pre">auto_recruit</span></code>.</p>
+</dd>
+</dl>
+<p><code class="docutils literal notranslate"><span class="pre">psynet_version</span></code>, <code class="docutils literal notranslate"><span class="pre">dallinger_version</span></code>, <code class="docutils literal notranslate"><span class="pre">python_version</span></code>,
+<code class="docutils literal notranslate"><span class="pre">soft_max_experiment_payment_email_sent</span></code> and
+<code class="docutils literal notranslate"><span class="pre">hard_max_experiment_payment_email_sent</span></code> are experiment variables that PsyNet
+sets automatically, not configuration keys; see
+<a class="reference internal" href="api/experiment.html#psynet.experiment.Experiment" title="psynet.experiment.Experiment"><code class="xref py py-class docutils literal notranslate"><span class="pre">Experiment</span></code></a>.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Reference</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="command_line.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Command line</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setting-config-variables">Setting config variables</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#global-variables">Global variables</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#experiment-specific-variables">Experiment-specific variables</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#load-order-and-precedence">Load order and precedence</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#available-config-variables">Available config variables</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#general">General</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#payment">Payment</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recruitment">Recruitment</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">General</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#allowed-browsers-and-devices">Allowed browsers and devices</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#recruiters">Recruiters</a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">General</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#general-infrastructure">General infrastructure</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#lab-recruiter">Lab Recruiter</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#lucid">Lucid</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#prolific">Prolific</a><ul class="nav section-nav flex-column">
+<li class="toc-h6 nav-item toc-entry"><a class="reference internal nav-link" href="#partial-payment">Partial payment</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#monitoring">Monitoring</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#deployment">Deployment</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">General</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ec2">EC2</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#web-server">Web server</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#heroku">Heroku</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#docker">Docker</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#internationalization">Internationalization</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#email-notifications">Email Notifications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#notifications">Notifications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#experiment-debugging">Experiment debugging</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#misc-internal-variables">Misc (internal) variables</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#config-variables-not-to-be-set-manually">Config variables not to be set manually</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/reference/configuration.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitLab
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

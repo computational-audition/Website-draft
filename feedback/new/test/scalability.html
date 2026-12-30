@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Testing scalability | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=c601f6da" />
+<script src="../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../_static/site.js" defer></script>
+<script src="../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../genindex.html">
+<link rel="search" title="Search" href="../search.html">
+<link rel="next" title="SQLAlchemy profiling" href="sqlalchemy_profiling.html">
+<link rel="prev" title="Testing front-end logic" href="frontend.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../learn.html">Learn</a>
+    <a href="../build.html" aria-current="true">Build</a>
+    <a href="../run.html">Run</a>
+    <a href="../demos/index.html">Demos</a>
+    <a href="../reference/index.html">Reference</a>
+    <a href="../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="test/scalability.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../learn.html">Learn</a><a href="../build.html">Build</a><a href="../run.html">Run</a><a href="../demos/index.html">Demos</a><a href="../reference/index.html">Reference</a><a href="../whats_new/index.html">What's new</a></div>
+  <div><a href="../developer/index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Build<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Build"><a class="top" href="../build.html">Build</a><ul>
+      <li><a href="../design/index.html">Design</a></li>
+      <li><a href="../code/index.html">Code</a></li>
+      <li class="open"><a href="index.html">Test</a><ul>
+      <li><a href="backend.html">Testing back-end logic</a></li>
+      <li><a href="frontend.html">Testing front-end logic</a></li>
+      <li><a href="#" aria-current="page">Testing scalability</a></li>
+      <li><a href="sqlalchemy_profiling.html">SQLAlchemy profiling</a></li>
+      <li><a href="audits.html">Audits</a></li>
+      <li><a href="audit_reference.html">Audit reference</a></li></ul></li>
+      <li><a href="../skills/index.html">Agent Skills</a></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../build.html">Build</a><span aria-hidden="true">/</span><a href="index.html">Testing experiments</a></nav>
+  <article class="doc" role="main">
+  <section id="testing-scalability">
+<span id="performance-testing"></span><h1>Testing scalability<a class="headerlink" href="#testing-scalability" title="Link to this heading">¶</a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">performance-test</span></code> keeps a target number of bots active on a running
+experiment and reports response times, throughput and queue delays. Use it
+to choose how many participants to run at once, and how many worker
+processes they need.</p>
+<p>Run it once <a class="reference internal" href="backend.html"><span class="doc">back-end tests</span></a> pass.</p>
+<div class="illustration"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 262" class="wide" role="img" aria-label="Response times stay short while few bots are active and rise steeply once the server is full" font-family="Inter, system-ui, sans-serif">
+  <defs><path id="docs-bot" d="M-1-17.5h2v3h3.4a1.8 1.8 0 0 1 1.8 1.8v6.4a1.8 1.8 0 0 1-1.8 1.8h-8.8a1.8 1.8 0 0 1-1.8-1.8v-6.4a1.8 1.8 0 0 1 1.8-1.8h3.4ZM-4-11v2.6h2v-2.6ZM2-11v2.6h2v-2.6ZM-5.6-2.4h11.2a2.6 2.6 0 0 1 2.6 2.6v9.2a2.6 2.6 0 0 1-2.6 2.6h-11.2a2.6 2.6 0 0 1-2.6-2.6v-9.2a2.6 2.6 0 0 1 2.6-2.6Z" fill-rule="evenodd"/><path id="docs-person" d="M0-13.9a5.9 5.9 0 1 0 .01 0ZM0-2.2C4.2-2.2 6-.2 7.2 3 8 5.4 8.6 7.2 8.6 9.2 8.6 11.2 8 12 6.4 12H-6.4C-8 12-8.6 11.2-8.6 9.2-8.6 7.2-8 5.4-7.2 3-6-.2-4.2-2.2 0-2.2Z"/></defs>
+  <rect x="76" y="14" width="460" height="190" rx="16" fill="var(--raised, #fff)"/>
+  <path d="M100 186H512" fill="none" stroke="var(--line, #c9c9cd)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g class="in" style="--i:1">
+    <path d="M120 172C240 170 330 168 380 144S460 84 490 44" fill="none" stroke="var(--ink, #1b1b1d)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g class="in" style="--i:0">
+    <circle cx="120" cy="172" r="7" fill="#009640"/>
+  </g>
+  <g class="in" style="--i:0.5">
+    <circle cx="200" cy="170" r="7" fill="#009640"/>
+  </g>
+  <g class="in" style="--i:1">
+    <circle cx="280" cy="166" r="7" fill="#009640"/>
+  </g>
+  <g class="in" style="--i:1.5">
+    <circle cx="360" cy="152" r="7" fill="#009640"/>
+  </g>
+  <g class="in" style="--i:2">
+    <circle cx="430" cy="112" r="7" fill="#f9b233"/>
+  </g>
+  <g class="in" style="--i:2.5">
+    <circle cx="490" cy="44" r="7" fill="#be1622"/>
+  </g>
+  <use href="#docs-bot" transform="translate(120 222.4) scale(0.8)" fill="var(--ink, #1b1b1d)"/>
+  <use href="#docs-bot" transform="translate(266 222.4) scale(0.8)" fill="var(--ink, #1b1b1d)"/>
+  <use href="#docs-bot" transform="translate(280 222.4) scale(0.8)" fill="var(--ink, #1b1b1d)"/>
+  <use href="#docs-bot" transform="translate(294 222.4) scale(0.8)" fill="var(--ink, #1b1b1d)"/>
+  <use href="#docs-bot" transform="translate(455 222.4) scale(0.8)" fill="var(--ink, #1b1b1d)"/>
+  <use href="#docs-bot" transform="translate(469 222.4) scale(0.8)" fill="var(--ink, #1b1b1d)"/>
+  <use href="#docs-bot" transform="translate(483 222.4) scale(0.8)" fill="var(--ink, #1b1b1d)"/>
+  <use href="#docs-bot" transform="translate(497 222.4) scale(0.8)" fill="var(--ink, #1b1b1d)"/>
+  <use href="#docs-bot" transform="translate(511 222.4) scale(0.8)" fill="var(--ink, #1b1b1d)"/>
+  <use href="#docs-bot" transform="translate(525 222.4) scale(0.8)" fill="var(--ink, #1b1b1d)"/>
+  <text x="306" y="254" font-size="13.5" text-anchor="middle" fill="var(--soft, #626266)">Bots active at the same time</text>
+  <text x="56" y="109" font-size="13.5" text-anchor="middle" fill="var(--soft, #626266)" transform="rotate(-90 56 109)">Response time</text>
+  <circle cx="566" cy="45" r="7" fill="#009640"/>
+  <text x="584" y="50" font-size="15" font-weight="600" fill="var(--ink, #1b1b1d)">Fine</text>
+  <text x="584" y="68" font-size="12.5" fill="var(--soft, #626266)">pages answer quickly</text>
+  <circle cx="566" cy="99" r="7" fill="#f9b233"/>
+  <text x="584" y="104" font-size="15" font-weight="600" fill="var(--ink, #1b1b1d)">Close to the limit</text>
+  <text x="584" y="122" font-size="12.5" fill="var(--soft, #626266)">requests queue up</text>
+  <circle cx="566" cy="153" r="7" fill="#be1622"/>
+  <text x="584" y="158" font-size="15" font-weight="600" fill="var(--ink, #1b1b1d)">Too many</text>
+  <text x="584" y="176" font-size="12.5" fill="var(--soft, #626266)">participants wait</text>
+</svg>
+</div><section id="running-a-test">
+<h2>Running a test<a class="headerlink" href="#running-a-test" title="Link to this heading">¶</a></h2>
+<p>From the experiment directory:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>performance-test<span class="w"> </span><span class="nb">local</span>
+</pre></div>
+</div>
+<p>This starts a local server with its own port, database and Redis, keeps
+<code class="docutils literal notranslate"><span class="pre">Experiment.test_n_bots</span></code> bots active for about one and a half participant
+sessions, prints a report and shuts the server down. To compare several
+levels of load, pass a comma-separated list; PsyNet runs one test per value
+and prints a summary comparing them:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>performance-test<span class="w"> </span><span class="nb">local</span><span class="w"> </span>--n-bots<span class="w"> </span><span class="s2">"5,10,20,40"</span>
+</pre></div>
+</div>
+<p>Add <code class="docutils literal notranslate"><span class="pre">--existing</span></code> to test a server that is already running, for example
+from <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code>. Local experiments share one PostgreSQL server,
+which allows 100 connections by default, so a few hundred bots or several
+runs at once can exhaust it (“sorry, too many clients already”); see
+<a class="reference internal" href="../developer/running_tests.html"><span class="doc">Running tests</span></a>.</p>
+<p>Local results only describe your computer. To choose participant numbers,
+test the deployment server (see <a class="reference internal" href="#performance-testing-server"><span class="std std-ref">Testing on a server</span></a>).</p>
+<p>The main options are:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">--n-bots</span></code></dt><dd><p>The number of bots to keep active, a comma-separated list, or <code class="docutils literal notranslate"><span class="pre">auto</span></code>
+to find the server’s capacity (see <a class="reference internal" href="#performance-testing-capacity"><span class="std std-ref">Finding the server’s capacity</span></a>).
+Finished bots are replaced.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">--duration-minutes</span></code></dt><dd><p>The length of each test. The default is 1.5 participant sessions, from
+the timeline’s time estimates, between one and 30 minutes. A test
+shorter than a session sees only the start of the study, and the
+report warns about it.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">--arrival-minutes</span></code></dt><dd><p>Spread the bots’ arrivals over this many minutes, for a study whose
+participants arrive gradually. By default they all arrive within
+seconds, as when a study opens many places at once.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">--time-factor</span></code></dt><dd><p>A multiplier on the timeline’s time estimates. <code class="docutils literal notranslate"><span class="pre">1</span></code> (the default)
+roughly matches real participants; <code class="docutils literal notranslate"><span class="pre">0</span></code> makes bots go as fast as
+possible, which loads the server far more than people do.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">--bot-processes</span></code></dt><dd><p>The number of processes running the bots (see
+<a class="reference internal" href="#performance-testing-bot-processes"><span class="std std-ref">Processes running the bots</span></a>). The default, <code class="docutils literal notranslate"><span class="pre">auto</span></code>, adds a
+process per 250 bots.</p>
+</dd>
+</dl>
+<p>See <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">performance-test</span> <span class="pre">local</span> <span class="pre">--help</span></code> for the rest.</p>
+</section>
+<section id="reading-the-results">
+<h2>Reading the results<a class="headerlink" href="#reading-the-results" title="Link to this heading">¶</a></h2>
+<p>The main numbers are the response times for <code class="docutils literal notranslate"><span class="pre">/timeline</span></code> and <code class="docutils literal notranslate"><span class="pre">/response</span></code>:
+the median is the typical delay, and the 95th percentile is what the slowest
+participants experience. <em>Bot outcomes</em> counts how each bot ended:
+participants that the experiment failed, for example at a prescreen or when
+a wait timed out, are under <em>Failed by the experiment</em>, and <em>Bot errors</em>
+lists errors such as <code class="docutils literal notranslate"><span class="pre">HTTP</span> <span class="pre">500</span> <span class="pre">on</span> <span class="pre">/response</span></code>. In experiments with sync
+groups, <em>Removals from sync groups</em> counts removals of bots from groups, by
+removal reason (such as <code class="docutils literal notranslate"><span class="pre">late</span></code> or <code class="docutils literal notranslate"><span class="pre">group_dissolved</span></code>; a bot removed from
+two groups counts twice); these bots may
+still have completed the experiment. Other sections cover
+runtimes, busy chains, requests answered busy or stale (which bots retry),
+wait pages, async job queue waits and worker use,
+<a class="reference internal" href="#performance-testing-live-games"><span class="std std-ref">live games</span></a>, and how the database
+grew.
+<em>Start-up vs steady state</em> splits the measures at the moment the first bot
+finishes, because a study’s opening burst is often its hardest moment.</p>
+<p>Response times are measured inside the server, so they leave out time that
+requests wait for a free web process. When the CPU is fully used that wait
+grows quickly, so also watch request errors and the server’s CPU.</p>
+<p>The bots fetch pages and submit answers without a browser, and they run the
+server-side work that answers trigger, such as async jobs. At a timeline
+hold they poll every <code class="docutils literal notranslate"><span class="pre">check_interval</span></code> seconds, as a browser’s fallback
+does. They don’t load static files or media, call custom routes from page
+JavaScript, open websockets or go through the server’s web proxy or
+Cloudflare tunnel. If an experiment leans on these, also try it with real
+browsers.</p>
+<p>Bots don’t open websockets, so the tests don’t measure how many participants
+can wait at once. A participant on a waiting page, such as a barrier or
+<a class="reference internal" href="../reference/api/page.html#psynet.page.wait_while" title="psynet.page.wait_while"><code class="xref py py-func docutils literal notranslate"><span class="pre">wait_while()</span></code></a>, keeps a websocket open, and the web
+process that accepted it holds a Redis connection and about two open files
+for it. In one test on the server described in <a class="reference internal" href="../deploy/setting_up_a_server.html#choosing-server-size"><span class="std std-ref">Choosing a server size</span></a>,
+1,000 participants waiting at once made no measurable difference to
+response times. At about 2,000, a few web processes reached their limit of
+1,024 open files and refused new websockets and ordinary requests.
+Dallinger 13, which PsyNet 14 requires, raises that limit to 65,536 for
+Docker deployments
+(<a class="reference external" href="https://github.com/Dallinger/Dallinger/pull/10102">Dallinger#10102</a>), so
+this ceiling no longer applies there; the higher limit hasn’t been load-tested
+yet. Dallinger 13 also gives websockets their own Redis connections
+(<a class="reference external" href="https://github.com/Dallinger/Dallinger/pull/10052">Dallinger#10052</a>);
+before that, Redis requests already failed with about 500 participants
+waiting.</p>
+<p>If response times are high, profile the database queries with <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span>
+<span class="pre">local</span> <span class="pre">--sql-profile</span></code>; see <a class="reference internal" href="sqlalchemy_profiling.html"><span class="doc">SQLAlchemy profiling</span></a>.</p>
+</section>
+<section id="measuring-async-job-cpu">
+<h2>Measuring async job CPU<a class="headerlink" href="#measuring-async-job-cpu" title="Link to this heading">¶</a></h2>
+<p>At the end of <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span> <span class="pre">local</span></code>, PsyNet logs how much CPU each kind of
+async job used, grouped by where the job runs, label,
+<a class="reference internal" href="../reference/api/async_job.html#async-job-priority"><span class="std std-ref">priority</span></a> and <code class="docutils literal notranslate"><span class="pre">cpu_heavy</span></code> declaration:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Async job CPU time (Measured CPU-heavy: mean CPU &gt;= 50% of mean wall time):
+  Runs in  Label           Priority  Count  Mean CPU (s)  Max CPU (s)  Mean wall (s)  cpu_heavy  Measured CPU-heavy
+  worker   AsyncCodeBlock  high          2         0.027        0.052          0.085  False      no
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">worker</span></code> rows are <a class="reference internal" href="../reference/api/async_job.html#psynet.async_job.WorkerAsyncJob" title="psynet.async_job.WorkerAsyncJob"><code class="xref py py-class docutils literal notranslate"><span class="pre">WorkerAsyncJob</span></code></a> jobs, which run
+in worker processes. <code class="docutils literal notranslate"><span class="pre">web</span></code> rows are <a class="reference internal" href="../reference/api/async_job.html#psynet.async_job.LocalAsyncJob" title="psynet.async_job.LocalAsyncJob"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocalAsyncJob</span></code></a>
+jobs, such as asset deposits, which run in a thread of the web process. The
+last two columns put a worker job’s <code class="docutils literal notranslate"><span class="pre">cpu_heavy</span></code> setting next to whether it
+measured as CPU-heavy; a row that contradicts its setting ends with
+<code class="docutils literal notranslate"><span class="pre">&lt;-</span> <span class="pre">Warning</span></code> or <code class="docutils literal notranslate"><span class="pre">&lt;-</span> <span class="pre">Note</span></code>, explained after the table. A
+CPU-heavy worker job keeps a core busy while it runs, so as load grows it
+needs more worker processes and a server with a core for each (see
+<a class="reference internal" href="#performance-testing-async-workers"><span class="std std-ref">Async workers</span></a>). An I/O-bound job, such as an API
+call, mostly waits and doesn’t need more cores. Per-job values are in the
+<code class="docutils literal notranslate"><span class="pre">cpu_time</span></code> column of <code class="docutils literal notranslate"><span class="pre">database/async_job.csv</span></code> in the export. The
+<a class="reference internal" href="../skills/plan-server-resources.html"><span class="doc">Plan server resources</span></a> Agent Skill turns these numbers into a
+worker estimate; confirm it with a performance test.</p>
+</section>
+<section id="finding-the-server-s-capacity">
+<span id="performance-testing-capacity"></span><h2>Finding the server’s capacity<a class="headerlink" href="#finding-the-server-s-capacity" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">--n-bots</span> <span class="pre">auto</span></code> searches for the largest number of bots the server
+handles well:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>performance-test<span class="w"> </span>ssh<span class="w"> </span>--app<span class="w"> </span>my-experiment-perf<span class="w"> </span>--n-bots<span class="w"> </span>auto
+</pre></div>
+</div>
+<p>A test passes if:</p>
+<ul class="simple">
+<li><p>at most 0.1% of <code class="docutils literal notranslate"><span class="pre">/timeline</span></code> and <code class="docutils literal notranslate"><span class="pre">/response</span></code> requests fail, and at
+most 1% of bots;</p></li>
+<li><p>at most 1% of those requests are answered busy or stale (HTTP 503 or 409);</p></li>
+<li><p>their 95th-percentile response time is under <code class="docutils literal notranslate"><span class="pre">--max-p95-ms</span></code> (default
+500);</p></li>
+<li><p>high-priority async jobs wait under <code class="docutils literal notranslate"><span class="pre">--max-queue-p95-s</span></code> (default 5 s)
+for a worker, at the 95th percentile;</p></li>
+<li><p>live games’ ticks, and players’ messages where the test measures them,
+run at most 100 ms late at the 95th percentile, and at most 1% of the
+games fail (see <a class="reference internal" href="#performance-testing-live-games"><span class="std std-ref">Live games</span></a>);</p></li>
+<li><p>at most 1% of participants are failed for waiting too long, and at most
+1% get fewer trials because every chain was busy.</p></li>
+</ul>
+<p>A single stray request error doesn’t fail a test, but a single failed live
+game in a test of fewer than 100 games does. Low-priority async jobs, which
+participants don’t wait for (see <a class="reference internal" href="../reference/api/async_job.html#async-job-priority"><span class="std std-ref">Job priority</span></a>), never fail a
+test. If participants do wait for an
+<a class="reference internal" href="../reference/api/trial/main.html#psynet.trial.main.Trial.async_post_trial" title="psynet.trial.main.Trial.async_post_trial"><code class="xref py py-meth docutils literal notranslate"><span class="pre">async_post_trial()</span></code></a> job some other way, for
+example through a page that shows its result, set
+<code class="docutils literal notranslate"><span class="pre">async_post_trial_priority</span> <span class="pre">=</span> <span class="pre">&quot;high&quot;</span></code> on the trial class so that the
+test judges its queue wait.</p>
+<p>The search starts at 10 bots, doubles until a test fails, then narrows
+the gap to within 10%; it stops at 2,000. Each search test lasts about one
+session, at most 5 minutes, so a search of a 12-minute study takes about an
+hour. It then runs a <em>validation test</em> at the recommended number, 80% of
+the largest passing test, with arrivals spread over a session and lasting
+two sessions (at most an hour), so that it reaches the study’s steady
+state. <code class="docutils literal notranslate"><span class="pre">--no-confirm</span></code> skips it. For a study longer than about half an
+hour, also run a long test of the recommended number by hand with
+<code class="docutils literal notranslate"><span class="pre">--n-bots</span> <span class="pre">N</span> <span class="pre">--arrival-minutes</span> <span class="pre">M</span></code>.</p>
+<p>The summary at the end tabulates the tests and gives the verdict. For
+example, from a static rating study on an SSH server (some rows left out):</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Performance test summary
+dog-rating on rr-pc02.student.mus.private.cam.ac.uk: 11 tests, 59 min
+Limits checked: p95 response time under 500 ms, at most 0.1% of requests failing, at most 1% of bots failing.
+
+   Bots     Bots                              p95    Median      Failed     Failed      Bots
+at once  started  Length  Result  Req/s  response  response    requests       bots  finished
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────
+     10       10   3 min  pass      2.4     63 ms     27 ms           0          0         -
+    480      480   3 min  pass     97.0     74 ms     32 ms           0          0         -
+    520      520   3 min  pass    103.0     81 ms     33 ms           0          0         -  largest passing
+    560      570   3 min  FAIL    110.5     91 ms     36 ms           0  10 (1.8%)         -
+    640    1,271   3 min  FAIL    109.2    113 ms     37 ms  17 (0.09%)  631 (50%)         -
+    416      849  23 min  pass     90.2     76 ms     29 ms           0          0       433  validation test
+
+  Bots finished is - where the test was shorter than one participant session (11 min), so no bot could finish.
+
+Recommended: at most 416 participants at once.
+  To enforce it, set max_concurrent_participants = 416 in Experiment.variables.
+Largest passing test: 520 bots at once. At 560, 10 of 570 bots (1.8%) failed, over the 1% limit.
+  Errors at 560: 5 x HTTP 500 on /participant_status, 3 x OperationalError, 2 x HTTP 500 on /response.
+Validation test: 416 bots (80% of 520), arriving over 11 min, ran for 23 min and passed.
+</pre></div>
+</div>
+<p>Nothing holds participants to the recommended number unless the study
+enforces it. With the <code class="docutils literal notranslate"><span class="pre">generic</span></code> or <code class="docutils literal notranslate"><span class="pre">hotair</span></code> recruiter, the summary
+suggests the <code class="docutils literal notranslate"><span class="pre">max_concurrent_participants</span></code> setting that does so (see
+<a class="reference internal" href="#limiting-simultaneous-participants"><span class="std std-ref">Limiting simultaneous participants</span></a>); with other recruiters it leaves
+that line out.</p>
+<p><em>Notes</em> follow with advice, for example on errors, worker processes and
+database growth. If the validation test fails, the summary suggests a lower
+number and the command to check it. When search tests and a long test with
+spread-out arrivals disagree, trust the long test. For rough capacities of
+common server sizes, see <a class="reference internal" href="../deploy/setting_up_a_server.html#choosing-server-size"><span class="std std-ref">Choosing a server size</span></a>.</p>
+<p>Some failures say more about the design or the test than the server, and
+then the summary reports the largest passing test but recommends no number:</p>
+<ul class="simple">
+<li><p><em>Wait timeouts</em> can come from the design, such as a short
+<code class="docutils literal notranslate"><span class="pre">max_wait_time</span></code> or too few participants to fill groups and chains.
+In a group experiment (see <a class="reference internal" href="../code/multiplayer/synchronization.html"><span class="doc">Groups and barriers in detail</span></a>),
+the test itself causes them when the number of bots isn’t a multiple of
+the group size, because the bots left over wait until a running group
+finishes. Test multiples of the group size, or, with <code class="docutils literal notranslate"><span class="pre">--n-bots</span> <span class="pre">auto</span></code>,
+give the copy you test a <code class="docutils literal notranslate"><span class="pre">max_wait_time</span></code> longer than a session. For
+the same reason the test doesn’t show how many participants a
+recruitment rate loses at the grouper; see the advice on
+<code class="docutils literal notranslate"><span class="pre">max_wait_time</span></code> in <a class="reference internal" href="../code/multiplayer/synchronization.html"><span class="doc">Groups and barriers in detail</span></a>.</p></li>
+<li><p><em>Limits of the test</em>: the bots couldn’t start fast enough (fewer than 90%
+of them were active at once), their processes fell behind, or PostgreSQL
+ran out of connections for them. The processes running the bots create
+each bot’s participant themselves, which limits how fast they start new
+bots; more <code class="docutils literal notranslate"><span class="pre">--bot-processes</span></code> help.</p></li>
+</ul>
+<p>Run the search with <code class="docutils literal notranslate"><span class="pre">--time-factor</span> <span class="pre">1</span></code> and at the length participants will
+take. When bots finish within seconds, the test mostly measures how fast
+bots are created. An abridged copy that keeps the heavy pages can help a
+search of a long experiment; then confirm with a long test of the full one.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">--json-output</span></code>, the file is rewritten after each test, so a run that
+crashes or that you interrupt keeps the tests that finished (see
+<a class="reference internal" href="#performance-testing-saving-results"><span class="std std-ref">Saving results</span></a>).</p>
+</section>
+<section id="async-workers">
+<span id="performance-testing-async-workers"></span><h2>Async workers<a class="headerlink" href="#async-workers" title="Link to this heading">¶</a></h2>
+<p>Async jobs run in worker processes, separate from the web server. Three
+config variables (see <a class="reference internal" href="../reference/configuration.html"><span class="doc">Configuration</span></a>) set how many run at
+once:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">worker_processes</span></code> (default 1): the number of worker processes, the
+<code class="docutils literal notranslate"><span class="pre">worker_N</span></code> containers on an SSH server. Heroku sizes its worker dynos
+with <code class="docutils literal notranslate"><span class="pre">num_dynos_worker</span></code> instead.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">worker_greenlets_per_process</span></code> (default 20): how many jobs each process
+runs at once.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cpu_processes_per_worker</span></code> (PsyNet’s default 1): how many CPU workers
+each worker process starts beside it for CPU-heavy jobs.</p></li>
+</ul>
+<p>Jobs in one process only overlap while they wait, for example on a web API
+or the database. A CPU-heavy job, such as audio analysis in Python, blocks
+the other jobs in its process: in the <code class="docutils literal notranslate"><span class="pre">async_codeblock</span></code> demo, one process
+finished about 14 one-second jobs a second when they slept, but only about
+one a second when they computed. Such jobs therefore run in CPU workers,
+which run one job at a time. Every job declares whether it is CPU-heavy
+(see <a class="reference internal" href="../reference/api/async_job.html#async-job-cpu-heavy"><span class="std std-ref">CPU-heavy jobs</span></a>); recording trials such as
+<a class="reference internal" href="../reference/api/trial/audio.html#psynet.trial.audio.AudioRecordTrial" title="psynet.trial.audio.AudioRecordTrial"><code class="xref py py-class docutils literal notranslate"><span class="pre">AudioRecordTrial</span></code></a> declare their analysis
+CPU-heavy. Plan on a CPU core for each CPU worker. On SSH servers the workers get a low CPU priority, so they don’t
+slow down participants’ pages.</p>
+<p>The summary estimates <code class="docutils literal notranslate"><span class="pre">worker_processes</span></code> from the steady state of one
+test, aiming to keep the workers about 70% busy at the recommended number
+of participants. With CPU workers, it sizes them the same way and
+recommends enough worker processes for whichever needs more. Without CPU
+workers (<code class="docutils literal notranslate"><span class="pre">cpu_processes_per_worker</span> <span class="pre">=</span> <span class="pre">0</span></code>), it suggests
+<code class="docutils literal notranslate"><span class="pre">worker_greenlets_per_process</span> <span class="pre">=</span> <span class="pre">1</span></code> when the other jobs are CPU-heavy; with
+them, the CPU table after <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span> <span class="pre">local</span></code> warns about such jobs instead,
+so declare them CPU-heavy. For example, a tapping study
+with 43 s of audio analysis per 13-minute session gets:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">In</span> <span class="n">the</span> <span class="mi">130</span><span class="o">-</span><span class="n">bot</span> <span class="n">test</span><span class="p">,</span> <span class="n">jobs</span> <span class="n">that</span> <span class="n">participants</span> <span class="n">wait</span> <span class="k">for</span> <span class="n">waited</span> <span class="n">too</span> <span class="n">long</span> <span class="k">for</span> <span class="n">one</span> <span class="n">of</span> <span class="n">the</span> <span class="mi">10</span> <span class="n">worker</span> <span class="n">processes</span><span class="p">,</span> <span class="n">up</span> <span class="n">to</span> <span class="mi">200</span> <span class="n">jobs</span> <span class="n">at</span> <span class="n">once</span><span class="p">,</span> <span class="ow">and</span> <span class="mi">10</span> <span class="n">CPU</span> <span class="n">workers</span><span class="o">.</span>
+<span class="n">Recommended</span> <span class="n">settings</span> <span class="k">for</span> <span class="mi">96</span> <span class="n">participants</span> <span class="n">at</span> <span class="n">once</span><span class="p">:</span>
+    <span class="n">worker_processes</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="n">In</span> <span class="n">the</span> <span class="mi">96</span><span class="o">-</span><span class="n">bot</span> <span class="n">validation</span> <span class="n">test</span><span class="p">,</span> <span class="n">the</span> <span class="mi">10</span> <span class="n">CPU</span> <span class="n">workers</span> <span class="n">were</span> <span class="n">busy</span> <span class="mi">55</span><span class="o">%</span> <span class="n">of</span> <span class="n">the</span> <span class="n">time</span><span class="o">.</span> <span class="n">Keep</span> <span class="n">the</span> <span class="n">current</span> <span class="mi">10</span> <span class="p">(</span><span class="n">the</span> <span class="n">load</span> <span class="n">needs</span> <span class="n">about</span> <span class="mi">8</span><span class="p">)</span><span class="o">.</span> <span class="n">To</span> <span class="n">go</span> <span class="n">above</span> <span class="mi">96</span><span class="p">,</span> <span class="k">raise</span> <span class="n">worker_processes</span> <span class="n">above</span> <span class="mi">10</span> <span class="ow">and</span> <span class="n">test</span> <span class="n">again</span><span class="o">.</span>
+</pre></div>
+</div>
+<p>The settings are in <code class="docutils literal notranslate"><span class="pre">config.txt</span></code> form. <code class="docutils literal notranslate"><span class="pre">(minimum)</span></code> marks an estimate
+from workers that were saturated, and <code class="docutils literal notranslate"><span class="pre">(all</span> <span class="pre">the</span> <span class="pre">cores</span> <span class="pre">left)</span></code> a number
+that uses every core, so going higher needs a larger server or cheaper
+jobs. There is no estimate if the test had no steady state or fewer than
+20 worker jobs finished in it. The <code class="docutils literal notranslate"><span class="pre">recommend_workers</span></code> docstring in
+<code class="docutils literal notranslate"><span class="pre">psynet/perf_test/results.py</span></code> gives the formula.</p>
+</section>
+<section id="live-games">
+<span id="performance-testing-live-games"></span><h2>Live games<a class="headerlink" href="#live-games" title="Link to this heading">¶</a></h2>
+<p><a class="reference internal" href="../design/live_games.html"><span class="doc">Live games</span></a> aren’t played in requests or async
+jobs. Each worker process runs a <em>game runner</em> beside it, which plays its
+share of the games one after another, running their ticks and applying the
+players’ messages. A runner that can’t keep up runs ticks late, and players
+see the game stutter.</p>
+<p>Bots play live games on the server, through the game’s <code class="docutils literal notranslate"><span class="pre">bot</span></code> method, and
+open no game pages. So a test with bots alone measures the game’s code and
+how late its ticks run, but not players’ messages, nor views on their way
+to the pages; see <a class="reference internal" href="#playing-during-a-test">Playing during a test</a> for those.</p>
+<p>Test a multiple of the group size, for longer than one game, as for any
+group experiment (see <a class="reference internal" href="#performance-testing-capacity"><span class="std std-ref">Finding the server’s capacity</span></a>): bots left over
+wait for a group, and a test that stops mid-game leaves groups unfinished.</p>
+<section id="timing-the-game-s-code">
+<h3>Timing the game’s code<a class="headerlink" href="#timing-the-game-s-code" title="Link to this heading">¶</a></h3>
+<p>Before a performance test, time the game’s code with
+<a class="reference internal" href="../reference/api/live_game.html#psynet.live_game.testing.LocalGame.time_play" title="psynet.live_game.testing.LocalGame.time_play"><code class="xref py py-meth docutils literal notranslate"><span class="pre">time_play()</span></code></a>. It plays the game with
+its bots for a while, as a runner would, without a server:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">psynet.live_game.testing</span><span class="w"> </span><span class="kn">import</span> <span class="n">LocalGame</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">LocalGame</span><span class="p">(</span><span class="n">Snake</span><span class="p">,</span> <span class="n">players</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">time_play</span><span class="p">(</span><span class="mi">30</span><span class="p">))</span>
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Snake: 240 turns in 30 s of play took 0.037 s of game code (0.15 ms a turn on average, 1.48 ms at most), 0.12% of a game runner, so one runner can play about 575 games at once.
+</pre></div>
+</div>
+<p>The number of games keeps the runner about 70% busy, as the worker estimate
+above does. It leaves out the runner’s own work of saving games and sending
+views, so treat it as an upper bound. If it is near the number of groups the
+study will run at once, make the game’s <code class="docutils literal notranslate"><span class="pre">tick</span></code> and <code class="docutils literal notranslate"><span class="pre">view</span></code> cheaper, for
+example by sending less in each view, or plan on more worker processes.</p>
+</section>
+<section id="reading-the-report">
+<h3>Reading the report<a class="headerlink" href="#reading-the-report" title="Link to this heading">¶</a></h3>
+<p>A performance test of an experiment with live games reports them under <em>Live
+games</em>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">LIVE</span> <span class="n">GAMES</span> <span class="p">(</span><span class="mi">1</span> <span class="n">game</span> <span class="n">runner</span><span class="p">,</span> <span class="n">busy</span> <span class="mi">3</span><span class="o">%</span> <span class="n">of</span> <span class="n">the</span> <span class="n">test</span><span class="p">)</span>
+<span class="o">------------------------------------</span>
+<span class="n">The</span> <span class="n">p95</span> <span class="n">delays</span> <span class="n">are</span> <span class="n">how</span> <span class="n">late</span> <span class="n">ticks</span> <span class="n">ran</span> <span class="ow">and</span> <span class="n">how</span> <span class="n">long</span> <span class="n">players</span><span class="s1">' messages</span>
+<span class="n">waited</span> <span class="k">for</span> <span class="n">the</span> <span class="k">pass</span> <span class="n">that</span> <span class="n">applied</span> <span class="n">them</span><span class="p">;</span> <span class="n">a</span> <span class="k">pass</span> <span class="ow">is</span> <span class="n">the</span> <span class="n">runner</span><span class="s1">'s turn at one game.</span>
+  <span class="n">Game</span>      <span class="n">Games</span>    <span class="n">Failed</span>    <span class="n">p95</span> <span class="n">tick</span> <span class="n">delay</span>    <span class="n">p95</span> <span class="n">message</span> <span class="n">delay</span>    <span class="n">Avg</span> <span class="k">pass</span>
+  <span class="o">------</span>  <span class="o">-------</span>  <span class="o">--------</span>  <span class="o">----------------</span>  <span class="o">-------------------</span>  <span class="o">----------</span>
+  <span class="n">snake</span>        <span class="mi">12</span>         <span class="mi">0</span>           <span class="mi">0</span><span class="o">-</span><span class="mi">10</span> <span class="n">ms</span>      <span class="p">(</span><span class="n">needs</span> <span class="n">browser</span><span class="p">)</span>      <span class="mf">0.4</span> <span class="n">ms</span>
+</pre></div>
+</div>
+<p><em>Games</em> counts the games started during the test and those already running
+when it started, and <em>Avg pass</em> is the time the game’s code took in a pass.
+The runners count delays in ranges, so the 95th percentiles are ranges. A
+game without a <code class="docutils literal notranslate"><span class="pre">tick_rate</span></code> shows <em>no ticks</em> for its tick delay, and the
+summary checks the delay limit only for the delays a test measured. Such a
+game runs only when a message arrives or one of its deadlines is due. Bots’
+messages can all arrive at once, so one pass can play many of them. When
+games fail, the section gives each game’s most common errors. The report
+warns when the runners were busy for more than 85% of the test: raise
+<code class="docutils literal notranslate"><span class="pre">worker_processes</span></code> (see <a class="reference internal" href="#performance-testing-async-workers"><span class="std std-ref">Async workers</span></a>), which
+adds runners, or make the games cheaper.</p>
+</section>
+<section id="when-games-fail">
+<h3>When games fail<a class="headerlink" href="#when-games-fail" title="Link to this heading">¶</a></h3>
+<p>A runner that falls far behind doesn’t just run ticks late. Its next turn
+at a game runs every tick that has come due, and if together they take
+longer than the game’s <a class="reference internal" href="../code/multiplayer/live_games.html#live-games-time-limit"><span class="std std-ref">time_limit</span></a>, 1 second
+by default, the game fails, with <code class="docutils literal notranslate"><span class="pre">TimeLimitExceeded</span></code> in the server log.
+This is deliberate: a game that stalled isn’t the game its players were
+meant to play, so it fails like any other failed game rather than being
+kept in the data. The report’s <em>Failed</em> column counts these games. Game code
+that is slow in itself fails the same way, and the report can’t tell the
+two apart, so time the game with <code class="docutils literal notranslate"><span class="pre">LocalGame.time_play</span></code> to find out which
+it was.</p>
+</section>
+<section id="playing-during-a-test">
+<h3>Playing during a test<a class="headerlink" href="#playing-during-a-test" title="Link to this heading">¶</a></h3>
+<p>To measure how long players’ messages wait, play in a browser during the
+test. For example, start <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span> <span class="pre">--legacy</span></code> (<code class="docutils literal notranslate"><span class="pre">--legacy</span></code>
+because the development server delivers a ticking game’s views in bursts),
+join the game in a browser, and run
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">performance-test</span> <span class="pre">local</span> <span class="pre">--existing</span> <span class="pre">--force</span></code> (<code class="docutils literal notranslate"><span class="pre">--force</span></code> because
+your participant isn’t a bot). The bots share games with you, and the <em>p95
+message delay</em> column shows how long your moves waited to be applied. The
+summary’s numbers, its recommended cap included, are worked out as usual,
+but a note says that the database had participants that bots didn’t
+create, so treat them as a check of how the experiment ran rather than as
+an estimate of how many participants it can handle.</p>
+<p>No test measures the views’ trip to the page, so also watch the game in a
+browser on the deployed server (see <a class="reference internal" href="#performance-testing-server"><span class="std std-ref">Testing on a server</span></a>) while
+other groups play.</p>
+</section>
+</section>
+<section id="database-size">
+<span id="performance-testing-database-size"></span><h2>Database size<a class="headerlink" href="#database-size" title="Link to this heading">¶</a></h2>
+<p>Some queries slow down as the tables grow: in one static rating study, the
+same 208 bots got a 95th-percentile response time of 0.2 s with 100,000 to
+150,000 trials in the database and 7 s with about 200,000. A test on a
+fresh database therefore measures the start of a study.</p>
+<p>Each test reports the rows in the growing tables before and after it, and
+the summary warns when a table grew by more than half and by at least
+10,000 rows. Compare those
+rows with what the study will collect. If it will collect much more, test
+with that much data (see <a class="reference internal" href="#performance-testing-reset"><span class="std std-ref">Starting every test from the same data</span></a>), or run a long
+test that ends near the planned total; response times that rise steadily
+during it point to a query to profile.</p>
+<p>To test with real data, for example from a pilot, deploy a performance-test
+app from its export (see <a class="reference internal" href="../deploy/reference/deploy_from_archive.html"><span class="doc">Deploying from archive</span></a>) with
+<code class="docutils literal notranslate"><span class="pre">performance_test_app</span> <span class="pre">=</span> <span class="pre">true</span></code> in <code class="docutils literal notranslate"><span class="pre">config.txt</span></code>, and run
+<code class="docutils literal notranslate"><span class="pre">performance-test</span> <span class="pre">ssh</span></code> on it with <code class="docutils literal notranslate"><span class="pre">--force</span></code> from the experiment’s
+directory; each run updates the app’s code from that directory, keeping the
+pilot’s database.</p>
+</section>
+<section id="testing-on-a-server">
+<span id="performance-testing-server"></span><h2>Testing on a server<a class="headerlink" href="#testing-on-a-server" title="Link to this heading">¶</a></h2>
+<p>A local test shares your computer’s CPUs between the bots and the server.
+To test a real server, run the test over SSH from the experiment directory,
+naming a new app for it:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>performance-test<span class="w"> </span>ssh<span class="w"> </span>--app<span class="w"> </span>my-experiment-perf<span class="w"> </span>--n-bots<span class="w"> </span><span class="m">50</span><span class="w"> </span>--duration-minutes<span class="w"> </span><span class="m">10</span>
+</pre></div>
+</div>
+<p>The bots run inside the app’s web container and send their requests
+straight to the experiment server, skipping its web proxy and any
+Cloudflare tunnel. They take a little of the server’s CPU (about half a
+core for 480 bots), but a capacity search loads the whole machine, so on a
+shared server check with the other users first. Keep your computer
+connected until the run ends; Ctrl-C stops the test on the server.</p>
+<section id="apps-for-performance-tests">
+<span id="performance-testing-server-app"></span><h3>Apps for performance tests<a class="headerlink" href="#apps-for-performance-tests" title="Link to this heading">¶</a></h3>
+<p>Performance tests fill the database with bots and may reset it, so they
+only run on apps that <code class="docutils literal notranslate"><span class="pre">performance-test</span> <span class="pre">ssh</span></code> deployed for them. If the
+server has no app named <code class="docutils literal notranslate"><span class="pre">--app</span></code>, the command first deploys the experiment
+under that name in debug mode, taking the same <code class="docutils literal notranslate"><span class="pre">--server</span></code>, <code class="docutils literal notranslate"><span class="pre">--dns-host</span></code>,
+<code class="docutils literal notranslate"><span class="pre">--ingress</span></code>, <code class="docutils literal notranslate"><span class="pre">--use-local-psynet</span></code> and <code class="docutils literal notranslate"><span class="pre">--use-local-dallinger</span></code> options
+as <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">ssh</span></code>. Bundled demos don’t pin
+PsyNet, so test them with <code class="docutils literal notranslate"><span class="pre">--use-local-psynet</span></code> (see
+<a class="reference internal" href="../code/project/using_local_psynet_and_dallinger.html"><span class="doc">Using a local copy of PsyNet or Dallinger</span></a>). Only bots take part,
+so the experiment needn’t have a consent page.
+On a private network, such as a lab computer, use <code class="docutils literal notranslate"><span class="pre">--ingress</span> <span class="pre">cloudflare</span></code>.</p>
+<p>The app’s config is marked with <code class="docutils literal notranslate"><span class="pre">performance_test_app</span> <span class="pre">=</span> <span class="pre">true</span></code>. Every
+later run updates the app in place from the current directory before
+testing, so it always tests your current code, and keeps its database.
+If the deploy used <code class="docutils literal notranslate"><span class="pre">--use-local-psynet</span></code> or <code class="docutils literal notranslate"><span class="pre">--use-local-dallinger</span></code>, the
+app’s config records it (<code class="docutils literal notranslate"><span class="pre">performance_test_local_packages</span></code>), and later
+runs build the local checkouts in again without the option, saying so.
+Apps deployed before PsyNet recorded this have no record, so pass the
+option once more on their next run; it is remembered from then on. To
+build from <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code> instead, destroy the app first.
+An update doesn’t deposit new assets, so destroy the app if you add assets
+or want a fresh launch. The app stays on the server
+after each run, so that you can look at its dashboard and logs, and the
+command prints how to destroy it when you’re done:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>destroy<span class="w"> </span>ssh<span class="w"> </span>--server<span class="w"> </span>my-server<span class="w"> </span>--app<span class="w"> </span>my-experiment-perf
+</pre></div>
+</div>
+<p>The command asks whether to delete the app’s data. Without a terminal, for
+example in a script or from an agent, add <code class="docutils literal notranslate"><span class="pre">--remove-data</span> <span class="pre">--yes</span></code> to delete
+it without asking (or <code class="docutils literal notranslate"><span class="pre">--keep-data</span> <span class="pre">--yes</span></code> to keep it).</p>
+<p>Runs refuse apps without the mark, such as ones deployed with <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span>
+<span class="pre">ssh</span></code>, and live deployments refuse the mark. They also refuse a database
+with participants that bots didn’t create, live mode and recruiters that can
+bring real participants. If the experiment isn’t collecting real data, for
+example after your own walkthrough, add <code class="docutils literal notranslate"><span class="pre">--force</span></code>.</p>
+</section>
+<section id="starting-every-test-from-the-same-data">
+<span id="performance-testing-reset"></span><h3>Starting every test from the same data<a class="headerlink" href="#starting-every-test-from-the-same-data" title="Link to this heading">¶</a></h3>
+<p>By default each test adds its bots’ data to the database, so later tests in
+a run see more data. <code class="docutils literal notranslate"><span class="pre">--reset-database</span></code> starts every test from the same
+database instead:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>performance-test<span class="w"> </span>ssh<span class="w"> </span>--app<span class="w"> </span>my-experiment-perf<span class="w"> </span>--reset-database<span class="w"> </span>--n-bots<span class="w"> </span>auto
+</pre></div>
+</div>
+<p>PsyNet snapshots the database before the first test and restores it before
+each later one, restarting the app’s containers other than PostgreSQL,
+Redis and the front door. At the end it restores the database to how the
+run found it and drops the snapshot. If a restore fails, the command exits
+with an error, keeps the copy and names it; destroy the app and run again
+to recover. Each copy needs free disk space of twice the database’s size,
+which PsyNet checks first. Uploaded files stay in the asset storage. With
+classic ingress, apps share one PostgreSQL server, so a run that is killed
+can leave <code class="docutils literal notranslate"><span class="pre">*_snapshot_*</span></code> or <code class="docutils literal notranslate"><span class="pre">*_baseline_*</span></code> databases that <code class="docutils literal notranslate"><span class="pre">psynet</span>
+<span class="pre">destroy</span> <span class="pre">ssh</span></code> doesn’t remove; drop them with <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">exec</span>
+<span class="pre">dallinger-postgresql-1</span> <span class="pre">sh</span> <span class="pre">-c</span> <span class="pre">'dropdb</span> <span class="pre">-U</span> <span class="pre">&quot;$POSTGRES_USER&quot;</span> <span class="pre">&lt;name&gt;'</span></code>.</p>
+<p>To test with the amount of data the study will reach, pre-fill the database:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>performance-test<span class="w"> </span>ssh<span class="w"> </span>--app<span class="w"> </span>my-experiment-perf<span class="w"> </span>--prefill-participants<span class="w"> </span><span class="m">1500</span><span class="w"> </span>--n-bots<span class="w"> </span>auto
+</pre></div>
+</div>
+<p>This implies <code class="docutils literal notranslate"><span class="pre">--reset-database</span></code>. Bots fill 1,500 participants’ data
+through the experiment’s own routes before the snapshot, and the database
+is restored afterwards, so each run pre-fills again. That takes time: about
+an hour for 1,500 participants at a few hundred requests a second.</p>
+</section>
+</section>
+<section id="processes-running-the-bots">
+<span id="performance-testing-bot-processes"></span><h2>Processes running the bots<a class="headerlink" href="#processes-running-the-bots" title="Link to this heading">¶</a></h2>
+<p>The bots run as threads in the <code class="docutils literal notranslate"><span class="pre">performance-test</span></code> process, so they share
+module-level state and the experiment instance, as in <a class="reference internal" href="backend.html#parallel-bot-tests"><span class="std std-ref">parallel tests</span></a>. One process sends at most a few hundred requests a
+second, so larger tests spread the bots over several processes
+(<code class="docutils literal notranslate"><span class="pre">--bot-processes</span></code>). Each process checks how late its threads run; a test
+in which they fell more than 50 ms behind counts as a limit of the test,
+and the summary suggests more processes. Over SSH, the bot processes run on
+the experiment server, so <code class="docutils literal notranslate"><span class="pre">auto</span></code> uses at most one per four cores.</p>
+</section>
+<section id="saving-results">
+<span id="performance-testing-saving-results"></span><h2>Saving results<a class="headerlink" href="#saving-results" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">--json-output</span> <span class="pre">results.json</span></code> writes the full results and the run’s
+options to a file. To record the results in the experiment’s audit, use
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">audit</span> <span class="pre">performance-test</span></code>, which runs locally and writes
+<code class="docutils literal notranslate"><span class="pre">audit/artifacts/performance.json</span></code> for the audit’s <em>Performance test</em>
+section.</p>
+<p>In the <code class="docutils literal notranslate"><span class="pre">--json-output</span></code> file, each test’s entry has these fields:</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.perf_test.results.</span></span><span class="sig-name descname"><span class="pre">PerformanceTestResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_bots</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">duration_minutes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">arrival_minutes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">session_minutes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">confirmation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">actual_duration</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">server_stopped</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bot_process_failure</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unreported_bot_processes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bot_processes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">slots_started</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">peak_running</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ramp_up_s</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tester_lag_p95_s</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">total_bots_started</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bots_succeeded</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bots_failed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bots_incomplete</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">participants_failed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">failed_reasons</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">db_rows_before</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">db_rows_after</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">total_requests</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">key_requests</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">requests_per_sec</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bot_errors</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bot_error_kinds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">median_response_time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p95_response_time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">endpoint_p95</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_response_time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">avg_bot_duration</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">request_errors</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">busy_responses</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">median_wait_page_time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_wait_page_samples</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">avg_succeeded_duration</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q_delay_median</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">queue_waits</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">async_job_stats</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_trial_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">median_trial_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_trial_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">busy_early_finishes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">group_removals</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_rq_workers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_rq_job_slots</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">configured_worker_processes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">worker_load</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_cpu_workers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cpu_worker_load</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">server_cores</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">first_completion_s</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">startup_phase</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">steady_state_phase</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">live_games</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">non_bot_participants</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/psynet/perf_test/results.html#PerformanceTestResult"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult" title="Link to this definition">¶</a></dt>
+<dd><p>The measurements of one performance test, as written to <code class="docutils literal notranslate"><span class="pre">--json-output</span></code>.</p>
+<p>Field names are the JSON keys, in order. Times are in seconds, and a
+measurement is <code class="docutils literal notranslate"><span class="pre">None</span></code> when the test did not produce it. Every field has
+a default, for <code class="xref py py-meth docutils literal notranslate"><span class="pre">from_dict()</span></code>.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.n_bots">
+<span class="sig-name descname"><span class="pre">n_bots</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.n_bots" title="Link to this definition">¶</a></dt>
+<dd><p>Bots that the test ran.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.duration_minutes">
+<span class="sig-name descname"><span class="pre">duration_minutes</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.duration_minutes" title="Link to this definition">¶</a></dt>
+<dd><p>Planned length of the test’s measurement window.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.arrival_minutes">
+<span class="sig-name descname"><span class="pre">arrival_minutes</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.arrival_minutes" title="Link to this definition">¶</a></dt>
+<dd><p>Minutes over which the bots arrived, or None if they started –stagger
+seconds apart.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.session_minutes">
+<span class="sig-name descname"><span class="pre">session_minutes</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.session_minutes" title="Link to this definition">¶</a></dt>
+<dd><p>the timeline’s estimate times the
+bots’ time factor.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>How long a bot takes the experiment</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.confirmation">
+<span class="sig-name descname"><span class="pre">confirmation</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.confirmation" title="Link to this definition">¶</a></dt>
+<dd><p>Whether this is the confirmation test that ends a capacity search.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.actual_duration">
+<span class="sig-name descname"><span class="pre">actual_duration</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.actual_duration" title="Link to this definition">¶</a></dt>
+<dd><p>Seconds that the measurement window actually lasted.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.server_stopped">
+<span class="sig-name descname"><span class="pre">server_stopped</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.server_stopped" title="Link to this definition">¶</a></dt>
+<dd><p>Whether the server stopped answering during the test.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.bot_process_failure">
+<span class="sig-name descname"><span class="pre">bot_process_failure</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.bot_process_failure" title="Link to this definition">¶</a></dt>
+<dd><p>Why a bot process stopped during the test, if one did.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.unreported_bot_processes">
+<span class="sig-name descname"><span class="pre">unreported_bot_processes</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.unreported_bot_processes" title="Link to this definition">¶</a></dt>
+<dd><p>Numbers of bot processes that didn’t report after the test.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.bot_processes">
+<span class="sig-name descname"><span class="pre">bot_processes</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.bot_processes" title="Link to this definition">¶</a></dt>
+<dd><p>Processes that ran the bots.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.slots_started">
+<span class="sig-name descname"><span class="pre">slots_started</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.slots_started" title="Link to this definition">¶</a></dt>
+<dd><p>Bot slots that started; at most n_bots.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.peak_running">
+<span class="sig-name descname"><span class="pre">peak_running</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.peak_running" title="Link to this definition">¶</a></dt>
+<dd><p>Most bots that were taking part at the same moment.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.ramp_up_s">
+<span class="sig-name descname"><span class="pre">ramp_up_s</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.ramp_up_s" title="Link to this definition">¶</a></dt>
+<dd><p>Seconds from the test start until the last bot slot started.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.tester_lag_p95_s">
+<span class="sig-name descname"><span class="pre">tester_lag_p95_s</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.tester_lag_p95_s" title="Link to this definition">¶</a></dt>
+<dd><p>95th-percentile wake-up lag of the busiest process running bots; see
+runtime._LoadMonitor.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.total_bots_started">
+<span class="sig-name descname"><span class="pre">total_bots_started</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.total_bots_started" title="Link to this definition">¶</a></dt>
+<dd><p>Bots that the test tried to start, in all slots.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.bots_succeeded">
+<span class="sig-name descname"><span class="pre">bots_succeeded</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.bots_succeeded" title="Link to this definition">¶</a></dt>
+<dd><p>Bots whose participant ended approved or submitted and was not failed.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.bots_failed">
+<span class="sig-name descname"><span class="pre">bots_failed</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.bots_failed" title="Link to this definition">¶</a></dt>
+<dd><p>Bots that raised, or whose participant ended with another status.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.bots_incomplete">
+<span class="sig-name descname"><span class="pre">bots_incomplete</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.bots_incomplete" title="Link to this definition">¶</a></dt>
+<dd><p>Bots still taking the experiment when the test ended.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.participants_failed">
+<span class="sig-name descname"><span class="pre">participants_failed</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.participants_failed" title="Link to this definition">¶</a></dt>
+<dd><p>Participants the experiment failed, e.g. at a prescreen or a hold timeout.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.failed_reasons">
+<span class="sig-name descname"><span class="pre">failed_reasons</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.failed_reasons" title="Link to this definition">¶</a></dt>
+<dd><p>Number of failed participants by reason (see measure._failure_reason), most
+common first.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.db_rows_before">
+<span class="sig-name descname"><span class="pre">db_rows_before</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.db_rows_before" title="Link to this definition">¶</a></dt>
+<dd><p>Rows in each table that grows as the study collects data
+(see measure.database_rows), before the test.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.db_rows_after">
+<span class="sig-name descname"><span class="pre">db_rows_after</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.db_rows_after" title="Link to this definition">¶</a></dt>
+<dd><p>The same rows after the bots stopped.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.total_requests">
+<span class="sig-name descname"><span class="pre">total_requests</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.total_requests" title="Link to this definition">¶</a></dt>
+<dd><p>HTTP requests that the bots made.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.key_requests">
+<span class="sig-name descname"><span class="pre">key_requests</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.key_requests" title="Link to this definition">¶</a></dt>
+<dd><p>Requests to /timeline and /response, which the response times cover.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.requests_per_sec">
+<span class="sig-name descname"><span class="pre">requests_per_sec</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.requests_per_sec" title="Link to this definition">¶</a></dt>
+<dd><p>Requests per second over the measurement window.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.bot_errors">
+<span class="sig-name descname"><span class="pre">bot_errors</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.bot_errors" title="Link to this definition">¶</a></dt>
+<dd><p>Errors that bots raised.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.bot_error_kinds">
+<span class="sig-name descname"><span class="pre">bot_error_kinds</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.bot_error_kinds" title="Link to this definition">¶</a></dt>
+<dd><p>Number of bot errors of each kind, most common first.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.median_response_time">
+<span class="sig-name descname"><span class="pre">median_response_time</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.median_response_time" title="Link to this definition">¶</a></dt>
+<dd><p>Median response time of the key requests.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.p95_response_time">
+<span class="sig-name descname"><span class="pre">p95_response_time</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.p95_response_time" title="Link to this definition">¶</a></dt>
+<dd><p>95th-percentile response time of the key requests.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.endpoint_p95">
+<span class="sig-name descname"><span class="pre">endpoint_p95</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.endpoint_p95" title="Link to this definition">¶</a></dt>
+<dd><p>95th-percentile response time of each key endpoint.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.max_response_time">
+<span class="sig-name descname"><span class="pre">max_response_time</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.max_response_time" title="Link to this definition">¶</a></dt>
+<dd><p>Slowest response time of the key requests.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.avg_bot_duration">
+<span class="sig-name descname"><span class="pre">avg_bot_duration</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.avg_bot_duration" title="Link to this definition">¶</a></dt>
+<dd><p>Mean time that a bot ran, including bots that the test’s end stopped.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.request_errors">
+<span class="sig-name descname"><span class="pre">request_errors</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.request_errors" title="Link to this definition">¶</a></dt>
+<dd><p>Requests that failed, not counting busy_responses or stale responses.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.busy_responses">
+<span class="sig-name descname"><span class="pre">busy_responses</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.busy_responses" title="Link to this definition">¶</a></dt>
+<dd><p>HTTP 409 and 503 responses; see measure._split_failed_requests.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.median_wait_page_time">
+<span class="sig-name descname"><span class="pre">median_wait_page_time</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.median_wait_page_time" title="Link to this definition">¶</a></dt>
+<dd><p>Median total time that a bot that succeeded or was failed by the
+experiment spent on wait pages.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.n_wait_page_samples">
+<span class="sig-name descname"><span class="pre">n_wait_page_samples</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.n_wait_page_samples" title="Link to this definition">¶</a></dt>
+<dd><p>Bots that median_wait_page_time covers.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.avg_succeeded_duration">
+<span class="sig-name descname"><span class="pre">avg_succeeded_duration</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.avg_succeeded_duration" title="Link to this definition">¶</a></dt>
+<dd><p>Mean time that a bot that succeeded took the experiment.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.q_delay_median">
+<span class="sig-name descname"><span class="pre">q_delay_median</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.q_delay_median" title="Link to this definition">¶</a></dt>
+<dd><p>Median queue wait of all async jobs that started.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.queue_waits">
+<span class="sig-name descname"><span class="pre">queue_waits</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.queue_waits" title="Link to this definition">¶</a></dt>
+<dd><p>how many started,
+their p95 queue wait, and the backlog still queued at the end and how
+long its oldest job had waited (see measure._queue_waits).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>For “high” and “low” priority async jobs, if any</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.async_job_stats">
+<span class="sig-name descname"><span class="pre">async_job_stats</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">dict</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.async_job_stats" title="Link to this definition">¶</a></dt>
+<dd><p>Duration, CPU and queue-delay statistics by trial maker, job label and
+priority.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.min_trial_count">
+<span class="sig-name descname"><span class="pre">min_trial_count</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.min_trial_count" title="Link to this definition">¶</a></dt>
+<dd><p>Fewest trials of a bot that succeeded.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.median_trial_count">
+<span class="sig-name descname"><span class="pre">median_trial_count</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.median_trial_count" title="Link to this definition">¶</a></dt>
+<dd><p>Median trials of a bot that succeeded.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.max_trial_count">
+<span class="sig-name descname"><span class="pre">max_trial_count</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.max_trial_count" title="Link to this definition">¶</a></dt>
+<dd><p>Most trials of a bot that succeeded.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.busy_early_finishes">
+<span class="sig-name descname"><span class="pre">busy_early_finishes</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.busy_early_finishes" title="Link to this definition">¶</a></dt>
+<dd><p>Bots whose chain trial makers finished a block early because every
+eligible chain or node was busy, by trial maker (see
+measure.busy_early_finish_stats).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.group_removals">
+<span class="sig-name descname"><span class="pre">group_removals</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.group_removals" title="Link to this definition">¶</a></dt>
+<dd><p>Bots’ removals from sync groups by removal reason, most common first,
+leaving out the routine <code class="docutils literal notranslate"><span class="pre">finished</span></code> and <code class="docutils literal notranslate"><span class="pre">moved_on</span></code>; <code class="docutils literal notranslate"><span class="pre">None</span></code> if no
+bot joined a sync group (see measure.group_removal_stats).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.n_rq_workers">
+<span class="sig-name descname"><span class="pre">n_rq_workers</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.n_rq_workers" title="Link to this definition">¶</a></dt>
+<dd><p>Async worker processes registered with RQ at the end of the test.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.n_rq_job_slots">
+<span class="sig-name descname"><span class="pre">n_rq_job_slots</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.n_rq_job_slots" title="Link to this definition">¶</a></dt>
+<dd><p>Jobs the async workers can run at once.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.configured_worker_processes">
+<span class="sig-name descname"><span class="pre">configured_worker_processes</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.configured_worker_processes" title="Link to this definition">¶</a></dt>
+<dd><p>The server’s worker_processes config variable.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.worker_load">
+<span class="sig-name descname"><span class="pre">worker_load</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.worker_load" title="Link to this definition">¶</a></dt>
+<dd><p>How busy the async workers were (see measure.worker_load). With CPU
+workers, this leaves out the CPU-heavy jobs they ran.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.n_cpu_workers">
+<span class="sig-name descname"><span class="pre">n_cpu_workers</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.n_cpu_workers" title="Link to this definition">¶</a></dt>
+<dd><p>CPU workers registered with RQ at the end of the test, which
+cpu_processes_per_worker starts beside the worker processes.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.cpu_worker_load">
+<span class="sig-name descname"><span class="pre">cpu_worker_load</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.cpu_worker_load" title="Link to this definition">¶</a></dt>
+<dd><p>How busy the CPU workers were, measured like worker_load.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.server_cores">
+<span class="sig-name descname"><span class="pre">server_cores</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.server_cores" title="Link to this definition">¶</a></dt>
+<dd><p>on an SSH server, the web container’s.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>CPU cores where the test ran</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.first_completion_s">
+<span class="sig-name descname"><span class="pre">first_completion_s</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.first_completion_s" title="Link to this definition">¶</a></dt>
+<dd><p>Seconds from the test start until the first bot completed the
+experiment, where the steady state begins.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.startup_phase">
+<span class="sig-name descname"><span class="pre">startup_phase</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.startup_phase" title="Link to this definition">¶</a></dt>
+<dd><p>Metrics before first_completion_s (see measure.phase_stats). Empty,
+like steady_state_phase, if the steady state lasted less than
+MIN_STEADY_STATE_S.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.steady_state_phase">
+<span class="sig-name descname"><span class="pre">steady_state_phase</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.steady_state_phase" title="Link to this definition">¶</a></dt>
+<dd><p>The same metrics from first_completion_s to the end of the test.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.live_games">
+<span class="sig-name descname"><span class="pre">live_games</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.live_games" title="Link to this definition">¶</a></dt>
+<dd><p>How the live game runners kept up, if the experiment played live games
+(see measure.live_game_stats), with the <code class="docutils literal notranslate"><span class="pre">delay_bounds</span></code> of the ranges
+that the delays are counted in, <code class="docutils literal notranslate"><span class="pre">None</span></code> for the last, unbounded one.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.perf_test.results.PerformanceTestResult.non_bot_participants">
+<span class="sig-name descname"><span class="pre">non_bot_participants</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#psynet.perf_test.results.PerformanceTestResult.non_bot_participants" title="Link to this definition">¶</a></dt>
+<dd><p>Participants in the database at the end that PsyNet bots didn’t
+create, such as people testing in a browser with <code class="docutils literal notranslate"><span class="pre">--force</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<p>A typical sequence is a local sweep to see how response times grow with
+load, then more worker processes or faster queries where needed, then a
+capacity search (<code class="docutils literal notranslate"><span class="pre">--n-bots</span> <span class="pre">auto</span></code>) on the real server to choose how many
+participants to run at once.</p>
+</section>
+<section id="limiting-simultaneous-participants">
+<span id="id1"></span><h2>Limiting simultaneous participants<a class="headerlink" href="#limiting-simultaneous-participants" title="Link to this heading">¶</a></h2>
+<p>A study shared through a public link, such as a citizen-science study, can
+attract more visitors at once than the server can serve. Past that point
+every participant’s pages slow down, including those of people who are
+already halfway through. To protect them, cap the number of active
+participants with the experiment variable <code class="docutils literal notranslate"><span class="pre">max_concurrent_participants</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Exp</span><span class="p">(</span><span class="n">psynet</span><span class="o">.</span><span class="n">experiment</span><span class="o">.</span><span class="n">Experiment</span><span class="p">):</span>
+    <span class="n">variables</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"max_concurrent_participants"</span><span class="p">:</span> <span class="mi">150</span><span class="p">}</span>
+</pre></div>
+</div>
+<p>Newcomers over the cap see a message on the start page saying that many
+people are taking part. The page retries every 20 to 40 seconds and lets
+them in once there is space. People who are already taking the study, or
+who return to it, are never refused.</p>
+<p>A participant counts towards the cap while they are working and have
+joined or submitted a page in the last 10 minutes. People who close the tab
+stop counting once that time passes. Simultaneous arrivals can overshoot the
+cap by a few participants.</p>
+<p>Choose the cap with a capacity search on the real server (see
+<a class="reference internal" href="#performance-testing-capacity"><span class="std std-ref">Finding the server’s capacity</span></a>): its summary recommends a number, such
+as <code class="docutils literal notranslate"><span class="pre">max_concurrent_participants</span> <span class="pre">=</span> <span class="pre">416</span></code>, with headroom below the largest
+passing test.</p>
+<p>Bots from <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span></code> and <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">performance-test</span></code> create their
+participants directly rather than through the start page, so the cap never
+holds them back; a performance test measures the server, not the cap. They
+do count towards it, though, so while bots are running, a low cap can keep
+people who use the start page waiting.</p>
+<p>PsyNet reads the cap from the experiment’s variables each time a newcomer
+arrives, so experiment code can change it while the study runs, for example a
+code block that sets <code class="docutils literal notranslate"><span class="pre">experiment.var.max_concurrent_participants</span> <span class="pre">=</span> <span class="pre">80</span></code>.
+There is no dashboard control or command for changing it by hand yet; to use
+a different fixed cap, change <code class="docutils literal notranslate"><span class="pre">variables</span></code> and redeploy. To measure load
+differently, override
+<a class="reference internal" href="../reference/api/experiment.html#psynet.experiment.Experiment.is_at_capacity" title="psynet.experiment.Experiment.is_at_capacity"><code class="xref py py-meth docutils literal notranslate"><span class="pre">is_at_capacity()</span></code></a>. For example, if some
+pages run longer than 10 minutes without a submission (such as a long
+video), count participants as active for longer:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">psynet.capacity</span><span class="w"> </span><span class="kn">import</span> <span class="n">count_active_participants</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Exp</span><span class="p">(</span><span class="n">psynet</span><span class="o">.</span><span class="n">experiment</span><span class="o">.</span><span class="n">Experiment</span><span class="p">):</span>
+    <span class="n">variables</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"max_concurrent_participants"</span><span class="p">:</span> <span class="mi">150</span><span class="p">}</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_at_capacity</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">limit</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">max_concurrent_participants</span>
+        <span class="k">return</span> <span class="n">limit</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">count_active_participants</span><span class="p">(</span><span class="mi">1800</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">limit</span>
+</pre></div>
+</div>
+<p>The method runs every time a newcomer tries to start, including each retry
+from the start page, so keep it cheap. After it reports the study as full,
+each web process skips it for 2 seconds. People already waiting are let in at
+their next retry, up to 40 seconds after the cap is raised. Use it only for
+load: newcomers are told that many people are taking part and retried
+automatically, which would mislead them if the study were closed for another
+reason.</p>
+<p>The cap and the method only work with the <code class="docutils literal notranslate"><span class="pre">generic</span></code> and <code class="docutils literal notranslate"><span class="pre">hotair</span></code>
+recruiters, and the recruiter must be named in <code class="docutils literal notranslate"><span class="pre">config.txt</span></code> or
+<code class="docutils literal notranslate"><span class="pre">Experiment.config</span></code>; launching fails otherwise.
+Prolific and CINT participants have accepted a place, so they should not
+be kept waiting. With Prolific, <code class="docutils literal notranslate"><span class="pre">initial_recruitment_size</span></code> already roughly
+limits how many people take part at once, because PsyNet opens a new place
+only when someone finishes.</p>
+</section>
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="frontend.html" rel="prev"><span>Previous</span><b>Testing front-end logic</b></a><a class="next" href="sqlalchemy_profiling.html" rel="next"><span>Next</span><b>SQLAlchemy profiling</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#running-a-test">Running a test</a></li>
+<li><a class="reference internal" href="#reading-the-results">Reading the results</a></li>
+<li><a class="reference internal" href="#measuring-async-job-cpu">Measuring async job CPU</a></li>
+<li><a class="reference internal" href="#finding-the-server-s-capacity">Finding the server’s capacity</a></li>
+<li><a class="reference internal" href="#async-workers">Async workers</a></li>
+<li><a class="reference internal" href="#live-games">Live games</a><ul>
+<li><a class="reference internal" href="#timing-the-game-s-code">Timing the game’s code</a></li>
+<li><a class="reference internal" href="#reading-the-report">Reading the report</a></li>
+<li><a class="reference internal" href="#when-games-fail">When games fail</a></li>
+<li><a class="reference internal" href="#playing-during-a-test">Playing during a test</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#database-size">Database size</a></li>
+<li><a class="reference internal" href="#testing-on-a-server">Testing on a server</a><ul>
+<li><a class="reference internal" href="#apps-for-performance-tests">Apps for performance tests</a></li>
+<li><a class="reference internal" href="#starting-every-test-from-the-same-data">Starting every test from the same data</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#processes-running-the-bots">Processes running the bots</a></li>
+<li><a class="reference internal" href="#saving-results">Saving results</a><ul>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult</span></code></a><ul>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.n_bots"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.n_bots</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.duration_minutes"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.duration_minutes</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.arrival_minutes"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.arrival_minutes</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.session_minutes"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.session_minutes</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.confirmation"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.confirmation</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.actual_duration"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.actual_duration</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.server_stopped"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.server_stopped</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.bot_process_failure"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.bot_process_failure</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.unreported_bot_processes"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.unreported_bot_processes</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.bot_processes"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.bot_processes</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.slots_started"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.slots_started</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.peak_running"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.peak_running</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.ramp_up_s"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.ramp_up_s</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.tester_lag_p95_s"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.tester_lag_p95_s</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.total_bots_started"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.total_bots_started</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.bots_succeeded"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.bots_succeeded</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.bots_failed"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.bots_failed</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.bots_incomplete"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.bots_incomplete</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.participants_failed"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.participants_failed</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.failed_reasons"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.failed_reasons</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.db_rows_before"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.db_rows_before</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.db_rows_after"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.db_rows_after</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.total_requests"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.total_requests</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.key_requests"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.key_requests</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.requests_per_sec"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.requests_per_sec</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.bot_errors"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.bot_errors</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.bot_error_kinds"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.bot_error_kinds</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.median_response_time"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.median_response_time</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.p95_response_time"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.p95_response_time</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.endpoint_p95"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.endpoint_p95</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.max_response_time"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.max_response_time</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.avg_bot_duration"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.avg_bot_duration</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.request_errors"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.request_errors</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.busy_responses"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.busy_responses</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.median_wait_page_time"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.median_wait_page_time</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.n_wait_page_samples"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.n_wait_page_samples</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.avg_succeeded_duration"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.avg_succeeded_duration</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.q_delay_median"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.q_delay_median</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.queue_waits"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.queue_waits</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.async_job_stats"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.async_job_stats</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.min_trial_count"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.min_trial_count</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.median_trial_count"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.median_trial_count</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.max_trial_count"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.max_trial_count</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.busy_early_finishes"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.busy_early_finishes</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.group_removals"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.group_removals</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.n_rq_workers"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.n_rq_workers</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.n_rq_job_slots"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.n_rq_job_slots</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.configured_worker_processes"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.configured_worker_processes</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.worker_load"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.worker_load</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.n_cpu_workers"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.n_cpu_workers</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.cpu_worker_load"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.cpu_worker_load</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.server_cores"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.server_cores</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.first_completion_s"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.first_completion_s</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.startup_phase"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.startup_phase</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.steady_state_phase"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.steady_state_phase</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.live_games"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.live_games</span></code></a></li>
+<li><a class="reference internal" href="#psynet.perf_test.results.PerformanceTestResult.non_bot_participants"><code class="docutils literal notranslate"><span class="pre">PerformanceTestResult.non_bot_participants</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#limiting-simultaneous-participants">Limiting simultaneous participants</a></li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/test/scalability.rst">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../introduction/index.html">About</a>
+    <a href="../introduction/team.html">Team</a>
+    <a href="../introduction/citing.html">Cite</a>
+    <a href="../developer/index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Hosting stimuli on S3 | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=c601f6da" />
+<script src="../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../_static/site.js" defer></script>
+<script src="../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../genindex.html">
+<link rel="search" title="Search" href="../search.html">
+<link rel="next" title="Managing assets" href="trials/assets.html">
+<link rel="prev" title="Using stimuli and media" href="using_stimuli.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../learn.html">Learn</a>
+    <a href="../build.html" aria-current="true">Build</a>
+    <a href="../run.html">Run</a>
+    <a href="../demos/index.html">Demos</a>
+    <a href="../reference/index.html">Reference</a>
+    <a href="../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="code/stimuli_on_s3.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../learn.html">Learn</a><a href="../build.html">Build</a><a href="../run.html">Run</a><a href="../demos/index.html">Demos</a><a href="../reference/index.html">Reference</a><a href="../whats_new/index.html">What's new</a></div>
+  <div><a href="../developer/index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Build<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Build"><a class="top" href="../build.html">Build</a><ul>
+      <li><a href="../design/index.html">Design</a></li>
+      <li class="open"><a href="index.html">Code</a><p class="caption">Starting a project</p><ul>
+      <li><a href="project/agentic_programming.html">Working with a coding agent</a></li>
+      <li><a href="project/creating_an_experiment.html">Starting from a demo or an existing experiment</a></li>
+      <li><a href="project/experiment_directory.html">Experiment directory</a></li>
+      <li><a href="project/dependencies.html">Managing dependencies</a></li>
+      <li><a href="project/running_and_debugging.html">Running and debugging locally</a></li>
+      <li><a href="project/version_control_with_git.html">Using Git with an experiment</a></li>
+      <li><a href="project/using_local_psynet_and_dallinger.html">Using a local copy of PsyNet or Dallinger</a></li></ul><p class="caption">Timeline</p><ul>
+      <li><a href="writing_a_timeline.html">Writing a timeline</a></li></ul><p class="caption">Pages</p><ul>
+      <li><a href="writing_pages.html">Writing pages</a></li>
+      <li><a href="pages/control_gallery.html">Control gallery</a></li>
+      <li><a href="pages/recording.html">Recording video and audio, and handling uploads</a></li>
+      <li><a href="pages/event_management.html">Event management</a></li>
+      <li><a href="pages/theming.html">Theming</a></li>
+      <li><a href="pages/graphics.html">Graphics</a></li>
+      <li><a href="pages/custom_front_ends.html">Custom front ends</a></li>
+      <li><a href="pages/custom_routes.html">Exchanging data with the server</a></li>
+      <li><a href="pages/unity_integration.html">Unity integration</a></li></ul><p class="caption">Trials</p><ul>
+      <li><a href="writing_a_trial_maker.html">Writing a static trial maker</a></li>
+      <li><a href="trials/keeping_a_task_on_one_page.html">Keeping a task on one page</a></li>
+      <li><a href="writing_a_chain_experiment.html">Writing a chain experiment</a></li>
+      <li><a href="trials/create_and_rate.html">Create and rate</a></li>
+      <li><a href="trials/participant_and_trial_failure.html">Handling failed participants and trials</a></li></ul><p class="caption">Stimuli and media</p><ul>
+      <li><a href="using_stimuli.html">Using stimuli and media</a></li>
+      <li><a href="#" aria-current="page">Hosting stimuli on S3</a></li>
+      <li><a href="trials/assets.html">Managing assets</a></li></ul><p class="caption">Participants</p><ul>
+      <li><a href="participants/consent.html">Consent</a></li>
+      <li><a href="participants/prescreening_and_questionnaires.html">Pre-screening and questionnaires</a></li>
+      <li><a href="participants/creating_prescreening_tasks.html">Creating pre-screening tasks</a></li>
+      <li><a href="participants/payment.html">Payment</a></li>
+      <li><a href="participants/internationalization.html">Internationalization</a></li></ul><p class="caption">Groups</p><ul>
+      <li><a href="multiplayer/writing_a_round_based_experiment.html">Writing a round-based experiment</a></li>
+      <li><a href="multiplayer/chatroom.html">Chatrooms</a></li>
+      <li><a href="multiplayer/pseudonyms.html">Pseudonyms</a></li>
+      <li><a href="multiplayer/synchronization.html">Groups and barriers in detail</a></li>
+      <li><a href="multiplayer/late_slow_and_leaving_players.html">Late, slow and leaving players: case studies</a></li>
+      <li><a href="multiplayer/live_game_tutorial.html">Building a live game</a></li>
+      <li><a href="multiplayer/live_games.html">Live games: reference</a></li>
+      <li><a href="multiplayer/realtime_interaction.html">Real-time interaction</a></li></ul><p class="caption">Database</p><ul>
+      <li><a href="project/classes_and_sqlalchemy.html">Querying and storing database objects</a></li></ul><p class="caption">Exercises</p><ul>
+      <li><a href="exercises/timeline.html">Timeline exercise</a></li>
+      <li><a href="exercises/graphics.html">Graphics exercise</a></li>
+      <li><a href="exercises/js_synth.html">JSSynth exercises</a></li>
+      <li><a href="exercises/donation_game.html">Donation game exercise</a></li></ul></li>
+      <li><a href="../test/index.html">Test</a></li>
+      <li><a href="../skills/index.html">Agent Skills</a></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../build.html">Build</a><span aria-hidden="true">/</span><a href="index.html">Writing code</a></nav>
+  <article class="doc" role="main">
+  <section id="hosting-stimuli-on-s3">
+<span id="large-stimulus-sets"></span><h1>Hosting stimuli on S3<a class="headerlink" href="#hosting-stimuli-on-s3" title="Link to this heading">¶</a></h1>
+<p>Stimulus sets larger than the deployment size limit (see
+<a class="reference internal" href="../deploy/how_deployment_works.html"><span class="doc">How deployment works</span></a>) can be hosted in an Amazon Web
+Services S3 bucket and linked into the experiment by URL. The examples use
+the bucket <code class="docutils literal notranslate"><span class="pre">my-bucket</span></code> and the key (subdirectory) <code class="docutils literal notranslate"><span class="pre">my-key</span></code>.</p>
+<div class="illustration"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 190" class="wide" role="img" aria-label="Large stimulus sets wait in an S3 bucket, and each participant&#x27;s browser loads only the files it needs" font-family="Inter, system-ui, sans-serif">
+  <defs><path id="docs-person" d="M0-13.9a5.9 5.9 0 1 0 .01 0ZM0-2.2C4.2-2.2 6-.2 7.2 3 8 5.4 8.6 7.2 8.6 9.2 8.6 11.2 8 12 6.4 12H-6.4C-8 12-8.6 11.2-8.6 9.2-8.6 7.2-8 5.4-7.2 3-6-.2-4.2-2.2 0-2.2Z"/></defs>
+  <g class="in" style="--i:0">
+    <rect x="24" y="24" width="210" height="116" rx="16" fill="var(--raised, #fff)"/>
+    <rect x="40" y="40" width="11" height="15" rx="3" fill="#009fe3"/>
+    <rect x="55" y="40" width="11" height="15" rx="3" fill="#be1622"/>
+    <rect x="70" y="40" width="11" height="15" rx="3" fill="#7a5bb5"/>
+    <rect x="85" y="40" width="11" height="15" rx="3" fill="#f9b233"/>
+    <rect x="100" y="40" width="11" height="15" rx="3" fill="#009640"/>
+    <rect x="115" y="40" width="11" height="15" rx="3" fill="#009fe3"/>
+    <rect x="130" y="40" width="11" height="15" rx="3" fill="#be1622"/>
+    <rect x="145" y="40" width="11" height="15" rx="3" fill="#7a5bb5"/>
+    <rect x="160" y="40" width="11" height="15" rx="3" fill="#f9b233"/>
+    <rect x="175" y="40" width="11" height="15" rx="3" fill="#009640"/>
+    <rect x="190" y="40" width="11" height="15" rx="3" fill="#009fe3"/>
+    <rect x="205" y="40" width="11" height="15" rx="3" fill="#be1622"/>
+    <rect x="40" y="62" width="11" height="15" rx="3" fill="#009fe3"/>
+    <rect x="55" y="62" width="11" height="15" rx="3" fill="#be1622"/>
+    <rect x="70" y="62" width="11" height="15" rx="3" fill="#7a5bb5"/>
+    <rect x="85" y="62" width="11" height="15" rx="3" fill="#f9b233"/>
+    <rect x="100" y="62" width="11" height="15" rx="3" fill="#009640"/>
+    <rect x="115" y="62" width="11" height="15" rx="3" fill="#009fe3"/>
+    <rect x="130" y="62" width="11" height="15" rx="3" fill="#be1622"/>
+    <rect x="145" y="62" width="11" height="15" rx="3" fill="#7a5bb5"/>
+    <rect x="160" y="62" width="11" height="15" rx="3" fill="#f9b233"/>
+    <rect x="175" y="62" width="11" height="15" rx="3" fill="#009640"/>
+    <rect x="190" y="62" width="11" height="15" rx="3" fill="#009fe3"/>
+    <rect x="205" y="62" width="11" height="15" rx="3" fill="#be1622"/>
+    <rect x="40" y="84" width="11" height="15" rx="3" fill="#009fe3"/>
+    <rect x="55" y="84" width="11" height="15" rx="3" fill="#be1622"/>
+    <rect x="70" y="84" width="11" height="15" rx="3" fill="#7a5bb5"/>
+    <rect x="85" y="84" width="11" height="15" rx="3" fill="#f9b233"/>
+    <rect x="100" y="84" width="11" height="15" rx="3" fill="#009640"/>
+    <rect x="115" y="84" width="11" height="15" rx="3" fill="#009fe3"/>
+    <rect x="130" y="84" width="11" height="15" rx="3" fill="#be1622"/>
+    <rect x="145" y="84" width="11" height="15" rx="3" fill="#7a5bb5"/>
+    <rect x="160" y="84" width="11" height="15" rx="3" fill="#f9b233"/>
+    <rect x="175" y="84" width="11" height="15" rx="3" fill="#009640"/>
+    <rect x="190" y="84" width="11" height="15" rx="3" fill="#009fe3"/>
+    <rect x="205" y="84" width="11" height="15" rx="3" fill="#be1622"/>
+    <rect x="40" y="106" width="11" height="15" rx="3" fill="#009fe3"/>
+    <rect x="55" y="106" width="11" height="15" rx="3" fill="#be1622"/>
+    <rect x="70" y="106" width="11" height="15" rx="3" fill="#7a5bb5"/>
+    <rect x="85" y="106" width="11" height="15" rx="3" fill="#f9b233"/>
+    <rect x="100" y="106" width="11" height="15" rx="3" fill="#009640"/>
+    <rect x="115" y="106" width="11" height="15" rx="3" fill="#009fe3"/>
+    <rect x="130" y="106" width="11" height="15" rx="3" fill="#be1622"/>
+    <rect x="145" y="106" width="11" height="15" rx="3" fill="#7a5bb5"/>
+    <rect x="160" y="106" width="11" height="15" rx="3" fill="#f9b233"/>
+    <rect x="175" y="106" width="11" height="15" rx="3" fill="#009640"/>
+    <rect x="190" y="106" width="11" height="15" rx="3" fill="#009fe3"/>
+    <rect x="205" y="106" width="11" height="15" rx="3" fill="#be1622"/>
+  </g>
+  <text x="129" y="168" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink, #1b1b1d)">100,000 files</text>
+  <path d="M248 82L290 82M284.4 77.8L290 82L284.4 86.2" fill="none" stroke="var(--faint, #8a8a8f)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g class="in" style="--i:1">
+    <path d="M306 42h112l-12 78a10 10 0 0 1-10 8h-68a10 10 0 0 1-10-8Z" fill="#009640"/>
+    <rect x="298" y="32" width="128" height="17" rx="8.5" fill="#00702f"/>
+    <text x="362" y="94" font-size="22" font-weight="700" text-anchor="middle" fill="#fff">S3</text>
+  </g>
+  <text x="362" y="168" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink, #1b1b1d)">Your bucket</text>
+  <g class="in" style="--i:2">
+    <path d="M438 82L500 40M493 39.6L500 40L497.8 46.6" fill="none" stroke="var(--faint, #8a8a8f)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="512" y="20" width="118" height="38" rx="10" fill="var(--raised, #fff)"/>
+    <rect x="526" y="31" width="14" height="17" rx="3.5" fill="#009fe3"/>
+    <rect x="550" y="31" width="14" height="17" rx="3.5" fill="#009640"/>
+    <rect x="574" y="31" width="14" height="17" rx="3.5" fill="#7a5bb5"/>
+    <rect x="598" y="31" width="14" height="17" rx="3.5" fill="#be1622"/>
+    <use href="#docs-person" transform="translate(664 40.6) scale(1.4)" fill="#009fe3"/>
+  </g>
+  <g class="in" style="--i:2.5">
+    <path d="M438 82L500 84M494.6 79.6L500 84L494.3 88.1" fill="none" stroke="var(--faint, #8a8a8f)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="512" y="64" width="118" height="38" rx="10" fill="var(--raised, #fff)"/>
+    <rect x="526" y="75" width="14" height="17" rx="3.5" fill="#be1622"/>
+    <rect x="550" y="75" width="14" height="17" rx="3.5" fill="#f9b233"/>
+    <rect x="574" y="75" width="14" height="17" rx="3.5" fill="#009fe3"/>
+    <rect x="598" y="75" width="14" height="17" rx="3.5" fill="#009640"/>
+    <use href="#docs-person" transform="translate(664 84.6) scale(1.4)" fill="#f9b233"/>
+  </g>
+  <g class="in" style="--i:3">
+    <path d="M438 82L500 128M498 121.3L500 128L493 128.1" fill="none" stroke="var(--faint, #8a8a8f)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="512" y="108" width="118" height="38" rx="10" fill="var(--raised, #fff)"/>
+    <rect x="526" y="119" width="14" height="17" rx="3.5" fill="#7a5bb5"/>
+    <rect x="550" y="119" width="14" height="17" rx="3.5" fill="#be1622"/>
+    <rect x="574" y="119" width="14" height="17" rx="3.5" fill="#f9b233"/>
+    <rect x="598" y="119" width="14" height="17" rx="3.5" fill="#009fe3"/>
+    <use href="#docs-person" transform="translate(664 128.6) scale(1.4)" fill="#be1622"/>
+  </g>
+  <text x="590" y="168" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink, #1b1b1d)">Browsers</text>
+</svg>
+</div><ol class="arabic">
+<li><p>Install the <a class="reference external" href="https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html">AWS CLI</a>,
+check the installation with <code class="docutils literal notranslate"><span class="pre">aws</span> <span class="pre">--version</span></code>, and set up credentials
+with <code class="docutils literal notranslate"><span class="pre">aws</span> <span class="pre">configure</span></code>.</p></li>
+<li><p>Create the bucket, unless it already exists:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>aws<span class="w"> </span>s3<span class="w"> </span>mb<span class="w"> </span>s3://my-bucket
+</pre></div>
+</div>
+</li>
+<li><p>Upload the folder of files and list the result:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/my-audio-files/
+aws<span class="w"> </span>s3<span class="w"> </span>cp<span class="w"> </span>.<span class="w"> </span>s3://my-bucket/my-key/<span class="w"> </span>--recursive
+aws<span class="w"> </span>s3<span class="w"> </span>ls<span class="w"> </span>s3://my-bucket/my-key/
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Spaces and special characters in file names can break the URLs. Use
+only lowercase Latin letters (<code class="docutils literal notranslate"><span class="pre">a-z</span></code>), digits, underscores (<code class="docutils literal notranslate"><span class="pre">_</span></code>) and
+hyphens (<code class="docutils literal notranslate"><span class="pre">-</span></code>).</p>
+</div>
+</li>
+<li><p>Allow public bucket policies. New buckets block them by default, so the
+next step fails until this setting is changed:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>aws<span class="w"> </span>s3api<span class="w"> </span>put-public-access-block<span class="w"> </span>--bucket<span class="w"> </span>my-bucket<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--public-access-block-configuration<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span><span class="s2">"BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=false,RestrictPublicBuckets=false"</span>
+</pre></div>
+</div>
+<p>If Block Public Access is also turned on for the whole AWS account, it
+takes precedence and must be turned off there as well.</p>
+</li>
+<li><p>Allow public read access to the key with a bucket policy. Save the
+following as <code class="docutils literal notranslate"><span class="pre">my-policy.json</span></code>:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"Version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2012-10-17"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"Statement"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"Sid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"PublicReadGetObject"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"Effect"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Allow"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"Principal"</span><span class="p">:</span><span class="w"> </span><span class="s2">"*"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"Action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"s3:GetObject"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"Resource"</span><span class="p">:</span><span class="w"> </span><span class="s2">"arn:aws:s3:::my-bucket/my-key/*"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>and apply it:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>aws<span class="w"> </span>s3api<span class="w"> </span>put-bucket-policy<span class="w"> </span>--bucket<span class="w"> </span>my-bucket<span class="w"> </span>--policy<span class="w"> </span>file://my-policy.json
+</pre></div>
+</div>
+<p>The files are then available at URLs such as
+<code class="docutils literal notranslate"><span class="pre">https://my-bucket.s3.amazonaws.com/my-key/my-file.wav</span></code>.</p>
+</li>
+<li><p>Allow cross-origin requests with a CORS policy. Save the following as
+<code class="docutils literal notranslate"><span class="pre">my-cors.json</span></code>:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"AllowedHeaders"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"*"</span><span class="p">],</span>
+<span class="w">        </span><span class="nt">"AllowedMethods"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"GET"</span><span class="p">],</span>
+<span class="w">        </span><span class="nt">"AllowedOrigins"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"*"</span><span class="p">],</span>
+<span class="w">        </span><span class="nt">"ExposeHeaders"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">        </span><span class="nt">"MaxAgeSeconds"</span><span class="p">:</span><span class="w"> </span><span class="mi">3000</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">]</span>
+</pre></div>
+</div>
+<p>and apply it:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>aws<span class="w"> </span>s3api<span class="w"> </span>put-bucket-cors<span class="w"> </span>--bucket<span class="w"> </span>my-bucket<span class="w"> </span>--cors-configuration<span class="w"> </span>file://my-cors.json
+</pre></div>
+</div>
+</li>
+<li><p>List the file names in a text file in the experiment directory. Filtering
+by extension leaves out other files, such as the <code class="docutils literal notranslate"><span class="pre">.DS_Store</span></code> files
+created by macOS:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>~/my-audio-files/*.wav<span class="w"> </span><span class="p">|</span><span class="w"> </span>xargs<span class="w"> </span>-n<span class="w"> </span><span class="m">1</span><span class="w"> </span>basename<span class="w"> </span>&gt;<span class="w"> </span>stimuli.txt
+</pre></div>
+</div>
+</li>
+<li><p>Create one node per file in <code class="docutils literal notranslate"><span class="pre">experiment.py</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">psynet.modular_page</span><span class="w"> </span><span class="kn">import</span> <span class="n">AudioPrompt</span><span class="p">,</span> <span class="n">ModularPage</span><span class="p">,</span> <span class="n">PushButtonControl</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">psynet.trial.static</span><span class="w"> </span><span class="kn">import</span> <span class="n">StaticNode</span><span class="p">,</span> <span class="n">StaticTrial</span>
+
+<span class="n">S3_BUCKET</span> <span class="o">=</span> <span class="s2">"my-bucket"</span>
+<span class="n">S3_KEY</span> <span class="o">=</span> <span class="s2">"my-key"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">get_s3_url</span><span class="p">(</span><span class="n">stimulus</span><span class="p">):</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"https://</span><span class="si">{</span><span class="n">S3_BUCKET</span><span class="si">}</span><span class="s2">.s3.amazonaws.com/</span><span class="si">{</span><span class="n">S3_KEY</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">stimulus</span><span class="si">}</span><span class="s2">"</span>
+
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"stimuli.txt"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">stimuli</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span>
+
+<span class="n">nodes</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">StaticNode</span><span class="p">(</span><span class="n">definition</span><span class="o">=</span><span class="p">{</span><span class="s2">"url"</span><span class="p">:</span> <span class="n">get_s3_url</span><span class="p">(</span><span class="n">stimulus</span><span class="p">)})</span>
+    <span class="k">for</span> <span class="n">stimulus</span> <span class="ow">in</span> <span class="n">stimuli</span>
+<span class="p">]</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">AudioRatingTrial</span><span class="p">(</span><span class="n">StaticTrial</span><span class="p">):</span>
+    <span class="n">time_estimate</span> <span class="o">=</span> <span class="mi">5</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">show_trial</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">experiment</span><span class="p">,</span> <span class="n">participant</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">ModularPage</span><span class="p">(</span>
+            <span class="s2">"audio_rating"</span><span class="p">,</span>
+            <span class="n">AudioPrompt</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">definition</span><span class="p">[</span><span class="s2">"url"</span><span class="p">],</span> <span class="s2">"How much do you like this song?"</span><span class="p">),</span>
+            <span class="n">PushButtonControl</span><span class="p">([</span><span class="s2">"Not at all"</span><span class="p">,</span> <span class="s2">"A little"</span><span class="p">,</span> <span class="s2">"Very much"</span><span class="p">]),</span>
+        <span class="p">)</span>
+</pre></div>
+</div>
+</li>
+</ol>
+<p>The URLs can also be registered as assets, with
+<code class="docutils literal notranslate"><span class="pre">asset(&quot;https://my-bucket.s3.amazonaws.com/my-key/my-file.wav&quot;)</span></code> or
+<a class="reference internal" href="../reference/api/asset.html#psynet.asset.ExternalS3Asset" title="psynet.asset.ExternalS3Asset"><code class="xref py py-class docutils literal notranslate"><span class="pre">ExternalS3Asset</span></code></a>. PsyNet then lists them in the
+database and export metadata, but does not upload, copy or export the files.
+Attach them to nodes as described in <a class="reference internal" href="trials/assets.html"><span class="doc">Managing assets</span></a>.</p>
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="using_stimuli.html" rel="prev"><span>Previous</span><b>Using stimuli and media</b></a><a class="next" href="trials/assets.html" rel="next"><span>Next</span><b>Managing assets</b></a></nav>
+</div>
+<aside class="onpage">
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/code/stimuli_on_s3.rst">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../introduction/index.html">About</a>
+    <a href="../introduction/team.html">Team</a>
+    <a href="../introduction/citing.html">Cite</a>
+    <a href="../developer/index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

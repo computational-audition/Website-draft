@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Consent &#8212; PsyNet documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/demo_carousel.css?v=9d2f2d60" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=501727f4" />
+  
+  
+  <script defer src="../../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=eef4a3d2"></script>
+    <script src="../../_static/tabs.js?v=3ee01567"></script>
+    <script src="../../_static/js/demo_carousel.js?v=30ba205a"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/api/consent';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/js/custom.js?v=ca86d9ac"></script>
+    <link rel="icon" href="../../_static/psynet.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Page" href="page.html" />
+    <link rel="prev" title="End logic" href="end.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">PsyNet documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../configuration.html">Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../command_line.html">Command line</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">API reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="experiment.html">Experiment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="command_line.html">Command-line implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils.html">Utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="error.html">Error</a></li>
+<li class="toctree-l2"><a class="reference internal" href="version.html">Version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="artifact.html">Artifact storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="timeline.html">Timeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="end.html">End logic</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Consent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="page.html">Page</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modular_page.html">ModularPage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="graphics.html">Graphics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="js_synth.html">JSSynth</a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio_mixer.html">AudioMixer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="static_resources.html">Static resources</a></li>
+<li class="toctree-l2"><a class="reference internal" href="equipment.html">Equipment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="server_api.html">Server API</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="trial/index.html">Trial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="trial/audio.html">Audio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/chain.html">Chain</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/create_and_rate.html">Create and rate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/dense.html">Dense</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/generic.html">Generic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/gibbs.html">Gibbs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/audio_gibbs.html">AudioGibbs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/graph.html">Graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/imitation_chain.html">ImitationChain</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/main.html">Main</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/media_gibbs.html">MediaGibbs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/mcmcp.html">MCMCP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/record.html">Record</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/staircase.html">Staircase paradigms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/static.html">Static</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/video.html">Video</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="asset.html">Asset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="media.html">Media</a></li>
+<li class="toctree-l2"><a class="reference internal" href="participant.html">Participant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="exit.html">Participant exit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="prescreen.html">Prescreen</a></li>
+<li class="toctree-l2"><a class="reference internal" href="demography.html">Demography</a></li>
+<li class="toctree-l2"><a class="reference internal" href="recruiters.html">Recruiters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lucid.html">Cint/Lucid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="capacity.html">Capacity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sync.html">Sync</a></li>
+<li class="toctree-l2"><a class="reference internal" href="live_game.html">Live games</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chatroom.html">Chatroom</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pseudonym.html">Pseudonyms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group_prompt.html">Group prompt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="data.html">Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="field.html">Field</a></li>
+<li class="toctree-l2"><a class="reference internal" href="serialize.html">Serialize</a></li>
+<li class="toctree-l2"><a class="reference internal" href="redis.html">Redis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="async_job.html">Async jobs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bot.html">Bot</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">API reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Consent</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-psynet.consent">
+<span id="consent"></span><h1>Consent<a class="headerlink" href="#module-psynet.consent" title="Link to this heading">#</a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.consent.AudiovisualConsent">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.consent.</span></span><span class="sig-name descname"><span class="pre">AudiovisualConsent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time_estimate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/consent.html#AudiovisualConsent"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.consent.AudiovisualConsent" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="timeline.html#psynet.timeline.Module" title="psynet.timeline.Module"><code class="xref py py-class docutils literal notranslate"><span class="pre">Module</span></code></a></p>
+<p>The audiovisual consent form.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>time_estimate</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>]</span>) – Time estimated for the page.</p>
+</dd>
+</dl>
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.consent.AudiovisualConsent.AudiovisualConsentPage">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">AudiovisualConsentPage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time_estimate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/consent.html#AudiovisualConsent.AudiovisualConsentPage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.consent.AudiovisualConsent.AudiovisualConsentPage" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="timeline.html#psynet.timeline.Page" title="psynet.timeline.Page"><code class="xref py py-class docutils literal notranslate"><span class="pre">Page</span></code></a>, <a class="reference internal" href="#psynet.consent.Consent" title="psynet.consent.Consent"><code class="xref py py-class docutils literal notranslate"><span class="pre">Consent</span></code></a></p>
+<p>This page displays the audiovisual consent page.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>time_estimate</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>]</span>) – Time estimated for the page.</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.consent.AudiovisualConsent.AudiovisualConsentPage.format_answer">
+<span class="sig-name descname"><span class="pre">format_answer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">raw_answer</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/consent.html#AudiovisualConsent.AudiovisualConsentPage.format_answer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.consent.AudiovisualConsent.AudiovisualConsentPage.format_answer" title="Link to this definition">#</a></dt>
+<dd><p>Formats the raw answer object returned from the participant’s browser.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>raw_answer</strong> – The raw answer object returned from the participant’s browser.</p></li>
+<li><p><strong>**kwargs</strong> – <p>Keyword arguments, including:</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">blobs</span></code>:
+A dictionary of any blobs that were returned from the
+participant’s browser.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">metadata</span></code>:
+The metadata returned from the participant’s browser.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">experiment</span></code>:
+An instantiation of <a class="reference internal" href="experiment.html#psynet.experiment.Experiment" title="psynet.experiment.Experiment"><code class="xref py py-class docutils literal notranslate"><span class="pre">psynet.experiment.Experiment</span></code></a>,
+corresponding to the current experiment.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">participant</span></code>:
+An instantiation of <a class="reference internal" href="participant.html#psynet.participant.Participant" title="psynet.participant.Participant"><code class="xref py py-class docutils literal notranslate"><span class="pre">psynet.participant.Participant</span></code></a>,
+corresponding to the current participant.</p></li>
+</ol>
+</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li></li>
+<li><p><em>Object</em> – The formatted answer, suitable for serialisation to JSON
+and storage in the database.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.consent.AudiovisualConsent.AudiovisualConsentPage.get_bot_response">
+<span class="sig-name descname"><span class="pre">get_bot_response</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">experiment</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bot</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/consent.html#AudiovisualConsent.AudiovisualConsentPage.get_bot_response"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.consent.AudiovisualConsent.AudiovisualConsentPage.get_bot_response" title="Link to this definition">#</a></dt>
+<dd><p>This function is used when a bot simulates a participant responding to a given page.
+In the simplest form, the function just returns the value of the
+answer that the bot returns, which is saved without passing through <code class="docutils literal notranslate"><span class="pre">format_answer</span></code>.
+For more sophisticated treatment, the function can return a
+<code class="docutils literal notranslate"><span class="pre">BotResponse</span></code> object which contains other parameters
+such as <code class="docutils literal notranslate"><span class="pre">blobs</span></code> and <code class="docutils literal notranslate"><span class="pre">metadata</span></code>.
+PsyNet’s built-in answer controls return <code class="docutils literal notranslate"><span class="pre">BotResponse(raw_answer=...)</span></code> with
+what the browser would submit, so that bot answers pass through the same
+<code class="docutils literal notranslate"><span class="pre">format_answer</span></code> methods as browser answers.</p>
+</dd></dl>
+
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.consent.CAPRecruiterAudiovisualConsent">
+<span class="sig-prename descclassname"><span class="pre">psynet.consent.</span></span><span class="sig-name descname"><span class="pre">CAPRecruiterAudiovisualConsent</span></span><a class="headerlink" href="#psynet.consent.CAPRecruiterAudiovisualConsent" title="Link to this definition">#</a></dt>
+<dd><p>alias of <a class="reference internal" href="#psynet.consent.LabRecruiterAudiovisualConsent" title="psynet.consent.LabRecruiterAudiovisualConsent"><code class="xref py py-class docutils literal notranslate"><span class="pre">LabRecruiterAudiovisualConsent</span></code></a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.consent.CAPRecruiterStandardConsent">
+<span class="sig-prename descclassname"><span class="pre">psynet.consent.</span></span><span class="sig-name descname"><span class="pre">CAPRecruiterStandardConsent</span></span><a class="headerlink" href="#psynet.consent.CAPRecruiterStandardConsent" title="Link to this definition">#</a></dt>
+<dd><p>alias of <a class="reference internal" href="#psynet.consent.LabRecruiterStandardConsent" title="psynet.consent.LabRecruiterStandardConsent"><code class="xref py py-class docutils literal notranslate"><span class="pre">LabRecruiterStandardConsent</span></code></a></p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.consent.Consent">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.consent.</span></span><span class="sig-name descname"><span class="pre">Consent</span></span><a class="reference internal" href="../../_modules/psynet/consent.html#Consent"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.consent.Consent" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="timeline.html#psynet.timeline.Elt" title="psynet.timeline.Elt"><code class="xref py py-class docutils literal notranslate"><span class="pre">Elt</span></code></a></p>
+<p>Inherit from this class to mark a timeline element as being part of a consent form.
+PsyNet requires you have at least one such element in your timeline,
+to make sure you don’t forget to include a consent form.
+See <code class="docutils literal notranslate"><span class="pre">LabRecruiterAudiovisualConsentPage</span></code> for an example.
+If you’re sure you want to omit the consent form, include a <code class="docutils literal notranslate"><span class="pre">NoConsent</span></code>
+element in your timeline.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.consent.DatabaseConsent">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.consent.</span></span><span class="sig-name descname"><span class="pre">DatabaseConsent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time_estimate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/consent.html#DatabaseConsent"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.consent.DatabaseConsent" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="timeline.html#psynet.timeline.Module" title="psynet.timeline.Module"><code class="xref py py-class docutils literal notranslate"><span class="pre">Module</span></code></a></p>
+<p>The database consent form.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>time_estimate</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>]</span>) – Time estimated for the page.</p>
+</dd>
+</dl>
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.consent.DatabaseConsent.DatabaseConsentPage">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DatabaseConsentPage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time_estimate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/consent.html#DatabaseConsent.DatabaseConsentPage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.consent.DatabaseConsent.DatabaseConsentPage" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="timeline.html#psynet.timeline.Page" title="psynet.timeline.Page"><code class="xref py py-class docutils literal notranslate"><span class="pre">Page</span></code></a>, <a class="reference internal" href="#psynet.consent.Consent" title="psynet.consent.Consent"><code class="xref py py-class docutils literal notranslate"><span class="pre">Consent</span></code></a></p>
+<p>This page displays the database consent page.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>time_estimate</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>]</span>) – Time estimated for the page.</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.consent.DatabaseConsent.DatabaseConsentPage.format_answer">
+<span class="sig-name descname"><span class="pre">format_answer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">raw_answer</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/consent.html#DatabaseConsent.DatabaseConsentPage.format_answer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.consent.DatabaseConsent.DatabaseConsentPage.format_answer" title="Link to this definition">#</a></dt>
+<dd><p>Formats the raw answer object returned from the participant’s browser.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>raw_answer</strong> – The raw answer object returned from the participant’s browser.</p></li>
+<li><p><strong>**kwargs</strong> – <p>Keyword arguments, including:</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">blobs</span></code>:
+A dictionary of any blobs that were returned from the
+participant’s browser.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">metadata</span></code>:
+The metadata returned from the participant’s browser.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">experiment</span></code>:
+An instantiation of <a class="reference internal" href="experiment.html#psynet.experiment.Experiment" title="psynet.experiment.Experiment"><code class="xref py py-class docutils literal notranslate"><span class="pre">psynet.experiment.Experiment</span></code></a>,
+corresponding to the current experiment.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">participant</span></code>:
+An instantiation of <a class="reference internal" href="participant.html#psynet.participant.Participant" title="psynet.participant.Participant"><code class="xref py py-class docutils literal notranslate"><span class="pre">psynet.participant.Participant</span></code></a>,
+corresponding to the current participant.</p></li>
+</ol>
+</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li></li>
+<li><p><em>Object</em> – The formatted answer, suitable for serialisation to JSON
+and storage in the database.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.consent.DatabaseConsent.DatabaseConsentPage.get_bot_response">
+<span class="sig-name descname"><span class="pre">get_bot_response</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">experiment</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bot</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/consent.html#DatabaseConsent.DatabaseConsentPage.get_bot_response"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.consent.DatabaseConsent.DatabaseConsentPage.get_bot_response" title="Link to this definition">#</a></dt>
+<dd><p>This function is used when a bot simulates a participant responding to a given page.
+In the simplest form, the function just returns the value of the
+answer that the bot returns, which is saved without passing through <code class="docutils literal notranslate"><span class="pre">format_answer</span></code>.
+For more sophisticated treatment, the function can return a
+<code class="docutils literal notranslate"><span class="pre">BotResponse</span></code> object which contains other parameters
+such as <code class="docutils literal notranslate"><span class="pre">blobs</span></code> and <code class="docutils literal notranslate"><span class="pre">metadata</span></code>.
+PsyNet’s built-in answer controls return <code class="docutils literal notranslate"><span class="pre">BotResponse(raw_answer=...)</span></code> with
+what the browser would submit, so that bot answers pass through the same
+<code class="docutils literal notranslate"><span class="pre">format_answer</span></code> methods as browser answers.</p>
+</dd></dl>
+
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.consent.LabRecruiterAudiovisualConsent">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.consent.</span></span><span class="sig-name descname"><span class="pre">LabRecruiterAudiovisualConsent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time_estimate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/consent.html#LabRecruiterAudiovisualConsent"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.consent.LabRecruiterAudiovisualConsent" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="timeline.html#psynet.timeline.Module" title="psynet.timeline.Module"><code class="xref py py-class docutils literal notranslate"><span class="pre">Module</span></code></a></p>
+<p>The Lab Recruiter audiovisual recordings consent form.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>time_estimate</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>]</span>) – Time estimated for the page.</p>
+</dd>
+</dl>
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.consent.LabRecruiterAudiovisualConsent.LabRecruiterAudiovisualConsentPage">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">LabRecruiterAudiovisualConsentPage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time_estimate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/consent.html#LabRecruiterAudiovisualConsent.LabRecruiterAudiovisualConsentPage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.consent.LabRecruiterAudiovisualConsent.LabRecruiterAudiovisualConsentPage" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="timeline.html#psynet.timeline.Page" title="psynet.timeline.Page"><code class="xref py py-class docutils literal notranslate"><span class="pre">Page</span></code></a>, <a class="reference internal" href="#psynet.consent.Consent" title="psynet.consent.Consent"><code class="xref py py-class docutils literal notranslate"><span class="pre">Consent</span></code></a></p>
+<p>This page displays the Lab Recruiter audiovisual consent page.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>time_estimate</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>]</span>) – Time estimated for the page.</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.consent.LabRecruiterAudiovisualConsent.LabRecruiterAudiovisualConsentPage.format_answer">
+<span class="sig-name descname"><span class="pre">format_answer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">raw_answer</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/consent.html#LabRecruiterAudiovisualConsent.LabRecruiterAudiovisualConsentPage.format_answer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.consent.LabRecruiterAudiovisualConsent.LabRecruiterAudiovisualConsentPage.format_answer" title="Link to this definition">#</a></dt>
+<dd><p>Formats the raw answer object returned from the participant’s browser.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>raw_answer</strong> – The raw answer object returned from the participant’s browser.</p></li>
+<li><p><strong>**kwargs</strong> – <p>Keyword arguments, including:</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">blobs</span></code>:
+A dictionary of any blobs that were returned from the
+participant’s browser.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">metadata</span></code>:
+The metadata returned from the participant’s browser.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">experiment</span></code>:
+An instantiation of <a class="reference internal" href="experiment.html#psynet.experiment.Experiment" title="psynet.experiment.Experiment"><code class="xref py py-class docutils literal notranslate"><span class="pre">psynet.experiment.Experiment</span></code></a>,
+corresponding to the current experiment.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">participant</span></code>:
+An instantiation of <a class="reference internal" href="participant.html#psynet.participant.Participant" title="psynet.participant.Participant"><code class="xref py py-class docutils literal notranslate"><span class="pre">psynet.participant.Participant</span></code></a>,
+corresponding to the current participant.</p></li>
+</ol>
+</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li></li>
+<li><p><em>Object</em> – The formatted answer, suitable for serialisation to JSON
+and storage in the database.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.consent.LabRecruiterAudiovisualConsent.LabRecruiterAudiovisualConsentPage.get_bot_response">
+<span class="sig-name descname"><span class="pre">get_bot_response</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">experiment</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bot</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/consent.html#LabRecruiterAudiovisualConsent.LabRecruiterAudiovisualConsentPage.get_bot_response"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.consent.LabRecruiterAudiovisualConsent.LabRecruiterAudiovisualConsentPage.get_bot_response" title="Link to this definition">#</a></dt>
+<dd><p>This function is used when a bot simulates a participant responding to a given page.
+In the simplest form, the function just returns the value of the
+answer that the bot returns, which is saved without passing through <code class="docutils literal notranslate"><span class="pre">format_answer</span></code>.
+For more sophisticated treatment, the function can return a
+<code class="docutils literal notranslate"><span class="pre">BotResponse</span></code> object which contains other parameters
+such as <code class="docutils literal notranslate"><span class="pre">blobs</span></code> and <code class="docutils literal notranslate"><span class="pre">metadata</span></code>.
+PsyNet’s built-in answer controls return <code class="docutils literal notranslate"><span class="pre">BotResponse(raw_answer=...)</span></code> with
+what the browser would submit, so that bot answers pass through the same
+<code class="docutils literal notranslate"><span class="pre">format_answer</span></code> methods as browser answers.</p>
+</dd></dl>
+
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.consent.LabRecruiterStandardConsent">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.consent.</span></span><span class="sig-name descname"><span class="pre">LabRecruiterStandardConsent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time_estimate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/consent.html#LabRecruiterStandardConsent"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.consent.LabRecruiterStandardConsent" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="timeline.html#psynet.timeline.Module" title="psynet.timeline.Module"><code class="xref py py-class docutils literal notranslate"><span class="pre">Module</span></code></a></p>
+<p>The Lab Recruiter standard consent form.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>time_estimate</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>]</span>) – Time estimated for the page.</p>
+</dd>
+</dl>
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.consent.LabRecruiterStandardConsent.LabRecruiterStandardConsentPage">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">LabRecruiterStandardConsentPage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time_estimate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/consent.html#LabRecruiterStandardConsent.LabRecruiterStandardConsentPage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.consent.LabRecruiterStandardConsent.LabRecruiterStandardConsentPage" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="timeline.html#psynet.timeline.Page" title="psynet.timeline.Page"><code class="xref py py-class docutils literal notranslate"><span class="pre">Page</span></code></a>, <a class="reference internal" href="#psynet.consent.Consent" title="psynet.consent.Consent"><code class="xref py py-class docutils literal notranslate"><span class="pre">Consent</span></code></a></p>
+<p>This page displays the Lab Recruiter standard consent page.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>time_estimate</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>]</span>) – Time estimated for the page.</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.consent.LabRecruiterStandardConsent.LabRecruiterStandardConsentPage.format_answer">
+<span class="sig-name descname"><span class="pre">format_answer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">raw_answer</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/consent.html#LabRecruiterStandardConsent.LabRecruiterStandardConsentPage.format_answer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.consent.LabRecruiterStandardConsent.LabRecruiterStandardConsentPage.format_answer" title="Link to this definition">#</a></dt>
+<dd><p>Formats the raw answer object returned from the participant’s browser.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>raw_answer</strong> – The raw answer object returned from the participant’s browser.</p></li>
+<li><p><strong>**kwargs</strong> – <p>Keyword arguments, including:</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">blobs</span></code>:
+A dictionary of any blobs that were returned from the
+participant’s browser.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">metadata</span></code>:
+The metadata returned from the participant’s browser.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">experiment</span></code>:
+An instantiation of <a class="reference internal" href="experiment.html#psynet.experiment.Experiment" title="psynet.experiment.Experiment"><code class="xref py py-class docutils literal notranslate"><span class="pre">psynet.experiment.Experiment</span></code></a>,
+corresponding to the current experiment.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">participant</span></code>:
+An instantiation of <a class="reference internal" href="participant.html#psynet.participant.Participant" title="psynet.participant.Participant"><code class="xref py py-class docutils literal notranslate"><span class="pre">psynet.participant.Participant</span></code></a>,
+corresponding to the current participant.</p></li>
+</ol>
+</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li></li>
+<li><p><em>Object</em> – The formatted answer, suitable for serialisation to JSON
+and storage in the database.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.consent.LabRecruiterStandardConsent.LabRecruiterStandardConsentPage.get_bot_response">
+<span class="sig-name descname"><span class="pre">get_bot_response</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">experiment</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bot</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/consent.html#LabRecruiterStandardConsent.LabRecruiterStandardConsentPage.get_bot_response"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.consent.LabRecruiterStandardConsent.LabRecruiterStandardConsentPage.get_bot_response" title="Link to this definition">#</a></dt>
+<dd><p>This function is used when a bot simulates a participant responding to a given page.
+In the simplest form, the function just returns the value of the
+answer that the bot returns, which is saved without passing through <code class="docutils literal notranslate"><span class="pre">format_answer</span></code>.
+For more sophisticated treatment, the function can return a
+<code class="docutils literal notranslate"><span class="pre">BotResponse</span></code> object which contains other parameters
+such as <code class="docutils literal notranslate"><span class="pre">blobs</span></code> and <code class="docutils literal notranslate"><span class="pre">metadata</span></code>.
+PsyNet’s built-in answer controls return <code class="docutils literal notranslate"><span class="pre">BotResponse(raw_answer=...)</span></code> with
+what the browser would submit, so that bot answers pass through the same
+<code class="docutils literal notranslate"><span class="pre">format_answer</span></code> methods as browser answers.</p>
+</dd></dl>
+
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.consent.LucidConsent">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.consent.</span></span><span class="sig-name descname"><span class="pre">LucidConsent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time_estimate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/consent.html#LucidConsent"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.consent.LucidConsent" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="timeline.html#psynet.timeline.Module" title="psynet.timeline.Module"><code class="xref py py-class docutils literal notranslate"><span class="pre">Module</span></code></a></p>
+<p>The Lucid consent form.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>time_estimate</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>]</span>) – Time estimated for the page.</p>
+</dd>
+</dl>
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.consent.LucidConsent.LucidConsentPage">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">LucidConsentPage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time_estimate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/consent.html#LucidConsent.LucidConsentPage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.consent.LucidConsent.LucidConsentPage" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="timeline.html#psynet.timeline.Page" title="psynet.timeline.Page"><code class="xref py py-class docutils literal notranslate"><span class="pre">Page</span></code></a>, <a class="reference internal" href="#psynet.consent.Consent" title="psynet.consent.Consent"><code class="xref py py-class docutils literal notranslate"><span class="pre">Consent</span></code></a></p>
+<p>This page displays the Lucid consent page.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>time_estimate</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>]</span>) – Time estimated for the page.</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.consent.LucidConsent.LucidConsentPage.format_answer">
+<span class="sig-name descname"><span class="pre">format_answer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">raw_answer</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/consent.html#LucidConsent.LucidConsentPage.format_answer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.consent.LucidConsent.LucidConsentPage.format_answer" title="Link to this definition">#</a></dt>
+<dd><p>Formats the raw answer object returned from the participant’s browser.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>raw_answer</strong> – The raw answer object returned from the participant’s browser.</p></li>
+<li><p><strong>**kwargs</strong> – <p>Keyword arguments, including:</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">blobs</span></code>:
+A dictionary of any blobs that were returned from the
+participant’s browser.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">metadata</span></code>:
+The metadata returned from the participant’s browser.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">experiment</span></code>:
+An instantiation of <a class="reference internal" href="experiment.html#psynet.experiment.Experiment" title="psynet.experiment.Experiment"><code class="xref py py-class docutils literal notranslate"><span class="pre">psynet.experiment.Experiment</span></code></a>,
+corresponding to the current experiment.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">participant</span></code>:
+An instantiation of <a class="reference internal" href="participant.html#psynet.participant.Participant" title="psynet.participant.Participant"><code class="xref py py-class docutils literal notranslate"><span class="pre">psynet.participant.Participant</span></code></a>,
+corresponding to the current participant.</p></li>
+</ol>
+</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li></li>
+<li><p><em>Object</em> – The formatted answer, suitable for serialisation to JSON
+and storage in the database.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.consent.LucidConsent.LucidConsentPage.get_bot_response">
+<span class="sig-name descname"><span class="pre">get_bot_response</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">experiment</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bot</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/consent.html#LucidConsent.LucidConsentPage.get_bot_response"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.consent.LucidConsent.LucidConsentPage.get_bot_response" title="Link to this definition">#</a></dt>
+<dd><p>This function is used when a bot simulates a participant responding to a given page.
+In the simplest form, the function just returns the value of the
+answer that the bot returns, which is saved without passing through <code class="docutils literal notranslate"><span class="pre">format_answer</span></code>.
+For more sophisticated treatment, the function can return a
+<code class="docutils literal notranslate"><span class="pre">BotResponse</span></code> object which contains other parameters
+such as <code class="docutils literal notranslate"><span class="pre">blobs</span></code> and <code class="docutils literal notranslate"><span class="pre">metadata</span></code>.
+PsyNet’s built-in answer controls return <code class="docutils literal notranslate"><span class="pre">BotResponse(raw_answer=...)</span></code> with
+what the browser would submit, so that bot answers pass through the same
+<code class="docutils literal notranslate"><span class="pre">format_answer</span></code> methods as browser answers.</p>
+</dd></dl>
+
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.consent.MainConsent">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.consent.</span></span><span class="sig-name descname"><span class="pre">MainConsent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time_estimate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/consent.html#MainConsent"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.consent.MainConsent" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="timeline.html#psynet.timeline.Module" title="psynet.timeline.Module"><code class="xref py py-class docutils literal notranslate"><span class="pre">Module</span></code></a></p>
+<p>The main consent form of the Max Planck Institute for Empirical Aesthetics.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The text says the study is run by the Max Planck Institute for
+Empirical Aesthetics and names one of its researchers. Use it only
+for studies covered by that institute’s ethics approval; otherwise
+write a consent page with your own approved text
+(see <a class="reference internal" href="../../code/participants/consent.html"><span class="doc">Consent</span></a>).</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>time_estimate</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>]</span>) – Time estimated for the page.</p>
+</dd>
+</dl>
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.consent.MainConsent.MainConsentPage">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">MainConsentPage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time_estimate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/consent.html#MainConsent.MainConsentPage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.consent.MainConsent.MainConsentPage" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="timeline.html#psynet.timeline.Page" title="psynet.timeline.Page"><code class="xref py py-class docutils literal notranslate"><span class="pre">Page</span></code></a>, <a class="reference internal" href="#psynet.consent.Consent" title="psynet.consent.Consent"><code class="xref py py-class docutils literal notranslate"><span class="pre">Consent</span></code></a></p>
+<p>This page displays the main consent page.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>time_estimate</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>]</span>) – Time estimated for the page.</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.consent.MainConsent.MainConsentPage.format_answer">
+<span class="sig-name descname"><span class="pre">format_answer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">raw_answer</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/consent.html#MainConsent.MainConsentPage.format_answer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.consent.MainConsent.MainConsentPage.format_answer" title="Link to this definition">#</a></dt>
+<dd><p>Formats the raw answer object returned from the participant’s browser.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>raw_answer</strong> – The raw answer object returned from the participant’s browser.</p></li>
+<li><p><strong>**kwargs</strong> – <p>Keyword arguments, including:</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">blobs</span></code>:
+A dictionary of any blobs that were returned from the
+participant’s browser.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">metadata</span></code>:
+The metadata returned from the participant’s browser.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">experiment</span></code>:
+An instantiation of <a class="reference internal" href="experiment.html#psynet.experiment.Experiment" title="psynet.experiment.Experiment"><code class="xref py py-class docutils literal notranslate"><span class="pre">psynet.experiment.Experiment</span></code></a>,
+corresponding to the current experiment.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">participant</span></code>:
+An instantiation of <a class="reference internal" href="participant.html#psynet.participant.Participant" title="psynet.participant.Participant"><code class="xref py py-class docutils literal notranslate"><span class="pre">psynet.participant.Participant</span></code></a>,
+corresponding to the current participant.</p></li>
+</ol>
+</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li></li>
+<li><p><em>Object</em> – The formatted answer, suitable for serialisation to JSON
+and storage in the database.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.consent.MainConsent.MainConsentPage.get_bot_response">
+<span class="sig-name descname"><span class="pre">get_bot_response</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">experiment</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bot</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/consent.html#MainConsent.MainConsentPage.get_bot_response"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.consent.MainConsent.MainConsentPage.get_bot_response" title="Link to this definition">#</a></dt>
+<dd><p>This function is used when a bot simulates a participant responding to a given page.
+In the simplest form, the function just returns the value of the
+answer that the bot returns, which is saved without passing through <code class="docutils literal notranslate"><span class="pre">format_answer</span></code>.
+For more sophisticated treatment, the function can return a
+<code class="docutils literal notranslate"><span class="pre">BotResponse</span></code> object which contains other parameters
+such as <code class="docutils literal notranslate"><span class="pre">blobs</span></code> and <code class="docutils literal notranslate"><span class="pre">metadata</span></code>.
+PsyNet’s built-in answer controls return <code class="docutils literal notranslate"><span class="pre">BotResponse(raw_answer=...)</span></code> with
+what the browser would submit, so that bot answers pass through the same
+<code class="docutils literal notranslate"><span class="pre">format_answer</span></code> methods as browser answers.</p>
+</dd></dl>
+
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.consent.NoConsent">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.consent.</span></span><span class="sig-name descname"><span class="pre">NoConsent</span></span><a class="reference internal" href="../../_modules/psynet/consent.html#NoConsent"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.consent.NoConsent" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#psynet.consent.Consent" title="psynet.consent.Consent"><code class="xref py py-class docutils literal notranslate"><span class="pre">Consent</span></code></a>, <a class="reference internal" href="timeline.html#psynet.timeline.NullElt" title="psynet.timeline.NullElt"><code class="xref py py-class docutils literal notranslate"><span class="pre">NullElt</span></code></a></p>
+<p>If you want to have no consent form in your timeline, use this element as an empty placeholder.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.consent.OpenScienceConsent">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.consent.</span></span><span class="sig-name descname"><span class="pre">OpenScienceConsent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time_estimate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/consent.html#OpenScienceConsent"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.consent.OpenScienceConsent" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="timeline.html#psynet.timeline.Module" title="psynet.timeline.Module"><code class="xref py py-class docutils literal notranslate"><span class="pre">Module</span></code></a></p>
+<p>The open science consent form.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>time_estimate</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>]</span>) – Time estimated for the page.</p>
+</dd>
+</dl>
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.consent.OpenScienceConsent.OpenScienceConsentPage">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">OpenScienceConsentPage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time_estimate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/consent.html#OpenScienceConsent.OpenScienceConsentPage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.consent.OpenScienceConsent.OpenScienceConsentPage" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="timeline.html#psynet.timeline.Page" title="psynet.timeline.Page"><code class="xref py py-class docutils literal notranslate"><span class="pre">Page</span></code></a>, <a class="reference internal" href="#psynet.consent.Consent" title="psynet.consent.Consent"><code class="xref py py-class docutils literal notranslate"><span class="pre">Consent</span></code></a></p>
+<p>This page displays the open science consent page.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>time_estimate</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>]</span>) – Time estimated for the page.</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.consent.OpenScienceConsent.OpenScienceConsentPage.format_answer">
+<span class="sig-name descname"><span class="pre">format_answer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">raw_answer</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/consent.html#OpenScienceConsent.OpenScienceConsentPage.format_answer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.consent.OpenScienceConsent.OpenScienceConsentPage.format_answer" title="Link to this definition">#</a></dt>
+<dd><p>Formats the raw answer object returned from the participant’s browser.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>raw_answer</strong> – The raw answer object returned from the participant’s browser.</p></li>
+<li><p><strong>**kwargs</strong> – <p>Keyword arguments, including:</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">blobs</span></code>:
+A dictionary of any blobs that were returned from the
+participant’s browser.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">metadata</span></code>:
+The metadata returned from the participant’s browser.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">experiment</span></code>:
+An instantiation of <a class="reference internal" href="experiment.html#psynet.experiment.Experiment" title="psynet.experiment.Experiment"><code class="xref py py-class docutils literal notranslate"><span class="pre">psynet.experiment.Experiment</span></code></a>,
+corresponding to the current experiment.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">participant</span></code>:
+An instantiation of <a class="reference internal" href="participant.html#psynet.participant.Participant" title="psynet.participant.Participant"><code class="xref py py-class docutils literal notranslate"><span class="pre">psynet.participant.Participant</span></code></a>,
+corresponding to the current participant.</p></li>
+</ol>
+</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li></li>
+<li><p><em>Object</em> – The formatted answer, suitable for serialisation to JSON
+and storage in the database.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.consent.OpenScienceConsent.OpenScienceConsentPage.get_bot_response">
+<span class="sig-name descname"><span class="pre">get_bot_response</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">experiment</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bot</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/consent.html#OpenScienceConsent.OpenScienceConsentPage.get_bot_response"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.consent.OpenScienceConsent.OpenScienceConsentPage.get_bot_response" title="Link to this definition">#</a></dt>
+<dd><p>This function is used when a bot simulates a participant responding to a given page.
+In the simplest form, the function just returns the value of the
+answer that the bot returns, which is saved without passing through <code class="docutils literal notranslate"><span class="pre">format_answer</span></code>.
+For more sophisticated treatment, the function can return a
+<code class="docutils literal notranslate"><span class="pre">BotResponse</span></code> object which contains other parameters
+such as <code class="docutils literal notranslate"><span class="pre">blobs</span></code> and <code class="docutils literal notranslate"><span class="pre">metadata</span></code>.
+PsyNet’s built-in answer controls return <code class="docutils literal notranslate"><span class="pre">BotResponse(raw_answer=...)</span></code> with
+what the browser would submit, so that bot answers pass through the same
+<code class="docutils literal notranslate"><span class="pre">format_answer</span></code> methods as browser answers.</p>
+</dd></dl>
+
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.consent.PrincetonCAPRecruiterConsent">
+<span class="sig-prename descclassname"><span class="pre">psynet.consent.</span></span><span class="sig-name descname"><span class="pre">PrincetonCAPRecruiterConsent</span></span><a class="headerlink" href="#psynet.consent.PrincetonCAPRecruiterConsent" title="Link to this definition">#</a></dt>
+<dd><p>alias of <a class="reference internal" href="#psynet.consent.PrincetonLabRecruiterConsent" title="psynet.consent.PrincetonLabRecruiterConsent"><code class="xref py py-class docutils literal notranslate"><span class="pre">PrincetonLabRecruiterConsent</span></code></a></p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.consent.PrincetonConsent">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.consent.</span></span><span class="sig-name descname"><span class="pre">PrincetonConsent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time_estimate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/consent.html#PrincetonConsent"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.consent.PrincetonConsent" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="timeline.html#psynet.timeline.Module" title="psynet.timeline.Module"><code class="xref py py-class docutils literal notranslate"><span class="pre">Module</span></code></a></p>
+<p>The Princeton University consent form.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>time_estimate</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>]</span>) – Time estimated for the page.</p>
+</dd>
+</dl>
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.consent.PrincetonConsent.PrincetonConsentPage">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">PrincetonConsentPage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time_estimate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/consent.html#PrincetonConsent.PrincetonConsentPage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.consent.PrincetonConsent.PrincetonConsentPage" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="timeline.html#psynet.timeline.Page" title="psynet.timeline.Page"><code class="xref py py-class docutils literal notranslate"><span class="pre">Page</span></code></a>, <a class="reference internal" href="#psynet.consent.Consent" title="psynet.consent.Consent"><code class="xref py py-class docutils literal notranslate"><span class="pre">Consent</span></code></a></p>
+<p>This page displays the Princeton University consent page.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>time_estimate</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>]</span>) – Time estimated for the page.</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.consent.PrincetonConsent.PrincetonConsentPage.format_answer">
+<span class="sig-name descname"><span class="pre">format_answer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">raw_answer</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/consent.html#PrincetonConsent.PrincetonConsentPage.format_answer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.consent.PrincetonConsent.PrincetonConsentPage.format_answer" title="Link to this definition">#</a></dt>
+<dd><p>Formats the raw answer object returned from the participant’s browser.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>raw_answer</strong> – The raw answer object returned from the participant’s browser.</p></li>
+<li><p><strong>**kwargs</strong> – <p>Keyword arguments, including:</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">blobs</span></code>:
+A dictionary of any blobs that were returned from the
+participant’s browser.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">metadata</span></code>:
+The metadata returned from the participant’s browser.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">experiment</span></code>:
+An instantiation of <a class="reference internal" href="experiment.html#psynet.experiment.Experiment" title="psynet.experiment.Experiment"><code class="xref py py-class docutils literal notranslate"><span class="pre">psynet.experiment.Experiment</span></code></a>,
+corresponding to the current experiment.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">participant</span></code>:
+An instantiation of <a class="reference internal" href="participant.html#psynet.participant.Participant" title="psynet.participant.Participant"><code class="xref py py-class docutils literal notranslate"><span class="pre">psynet.participant.Participant</span></code></a>,
+corresponding to the current participant.</p></li>
+</ol>
+</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li></li>
+<li><p><em>Object</em> – The formatted answer, suitable for serialisation to JSON
+and storage in the database.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.consent.PrincetonConsent.PrincetonConsentPage.get_bot_response">
+<span class="sig-name descname"><span class="pre">get_bot_response</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">experiment</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bot</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/consent.html#PrincetonConsent.PrincetonConsentPage.get_bot_response"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.consent.PrincetonConsent.PrincetonConsentPage.get_bot_response" title="Link to this definition">#</a></dt>
+<dd><p>This function is used when a bot simulates a participant responding to a given page.
+In the simplest form, the function just returns the value of the
+answer that the bot returns, which is saved without passing through <code class="docutils literal notranslate"><span class="pre">format_answer</span></code>.
+For more sophisticated treatment, the function can return a
+<code class="docutils literal notranslate"><span class="pre">BotResponse</span></code> object which contains other parameters
+such as <code class="docutils literal notranslate"><span class="pre">blobs</span></code> and <code class="docutils literal notranslate"><span class="pre">metadata</span></code>.
+PsyNet’s built-in answer controls return <code class="docutils literal notranslate"><span class="pre">BotResponse(raw_answer=...)</span></code> with
+what the browser would submit, so that bot answers pass through the same
+<code class="docutils literal notranslate"><span class="pre">format_answer</span></code> methods as browser answers.</p>
+</dd></dl>
+
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.consent.PrincetonLabRecruiterConsent">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.consent.</span></span><span class="sig-name descname"><span class="pre">PrincetonLabRecruiterConsent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time_estimate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/consent.html#PrincetonLabRecruiterConsent"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.consent.PrincetonLabRecruiterConsent" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="timeline.html#psynet.timeline.Module" title="psynet.timeline.Module"><code class="xref py py-class docutils literal notranslate"><span class="pre">Module</span></code></a></p>
+<p>The Princeton University consent form to be used in conjunction with Lab Recruiter.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>time_estimate</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>]</span>) – Time estimated for the page.</p>
+</dd>
+</dl>
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.consent.PrincetonLabRecruiterConsent.PrincetonLabRecruiterConsentPage">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">PrincetonLabRecruiterConsentPage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time_estimate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/consent.html#PrincetonLabRecruiterConsent.PrincetonLabRecruiterConsentPage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.consent.PrincetonLabRecruiterConsent.PrincetonLabRecruiterConsentPage" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="timeline.html#psynet.timeline.Page" title="psynet.timeline.Page"><code class="xref py py-class docutils literal notranslate"><span class="pre">Page</span></code></a>, <a class="reference internal" href="#psynet.consent.Consent" title="psynet.consent.Consent"><code class="xref py py-class docutils literal notranslate"><span class="pre">Consent</span></code></a></p>
+<p>This page displays the Princeton University consent page to be used in conjunction with Lab Recruiter.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>time_estimate</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>]</span>) – Time estimated for the page.</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.consent.PrincetonLabRecruiterConsent.PrincetonLabRecruiterConsentPage.format_answer">
+<span class="sig-name descname"><span class="pre">format_answer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">raw_answer</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/consent.html#PrincetonLabRecruiterConsent.PrincetonLabRecruiterConsentPage.format_answer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.consent.PrincetonLabRecruiterConsent.PrincetonLabRecruiterConsentPage.format_answer" title="Link to this definition">#</a></dt>
+<dd><p>Formats the raw answer object returned from the participant’s browser.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>raw_answer</strong> – The raw answer object returned from the participant’s browser.</p></li>
+<li><p><strong>**kwargs</strong> – <p>Keyword arguments, including:</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">blobs</span></code>:
+A dictionary of any blobs that were returned from the
+participant’s browser.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">metadata</span></code>:
+The metadata returned from the participant’s browser.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">experiment</span></code>:
+An instantiation of <a class="reference internal" href="experiment.html#psynet.experiment.Experiment" title="psynet.experiment.Experiment"><code class="xref py py-class docutils literal notranslate"><span class="pre">psynet.experiment.Experiment</span></code></a>,
+corresponding to the current experiment.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">participant</span></code>:
+An instantiation of <a class="reference internal" href="participant.html#psynet.participant.Participant" title="psynet.participant.Participant"><code class="xref py py-class docutils literal notranslate"><span class="pre">psynet.participant.Participant</span></code></a>,
+corresponding to the current participant.</p></li>
+</ol>
+</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li></li>
+<li><p><em>Object</em> – The formatted answer, suitable for serialisation to JSON
+and storage in the database.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.consent.PrincetonLabRecruiterConsent.PrincetonLabRecruiterConsentPage.get_bot_response">
+<span class="sig-name descname"><span class="pre">get_bot_response</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">experiment</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bot</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/consent.html#PrincetonLabRecruiterConsent.PrincetonLabRecruiterConsentPage.get_bot_response"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.consent.PrincetonLabRecruiterConsent.PrincetonLabRecruiterConsentPage.get_bot_response" title="Link to this definition">#</a></dt>
+<dd><p>This function is used when a bot simulates a participant responding to a given page.
+In the simplest form, the function just returns the value of the
+answer that the bot returns, which is saved without passing through <code class="docutils literal notranslate"><span class="pre">format_answer</span></code>.
+For more sophisticated treatment, the function can return a
+<code class="docutils literal notranslate"><span class="pre">BotResponse</span></code> object which contains other parameters
+such as <code class="docutils literal notranslate"><span class="pre">blobs</span></code> and <code class="docutils literal notranslate"><span class="pre">metadata</span></code>.
+PsyNet’s built-in answer controls return <code class="docutils literal notranslate"><span class="pre">BotResponse(raw_answer=...)</span></code> with
+what the browser would submit, so that bot answers pass through the same
+<code class="docutils literal notranslate"><span class="pre">format_answer</span></code> methods as browser answers.</p>
+</dd></dl>
+
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.consent.VoluntaryWithNoCompensationConsent">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.consent.</span></span><span class="sig-name descname"><span class="pre">VoluntaryWithNoCompensationConsent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time_estimate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/consent.html#VoluntaryWithNoCompensationConsent"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.consent.VoluntaryWithNoCompensationConsent" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="timeline.html#psynet.timeline.Module" title="psynet.timeline.Module"><code class="xref py py-class docutils literal notranslate"><span class="pre">Module</span></code></a></p>
+<p>The voluntary participation with no compensation consent form.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>time_estimate</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>]</span>) – Time estimated for the page.</p>
+</dd>
+</dl>
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.consent.VoluntaryWithNoCompensationConsent.VoluntaryWithNoCompensationConsentPage">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">VoluntaryWithNoCompensationConsentPage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time_estimate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/consent.html#VoluntaryWithNoCompensationConsent.VoluntaryWithNoCompensationConsentPage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.consent.VoluntaryWithNoCompensationConsent.VoluntaryWithNoCompensationConsentPage" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="timeline.html#psynet.timeline.Page" title="psynet.timeline.Page"><code class="xref py py-class docutils literal notranslate"><span class="pre">Page</span></code></a>, <a class="reference internal" href="#psynet.consent.Consent" title="psynet.consent.Consent"><code class="xref py py-class docutils literal notranslate"><span class="pre">Consent</span></code></a></p>
+<p>This page displays the voluntary participation with no compensation consent page.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>time_estimate</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>]</span>) – Time estimated for the page.</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.consent.VoluntaryWithNoCompensationConsent.VoluntaryWithNoCompensationConsentPage.format_answer">
+<span class="sig-name descname"><span class="pre">format_answer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">raw_answer</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/consent.html#VoluntaryWithNoCompensationConsent.VoluntaryWithNoCompensationConsentPage.format_answer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.consent.VoluntaryWithNoCompensationConsent.VoluntaryWithNoCompensationConsentPage.format_answer" title="Link to this definition">#</a></dt>
+<dd><p>Formats the raw answer object returned from the participant’s browser.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>raw_answer</strong> – The raw answer object returned from the participant’s browser.</p></li>
+<li><p><strong>**kwargs</strong> – <p>Keyword arguments, including:</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">blobs</span></code>:
+A dictionary of any blobs that were returned from the
+participant’s browser.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">metadata</span></code>:
+The metadata returned from the participant’s browser.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">experiment</span></code>:
+An instantiation of <a class="reference internal" href="experiment.html#psynet.experiment.Experiment" title="psynet.experiment.Experiment"><code class="xref py py-class docutils literal notranslate"><span class="pre">psynet.experiment.Experiment</span></code></a>,
+corresponding to the current experiment.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">participant</span></code>:
+An instantiation of <a class="reference internal" href="participant.html#psynet.participant.Participant" title="psynet.participant.Participant"><code class="xref py py-class docutils literal notranslate"><span class="pre">psynet.participant.Participant</span></code></a>,
+corresponding to the current participant.</p></li>
+</ol>
+</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li></li>
+<li><p><em>Object</em> – The formatted answer, suitable for serialisation to JSON
+and storage in the database.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.consent.VoluntaryWithNoCompensationConsent.VoluntaryWithNoCompensationConsentPage.get_bot_response">
+<span class="sig-name descname"><span class="pre">get_bot_response</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">experiment</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bot</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/consent.html#VoluntaryWithNoCompensationConsent.VoluntaryWithNoCompensationConsentPage.get_bot_response"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.consent.VoluntaryWithNoCompensationConsent.VoluntaryWithNoCompensationConsentPage.get_bot_response" title="Link to this definition">#</a></dt>
+<dd><p>This function is used when a bot simulates a participant responding to a given page.
+In the simplest form, the function just returns the value of the
+answer that the bot returns, which is saved without passing through <code class="docutils literal notranslate"><span class="pre">format_answer</span></code>.
+For more sophisticated treatment, the function can return a
+<code class="docutils literal notranslate"><span class="pre">BotResponse</span></code> object which contains other parameters
+such as <code class="docutils literal notranslate"><span class="pre">blobs</span></code> and <code class="docutils literal notranslate"><span class="pre">metadata</span></code>.
+PsyNet’s built-in answer controls return <code class="docutils literal notranslate"><span class="pre">BotResponse(raw_answer=...)</span></code> with
+what the browser would submit, so that bot answers pass through the same
+<code class="docutils literal notranslate"><span class="pre">format_answer</span></code> methods as browser answers.</p>
+</dd></dl>
+
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="end.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">End logic</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="page.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Page</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.consent.AudiovisualConsent"><code class="docutils literal notranslate"><span class="pre">AudiovisualConsent</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.consent.AudiovisualConsent.AudiovisualConsentPage"><code class="docutils literal notranslate"><span class="pre">AudiovisualConsent.AudiovisualConsentPage</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.consent.AudiovisualConsent.AudiovisualConsentPage.format_answer"><code class="docutils literal notranslate"><span class="pre">AudiovisualConsent.AudiovisualConsentPage.format_answer()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.consent.AudiovisualConsent.AudiovisualConsentPage.get_bot_response"><code class="docutils literal notranslate"><span class="pre">AudiovisualConsent.AudiovisualConsentPage.get_bot_response()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.consent.CAPRecruiterAudiovisualConsent"><code class="docutils literal notranslate"><span class="pre">CAPRecruiterAudiovisualConsent</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.consent.CAPRecruiterStandardConsent"><code class="docutils literal notranslate"><span class="pre">CAPRecruiterStandardConsent</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.consent.Consent"><code class="docutils literal notranslate"><span class="pre">Consent</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.consent.DatabaseConsent"><code class="docutils literal notranslate"><span class="pre">DatabaseConsent</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.consent.DatabaseConsent.DatabaseConsentPage"><code class="docutils literal notranslate"><span class="pre">DatabaseConsent.DatabaseConsentPage</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.consent.DatabaseConsent.DatabaseConsentPage.format_answer"><code class="docutils literal notranslate"><span class="pre">DatabaseConsent.DatabaseConsentPage.format_answer()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.consent.DatabaseConsent.DatabaseConsentPage.get_bot_response"><code class="docutils literal notranslate"><span class="pre">DatabaseConsent.DatabaseConsentPage.get_bot_response()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.consent.LabRecruiterAudiovisualConsent"><code class="docutils literal notranslate"><span class="pre">LabRecruiterAudiovisualConsent</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.consent.LabRecruiterAudiovisualConsent.LabRecruiterAudiovisualConsentPage"><code class="docutils literal notranslate"><span class="pre">LabRecruiterAudiovisualConsent.LabRecruiterAudiovisualConsentPage</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.consent.LabRecruiterAudiovisualConsent.LabRecruiterAudiovisualConsentPage.format_answer"><code class="docutils literal notranslate"><span class="pre">LabRecruiterAudiovisualConsent.LabRecruiterAudiovisualConsentPage.format_answer()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.consent.LabRecruiterAudiovisualConsent.LabRecruiterAudiovisualConsentPage.get_bot_response"><code class="docutils literal notranslate"><span class="pre">LabRecruiterAudiovisualConsent.LabRecruiterAudiovisualConsentPage.get_bot_response()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.consent.LabRecruiterStandardConsent"><code class="docutils literal notranslate"><span class="pre">LabRecruiterStandardConsent</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.consent.LabRecruiterStandardConsent.LabRecruiterStandardConsentPage"><code class="docutils literal notranslate"><span class="pre">LabRecruiterStandardConsent.LabRecruiterStandardConsentPage</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.consent.LabRecruiterStandardConsent.LabRecruiterStandardConsentPage.format_answer"><code class="docutils literal notranslate"><span class="pre">LabRecruiterStandardConsent.LabRecruiterStandardConsentPage.format_answer()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.consent.LabRecruiterStandardConsent.LabRecruiterStandardConsentPage.get_bot_response"><code class="docutils literal notranslate"><span class="pre">LabRecruiterStandardConsent.LabRecruiterStandardConsentPage.get_bot_response()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.consent.LucidConsent"><code class="docutils literal notranslate"><span class="pre">LucidConsent</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.consent.LucidConsent.LucidConsentPage"><code class="docutils literal notranslate"><span class="pre">LucidConsent.LucidConsentPage</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.consent.LucidConsent.LucidConsentPage.format_answer"><code class="docutils literal notranslate"><span class="pre">LucidConsent.LucidConsentPage.format_answer()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.consent.LucidConsent.LucidConsentPage.get_bot_response"><code class="docutils literal notranslate"><span class="pre">LucidConsent.LucidConsentPage.get_bot_response()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.consent.MainConsent"><code class="docutils literal notranslate"><span class="pre">MainConsent</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.consent.MainConsent.MainConsentPage"><code class="docutils literal notranslate"><span class="pre">MainConsent.MainConsentPage</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.consent.MainConsent.MainConsentPage.format_answer"><code class="docutils literal notranslate"><span class="pre">MainConsent.MainConsentPage.format_answer()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.consent.MainConsent.MainConsentPage.get_bot_response"><code class="docutils literal notranslate"><span class="pre">MainConsent.MainConsentPage.get_bot_response()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.consent.NoConsent"><code class="docutils literal notranslate"><span class="pre">NoConsent</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.consent.OpenScienceConsent"><code class="docutils literal notranslate"><span class="pre">OpenScienceConsent</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.consent.OpenScienceConsent.OpenScienceConsentPage"><code class="docutils literal notranslate"><span class="pre">OpenScienceConsent.OpenScienceConsentPage</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.consent.OpenScienceConsent.OpenScienceConsentPage.format_answer"><code class="docutils literal notranslate"><span class="pre">OpenScienceConsent.OpenScienceConsentPage.format_answer()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.consent.OpenScienceConsent.OpenScienceConsentPage.get_bot_response"><code class="docutils literal notranslate"><span class="pre">OpenScienceConsent.OpenScienceConsentPage.get_bot_response()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.consent.PrincetonCAPRecruiterConsent"><code class="docutils literal notranslate"><span class="pre">PrincetonCAPRecruiterConsent</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.consent.PrincetonConsent"><code class="docutils literal notranslate"><span class="pre">PrincetonConsent</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.consent.PrincetonConsent.PrincetonConsentPage"><code class="docutils literal notranslate"><span class="pre">PrincetonConsent.PrincetonConsentPage</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.consent.PrincetonConsent.PrincetonConsentPage.format_answer"><code class="docutils literal notranslate"><span class="pre">PrincetonConsent.PrincetonConsentPage.format_answer()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.consent.PrincetonConsent.PrincetonConsentPage.get_bot_response"><code class="docutils literal notranslate"><span class="pre">PrincetonConsent.PrincetonConsentPage.get_bot_response()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.consent.PrincetonLabRecruiterConsent"><code class="docutils literal notranslate"><span class="pre">PrincetonLabRecruiterConsent</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.consent.PrincetonLabRecruiterConsent.PrincetonLabRecruiterConsentPage"><code class="docutils literal notranslate"><span class="pre">PrincetonLabRecruiterConsent.PrincetonLabRecruiterConsentPage</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.consent.PrincetonLabRecruiterConsent.PrincetonLabRecruiterConsentPage.format_answer"><code class="docutils literal notranslate"><span class="pre">PrincetonLabRecruiterConsent.PrincetonLabRecruiterConsentPage.format_answer()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.consent.PrincetonLabRecruiterConsent.PrincetonLabRecruiterConsentPage.get_bot_response"><code class="docutils literal notranslate"><span class="pre">PrincetonLabRecruiterConsent.PrincetonLabRecruiterConsentPage.get_bot_response()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.consent.VoluntaryWithNoCompensationConsent"><code class="docutils literal notranslate"><span class="pre">VoluntaryWithNoCompensationConsent</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.consent.VoluntaryWithNoCompensationConsent.VoluntaryWithNoCompensationConsentPage"><code class="docutils literal notranslate"><span class="pre">VoluntaryWithNoCompensationConsent.VoluntaryWithNoCompensationConsentPage</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.consent.VoluntaryWithNoCompensationConsent.VoluntaryWithNoCompensationConsentPage.format_answer"><code class="docutils literal notranslate"><span class="pre">VoluntaryWithNoCompensationConsent.VoluntaryWithNoCompensationConsentPage.format_answer()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.consent.VoluntaryWithNoCompensationConsent.VoluntaryWithNoCompensationConsentPage.get_bot_response"><code class="docutils literal notranslate"><span class="pre">VoluntaryWithNoCompensationConsent.VoluntaryWithNoCompensationConsentPage.get_bot_response()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/reference/api/consent.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitLab
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Real-time interaction | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=c601f6da" />
+<script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../../_static/site.js" defer></script>
+<script src="../../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../../genindex.html">
+<link rel="search" title="Search" href="../../search.html">
+<link rel="next" title="Querying and storing database objects" href="../project/classes_and_sqlalchemy.html">
+<link rel="prev" title="Live games: reference" href="live_games.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../../learn.html">Learn</a>
+    <a href="../../build.html" aria-current="true">Build</a>
+    <a href="../../run.html">Run</a>
+    <a href="../../demos/index.html">Demos</a>
+    <a href="../../reference/index.html">Reference</a>
+    <a href="../../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="code/multiplayer/realtime_interaction.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../../learn.html">Learn</a><a href="../../build.html">Build</a><a href="../../run.html">Run</a><a href="../../demos/index.html">Demos</a><a href="../../reference/index.html">Reference</a><a href="../../whats_new/index.html">What's new</a></div>
+  <div><a href="../../developer/index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Build<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Build"><a class="top" href="../../build.html">Build</a><ul>
+      <li><a href="../../design/index.html">Design</a></li>
+      <li class="open"><a href="../index.html">Code</a><p class="caption">Starting a project</p><ul>
+      <li><a href="../project/agentic_programming.html">Working with a coding agent</a></li>
+      <li><a href="../project/creating_an_experiment.html">Starting from a demo or an existing experiment</a></li>
+      <li><a href="../project/experiment_directory.html">Experiment directory</a></li>
+      <li><a href="../project/dependencies.html">Managing dependencies</a></li>
+      <li><a href="../project/running_and_debugging.html">Running and debugging locally</a></li>
+      <li><a href="../project/version_control_with_git.html">Using Git with an experiment</a></li>
+      <li><a href="../project/using_local_psynet_and_dallinger.html">Using a local copy of PsyNet or Dallinger</a></li></ul><p class="caption">Timeline</p><ul>
+      <li><a href="../writing_a_timeline.html">Writing a timeline</a></li></ul><p class="caption">Pages</p><ul>
+      <li><a href="../writing_pages.html">Writing pages</a></li>
+      <li><a href="../pages/control_gallery.html">Control gallery</a></li>
+      <li><a href="../pages/recording.html">Recording video and audio, and handling uploads</a></li>
+      <li><a href="../pages/event_management.html">Event management</a></li>
+      <li><a href="../pages/theming.html">Theming</a></li>
+      <li><a href="../pages/graphics.html">Graphics</a></li>
+      <li><a href="../pages/custom_front_ends.html">Custom front ends</a></li>
+      <li><a href="../pages/custom_routes.html">Exchanging data with the server</a></li>
+      <li><a href="../pages/unity_integration.html">Unity integration</a></li></ul><p class="caption">Trials</p><ul>
+      <li><a href="../writing_a_trial_maker.html">Writing a static trial maker</a></li>
+      <li><a href="../trials/keeping_a_task_on_one_page.html">Keeping a task on one page</a></li>
+      <li><a href="../writing_a_chain_experiment.html">Writing a chain experiment</a></li>
+      <li><a href="../trials/create_and_rate.html">Create and rate</a></li>
+      <li><a href="../trials/participant_and_trial_failure.html">Handling failed participants and trials</a></li></ul><p class="caption">Stimuli and media</p><ul>
+      <li><a href="../using_stimuli.html">Using stimuli and media</a></li>
+      <li><a href="../stimuli_on_s3.html">Hosting stimuli on S3</a></li>
+      <li><a href="../trials/assets.html">Managing assets</a></li></ul><p class="caption">Participants</p><ul>
+      <li><a href="../participants/consent.html">Consent</a></li>
+      <li><a href="../participants/prescreening_and_questionnaires.html">Pre-screening and questionnaires</a></li>
+      <li><a href="../participants/creating_prescreening_tasks.html">Creating pre-screening tasks</a></li>
+      <li><a href="../participants/payment.html">Payment</a></li>
+      <li><a href="../participants/internationalization.html">Internationalization</a></li></ul><p class="caption">Groups</p><ul>
+      <li><a href="writing_a_round_based_experiment.html">Writing a round-based experiment</a></li>
+      <li><a href="chatroom.html">Chatrooms</a></li>
+      <li><a href="pseudonyms.html">Pseudonyms</a></li>
+      <li><a href="synchronization.html">Groups and barriers in detail</a></li>
+      <li><a href="late_slow_and_leaving_players.html">Late, slow and leaving players: case studies</a></li>
+      <li><a href="live_game_tutorial.html">Building a live game</a></li>
+      <li><a href="live_games.html">Live games: reference</a></li>
+      <li><a href="#" aria-current="page">Real-time interaction</a></li></ul><p class="caption">Database</p><ul>
+      <li><a href="../project/classes_and_sqlalchemy.html">Querying and storing database objects</a></li></ul><p class="caption">Exercises</p><ul>
+      <li><a href="../exercises/timeline.html">Timeline exercise</a></li>
+      <li><a href="../exercises/graphics.html">Graphics exercise</a></li>
+      <li><a href="../exercises/js_synth.html">JSSynth exercises</a></li>
+      <li><a href="../exercises/donation_game.html">Donation game exercise</a></li></ul></li>
+      <li><a href="../../test/index.html">Test</a></li>
+      <li><a href="../../skills/index.html">Agent Skills</a></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../../build.html">Build</a><span aria-hidden="true">/</span><a href="../index.html">Writing code</a></nav>
+  <article class="doc" role="main">
+  <section id="real-time-interaction">
+<span id="realtime-interaction"></span><h1>Real-time interaction<a class="headerlink" href="#real-time-interaction" title="Link to this heading">¶</a></h1>
+<p>This page is for live features that aren’t games. Participants on the same
+page can interact live by exchanging WebSocket messages through the server,
+for example to chat or to edit a shared answer. The <a class="reference internal" href="chatroom.html"><span class="doc">chatroom</span></a> is built this way.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>To build a game, use a live game instead: start with the <a class="reference internal" href="live_game_tutorial.html"><span class="doc">live game
+tutorial</span></a>. A live game keeps its state and rules on
+the server, plays its bots and saves its record, so you don’t have to
+build those from the messages on this page.</p>
+</div>
+<div class="illustration"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200" class="wide" role="img" aria-label="Two participants&#x27; pages send messages through a channel on the server" font-family="Inter, system-ui, sans-serif">
+  <defs><path id="docs-person" d="M0-13.9a5.9 5.9 0 1 0 .01 0ZM0-2.2C4.2-2.2 6-.2 7.2 3 8 5.4 8.6 7.2 8.6 9.2 8.6 11.2 8 12 6.4 12H-6.4C-8 12-8.6 11.2-8.6 9.2-8.6 7.2-8 5.4-7.2 3-6-.2-4.2-2.2 0-2.2Z"/></defs>
+  <rect x="24" y="20" width="104" height="132" rx="17" fill="var(--ink, #1b1b1d)"/>
+  <rect x="29" y="25" width="94" height="122" rx="13" fill="var(--raised, #fff)"/>
+  <use href="#docs-person" transform="translate(160 127.2) scale(1.9)" fill="#009fe3"/>
+  <rect x="592" y="20" width="104" height="132" rx="17" fill="var(--ink, #1b1b1d)"/>
+  <rect x="597" y="25" width="94" height="122" rx="13" fill="var(--raised, #fff)"/>
+  <use href="#docs-person" transform="translate(560 127.2) scale(1.9)" fill="#f9b233"/>
+  <g class="in" style="--i:0">
+    <rect x="58" y="40" width="58" height="22" rx="10" fill="#009fe3"/>
+    <text x="87" y="55" font-size="11.5" font-weight="500" text-anchor="middle" fill="#fff">Hello</text>
+  </g>
+  <g class="in" style="--i:2">
+    <rect x="604" y="40" width="58" height="22" rx="10" fill="#009fe3"/>
+    <text x="633" y="55" font-size="11.5" font-weight="500" text-anchor="middle" fill="#fff">Hello</text>
+  </g>
+  <g class="in" style="--i:3">
+    <rect x="622" y="72" width="58" height="22" rx="10" fill="#f9b233"/>
+    <text x="651" y="87" font-size="11.5" font-weight="500" text-anchor="middle" fill="#1b1b1d">Hi there</text>
+  </g>
+  <g class="in" style="--i:5">
+    <rect x="36" y="72" width="58" height="22" rx="10" fill="#f9b233"/>
+    <text x="65" y="87" font-size="11.5" font-weight="500" text-anchor="middle" fill="#1b1b1d">Hi there</text>
+  </g>
+  <rect x="270" y="34" width="180" height="92" rx="18" fill="var(--raised, #fff)"/>
+  <text x="360" y="74" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink, #1b1b1d)">Channel</text>
+  <text x="360" y="98" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" fill="var(--soft, #626266)">group-12</text>
+  <text x="360" y="160" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink, #1b1b1d)">Server</text>
+  <g class="in" style="--i:1">
+    <path d="M190 62L260 62M254.4 57.8L260 62L254.4 66.2" fill="none" stroke="#009fe3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M460 62L530 62M524.4 57.8L530 62L524.4 66.2" fill="none" stroke="#009fe3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g class="in" style="--i:4">
+    <path d="M530 96L460 96M465.6 100.2L460 96L465.6 91.8" fill="none" stroke="#f9b233" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M260 96L190 96M195.6 100.2L190 96L195.6 91.8" fill="none" stroke="#f9b233" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="76" y="180" font-size="13.5" text-anchor="middle" fill="var(--soft, #626266)">One page</text>
+  <text x="644" y="180" font-size="13.5" text-anchor="middle" fill="var(--soft, #626266)">Another page</text>
+</svg>
+</div><section id="how-messages-travel">
+<h2>How messages travel<a class="headerlink" href="#how-messages-travel" title="Link to this heading">¶</a></h2>
+<p>WebSocket messaging comes from Dallinger. Each message belongs to a
+<strong>channel</strong>, identified by a string name. A page can talk to the server in
+two ways:</p>
+<ul class="simple">
+<li><p><strong>Checked connection.</strong> The page opens
+<code class="docutils literal notranslate"><span class="pre">dallinger.openExperimentSocket({scope:</span> <span class="pre">psynetTemplateData.websocketScope})</span></code>.
+PsyNet checks that the token belongs to the participant before accepting the
+connection, so the handler’s <code class="docutils literal notranslate"><span class="pre">participant</span></code> is the one who sent the
+message. Messages go only to the server: no other browser sees them. The
+server answers individual participants with
+<code class="docutils literal notranslate"><span class="pre">experiment.publish_to_participants(payload,</span> <span class="pre">participant_ids)</span></code>. Use this
+whenever it matters who sent a message or who reads the reply. The
+<a class="reference internal" href="chatroom.html"><span class="doc">chatroom</span></a> works this way.</p></li>
+<li><p><strong>Channel broadcast.</strong> The page connects with
+<code class="docutils literal notranslate"><span class="pre">PsyNetWebSocketChannel.connect()</span></code>. The server forwards each message at
+once to every browser connected to that channel, including the sender,
+before any experiment code runs. The handler’s <code class="docutils literal notranslate"><span class="pre">participant</span></code> is looked up
+from the <code class="docutils literal notranslate"><span class="pre">sender</span></code> or <code class="docutils literal notranslate"><span class="pre">participant_id</span></code> field of the message, which the
+browser writes and nobody checks. Any browser can connect to any channel and
+read everything sent on it, including what the server publishes with
+<code class="docutils literal notranslate"><span class="pre">publish_to_subscribers</span></code>. The socket itself is admitted with the
+participant’s token, so it also receives the server’s directed messages for
+this participant through <code class="docutils literal notranslate"><span class="pre">onDirect</span></code>; only those are trusted, never the
+channel’s own messages.</p></li>
+</ul>
+<p>In both cases only browsers connected at that moment receive a message;
+nothing is stored for later.</p>
+</section>
+<section id="the-server-as-the-authority">
+<h2>The server as the authority<a class="headerlink" href="#the-server-as-the-authority" title="Link to this heading">¶</a></h2>
+<p>Treat messages from browsers as requests and messages from the server as the
+record of what happened. The following design keeps participants in sync:</p>
+<ul class="simple">
+<li><p>The server stores the shared state in the database, for example in a table
+registered with <code class="docutils literal notranslate"><span class="pre">&#64;register_table</span></code>, in <code class="docutils literal notranslate"><span class="pre">trial.var</span></code>, or, for state the
+whole group shares, in <code class="docutils literal notranslate"><span class="pre">group_round.var</span></code> of the round that a group’s cued trials
+share (see <a class="reference internal" href="writing_a_round_based_experiment.html#rounds-one-trial-per-player"><span class="std std-ref">One trial per player per round</span></a>). Handlers run in
+several processes, so attributes on the handler object or on the
+experiment are not shared between messages.</p></li>
+<li><p>For each request, the handler checks it against the stored state, rejects
+it if it is out of turn, duplicated or late, and otherwise updates the
+state, commits, and publishes the new state.</p></li>
+<li><p>Browsers render only the state published by the server and ignore requests
+from other browsers. Timers, animations and “sending…” indicators are fine,
+but the browser does not decide what the state is.</p></li>
+<li><p>Keep as much of the experiment logic on the server as possible, so that page
+JavaScript stays small.</p></li>
+</ul>
+</section>
+<section id="channels-and-websocketelt">
+<h2>Channels and <code class="docutils literal notranslate"><span class="pre">WebSocketElt</span></code><a class="headerlink" href="#channels-and-websocketelt" title="Link to this heading">¶</a></h2>
+<p>A <a class="reference internal" href="../../reference/api/timeline.html#psynet.timeline.WebSocketElt" title="psynet.timeline.WebSocketElt"><code class="xref py py-class docutils literal notranslate"><span class="pre">WebSocketElt</span></code></a> subscribes the experiment to one
+channel and receives its messages in <code class="docutils literal notranslate"><span class="pre">handle_message</span></code>. Subclass it together
+with <code class="docutils literal notranslate"><span class="pre">NullElt</span></code>, which makes it invisible to participants, and give it a
+channel name that no other part of the experiment uses.
+<a class="reference internal" href="../../reference/api/chatroom.html#psynet.chatroom.EnableChatrooms" title="psynet.chatroom.EnableChatrooms"><code class="xref py py-class docutils literal notranslate"><span class="pre">EnableChatrooms</span></code></a> is built this way:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">EnableChatrooms</span><span class="p">(</span><span class="n">NullElt</span><span class="p">,</span> <span class="n">WebSocketElt</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Timeline element that activates the chatroom WebSocket channel.</span>
+
+<span class="sd">    Place this directly in the experiment timeline whenever any</span>
+<span class="sd">    :class:`~psynet.modular_page.ModularPage` in the experiment may use a</span>
+<span class="sd">    :class:`ChatRoom` component::</span>
+
+<span class="sd">        class MyExperiment(Experiment):</span>
+<span class="sd">            timeline = Timeline(</span>
+<span class="sd">                EnableChatrooms(),</span>
+<span class="sd">                TrialMaker(id_="trials", trial_class=MyTrial, ...),</span>
+<span class="sd">            )</span>
+
+<span class="sd">    This is a NullElt, invisible to participants.</span>
+
+<span class="sd">    """</span>
+
+    <span class="n">channel</span> <span class="o">=</span> <span class="s2">"modular_page_chat"</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">NullElt</span></code> and <code class="docutils literal notranslate"><span class="pre">WebSocketElt</span></code> are imported from <code class="docutils literal notranslate"><span class="pre">psynet.timeline</span></code>. Place
+the element in the experiment’s <code class="docutils literal notranslate"><span class="pre">Timeline</span></code>, not in <code class="docutils literal notranslate"><span class="pre">show_trial</span></code>: PsyNet
+registers handlers when it processes the timeline at launch. Several elements
+with different channels can be used in one experiment.</p>
+<p>PsyNet uses the channels <code class="docutils literal notranslate"><span class="pre">modular_page_chat</span></code>, <code class="docutils literal notranslate"><span class="pre">psynet_experiment</span></code> and
+names beginning with <code class="docutils literal notranslate"><span class="pre">psynet_</span></code> itself, and Dallinger uses
+<code class="docutils literal notranslate"><span class="pre">dallinger_control</span></code>. Avoid these names.</p>
+</section>
+<section id="sending-and-receiving-messages">
+<h2>Sending and receiving messages<a class="headerlink" href="#sending-and-receiving-messages" title="Link to this heading">¶</a></h2>
+<section id="handling-messages-on-the-server">
+<h3>Handling messages on the server<a class="headerlink" href="#handling-messages-on-the-server" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">handle_message</span></code> receives the message as a JSON string, the channel name,
+the <code class="docutils literal notranslate"><span class="pre">participant</span></code> and <code class="docutils literal notranslate"><span class="pre">node</span></code> (or <code class="docutils literal notranslate"><span class="pre">None</span></code>), the time the server received
+it, and the experiment. Set <code class="docutils literal notranslate"><span class="pre">requires_checked_connection</span> <span class="pre">=</span> <span class="pre">True</span></code> on the
+element to take messages only from checked connections. <code class="docutils literal notranslate"><span class="pre">participant</span></code> is
+then the checked sender, the handler runs on the web process that holds the
+socket, and frames sent to the channel any other way are ignored.</p>
+<p>The chatroom’s handler only lets a participant join the room their current
+page shows:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">handle_message</span><span class="p">(</span>
+    <span class="bp">self</span><span class="p">,</span> <span class="n">message</span><span class="p">,</span> <span class="n">channel_name</span><span class="p">,</span> <span class="n">participant</span><span class="p">,</span> <span class="n">node</span><span class="p">,</span> <span class="n">receive_time</span><span class="p">,</span> <span class="n">experiment</span>
+<span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">dallinger</span><span class="w"> </span><span class="kn">import</span> <span class="n">db</span>
+
+    <span class="n">data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+    <span class="n">room_id</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"room_id"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">room_id</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">participant</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span>
+
+    <span class="n">msg_type</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"type"</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">msg_type</span> <span class="o">==</span> <span class="s2">"join_room"</span><span class="p">:</span>
+        <span class="n">chatroom</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_shown_chatroom</span><span class="p">(</span><span class="n">experiment</span><span class="p">,</span> <span class="n">participant</span><span class="p">,</span> <span class="n">room_id</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">chatroom</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+                <span class="s2">"Refused to let participant </span><span class="si">%s</span><span class="s2"> join chat room </span><span class="si">%r</span><span class="s2">, which "</span>
+                <span class="s2">"their current page doesn't show."</span><span class="p">,</span>
+                <span class="n">participant</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+                <span class="n">room_id</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="k">return</span>
+        <span class="c1"># Close any active session for this participant in this room,</span>
+        <span class="c1"># then open a new one.  This handles reconnects cleanly and</span>
+        <span class="c1"># preserves a full join/leave history per room.</span>
+        <span class="n">ChatRoomMember</span><span class="o">.</span><span class="n">query</span><span class="o">.</span><span class="n">filter_by</span><span class="p">(</span>
+            <span class="n">participant_id</span><span class="o">=</span><span class="n">participant</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+            <span class="n">room_id</span><span class="o">=</span><span class="n">room_id</span><span class="p">,</span>
+            <span class="n">active</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="p">)</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">"active"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"leave_time"</span><span class="p">:</span> <span class="n">receive_time</span><span class="p">})</span>
+        <span class="n">db</span><span class="o">.</span><span class="n">session</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+            <span class="n">ChatRoomMember</span><span class="p">(</span>
+                <span class="n">participant_id</span><span class="o">=</span><span class="n">participant</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+                <span class="n">room_id</span><span class="o">=</span><span class="n">room_id</span><span class="p">,</span>
+                <span class="n">page_uuid</span><span class="o">=</span><span class="n">participant</span><span class="o">.</span><span class="n">page_uuid</span><span class="p">,</span>
+                <span class="n">anonymous</span><span class="o">=</span><span class="n">chatroom</span><span class="o">.</span><span class="n">names</span> <span class="o">==</span> <span class="s2">"anonymous"</span><span class="p">,</span>
+                <span class="n">active</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="n">join_time</span><span class="o">=</span><span class="n">receive_time</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+        <span class="n">db</span><span class="o">.</span><span class="n">session</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_send_occupancy</span><span class="p">(</span><span class="n">experiment</span><span class="p">,</span> <span class="n">room_id</span><span class="p">)</span>
+
+</pre></div>
+</div>
+<p>It then sends the room’s current members to those members only:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">_send_occupancy</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">experiment</span><span class="p">,</span> <span class="n">room_id</span><span class="p">):</span>
+    <span class="n">occupants</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_occupants</span><span class="p">(</span><span class="n">room_id</span><span class="p">)</span>
+    <span class="n">update</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"occupancy_update"</span><span class="p">,</span>
+        <span class="s2">"room_id"</span><span class="p">:</span> <span class="n">room_id</span><span class="p">,</span>
+        <span class="s2">"participants"</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">occupants</span><span class="p">),</span>
+    <span class="p">}</span>
+    <span class="n">_publish</span><span class="p">(</span>
+        <span class="n">experiment</span><span class="p">,</span>
+        <span class="n">room_id</span><span class="p">,</span>
+        <span class="n">occupants</span><span class="p">,</span>
+        <span class="p">{</span><span class="o">**</span><span class="n">update</span><span class="p">,</span> <span class="s2">"pseudonyms"</span><span class="p">:</span> <span class="n">_pseudonyms</span><span class="p">(</span><span class="n">occupants</span><span class="p">)},</span>
+        <span class="p">{</span><span class="o">**</span><span class="n">update</span><span class="p">,</span> <span class="s2">"pseudonyms"</span><span class="p">:</span> <span class="p">{}},</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">publish_to_participants</span></code> takes anything <code class="docutils literal notranslate"><span class="pre">json.dumps</span></code> accepts and a list
+of participant IDs, and delivers the payload to every connection those
+participants hold. PsyNet only accepts a connection that names a participant
+if it carries their token.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Never forward a participant’s payload unchanged with
+<code class="docutils literal notranslate"><span class="pre">publish_to_participants</span></code>: the recipients’ pages would trust whatever
+<code class="docutils literal notranslate"><span class="pre">type</span></code> that participant chose. Wrap forwarded content in your own
+message with a fixed <code class="docutils literal notranslate"><span class="pre">type</span></code>, for example
+<code class="docutils literal notranslate"><span class="pre">{&quot;type&quot;:</span> <span class="pre">&quot;chat_message&quot;,</span> <span class="pre">&quot;text&quot;:</span> <span class="pre">text}</span></code>. PsyNet raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>
+for the message types it reserves for its own directed messages, such as
+<code class="docutils literal notranslate"><span class="pre">timeline_hold_wake</span></code>. Only <code class="docutils literal notranslate"><span class="pre">self.publish_to_participants</span></code> checks this;
+don’t call Dallinger’s <code class="docutils literal notranslate"><span class="pre">publish_to_participants</span></code> directly.</p>
+</div>
+<p>An element without <code class="docutils literal notranslate"><span class="pre">requires_checked_connection</span></code> gets every message on its
+channel from a worker process. It can reply with
+<code class="docutils literal notranslate"><span class="pre">experiment.publish_to_subscribers(json.dumps(payload),</span> <span class="pre">channel)</span></code>, which
+reaches every browser on the channel and the experiment itself, so give the
+server’s own messages a <code class="docutils literal notranslate"><span class="pre">type</span></code> that the handler ignores. Never send such a
+handler anything that only one participant should see.</p>
+</section>
+<section id="connecting-from-the-page">
+<h3>Connecting from the page<a class="headerlink" href="#connecting-from-the-page" title="Link to this heading">¶</a></h3>
+<p>For a checked connection, open the socket in a page module’s <code class="docutils literal notranslate"><span class="pre">activate()</span></code>
+function and close it in its cleanup function (see
+<a class="reference internal" href="../pages/custom_front_ends.html"><span class="doc">Custom front ends</span></a>). <code class="docutils literal notranslate"><span class="pre">send(channel,</span> <span class="pre">message)</span></code> encodes the
+message as JSON and queues it while the socket is reconnecting. <code class="docutils literal notranslate"><span class="pre">onOpen</span></code> runs
+each time the socket connects, <code class="docutils literal notranslate"><span class="pre">onDirect</span></code> receives the server’s directed messages
+already decoded, and <code class="docutils literal notranslate"><span class="pre">onRefused</span></code> runs if PsyNet refuses the connection.
+PsyNet sends its own directed messages to the same connections (for example
+<code class="docutils literal notranslate"><span class="pre">{&quot;type&quot;:</span> <span class="pre">&quot;timeline_hold_wake&quot;,</span> <span class="pre">...}</span></code>), so every <code class="docutils literal notranslate"><span class="pre">onDirect</span></code> handler, here
+and on a channel broadcast below, should check <code class="docutils literal notranslate"><span class="pre">message.type</span></code> and ignore
+types it doesn’t handle. The chatroom widget connects like this:</p>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="nx">chatConnection</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">dallinger</span><span class="p">.</span><span class="nx">openExperimentSocket</span><span class="p">({</span>
+<span class="w">    </span><span class="nx">scope</span><span class="o">:</span><span class="w"> </span><span class="nx">psynetTemplateData</span><span class="p">.</span><span class="nx">websocketScope</span><span class="p">,</span>
+<span class="p">});</span>
+<span class="nx">chatConnection</span><span class="p">.</span><span class="nx">onOpen</span><span class="p">(</span><span class="kd">function</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">leftChat</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="c1">// Sent again on every reconnect, since the server may have</span>
+<span class="w">    </span><span class="c1">// marked this participant as having left the room.</span>
+<span class="w">    </span><span class="nx">chatConnection</span><span class="p">.</span><span class="nx">send</span><span class="p">(</span><span class="nx">CHANNEL</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="nx">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"join_room"</span><span class="p">,</span><span class="w"> </span><span class="nx">room_id</span><span class="o">:</span><span class="w"> </span><span class="nx">ROOM_ID</span><span class="p">});</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">SHOW_HISTORY</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="nx">historyReady</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nx">chatConnection</span><span class="p">.</span><span class="nx">send</span><span class="p">(</span><span class="nx">CHANNEL</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="nx">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"request_state"</span><span class="p">,</span><span class="w"> </span><span class="nx">room_id</span><span class="o">:</span><span class="w"> </span><span class="nx">ROOM_ID</span><span class="p">});</span>
+<span class="w">        </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="nx">enableChat</span><span class="p">();</span>
+<span class="p">});</span>
+<span class="nx">chatConnection</span><span class="p">.</span><span class="nx">raw</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">"close"</span><span class="p">,</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">leftChat</span><span class="p">)</span><span class="w"> </span><span class="nx">sendButton</span><span class="p">.</span><span class="nx">disabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="p">});</span>
+<span class="nx">chatConnection</span><span class="p">.</span><span class="nx">onRefused</span><span class="p">(</span><span class="kd">function</span><span class="w"> </span><span class="p">(</span><span class="nx">code</span><span class="p">,</span><span class="w"> </span><span class="nx">reason</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">sendButton</span><span class="p">.</span><span class="nx">disabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">warn</span><span class="p">(</span><span class="s2">"The server refused the chatroom connection: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">reason</span><span class="p">);</span>
+<span class="p">});</span>
+<span class="nx">chatConnection</span><span class="p">.</span><span class="nx">onDirect</span><span class="p">(</span><span class="kd">function</span><span class="w"> </span><span class="p">(</span><span class="nx">msg</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">leftChat</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">msg</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">String</span><span class="p">(</span><span class="nx">msg</span><span class="p">.</span><span class="nx">room_id</span><span class="p">)</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="nb">String</span><span class="p">(</span><span class="nx">ROOM_ID</span><span class="p">))</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">msg</span><span class="p">.</span><span class="nx">type</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"message"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">historyReady</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nx">pendingLive</span><span class="p">.</span><span class="nx">push</span><span class="p">(</span><span class="nx">msg</span><span class="p">);</span>
+<span class="w">            </span><span class="k">return</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="nx">renderMessage</span><span class="p">(</span><span class="nx">msg</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">msg</span><span class="p">.</span><span class="nx">type</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"occupancy_update"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nx">noteOthers</span><span class="p">(</span><span class="nx">msg</span><span class="p">.</span><span class="nx">participants</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">[]);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">SHOW_PARTS</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nx">rebuildParticipantList</span><span class="p">(</span><span class="nx">msg</span><span class="p">.</span><span class="nx">participants</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">[],</span><span class="w"> </span><span class="nx">msg</span><span class="p">.</span><span class="nx">pseudonyms</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">{});</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">msg</span><span class="p">.</span><span class="nx">type</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"history"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">SHOW_HISTORY</span><span class="p">)</span><span class="w"> </span><span class="nx">finishHistoryLoad</span><span class="p">(</span><span class="nx">msg</span><span class="p">.</span><span class="nx">messages</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">[]);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">});</span>
+</pre></div>
+</div>
+<p>For a channel broadcast, every timeline page provides
+<code class="docutils literal notranslate"><span class="pre">PsyNetWebSocketChannel.connect()</span></code>. It takes the channel name and
+<code class="docutils literal notranslate"><span class="pre">onOpen</span></code>, <code class="docutils literal notranslate"><span class="pre">onMessage</span></code>, <code class="docutils literal notranslate"><span class="pre">onDirect</span></code> and <code class="docutils literal notranslate"><span class="pre">onClose</span></code> callbacks, and returns
+a connection with <code class="docutils literal notranslate"><span class="pre">send(message)</span></code>, <code class="docutils literal notranslate"><span class="pre">isOpen()</span></code> and <code class="docutils literal notranslate"><span class="pre">close()</span></code>. <code class="docutils literal notranslate"><span class="pre">send</span></code>
+raises an error if the connection is not open. Include <code class="docutils literal notranslate"><span class="pre">sender</span></code> in every
+message so that the handler receives a participant. <code class="docutils literal notranslate"><span class="pre">onMessage</span></code> receives
+frames published on the channel, which any page can publish, so never trust
+them. <code class="docutils literal notranslate"><span class="pre">onDirect</span></code> receives directed messages that the server sends with
+<code class="docutils literal notranslate"><span class="pre">publish_to_participants</span></code>; these reach only this participant’s checked
+connections, and can arrive before <code class="docutils literal notranslate"><span class="pre">onOpen</span></code> runs. As above, check
+<code class="docutils literal notranslate"><span class="pre">message.type</span></code> because PsyNet’s own directed messages arrive here too.</p>
+</section>
+</section>
+<section id="keeping-shared-state-consistent">
+<h2>Keeping shared state consistent<a class="headerlink" href="#keeping-shared-state-consistent" title="Link to this heading">¶</a></h2>
+<ul>
+<li><p><strong>Concurrent handlers.</strong> Several processes can handle messages at
+the same time, so two messages may be processed in a different order from
+the one in which they arrived. Lock the rows you read and update, for
+example with SQLAlchemy’s <code class="docutils literal notranslate"><span class="pre">with_for_update()</span></code>, and number turns or actions
+so that the handler can reject stale ones.</p></li>
+<li><p><strong>Publish after commit.</strong> Publish the new state only after
+<code class="docutils literal notranslate"><span class="pre">db.session.commit()</span></code>, so that a browser that asks for the state straight
+away gets the same version.</p></li>
+<li><p><strong>Catching up.</strong> A browser misses anything published while it was
+disconnected or still loading the page. <code class="docutils literal notranslate"><span class="pre">onOpen</span></code> runs on the first
+connection and after every reconnection, so ask for the full state there.
+The chatroom sends a <code class="docutils literal notranslate"><span class="pre">request_state</span></code> message and the server replies with
+the stored messages, to that participant only:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">elif</span> <span class="n">msg_type</span> <span class="o">==</span> <span class="s2">"request_state"</span><span class="p">:</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">_send_history</span><span class="p">(</span><span class="n">experiment</span><span class="p">,</span> <span class="n">room_id</span><span class="p">,</span> <span class="n">participant</span><span class="p">,</span> <span class="n">membership</span><span class="o">.</span><span class="n">anonymous</span><span class="p">)</span>
+
+</pre></div>
+</div>
+<p>A page reload resumes the same way, because the page reconnects and asks
+again.</p>
+</li>
+<li><p><strong>Recording the outcome.</strong> Store the result of the interaction on the trial,
+for example in its answer or <code class="docutils literal notranslate"><span class="pre">trial.var</span></code>, and include everything later
+analysis or node creation needs. In chain experiments,
+<code class="docutils literal notranslate"><span class="pre">summarize_trials</span></code> builds the next node from the trials, so it can only
+use what they contain.</p></li>
+</ul>
+</section>
+<section id="disconnects-and-timeouts">
+<h2>Disconnects and timeouts<a class="headerlink" href="#disconnects-and-timeouts" title="Link to this heading">¶</a></h2>
+<p>Both kinds of connection reconnect automatically after they drop, and
+<code class="docutils literal notranslate"><span class="pre">onOpen</span></code> runs again when they come back. Disable controls in between:
+<code class="docutils literal notranslate"><span class="pre">PsyNetWebSocketChannel</span></code>’s <code class="docutils literal notranslate"><span class="pre">send</span></code> fails while the connection is closed,
+and a checked connection queues messages until it reopens, which may surprise
+a participant who sees nothing happen.</p>
+<p>When a browser connects, disconnects, or joins or leaves a channel, Dallinger
+publishes an event on the <code class="docutils literal notranslate"><span class="pre">dallinger_control</span></code> channel, with the
+participant ID the browser connected with in <code class="docutils literal notranslate"><span class="pre">client.participant_id</span></code>. The
+experiment is subscribed to <code class="docutils literal notranslate"><span class="pre">dallinger_control</span></code> whenever it has a
+<code class="docutils literal notranslate"><span class="pre">WebSocketElt</span></code> or sets <code class="docutils literal notranslate"><span class="pre">channel</span></code>, but these events do not reach
+<code class="docutils literal notranslate"><span class="pre">WebSocketElt</span></code> handlers. To react to them, override the experiment’s
+<code class="docutils literal notranslate"><span class="pre">receive_message</span></code>, call <code class="docutils literal notranslate"><span class="pre">super().receive_message(...)</span></code> so that the
+<code class="docutils literal notranslate"><span class="pre">WebSocketElt</span></code> handlers still run, and check <code class="docutils literal notranslate"><span class="pre">channel_name</span></code>. The
+<code class="docutils literal notranslate"><span class="pre">websocket_chatroom</span></code> demo sets <code class="docutils literal notranslate"><span class="pre">channel</span></code> directly and marks a participant
+as absent when their browser leaves the chatroom channel:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">elif</span> <span class="n">channel_name</span> <span class="o">==</span> <span class="s2">"dallinger_control"</span><span class="p">:</span>
+    <span class="c1"># dallinger_control carries infrastructure events. We listen for</span>
+    <span class="c1"># "unsubscribed" on our channel, which Dallinger fires when a client's</span>
+    <span class="c1"># WebSocket drops unexpectedly (e.g. closed tab, network loss). This</span>
+    <span class="c1"># serves as a fallback so participants who disconnect without sending</span>
+    <span class="c1"># leave_room are still marked as absent.</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span>
+        <span class="n">msg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"type"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"channel"</span>
+        <span class="ow">and</span> <span class="n">msg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"channel"</span><span class="p">)</span> <span class="o">==</span> <span class="n">GLOBAL_CHANNEL</span>
+        <span class="ow">and</span> <span class="n">msg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"event"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"unsubscribed"</span>
+    <span class="p">):</span>
+        <span class="k">return</span>
+    <span class="k">if</span> <span class="n">participant</span> <span class="ow">and</span> <span class="n">participant</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"subscribed"</span><span class="p">,</span> <span class="kc">False</span><span class="p">):</span>
+        <span class="n">participant</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">subscribed</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="n">participant</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">left_at</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">(</span><span class="n">timezone</span><span class="o">.</span><span class="n">utc</span><span class="p">)</span><span class="o">.</span><span class="n">isoformat</span><span class="p">()</span>
+        <span class="n">db</span><span class="o">.</span><span class="n">session</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_broadcast_occupancy</span><span class="p">()</span>
+
+</pre></div>
+</div>
+<p>Do not give a <code class="docutils literal notranslate"><span class="pre">WebSocketElt</span></code> the channel <code class="docutils literal notranslate"><span class="pre">dallinger_control</span></code>: the
+experiment is already subscribed to it, so each event would be handled twice.</p>
+<p>A dropped connection is often followed by a reconnection, so do not treat it
+as the participant leaving the experiment. Use the group’s barrier timeouts
+(see <a class="reference internal" href="synchronization.html"><span class="doc">Groups and barriers in detail</span></a>) to remove members who stop responding. Turn time
+limits need a deadline stored with the state: reject actions that arrive after
+it, and have the page send a timeout request when its countdown ends.</p>
+</section>
+<section id="testing">
+<h2>Testing<a class="headerlink" href="#testing" title="Link to this heading">¶</a></h2>
+<p>Bots in <code class="docutils literal notranslate"><span class="pre">test_n_bots</span></code> tests submit pages over HTTP and do not open
+WebSockets. On a live page, a bot submits <code class="docutils literal notranslate"><span class="pre">get_bot_response</span></code> like any other
+page. Test the server side by calling <code class="docutils literal notranslate"><span class="pre">handle_message</span></code> directly, as
+<code class="docutils literal notranslate"><span class="pre">tests/isolated/test_chatroom.py</span></code> does for the chatroom. Test the browser
+side with a <a class="reference internal" href="../../test/frontend.html"><span class="doc">Playwright test</span></a> that opens one browser
+context per participant, so that each has its own identity; the test for the
+<code class="docutils literal notranslate"><span class="pre">websocket_chatroom</span></code> demo, <code class="docutils literal notranslate"><span class="pre">tests/playwright/demos/websocket_chatroom.spec.js</span></code>,
+does this with two participants. Test out-of-turn and duplicate actions,
+reloading the page mid-interaction, and what each participant can see, as
+well as the normal flow.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>The <a class="reference internal" href="../../skills/realtime-synchronous-experiments.html"><span class="doc">Implement real-time synchronous PsyNet experiments</span></a> skill.</p>
+</div>
+</section>
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="live_games.html" rel="prev"><span>Previous</span><b>Live games: reference</b></a><a class="next" href="../project/classes_and_sqlalchemy.html" rel="next"><span>Next</span><b>Querying and storing database objects</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#how-messages-travel">How messages travel</a></li>
+<li><a class="reference internal" href="#the-server-as-the-authority">The server as the authority</a></li>
+<li><a class="reference internal" href="#channels-and-websocketelt">Channels and <code class="docutils literal notranslate"><span class="pre">WebSocketElt</span></code></a></li>
+<li><a class="reference internal" href="#sending-and-receiving-messages">Sending and receiving messages</a><ul>
+<li><a class="reference internal" href="#handling-messages-on-the-server">Handling messages on the server</a></li>
+<li><a class="reference internal" href="#connecting-from-the-page">Connecting from the page</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#keeping-shared-state-consistent">Keeping shared state consistent</a></li>
+<li><a class="reference internal" href="#disconnects-and-timeouts">Disconnects and timeouts</a></li>
+<li><a class="reference internal" href="#testing">Testing</a></li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/code/multiplayer/realtime_interaction.rst">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../../introduction/index.html">About</a>
+    <a href="../../introduction/team.html">Team</a>
+    <a href="../../introduction/citing.html">Cite</a>
+    <a href="../../developer/index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

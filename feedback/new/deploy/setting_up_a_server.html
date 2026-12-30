@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Setting up a server | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=c601f6da" />
+<script src="../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../_static/site.js" defer></script>
+<script src="../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../genindex.html">
+<link rel="search" title="Search" href="../search.html">
+<link rel="next" title="Running a study" href="running_a_study.html">
+<link rel="prev" title="How deployment works" href="how_deployment_works.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../learn.html">Learn</a>
+    <a href="../build.html">Build</a>
+    <a href="../run.html" aria-current="true">Run</a>
+    <a href="../demos/index.html">Demos</a>
+    <a href="../reference/index.html">Reference</a>
+    <a href="../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="deploy/setting_up_a_server.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../learn.html">Learn</a><a href="../build.html">Build</a><a href="../run.html">Run</a><a href="../demos/index.html">Demos</a><a href="../reference/index.html">Reference</a><a href="../whats_new/index.html">What's new</a></div>
+  <div><a href="../developer/index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Run<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Run"><a class="top" href="../run.html">Run</a><ul>
+      <li class="open"><a href="index.html">Deploy</a><ul>
+      <li><a href="how_deployment_works.html">How deployment works</a></li>
+      <li><a href="#" aria-current="page">Setting up a server</a></li>
+      <li><a href="running_a_study.html">Running a study</a></li>
+      <li><a href="recruiters/index.html">Choosing a recruiter</a></li>
+      <li><a href="reference/index.html">Deployment reference</a></li></ul></li>
+      <li><a href="../data/index.html">Data</a></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../run.html">Run</a><span aria-hidden="true">/</span><a href="index.html">Deploying experiments</a></nav>
+  <article class="doc" role="main">
+  <section id="setting-up-a-server">
+<h1>Setting up a server<a class="headerlink" href="#setting-up-a-server" title="Link to this heading">¶</a></h1>
+<p>You set up a server once and then deploy any number of experiments to it.</p>
+<div class="illustration"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 212" class="wide" role="img" aria-label="One server with a name, and an address below that name for each experiment" font-family="Inter, system-ui, sans-serif">
+  <defs><path id="docs-person" d="M0-13.9a5.9 5.9 0 1 0 .01 0ZM0-2.2C4.2-2.2 6-.2 7.2 3 8 5.4 8.6 7.2 8.6 9.2 8.6 11.2 8 12 6.4 12H-6.4C-8 12-8.6 11.2-8.6 9.2-8.6 7.2-8 5.4-7.2 3-6-.2-4.2-2.2 0-2.2Z"/></defs>
+  <rect x="34" y="38" width="150" height="104" rx="16" fill="var(--ink, #1b1b1d)"/>
+  <rect x="48" y="52" width="122" height="13.5" rx="5" fill="color-mix(in srgb, var(--on-ink, #fff) 20%, transparent)"/>
+  <circle cx="60" cy="58.8" r="3.2" fill="#009640"/>
+  <rect x="48" y="72.5" width="122" height="13.5" rx="5" fill="color-mix(in srgb, var(--on-ink, #fff) 20%, transparent)"/>
+  <circle cx="60" cy="79.2" r="3.2" fill="#009640"/>
+  <rect x="48" y="93" width="122" height="13.5" rx="5" fill="color-mix(in srgb, var(--on-ink, #fff) 20%, transparent)"/>
+  <circle cx="60" cy="99.8" r="3.2" fill="#f9b233"/>
+  <rect x="48" y="113.5" width="122" height="13.5" rx="5" fill="color-mix(in srgb, var(--on-ink, #fff) 20%, transparent)"/>
+  <circle cx="60" cy="120.2" r="3.2" fill="#009640"/>
+  <text x="109" y="172" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink, #1b1b1d)">Your server</text>
+  <text x="109" y="192" font-size="13.5" text-anchor="middle" fill="var(--soft, #626266)">set up once</text>
+  <g class="in" style="--i:0">
+    <path d="M196 90L246 42M239 42.8L246 42L244.9 48.9" fill="none" stroke="var(--faint, #8a8a8f)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="258" y="20" width="316" height="44" rx="12" fill="var(--raised, #fff)"/>
+    <circle cx="280" cy="42" r="6" fill="#009fe3"/>
+    <text x="298" y="47" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="var(--ink, #1b1b1d)">https://chords.my-server.org</text>
+    <use href="#docs-person" transform="translate(600 45.8) scale(1.4)" fill="#009fe3"/>
+    <use href="#docs-person" transform="translate(632 45.8) scale(1.4)" fill="#f9b233"/>
+    <use href="#docs-person" transform="translate(664 45.8) scale(1.4)" fill="#009640"/>
+  </g>
+  <g class="in" style="--i:1">
+    <path d="M196 90L246 100M241.4 94.8L246 100L239.7 103.1" fill="none" stroke="var(--faint, #8a8a8f)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="258" y="78" width="316" height="44" rx="12" fill="var(--raised, #fff)"/>
+    <circle cx="280" cy="100" r="6" fill="#be1622"/>
+    <text x="298" y="105" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="var(--ink, #1b1b1d)">https://stories.my-server.org</text>
+    <use href="#docs-person" transform="translate(600 103.8) scale(1.4)" fill="#009640"/>
+    <use href="#docs-person" transform="translate(632 103.8) scale(1.4)" fill="#be1622"/>
+    <use href="#docs-person" transform="translate(664 103.8) scale(1.4)" fill="#7a5bb5"/>
+  </g>
+  <g class="in" style="--i:2">
+    <path d="M196 90L246 158M246.1 151L246 158L239.3 156" fill="none" stroke="var(--faint, #8a8a8f)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="258" y="136" width="316" height="44" rx="12" fill="var(--raised, #fff)"/>
+    <circle cx="280" cy="158" r="6" fill="#009640"/>
+    <text x="298" y="163" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="var(--ink, #1b1b1d)">https://tapping.my-server.org</text>
+    <use href="#docs-person" transform="translate(600 161.8) scale(1.4)" fill="#7a5bb5"/>
+    <use href="#docs-person" transform="translate(632 161.8) scale(1.4)" fill="#009fe3"/>
+    <use href="#docs-person" transform="translate(664 161.8) scale(1.4)" fill="#f9b233"/>
+  </g>
+</svg>
+</div><section id="choosing-a-server">
+<h2>Choosing a server<a class="headerlink" href="#choosing-a-server" title="Link to this heading">¶</a></h2>
+<p>A PsyNet server is a Linux machine (Ubuntu is recommended) that meets these
+requirements:</p>
+<ul class="simple">
+<li><p>You can log in over SSH with a key file, without a password.</p></li>
+<li><p>The account you log in with can run Docker: either it is in the <code class="docutils literal notranslate"><span class="pre">docker</span></code>
+group, or it has passwordless <code class="docutils literal notranslate"><span class="pre">sudo</span></code> so that Dallinger can install Docker
+and add it to the group when you register the server.</p></li>
+<li><p>Ports 80 and 443 are free and reachable from the internet.</p></li>
+<li><p>It has a DNS name, and every subdomain of that name resolves to the server
+as well (a wildcard record such as <code class="docutils literal notranslate"><span class="pre">*.my-server.example.org</span></code>). Each
+experiment is served at a subdomain.</p></li>
+</ul>
+<p>A pilot runs on a machine with 2 CPU cores and 8 GB of RAM, such as an AWS
+<code class="docutils literal notranslate"><span class="pre">m7i.large</span></code> instance. A live study usually needs at least 4 cores and 16 GB,
+such as an <code class="docutils literal notranslate"><span class="pre">m7i.xlarge</span></code>; to size the server for your study, see
+<a class="reference internal" href="#choosing-server-size"><span class="std std-ref">Choosing a server size</span></a>. Allow 5 GB of RAM for each experiment that runs
+on the server at the same time.</p>
+<p>The usual choices are:</p>
+<ul class="simple">
+<li><p><strong>An AWS EC2 instance provisioned by Dallinger.</strong> One command creates the
+machine, its DNS records and its registration. You pay for the instance
+while it exists; at the time of writing (October 2026) an <code class="docutils literal notranslate"><span class="pre">m7i.xlarge</span></code>
+costs around $0.23 an hour, so a five-hour study costs around $1.</p></li>
+<li><p><strong>A virtual machine from any cloud provider</strong>, such as Hetzner, Contabo, or
+AWS configured by hand in the console.</p></li>
+<li><p><strong>A physical machine</strong> run by you or your institution.</p></li>
+</ul>
+<p>A server that Dallinger doesn’t provision needs key-based SSH login and DNS
+records before you register it; see
+<a class="reference internal" href="reference/manual_server_setup.html"><span class="doc">Manual server setup</span></a>.</p>
+<div class="lab-note admonition">
+<p class="admonition-title">In a lab</p>
+<p>Your lab may already run a shared server or a shared AWS account. Ask your
+lab administrator which server to use before you set up a new one, and to
+confirm that:</p>
+<ul class="simple">
+<li><p>you have access to the lab’s GitLab group;</p></li>
+<li><p>you can push to the lab’s Docker registry, if the lab pushes images to
+one;</p></li>
+<li><p>your SSH key is registered wherever the lab requires it, for example
+on GitLab or on the lab’s servers;</p></li>
+<li><p>you have received the lab’s credential files (see below).</p></li>
+</ul>
+</div>
+<section id="choosing-a-server-size">
+<span id="choosing-server-size"></span><h3>Choosing a server size<a class="headerlink" href="#choosing-a-server-size" title="Link to this heading">¶</a></h3>
+<p>How many participants a server can serve at the same time depends mostly on
+its CPU. What matters is the number taking part at the same moment, not the
+total: recruitment platforms can send many participants within minutes of a
+study opening, so plan for that peak rather than for the average.</p>
+<p>In one test, a simple rating experiment (ten static trials and one async
+process) ran on a desktop server with 8 cores, 16 CPU threads and 32 GB of
+RAM (AMD Ryzen 7 5800X). With bots working at a realistic pace, it served up
+to about 640 at once, with a 95th-percentile response time of about 180 ms
+and no errors. That is about 40 participants per CPU thread. At 640 the CPU
+was the limit: the web workers used about 9 threads and the database about
+3, and with more bots the server handled fewer requests a second. Memory
+was not the limit: the experiment used under 5 GB.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The figures in this section apply to apps deployed with Cloudflare
+ingress, which have their own database server and a larger database
+connection pool. Classic-ingress apps share one database server, whose
+smaller pool caps each app at about 200 participants at a time, whatever
+the server’s size: in the same test, the response time rose to over
+400 ms at 320 bots while most of the CPU sat idle. Dallinger 12.4 and
+earlier have the smaller pool for every app.</p>
+</div>
+<p>A cloud vCPU is one CPU thread, often on a slower core, and most experiments
+do more work per page than this one, so as a starting point plan on 20 to 30
+participants at a time per vCPU:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>AWS instance</p></th>
+<th class="head"><p>vCPUs</p></th>
+<th class="head"><p>RAM</p></th>
+<th class="head"><p>Participants at a time</p></th>
+<th class="head"><p>Price per hour</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">m7i.large</span></code></p></td>
+<td><p>2</p></td>
+<td><p>8 GB</p></td>
+<td><p>40–60</p></td>
+<td><p>$0.12</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">m7i.xlarge</span></code></p></td>
+<td><p>4</p></td>
+<td><p>16 GB</p></td>
+<td><p>80–120</p></td>
+<td><p>$0.23</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">m7i.2xlarge</span></code></p></td>
+<td><p>8</p></td>
+<td><p>32 GB</p></td>
+<td><p>160–240</p></td>
+<td><p>$0.47</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">m7i.4xlarge</span></code></p></td>
+<td><p>16</p></td>
+<td><p>64 GB</p></td>
+<td><p>320–480</p></td>
+<td><p>$0.93</p></td>
+</tr>
+</tbody>
+</table>
+<p>Prices are on-demand Linux prices in the London region (<code class="docutils literal notranslate"><span class="pre">eu-west-2</span></code>) in
+October 2026; US regions are about 15% cheaper. See AWS’s lists of
+<a class="reference external" href="https://aws.amazon.com/ec2/instance-types/">instance types</a> and
+<a class="reference external" href="https://aws.amazon.com/ec2/pricing/on-demand/">on-demand prices</a>.
+These figures are only a starting point. Before a large study, measure your
+own experiment on the server you will use (see
+<a class="reference internal" href="../test/scalability.html#performance-testing-server"><span class="std std-ref">Testing on a server</span></a>), and keep the number of participants
+taking part at once below the capacity it reports.</p>
+<p>Experiments with CPU-heavy async jobs, such as tapping experiments
+that analyse recordings with REPP, need extra cores for their worker
+processes, about one core for each. One worker process keeps up with about
+(session length) / (CPU time per job × jobs per participant) participants
+at once; <a class="reference internal" href="../test/scalability.html#performance-testing-async-workers"><span class="std std-ref">Async workers</span></a> explains how to estimate
+this and how to set <code class="docutils literal notranslate"><span class="pre">worker_processes</span></code>.</p>
+<p>In experiments where participants wait for each other (see
+<a class="reference internal" href="../code/multiplayer/synchronization.html"><span class="doc">Groups and barriers in detail</span></a>), each barrier adds requests, so
+capacity depends on how often participants reach one. On the same server,
+the <code class="docutils literal notranslate"><span class="pre">rock_paper_scissors</span></code> demo, whose pairs choose a move, wait for each
+other and then chat for 30 seconds, served about 560 participants at once.
+The same game in groups of eight served about 400. The <code class="docutils literal notranslate"><span class="pre">create_rate_sync</span></code>
+demo, whose groups of three pass a barrier after every five-second page,
+served about 140.</p>
+<p>The server is a small part of a study’s cost. 100 participants at once, paid
+£9 an hour, cost about £900 an hour, while an <code class="docutils literal notranslate"><span class="pre">m7i.4xlarge</span></code> that can serve
+several times as many costs under $1 an hour. A server that is too small
+makes pages slow or fail for everyone taking part, which wastes their time
+and your payments, so choose a size with room to spare. Remember to tear the
+server down afterwards: a forgotten <code class="docutils literal notranslate"><span class="pre">m7i.4xlarge</span></code> costs about $22 a day.</p>
+</section>
+</section>
+<section id="configuring-your-computer">
+<h2>Configuring your computer<a class="headerlink" href="#configuring-your-computer" title="Link to this heading">¶</a></h2>
+<p>Deployment settings that apply to all your experiments go in
+<code class="docutils literal notranslate"><span class="pre">~/.dallingerconfig</span></code> in your home directory. Create it if it does not exist:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>touch<span class="w"> </span>~/.dallingerconfig
+</pre></div>
+</div>
+<p>The file uses INI syntax. Every setting must be inside a section; the section
+names (<code class="docutils literal notranslate"><span class="pre">[SSH]</span></code>, <code class="docutils literal notranslate"><span class="pre">[Docker]</span></code> and so on) are free to choose. Write comments
+on their own lines, because a comment written after a value becomes part of
+the value.</p>
+<section id="ssh-key">
+<h3>SSH key<a class="headerlink" href="#ssh-key" title="Link to this heading">¶</a></h3>
+<p>Dallinger connects to the server with a single private key file, set as
+<code class="docutils literal notranslate"><span class="pre">server_pem</span></code>. It uses only this key, even if your SSH client has others,
+and adds it to your SSH agent while it builds images on the server, so an
+<code class="docutils literal notranslate"><span class="pre">ssh-agent</span></code> must be running. If none is, <code class="docutils literal notranslate"><span class="pre">ssh-add</span> <span class="pre">-l</span></code> reports that it
+cannot connect to the agent; start one with <code class="docutils literal notranslate"><span class="pre">eval</span> <span class="pre">&quot;$(ssh-agent)&quot;</span></code>. The key
+might be your personal key (<code class="docutils literal notranslate"><span class="pre">~/.ssh/id_ed25519</span></code> or <code class="docutils literal notranslate"><span class="pre">~/.ssh/id_rsa</span></code>) or a
+PEM file you received with the server; keep PEM files in <code class="docutils literal notranslate"><span class="pre">~/.ssh</span></code> and make
+them readable only by you:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span>~/.ssh/my-server.pem
+</pre></div>
+</div>
+<p>Then add the path to <code class="docutils literal notranslate"><span class="pre">~/.dallingerconfig</span></code>:</p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="k">[SSH]</span>
+<span class="na">server_pem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">~/.ssh/my-server.pem</span>
+</pre></div>
+</div>
+<p>Dallinger accepts an Ed25519, RSA, or ECDSA key. A DSA key has to be replaced;
+see <a class="reference internal" href="#replacing-a-dsa-key"><span class="std std-ref">Replacing a DSA key</span></a>.</p>
+</section>
+<section id="replacing-a-dsa-key">
+<span id="id1"></span><h3>Replacing a DSA key<a class="headerlink" href="#replacing-a-dsa-key" title="Link to this heading">¶</a></h3>
+<p>A DSA (DSS) private key cannot be converted to Ed25519, RSA, or ECDSA.
+Check the file named by <code class="docutils literal notranslate"><span class="pre">server_pem</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh-keygen<span class="w"> </span>-l<span class="w"> </span>-f<span class="w"> </span>~/.ssh/my-server.pem
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">(DSA)</span></code> in that output means the key has to be replaced. Generate a new
+key, and do not overwrite the old file yet:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh-keygen<span class="w"> </span>-t<span class="w"> </span>ed25519<span class="w"> </span>-f<span class="w"> </span>~/.ssh/my-new-server.pem
+chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span>~/.ssh/my-new-server.pem
+</pre></div>
+</div>
+<p>Install <code class="docutils literal notranslate"><span class="pre">~/.ssh/my-new-server.pem.pub</span></code> on the server while a login still
+works. Another authorized key can append it to <code class="docutils literal notranslate"><span class="pre">~/.ssh/authorized_keys</span></code> for
+the deploy user:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh<span class="w"> </span>-i<span class="w"> </span>~/.ssh/other-key.pem<span class="w"> </span>ubuntu@my-server.example.org<span class="w"> </span><span class="s1">'mkdir -p ~/.ssh &amp;&amp; chmod 700 ~/.ssh &amp;&amp; cat &gt;&gt; ~/.ssh/authorized_keys &amp;&amp; chmod 600 ~/.ssh/authorized_keys'</span><span class="w"> </span>&lt;<span class="w"> </span>~/.ssh/my-new-server.pem.pub
+</pre></div>
+</div>
+<p>A current OpenSSH client cannot log in with the DSA key, because it no longer
+offers <code class="docutils literal notranslate"><span class="pre">ssh-dss</span></code>. If that key is the only login, paste the new public key
+in through the server provider’s console. Then point <code class="docutils literal notranslate"><span class="pre">server_pem</span></code> at
+<code class="docutils literal notranslate"><span class="pre">~/.ssh/my-new-server.pem</span></code> and confirm it:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh<span class="w"> </span>-i<span class="w"> </span>~/.ssh/my-new-server.pem<span class="w"> </span>ubuntu@my-server.example.org
+</pre></div>
+</div>
+<p>If you provision servers with <code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">ec2</span> <span class="pre">provision</span></code>, set
+<code class="docutils literal notranslate"><span class="pre">ec2_default_pem</span></code> to the new key pair’s name as well. The file name must
+still match that name, as <code class="docutils literal notranslate"><span class="pre">~/.ssh/&lt;ec2_default_pem&gt;.pem</span></code>. Dallinger imports
+the key pair into a region when it is missing. An instance that is already
+running still needs the public key in its <code class="docutils literal notranslate"><span class="pre">authorized_keys</span></code>.</p>
+</section>
+<section id="docker-image-name">
+<h3>Docker image name<a class="headerlink" href="#docker-image-name" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">ssh</span></code>, <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">deploy</span> <span class="pre">ssh</span></code> and <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">performance-test</span>
+<span class="pre">ssh</span></code> build the image on the server and do not push it, so you need neither
+<code class="docutils literal notranslate"><span class="pre">docker_image_base_name</span></code> nor a Docker registry account. The image is named
+after the app (<code class="docutils literal notranslate"><span class="pre">--app</span></code>). If you do set <code class="docutils literal notranslate"><span class="pre">docker_image_base_name</span></code>, it names
+the image instead.</p>
+<p>A registry is needed only if you push images, for example with
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">deploy</span> <span class="pre">heroku</span> <span class="pre">--docker</span></code>; see <a class="reference internal" href="reference/ssh_server.html#docker-registry"><span class="std std-ref">Docker registries</span></a>.</p>
+</section>
+<section id="dashboard-credentials-and-contact-email">
+<h3>Dashboard credentials and contact email<a class="headerlink" href="#dashboard-credentials-and-contact-email" title="Link to this heading">¶</a></h3>
+<p>Each experiment’s dashboard is protected by <code class="docutils literal notranslate"><span class="pre">dashboard_user</span></code> and
+<code class="docutils literal notranslate"><span class="pre">dashboard_password</span></code>. If you leave the password out, a new random one is
+generated for each deployment and saved in its <code class="docutils literal notranslate"><span class="pre">launch-info.json</span></code> (see
+<a class="reference internal" href="reference/ssh_server.html#ssh-server-launch-info"><span class="std std-ref">Launch information</span></a>); <code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">ec2</span>
+<span class="pre">provision</span></code> requires <code class="docutils literal notranslate"><span class="pre">dashboard_password</span></code> to be set (<code class="docutils literal notranslate"><span class="pre">dashboard_user</span></code>
+defaults to <code class="docutils literal notranslate"><span class="pre">admin</span></code>).</p>
+<p>Set <code class="docutils literal notranslate"><span class="pre">contact_email_on_error</span></code> to a real address in <code class="docutils literal notranslate"><span class="pre">~/.dallingerconfig</span></code>:
+participants see it on error pages, and the server uses it to obtain HTTPS
+certificates from Let’s Encrypt. Server commands (<code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">docker-ssh</span>
+<span class="pre">servers</span> <span class="pre">add</span></code>, <code class="docutils literal notranslate"><span class="pre">servers</span> <span class="pre">upgrade</span></code> and <code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">ec2</span> <span class="pre">provision</span></code>) read it
+only from <code class="docutils literal notranslate"><span class="pre">~/.dallingerconfig</span></code> or the environment, never from an
+experiment’s <code class="docutils literal notranslate"><span class="pre">config.txt</span></code>, because a server isn’t tied to one experiment.
+They reject placeholders such as <code class="docutils literal notranslate"><span class="pre">XXX&#64;gmail.com</span></code>, the value in PsyNet’s
+experiment template, and <code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">ec2</span> <span class="pre">provision</span></code> refuses to start
+without a real address. <code class="docutils literal notranslate"><span class="pre">servers</span> <span class="pre">add</span></code> and <code class="docutils literal notranslate"><span class="pre">servers</span> <span class="pre">upgrade</span></code> save an
+address with the server and print it with where it came from: the one you
+pass with <code class="docutils literal notranslate"><span class="pre">--contact-email</span></code>, else one already saved, else
+<code class="docutils literal notranslate"><span class="pre">contact_email_on_error</span></code>.</p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="k">[Dashboard]</span>
+<span class="na">dashboard_user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">admin</span>
+<span class="na">dashboard_password</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">choose-a-strong-password</span>
+
+<span class="k">[Email]</span>
+<span class="na">contact_email_on_error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">you@example.org</span>
+</pre></div>
+</div>
+<div class="lab-note admonition">
+<p class="admonition-title">In a lab</p>
+<p>Your lab administrator may provide a ready-made <code class="docutils literal notranslate"><span class="pre">.dallingerconfig</span></code> and
+PEM key, for example in an encrypted archive in a private credentials
+repository. Place <code class="docutils literal notranslate"><span class="pre">.dallingerconfig</span></code> in your home directory and the PEM
+file in <code class="docutils literal notranslate"><span class="pre">~/.ssh</span></code>, run <code class="docutils literal notranslate"><span class="pre">chmod</span> <span class="pre">600</span></code> on the PEM file, and check that
+<code class="docutils literal notranslate"><span class="pre">server_pem</span></code> points to it. The lab’s file may already set
+<code class="docutils literal notranslate"><span class="pre">docker_image_base_name</span></code>, the AWS settings and a shared security group.</p>
+</div>
+</section>
+</section>
+<section id="registering-the-server">
+<h2>Registering the server<a class="headerlink" href="#registering-the-server" title="Link to this heading">¶</a></h2>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-0-content" class="sd-tab-label" data-sync-group="server" data-sync-id="existing" for="sd-tab-item-0">
+Existing server</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
+<p>Check that you can log in with the key from <code class="docutils literal notranslate"><span class="pre">server_pem</span></code> (replace
+<code class="docutils literal notranslate"><span class="pre">ubuntu</span></code> with your username on the server):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh<span class="w"> </span>-i<span class="w"> </span>~/.ssh/my-server.pem<span class="w"> </span>ubuntu@my-server.example.org
+</pre></div>
+</div>
+<p>Close the connection with <code class="docutils literal notranslate"><span class="pre">exit</span></code>, then register the server:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dallinger<span class="w"> </span>docker-ssh<span class="w"> </span>servers<span class="w"> </span>add<span class="w"> </span>--host<span class="w"> </span>my-server.example.org<span class="w"> </span>--user<span class="w"> </span>ubuntu
+</pre></div>
+</div>
+<p>This takes a few minutes. If Docker is not installed, Dallinger installs
+it, including the Docker Compose plugin, and adds your user to the
+<code class="docutils literal notranslate"><span class="pre">docker</span></code> group. With classic ingress (the default), on a server that
+Dallinger hasn’t set up yet, it then starts the shared services that
+experiments use (see <a class="reference internal" href="reference/ssh_server.html#ssh-server-shared-services"><span class="std std-ref">Setting up and upgrading the shared services</span></a>) and prints the
+log viewer’s password once; note it. The <code class="docutils literal notranslate"><span class="pre">--host</span></code> value is the name
+you pass as <code class="docutils literal notranslate"><span class="pre">--server</span></code> in later commands, and experiments are served at
+<code class="docutils literal notranslate"><span class="pre">https://&lt;app&gt;.my-server.example.org</span></code>.</p>
+<p>You can register a server by IP address instead of a name. Then also
+pass its public DNS name, for example <code class="docutils literal notranslate"><span class="pre">--dns-host</span>
+<span class="pre">my-server.example.org</span></code>; see <a class="reference internal" href="reference/ssh_server.html#ssh-server-addresses"><span class="std std-ref">Server names and experiment addresses</span></a>.</p>
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-1-content" class="sd-tab-label" data-sync-group="server" data-sync-id="aws" for="sd-tab-item-1">
+AWS (automatic)</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
+<p><code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">ec2</span> <span class="pre">provision</span></code> creates an EC2 instance, points a subdomain
+of your domain at it and registers it. The instance costs money until
+you tear it down. Check the AWS console after each study for instances
+you have forgotten.</p>
+<p><strong>AWS credentials.</strong> Create an IAM user with these permissions:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">AmazonEC2FullAccess</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">AmazonRoute53FullAccess</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">AmazonS3FullAccess</span></code>, only if experiments store data or assets in S3</p></li>
+</ul>
+<p>Anyone who obtains these keys can run up charges on your account, so
+keep the permissions this narrow and delete keys you no longer use. Add
+the keys to <code class="docutils literal notranslate"><span class="pre">~/.dallingerconfig</span></code>. <code class="docutils literal notranslate"><span class="pre">aws_region</span></code> sets the default
+region (<code class="docutils literal notranslate"><span class="pre">us-east-1</span></code> if omitted):</p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="k">[AWS]</span>
+<span class="na">aws_access_key_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">your-access-key-id</span>
+<span class="na">aws_secret_access_key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">your-secret-access-key</span>
+<span class="na">aws_region</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">us-east-1</span>
+</pre></div>
+</div>
+<p><strong>Domain.</strong> Register a domain in Route 53, or host an existing domain’s
+DNS there, and wait until the registration is complete. Each server
+gets a subdomain of it, such as <code class="docutils literal notranslate"><span class="pre">memory-lab.cool-psychology.org</span></code>.
+Dallinger uses the hosted zone that the name ends with, choosing the
+longest match.</p>
+<p><strong>Key pair.</strong> In the EC2 console, create a key pair and download its PEM
+file to <code class="docutils literal notranslate"><span class="pre">~/.ssh</span></code> (for example <code class="docutils literal notranslate"><span class="pre">~/.ssh/cool-psychology.pem</span></code>). Set
+<code class="docutils literal notranslate"><span class="pre">ec2_default_pem</span></code> to the key pair’s name, without path or extension,
+and <code class="docutils literal notranslate"><span class="pre">server_pem</span></code> to the file. Dallinger finds the file by this name,
+as <code class="docutils literal notranslate"><span class="pre">~/.ssh/&lt;ec2_default_pem&gt;.pem</span></code>, so the file name must match the
+key pair name. A new instance accepts only this key pair, so
+<code class="docutils literal notranslate"><span class="pre">server_pem</span></code> must hold the same private key as that file, without a
+passphrase; <code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">ec2</span> <span class="pre">provision</span></code> checks this before it
+boots an instance. Keep only one <code class="docutils literal notranslate"><span class="pre">server_pem</span></code> line in
+<code class="docutils literal notranslate"><span class="pre">~/.dallingerconfig</span></code>.</p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="k">[EC2]</span>
+<span class="na">ec2_default_pem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">cool-psychology</span>
+<span class="na">server_pem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">~/.ssh/cool-psychology.pem</span>
+</pre></div>
+</div>
+<p>If the key pair does not exist in the region you provision in, Dallinger
+imports it there from the local file. AWS does not issue DSA keys. If
+<code class="docutils literal notranslate"><span class="pre">server_pem</span></code> is a DSA key you created yourself, replace it as
+described in <a class="reference internal" href="#replacing-a-dsa-key"><span class="std std-ref">Replacing a DSA key</span></a>.</p>
+<p><strong>Provision.</strong> List the regions with <code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">ec2</span> <span class="pre">list</span> <span class="pre">regions</span></code> and
+choose the one closest to your participants. Then run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dallinger<span class="w"> </span>ec2<span class="w"> </span>provision<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--name<span class="w"> </span>memory-lab<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--region<span class="w"> </span>us-east-1<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--dns-host<span class="w"> </span>memory-lab.cool-psychology.org<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--type<span class="w"> </span>m7i.xlarge
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">--name</span></code> labels the instance in AWS and may contain only lowercase
+letters, digits and hyphens. <code class="docutils literal notranslate"><span class="pre">--type</span></code> defaults to <code class="docutils literal notranslate"><span class="pre">m5.xlarge</span></code>;
+<code class="docutils literal notranslate"><span class="pre">m7i.large</span></code> suits a pilot and <code class="docutils literal notranslate"><span class="pre">m7i.xlarge</span></code> a live study.
+<code class="docutils literal notranslate"><span class="pre">--storage</span></code> sets the disk size in GB (default 32); increase it if the
+experiment keeps many participant uploads on the server with
+<code class="docutils literal notranslate"><span class="pre">LocalStorage</span></code>.</p>
+<p>Provisioning takes a few minutes. It also starts the shared services
+that experiments use (see <a class="reference internal" href="reference/ssh_server.html#ssh-server-shared-services"><span class="std std-ref">Setting up and upgrading the shared services</span></a>) and prints
+the log viewer’s password once; note it. The server is registered
+twice, under its AWS hostname and under the <code class="docutils literal notranslate"><span class="pre">--dns-host</span></code> name (here
+<code class="docutils literal notranslate"><span class="pre">memory-lab.cool-psychology.org</span></code>); pass the <code class="docutils literal notranslate"><span class="pre">--dns-host</span></code> name as
+<code class="docutils literal notranslate"><span class="pre">--server</span></code>. You can deploy once your computer resolves the new DNS
+records, which can take up to about five minutes (15 if you looked a
+name up before it existed). Experiments are
+served at <code class="docutils literal notranslate"><span class="pre">https://&lt;app&gt;.memory-lab.cool-psychology.org</span></code>. If
+anything fails after the instance is launched, it keeps running and
+costs money: provisioning prints the <code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">ec2</span> <span class="pre">teardown</span></code> command
+that removes it and, if the setup had started, the commands that finish
+it instead.
+For the other <code class="docutils literal notranslate"><span class="pre">ec2</span></code> commands and what provisioning does, see
+<a class="reference internal" href="reference/aws_automatic_provisioning.html"><span class="doc">AWS automatic provisioning</span></a>.</p>
+<div class="lab-note admonition">
+<p class="admonition-title">In a lab</p>
+<p>Your lab administrator creates the IAM credentials and tells you the
+lab’s shared domain, key pair and security group
+(<code class="docutils literal notranslate"><span class="pre">ec2_default_security_group</span></code>). Name servers so that others can
+tell who owns them, in the form <code class="docutils literal notranslate"><span class="pre">name-experiment-version</span></code>, for
+example <code class="docutils literal notranslate"><span class="pre">--name</span> <span class="pre">alice-melody-batch2</span></code>, and use your own subdomain
+of the lab domain, for example <code class="docutils literal notranslate"><span class="pre">--dns-host</span> <span class="pre">alice.&lt;lab-domain&gt;</span></code>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="checking-the-server">
+<h2>Checking the server<a class="headerlink" href="#checking-the-server" title="Link to this heading">¶</a></h2>
+<p>List the registered servers, then connect to yours:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dallinger<span class="w"> </span>docker-ssh<span class="w"> </span>servers<span class="w"> </span>list
+psynet<span class="w"> </span>apps<span class="w"> </span>ssh<span class="w"> </span>--server<span class="w"> </span>my-server.example.org
+</pre></div>
+</div>
+<p>A new server reports <code class="docutils literal notranslate"><span class="pre">No</span> <span class="pre">apps</span> <span class="pre">found.</span></code> To check the whole path, deploy a
+pilot of any experiment and open <code class="docutils literal notranslate"><span class="pre">https://&lt;app&gt;.&lt;server</span> <span class="pre">DNS</span> <span class="pre">name&gt;</span></code> as
+described in <a class="reference internal" href="running_a_study.html"><span class="doc">Running a study</span></a>. On a server with classic ingress,
+the log viewer is at <code class="docutils literal notranslate"><span class="pre">https://logs.&lt;server</span> <span class="pre">DNS</span> <span class="pre">name&gt;</span></code>. Its username is
+<code class="docutils literal notranslate"><span class="pre">dallinger</span></code>, and its password is the random one printed when the shared
+services were set up. On a server set up by an older Dallinger, it is the
+dashboard password of the server’s first deployment, and <code class="docutils literal notranslate"><span class="pre">servers</span> <span class="pre">upgrade</span></code>
+keeps it. The server keeps it as <code class="docutils literal notranslate"><span class="pre">DOZZLE_PASSWORD</span></code> in
+<code class="docutils literal notranslate"><span class="pre">~/dallinger/.env.json</span></code>, and each deployment also saves it as
+<code class="docutils literal notranslate"><span class="pre">logs_password</span></code> in its <code class="docutils literal notranslate"><span class="pre">launch-info.json</span></code>. To change it, run
+<code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">docker-ssh</span> <span class="pre">set-dozzle-password</span> <span class="pre">--server</span> <span class="pre">&lt;server&gt;</span></code>. Servers with
+Cloudflare ingress have no log viewer (see <a class="reference internal" href="reference/ssh_server.html#ssh-server-cloudflare"><span class="std std-ref">Cloudflare tunnels (optional)</span></a>).</p>
+</section>
+<section id="upgrading-an-existing-server">
+<span id="id2"></span><h2>Upgrading an existing server<a class="headerlink" href="#upgrading-an-existing-server" title="Link to this heading">¶</a></h2>
+<p>On a server set up by a Dallinger version without <code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">docker-ssh</span>
+<span class="pre">servers</span> <span class="pre">upgrade</span></code>, run that command once, after you update Dallinger (for an
+experiment, by updating its PsyNet pin; see <a class="reference internal" href="../code/project/dependencies.html#dependencies-updating-psynet"><span class="std std-ref">Update PsyNet</span></a>).
+Deployments usually keep working without it (see
+<a class="reference internal" href="reference/troubleshooting.html#deploy-troubleshooting-not-set-up"><span class="std std-ref">Server is not set up for this classic-ingress deploy</span></a> for when they don’t), but the upgrade
+makes the server’s HTTPS certificates persist and applies current database
+settings. It also protects the server from older Dallinger versions. Run it
+when no classic experiment on the server is live, because it briefly restarts
+the shared services:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dallinger<span class="w"> </span>docker-ssh<span class="w"> </span>servers<span class="w"> </span>upgrade<span class="w"> </span>--host<span class="w"> </span>my-server.example.org
+</pre></div>
+</div>
+<p id="upgrading-to-postgresql-18">On a server set up by Dallinger 13.0 or earlier, the upgrade also moves the
+shared database from PostgreSQL 12 to 18. While it copies the databases, it
+stops every classic app on the server, so run it when no app has participants.
+The move normally runs without problems, but as a precaution, first export
+the data of the apps you still need with <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">export</span> <span class="pre">ssh</span> <span class="pre">--app</span> <span class="pre">&lt;app&gt;</span></code>
+(see <a class="reference internal" href="../data/exporting_data.html"><span class="doc">Exporting data</span></a>). On a server that runs PostgreSQL 18, new
+or moved, no one may deploy with PsyNet 13 or earlier or with PsyNet
+14.0.0rc1 to rc3, which use Dallinger 12 or earlier. Nor may anyone run
+<code class="docutils literal notranslate"><span class="pre">servers</span> <span class="pre">upgrade</span></code> on it with Dallinger 13.0. Any of these can take every
+classic app on the server offline. Notify everyone who deploys to the server.</p>
+<p>A Cloudflare-ingress app runs its own database, which <code class="docutils literal notranslate"><span class="pre">servers</span> <span class="pre">upgrade</span></code>
+doesn’t move. An app deployed with Dallinger 13.0 or earlier keeps PostgreSQL
+12 when you update it with <code class="docutils literal notranslate"><span class="pre">--update</span></code>. To move it, export its data with
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">export</span> <span class="pre">ssh</span> <span class="pre">--app</span> <span class="pre">&lt;app&gt;</span></code>, destroy it with <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">destroy</span> <span class="pre">ssh</span></code>, and
+deploy it again under the same name with <code class="docutils literal notranslate"><span class="pre">--archive</span></code> (see
+<a class="reference internal" href="reference/deploy_from_archive.html"><span class="doc">Deploying from archive</span></a>).</p>
+<p><a class="reference external" href="https://dallinger.readthedocs.io/latest/docker_support.html#moving-to-postgresql-18">Moving to PostgreSQL 18</a>
+in the Dallinger documentation gives the details, including how to remove the
+old database volume afterwards.</p>
+<p>The upgrade writes the Let’s Encrypt contact email into the server’s
+<code class="docutils literal notranslate"><span class="pre">Caddyfile</span></code>: the one you pass with <code class="docutils literal notranslate"><span class="pre">--contact-email</span></code>, else the one saved
+with the server, else <code class="docutils literal notranslate"><span class="pre">contact_email_on_error</span></code> from <code class="docutils literal notranslate"><span class="pre">~/.dallingerconfig</span></code>
+or the environment.
+A server registered by an older Dallinger has no saved email, so a deployment
+there stops if the only <code class="docutils literal notranslate"><span class="pre">contact_email_on_error</span></code> it finds is a placeholder
+such as <code class="docutils literal notranslate"><span class="pre">XXX&#64;gmail.com</span></code>. To save an email without restarting anything,
+run <code class="docutils literal notranslate"><span class="pre">servers</span> <span class="pre">add</span></code> again; it keeps the server’s other saved settings:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dallinger<span class="w"> </span>docker-ssh<span class="w"> </span>servers<span class="w"> </span>add<span class="w"> </span>--host<span class="w"> </span>my-server.example.org<span class="w"> </span>--contact-email<span class="w"> </span>you@example.org
+</pre></div>
+</div>
+<p>Make sure that everyone who deploys to that server updates Dallinger too.
+Older versions can no longer deploy there: unless the SSH user is <code class="docutils literal notranslate"><span class="pre">root</span></code>,
+their deployments fail with <code class="docutils literal notranslate"><span class="pre">PermissionError:</span> <span class="pre">[Errno</span> <span class="pre">13]</span> <span class="pre">Permission</span>
+<span class="pre">denied</span></code> before they change the shared files. An older deployment without
+<code class="docutils literal notranslate"><span class="pre">--app</span></code> may first offer to destroy the server’s other experiments. Decline:
+accepting destroys them, and the deployment still fails. See
+<a class="reference internal" href="reference/ssh_server.html#ssh-server-shared-services"><span class="std std-ref">Setting up and upgrading the shared services</span></a> for what the upgrade changes.</p>
+</section>
+<section id="stopping-and-removing-the-server">
+<h2>Stopping and removing the server<a class="headerlink" href="#stopping-and-removing-the-server" title="Link to this heading">¶</a></h2>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-2" name="sd-tab-set-1" type="radio">
+<label aria-controls="sd-tab-item-2-content" class="sd-tab-label" data-sync-group="server" data-sync-id="existing" for="sd-tab-item-2">
+Existing server</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content">
+<p>Destroy the apps on the server with <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">destroy</span> <span class="pre">ssh</span></code> once you
+have exported their data. To forget the server on your computer, run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dallinger<span class="w"> </span>docker-ssh<span class="w"> </span>servers<span class="w"> </span>remove<span class="w"> </span>--host<span class="w"> </span>my-server.example.org
+</pre></div>
+</div>
+<p>This changes nothing on the server itself.</p>
+</div>
+<input id="sd-tab-item-3" name="sd-tab-set-1" type="radio">
+<label aria-controls="sd-tab-item-3-content" class="sd-tab-label" data-sync-group="server" data-sync-id="aws" for="sd-tab-item-3">
+AWS (automatic)</label><div class="sd-tab-content docutils" id="sd-tab-item-3-content">
+<p>To pause a multi-day study overnight, stop the instance and start it
+again the next day. A stopped instance still incurs a small storage
+charge.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dallinger<span class="w"> </span>ec2<span class="w"> </span>stop<span class="w"> </span>--name<span class="w"> </span>memory-lab<span class="w"> </span>--region<span class="w"> </span>us-east-1
+dallinger<span class="w"> </span>ec2<span class="w"> </span>start<span class="w"> </span>--name<span class="w"> </span>memory-lab<span class="w"> </span>--region<span class="w"> </span>us-east-1
+</pre></div>
+</div>
+<p>Stopping removes the DNS records and starting recreates them, for the
+<code class="docutils literal notranslate"><span class="pre">--dns-host</span></code> name saved at provisioning. The AWS hostname changes
+when the instance restarts, so keep using the <code class="docutils literal notranslate"><span class="pre">--dns-host</span></code> name as
+<code class="docutils literal notranslate"><span class="pre">--server</span></code>. The experiments restart with the
+instance; check that they work before recruiting again.</p>
+<p>When the study is over, export all data, then terminate the instance:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dallinger<span class="w"> </span>ec2<span class="w"> </span>teardown<span class="w"> </span>--name<span class="w"> </span>memory-lab<span class="w"> </span>--region<span class="w"> </span>us-east-1
+</pre></div>
+</div>
+<p>Teardown deletes the instance with every database on it, removes the
+DNS records and removes both server registrations. On another
+computer, after a provision you finished with the printed <code class="docutils literal notranslate"><span class="pre">servers</span>
+<span class="pre">add</span></code> commands, or for an instance provisioned by an older Dallinger, add
+<code class="docutils literal notranslate"><span class="pre">--dns-host</span></code> with its name to <code class="docutils literal notranslate"><span class="pre">stop</span></code>, <code class="docutils literal notranslate"><span class="pre">start</span></code> and <code class="docutils literal notranslate"><span class="pre">teardown</span></code>
+(see <a class="reference internal" href="reference/aws_automatic_provisioning.html#aws-automatic-provisioning"><span class="std std-ref">AWS automatic provisioning</span></a>). Data you have not exported is
+lost. Teardown only finds a running instance, so start a
+stopped server first with <code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">ec2</span> <span class="pre">start</span></code>. <code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">ec2</span> <span class="pre">list</span>
+<span class="pre">instances</span> <span class="pre">--running</span></code> shows the instances that are still running.</p>
+</div>
+</div>
+</section>
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="how_deployment_works.html" rel="prev"><span>Previous</span><b>How deployment works</b></a><a class="next" href="running_a_study.html" rel="next"><span>Next</span><b>Running a study</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#choosing-a-server">Choosing a server</a><ul>
+<li><a class="reference internal" href="#choosing-a-server-size">Choosing a server size</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#configuring-your-computer">Configuring your computer</a><ul>
+<li><a class="reference internal" href="#ssh-key">SSH key</a></li>
+<li><a class="reference internal" href="#replacing-a-dsa-key">Replacing a DSA key</a></li>
+<li><a class="reference internal" href="#docker-image-name">Docker image name</a></li>
+<li><a class="reference internal" href="#dashboard-credentials-and-contact-email">Dashboard credentials and contact email</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#registering-the-server">Registering the server</a></li>
+<li><a class="reference internal" href="#checking-the-server">Checking the server</a></li>
+<li><a class="reference internal" href="#upgrading-an-existing-server">Upgrading an existing server</a></li>
+<li><a class="reference internal" href="#stopping-and-removing-the-server">Stopping and removing the server</a></li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/deploy/setting_up_a_server.rst">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../introduction/index.html">About</a>
+    <a href="../introduction/team.html">Team</a>
+    <a href="../introduction/citing.html">Cite</a>
+    <a href="../developer/index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

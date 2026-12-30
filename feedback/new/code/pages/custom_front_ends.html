@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Custom front ends | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=c601f6da" />
+<script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../../_static/site.js" defer></script>
+<script src="../../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../../genindex.html">
+<link rel="search" title="Search" href="../../search.html">
+<link rel="next" title="Exchanging data with the server" href="custom_routes.html">
+<link rel="prev" title="Graphics" href="graphics.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../../learn.html">Learn</a>
+    <a href="../../build.html" aria-current="true">Build</a>
+    <a href="../../run.html">Run</a>
+    <a href="../../demos/index.html">Demos</a>
+    <a href="../../reference/index.html">Reference</a>
+    <a href="../../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="code/pages/custom_front_ends.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../../learn.html">Learn</a><a href="../../build.html">Build</a><a href="../../run.html">Run</a><a href="../../demos/index.html">Demos</a><a href="../../reference/index.html">Reference</a><a href="../../whats_new/index.html">What's new</a></div>
+  <div><a href="../../developer/index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Build<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Build"><a class="top" href="../../build.html">Build</a><ul>
+      <li><a href="../../design/index.html">Design</a></li>
+      <li class="open"><a href="../index.html">Code</a><p class="caption">Starting a project</p><ul>
+      <li><a href="../project/agentic_programming.html">Working with a coding agent</a></li>
+      <li><a href="../project/creating_an_experiment.html">Starting from a demo or an existing experiment</a></li>
+      <li><a href="../project/experiment_directory.html">Experiment directory</a></li>
+      <li><a href="../project/dependencies.html">Managing dependencies</a></li>
+      <li><a href="../project/running_and_debugging.html">Running and debugging locally</a></li>
+      <li><a href="../project/version_control_with_git.html">Using Git with an experiment</a></li>
+      <li><a href="../project/using_local_psynet_and_dallinger.html">Using a local copy of PsyNet or Dallinger</a></li></ul><p class="caption">Timeline</p><ul>
+      <li><a href="../writing_a_timeline.html">Writing a timeline</a></li></ul><p class="caption">Pages</p><ul>
+      <li><a href="../writing_pages.html">Writing pages</a></li>
+      <li><a href="control_gallery.html">Control gallery</a></li>
+      <li><a href="recording.html">Recording video and audio, and handling uploads</a></li>
+      <li><a href="event_management.html">Event management</a></li>
+      <li><a href="theming.html">Theming</a></li>
+      <li><a href="graphics.html">Graphics</a></li>
+      <li><a href="#" aria-current="page">Custom front ends</a></li>
+      <li><a href="custom_routes.html">Exchanging data with the server</a></li>
+      <li><a href="unity_integration.html">Unity integration</a></li></ul><p class="caption">Trials</p><ul>
+      <li><a href="../writing_a_trial_maker.html">Writing a static trial maker</a></li>
+      <li><a href="../trials/keeping_a_task_on_one_page.html">Keeping a task on one page</a></li>
+      <li><a href="../writing_a_chain_experiment.html">Writing a chain experiment</a></li>
+      <li><a href="../trials/create_and_rate.html">Create and rate</a></li>
+      <li><a href="../trials/participant_and_trial_failure.html">Handling failed participants and trials</a></li></ul><p class="caption">Stimuli and media</p><ul>
+      <li><a href="../using_stimuli.html">Using stimuli and media</a></li>
+      <li><a href="../stimuli_on_s3.html">Hosting stimuli on S3</a></li>
+      <li><a href="../trials/assets.html">Managing assets</a></li></ul><p class="caption">Participants</p><ul>
+      <li><a href="../participants/consent.html">Consent</a></li>
+      <li><a href="../participants/prescreening_and_questionnaires.html">Pre-screening and questionnaires</a></li>
+      <li><a href="../participants/creating_prescreening_tasks.html">Creating pre-screening tasks</a></li>
+      <li><a href="../participants/payment.html">Payment</a></li>
+      <li><a href="../participants/internationalization.html">Internationalization</a></li></ul><p class="caption">Groups</p><ul>
+      <li><a href="../multiplayer/writing_a_round_based_experiment.html">Writing a round-based experiment</a></li>
+      <li><a href="../multiplayer/chatroom.html">Chatrooms</a></li>
+      <li><a href="../multiplayer/pseudonyms.html">Pseudonyms</a></li>
+      <li><a href="../multiplayer/synchronization.html">Groups and barriers in detail</a></li>
+      <li><a href="../multiplayer/late_slow_and_leaving_players.html">Late, slow and leaving players: case studies</a></li>
+      <li><a href="../multiplayer/live_game_tutorial.html">Building a live game</a></li>
+      <li><a href="../multiplayer/live_games.html">Live games: reference</a></li>
+      <li><a href="../multiplayer/realtime_interaction.html">Real-time interaction</a></li></ul><p class="caption">Database</p><ul>
+      <li><a href="../project/classes_and_sqlalchemy.html">Querying and storing database objects</a></li></ul><p class="caption">Exercises</p><ul>
+      <li><a href="../exercises/timeline.html">Timeline exercise</a></li>
+      <li><a href="../exercises/graphics.html">Graphics exercise</a></li>
+      <li><a href="../exercises/js_synth.html">JSSynth exercises</a></li>
+      <li><a href="../exercises/donation_game.html">Donation game exercise</a></li></ul></li>
+      <li><a href="../../test/index.html">Test</a></li>
+      <li><a href="../../skills/index.html">Agent Skills</a></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../../build.html">Build</a><span aria-hidden="true">/</span><a href="../index.html">Writing code</a></nav>
+  <article class="doc" role="main">
+  <section id="custom-front-ends">
+<h1>Custom front ends<a class="headerlink" href="#custom-front-ends" title="Link to this heading">¶</a></h1>
+<p>There are two ways to write a page’s front end yourself:</p>
+<ul class="simple">
+<li><p>write custom prompts and controls for modular pages, which this page
+describes, when you want them to sit alongside the built-in ones. A
+<em>prompt</em> displays a stimulus to the participant, and a <em>control</em> gives the
+participant a way to respond;</p></li>
+<li><p>write the whole page as a <a class="reference internal" href="../../reference/api/page.html#psynet.page.JSPage" title="psynet.page.JSPage"><code class="xref py py-class docutils literal notranslate"><span class="pre">JSPage</span></code></a>, your own HTML and
+one JavaScript module, when you’d rather design the screen from scratch;
+see <a class="reference internal" href="#writing-the-whole-page">Writing the whole page</a>.</p></li>
+</ul>
+<p>See <a class="reference internal" href="../../design/pages.html#choosing-a-kind-of-page"><span class="std std-ref">Choosing a kind of page</span></a> for how these compare. The examples on
+this page come from the <code class="docutils literal notranslate"><span class="pre">demos/features/modular_page</span></code> demo.</p>
+<div class="slides-frame slides-demos" role="group" aria-label="Demos"><div class="slides"><div class="slide"><span class="slide-picture slide-phone"><img src="../../_static/images/demos/features__modular_page.webp" width="390" height="520" alt="" loading="lazy"><video src="../../_static/images/demos/features__modular_page.webm" muted playsinline preload="none" aria-hidden="true"></video></span><span class="slide-text"><a class="slide-title" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/features/modular_page">Custom prompts and controls</a></span></div></div></div><section id="custom-prompts">
+<h2>Custom prompts<a class="headerlink" href="#custom-prompts" title="Link to this heading">¶</a></h2>
+<p>The demo defines a custom prompt as follows:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">HelloPrompt</span><span class="p">(</span><span class="n">Prompt</span><span class="p">):</span>
+    <span class="n">macro</span> <span class="o">=</span> <span class="s2">"with_hello"</span>
+    <span class="n">external_template</span> <span class="o">=</span> <span class="s2">"custom-prompts.html"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">username</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">text</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="n">Markup</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">text_align</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"left"</span><span class="p">,</span>
+    <span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="n">text</span><span class="p">,</span> <span class="n">text_align</span><span class="o">=</span><span class="n">text_align</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">username</span> <span class="o">=</span> <span class="n">username</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">macro</span></code> names the Jinja macro that renders the prompt. <code class="docutils literal notranslate"><span class="pre">external_template</span></code>
+names the file that defines the macro, stored in the experiment’s
+<code class="docutils literal notranslate"><span class="pre">templates</span></code> folder. The constructor extends the one from
+<a class="reference internal" href="../../reference/api/modular_page.html#psynet.modular_page.Prompt" title="psynet.modular_page.Prompt"><code class="xref py py-class docutils literal notranslate"><span class="pre">Prompt</span></code></a> with a <code class="docutils literal notranslate"><span class="pre">username</span></code> argument, which it
+saves as an instance attribute.</p>
+<p><code class="docutils literal notranslate"><span class="pre">templates/custom-prompts.html</span></code> defines the macro:</p>
+<div class="highlight-html+jinja notranslate"><div class="highlight"><pre><span></span><span class="cp">{%</span> <span class="k">macro</span> <span class="nv">with_hello</span><span class="o">(</span><span class="nv">params</span><span class="o">)</span> <span class="cp">%}</span>
+    <span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>Hello, <span class="cp">{{</span> <span class="nv">params.username</span> <span class="cp">}}</span>!<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+
+    <span class="cp">{{</span> <span class="nv">psynet_prompts.simple</span><span class="o">(</span><span class="nv">params</span><span class="o">)</span> <span class="cp">}}</span>
+
+<span class="cp">{%</span> <span class="k">endmacro</span> <span class="cp">%}</span>
+</pre></div>
+</div>
+<p>The template uses <a class="reference external" href="https://jinja.palletsprojects.com/en/3.0.x/">Jinja</a>, a
+templating language for generating HTML. <code class="docutils literal notranslate"><span class="pre">{%</span> <span class="pre">macro</span> <span class="pre">%}</span></code> defines a function
+that generates HTML, and <code class="docutils literal notranslate"><span class="pre">{{</span> <span class="pre">...</span> <span class="pre">}}</span></code> evaluates a Python expression and writes
+the result into the HTML. If <code class="docutils literal notranslate"><span class="pre">username</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;Jeff&quot;</span></code>, the <code class="docutils literal notranslate"><span class="pre">&lt;h1&gt;</span></code> line
+renders as <code class="docutils literal notranslate"><span class="pre">&lt;h1&gt;Hello,</span> <span class="pre">Jeff!&lt;/h1&gt;</span></code>.</p>
+<p>Every prompt and control macro takes a single argument, here called
+<code class="docutils literal notranslate"><span class="pre">params</span></code>. It is the <a class="reference internal" href="../../reference/api/modular_page.html#psynet.modular_page.Prompt" title="psynet.modular_page.Prompt"><code class="xref py py-class docutils literal notranslate"><span class="pre">Prompt</span></code></a> or
+<a class="reference internal" href="../../reference/api/modular_page.html#psynet.modular_page.Control" title="psynet.modular_page.Control"><code class="xref py py-class docutils literal notranslate"><span class="pre">Control</span></code></a> object inserted into the modular page;
+it is unrelated to <code class="docutils literal notranslate"><span class="pre">config.txt</span></code>. The macro can access any attribute or method
+of that object, including instance attributes such as <code class="docutils literal notranslate"><span class="pre">username</span></code>, class
+attributes, and methods:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">HelloPrompt</span><span class="p">(</span><span class="n">Prompt</span><span class="p">):</span>
+    <span class="n">macro</span> <span class="o">=</span> <span class="s2">"with_hello"</span>
+    <span class="n">external_template</span> <span class="o">=</span> <span class="s2">"custom-prompts.html"</span>
+    <span class="n">background_color</span> <span class="o">=</span> <span class="s2">"red"</span>
+
+    <span class="o">...</span>  <span class="c1"># constructor as above</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_message</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"Welcome back, </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">username</span><span class="si">}</span><span class="s2">."</span>
+</pre></div>
+</div>
+<div class="highlight-html+jinja notranslate"><div class="highlight"><pre><span></span><span class="p">&lt;</span><span class="nt">h1</span> <span class="na">style</span><span class="o">=</span><span class="s">"background-color: </span><span class="cp">{{</span> <span class="nv">params.background_color</span> <span class="cp">}}</span><span class="s">"</span><span class="p">&gt;</span>
+    Hello, <span class="cp">{{</span> <span class="nv">params.username</span> <span class="cp">}}</span>!
+<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span><span class="cp">{{</span> <span class="nv">params.get_message</span><span class="o">()</span> <span class="cp">}}</span><span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">{{</span> <span class="pre">...</span> <span class="pre">}}</span></code> escapes HTML, so a <code class="docutils literal notranslate"><span class="pre">&lt;</span></code> in <code class="docutils literal notranslate"><span class="pre">username</span></code> is shown as text rather
+than run as markup. To insert HTML that you wrote yourself, return a
+<code class="docutils literal notranslate"><span class="pre">markupsafe.Markup</span></code> string or a <code class="docutils literal notranslate"><span class="pre">dominate</span></code> tag. Never wrap
+participant-provided text in <code class="docutils literal notranslate"><span class="pre">Markup</span></code>. Inside <code class="docutils literal notranslate"><span class="pre">&lt;script&gt;</span></code>, write values
+with <code class="docutils literal notranslate"><span class="pre">{{</span> <span class="pre">value</span> <span class="pre">|</span> <span class="pre">tojson</span> <span class="pre">}}</span></code>. In templates, pass only literal strings to
+<code class="docutils literal notranslate"><span class="pre">gettext</span></code> and <code class="docutils literal notranslate"><span class="pre">pgettext</span></code>: their result is marked as safe HTML, so text
+from a variable would not be escaped. Escaping follows the template’s file
+name: give templates an <code class="docutils literal notranslate"><span class="pre">.html</span></code> name, because templates ending in other
+extensions such as <code class="docutils literal notranslate"><span class="pre">.jinja</span></code> or <code class="docutils literal notranslate"><span class="pre">.txt</span></code> aren’t escaped.</p>
+<p>Custom macros can reuse PsyNet’s built-in macros. <code class="docutils literal notranslate"><span class="pre">psynet_prompts.simple</span></code>
+displays the prompt’s text. The built-in prompt macros are defined in
+<code class="docutils literal notranslate"><span class="pre">psynet/templates/macros/prompt.html</span></code>.</p>
+</section>
+<section id="custom-controls">
+<h2>Custom controls<a class="headerlink" href="#custom-controls" title="Link to this heading">¶</a></h2>
+<p>Custom controls are defined in the same way:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">ColorText</span><span class="p">(</span><span class="n">Control</span><span class="p">):</span>
+    <span class="n">macro</span> <span class="o">=</span> <span class="s2">"color_text_area"</span>
+    <span class="n">external_template</span> <span class="o">=</span> <span class="s2">"custom-controls.html"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">color</span><span class="p">,</span> <span class="n">bot_response</span><span class="o">=</span><span class="n">NoArgumentProvided</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">bot_response</span><span class="o">=</span><span class="n">bot_response</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">color</span> <span class="o">=</span> <span class="n">color</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">metadata</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"color"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">color</span><span class="p">}</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_bot_response</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">experiment</span><span class="p">,</span> <span class="n">bot</span><span class="p">,</span> <span class="n">page</span><span class="p">,</span> <span class="n">prompt</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s2">"Hello, I am a bot!"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_js_page_modules</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">[</span><span class="s2">"/static/color-text.js"</span><span class="p">]</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">color</span></code> is an instance attribute set in the constructor.
+<code class="docutils literal notranslate"><span class="pre">get_js_page_modules()</span></code> supplies behavior that PsyNet activates for each
+page hosting the control, including a page swapped in before the server
+serves it (see <a class="reference internal" href="../writing_a_trial_maker.html#prepared-trials-swapped-in"><span class="std std-ref">the trial maker guide</span></a>).
+<code class="docutils literal notranslate"><span class="pre">metadata</span></code> returns optional information saved with
+the participant’s response. <code class="docutils literal notranslate"><span class="pre">get_bot_response()</span></code> supplies the answer that
+bots give in automated tests.</p>
+<p><code class="docutils literal notranslate"><span class="pre">templates/custom-controls.html</span></code> contains only the markup:</p>
+<div class="highlight-html+jinja notranslate"><div class="highlight"><pre><span></span><span class="cp">{%</span> <span class="k">macro</span> <span class="nv">color_text_area</span><span class="o">(</span><span class="nv">params</span><span class="o">)</span> <span class="cp">%}</span>
+
+    <span class="p">&lt;</span><span class="nt">textarea</span> <span class="na">id</span><span class="o">=</span><span class="s">"text-input"</span> <span class="na">type</span><span class="o">=</span><span class="s">"text"</span> <span class="na">class</span><span class="o">=</span><span class="s">"form-control"</span> <span class="na">style</span><span class="o">=</span><span class="s">"background-color: </span><span class="cp">{{</span> <span class="nv">params.color</span> <span class="cp">}}</span><span class="s">; margin-bottom: 40px;"</span><span class="p">&gt;&lt;/</span><span class="nt">textarea</span><span class="p">&gt;</span>
+
+<span class="cp">{%</span> <span class="k">endmacro</span> <span class="cp">%}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">static/color-text.js</span></code> contains the behavior:</p>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="k">export</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">activate</span><span class="p">({</span><span class="nx">root</span><span class="p">,</span><span class="w"> </span><span class="nx">psynet</span><span class="p">})</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">input</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">root</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">"#text-input"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="kd">function</span><span class="w"> </span><span class="nx">stageResponse</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nx">psynet</span><span class="p">.</span><span class="nx">response</span><span class="p">.</span><span class="nx">staged</span><span class="p">.</span><span class="nx">rawAnswer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">input</span><span class="p">.</span><span class="nx">value</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nx">psynet</span><span class="p">.</span><span class="nx">setStageResponseHandler</span><span class="p">(</span><span class="nx">stageResponse</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The handler stages the text box contents in
+<code class="docutils literal notranslate"><span class="pre">psynet.response.staged.rawAnswer</span></code>, which PsyNet submits when the page is
+exited. PsyNet loads the file as a JavaScript module, calls <code class="docutils literal notranslate"><span class="pre">activate()</span></code> for
+each hosting page, and resets the response handler when the page ends.</p>
+<p>To postprocess the response in Python before it is saved, override
+<a class="reference internal" href="../../reference/api/modular_page.html#psynet.modular_page.Control.format_answer" title="psynet.modular_page.Control.format_answer"><code class="xref py py-meth docutils literal notranslate"><span class="pre">format_answer()</span></code></a>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">format_answer</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">raw_answer</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">raw_answer</span><span class="o">.</span><span class="n">capitalize</span><span class="p">()</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">raw_answer</span></code> is the staged <code class="docutils literal notranslate"><span class="pre">rawAnswer</span></code>. Here it is a string, but lists and
+dictionaries are also supported.</p>
+</section>
+<section id="passing-configuration-to-javascript">
+<h2>Passing configuration to JavaScript<a class="headerlink" href="#passing-configuration-to-javascript" title="Link to this heading">¶</a></h2>
+<p>Custom prompts and controls can provide page-scoped JavaScript configuration
+by implementing <code class="docutils literal notranslate"><span class="pre">get_page_config()</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">ColorText</span><span class="p">(</span><span class="n">Control</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_page_config</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"color_text_config"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"maximum_length"</span><span class="p">:</span> <span class="mi">200</span><span class="p">}}</span>
+</pre></div>
+</div>
+<p>Read these values through <code class="docutils literal notranslate"><span class="pre">psynet.pageConfig</span></code>. They configure the page and
+stay the same while it is shown; per-trial data on a page that shows several
+trials goes in <code class="docutils literal notranslate"><span class="pre">contents</span></code> instead (see
+<a class="reference internal" href="../trials/keeping_a_task_on_one_page.html"><span class="doc">Keeping a task on one page</span></a>). Before PsyNet 15 this was
+called <code class="docutils literal notranslate"><span class="pre">js_vars</span></code>, <code class="docutils literal notranslate"><span class="pre">get_js_vars()</span></code> and <code class="docutils literal notranslate"><span class="pre">psynet.var</span></code>; those names still
+work until PsyNet 16, and the Python ones warn.</p>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="kd">const</span><span class="w"> </span><span class="nx">maximumLength</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">psynet</span><span class="p">.</span><span class="nx">pageConfig</span><span class="p">.</span><span class="nx">color_text_config</span><span class="p">.</span><span class="nx">maximum_length</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Choose where each value goes by how often it can change:</p>
+<ul class="simple">
+<li><p><strong>Configuration that is the same for every trial the page shows</strong>, such
+as timings, sizes and labels, goes in <code class="docutils literal notranslate"><span class="pre">page_config</span></code>.</p></li>
+<li><p><strong>What the page shows</strong>, such as a trial’s stimulus or a condition’s
+parameters, goes in the page’s <code class="docutils literal notranslate"><span class="pre">contents</span></code>, which the page’s JavaScript
+reads as <code class="docutils literal notranslate"><span class="pre">psynet.page.contents</span></code> and a page module’s <code class="docutils literal notranslate"><span class="pre">update</span></code> receives
+for each trial. When you write the page’s JavaScript yourself, take what
+changes between trials from <code class="docutils literal notranslate"><span class="pre">contents</span></code> rather than <code class="docutils literal notranslate"><span class="pre">page_config</span></code>: PsyNet
+can then keep the page on screen from one trial to the next (see
+<a class="reference internal" href="../trials/keeping_a_task_on_one_page.html"><span class="doc">Keeping a task on one page</span></a>). Built-in prompts, such as
+<code class="docutils literal notranslate"><span class="pre">ImagePrompt</span></code>, put their stimulus in their HTML, which is fine when each
+trial has its own page.</p></li>
+<li><p><strong>In a live game, anything that can differ between rounds or groups</strong> goes
+in the game’s <a class="reference internal" href="../multiplayer/live_games.html#live-games-settings"><span class="std std-ref">settings</span></a>, which the game keeps in
+its state and sends in its views, so that the page shows what the server
+uses.</p></li>
+</ul>
+<p>PsyNet calls <code class="docutils literal notranslate"><span class="pre">get_page_config()</span></code> once, when the page is built. A page written
+directly in the experiment’s timeline is built when the experiment loads, so
+every participant gets the same values. For a value that depends on the
+participant who sees the page, such as something they entered on an earlier
+page, implement <code class="docutils literal notranslate"><span class="pre">get_participant_page_config(experiment,</span> <span class="pre">participant)</span></code>, instead of
+<code class="docutils literal notranslate"><span class="pre">get_page_config()</span></code> or alongside it. PsyNet calls it each time the page is shown
+to a participant, including when they reload it, and adds what it returns to
+<code class="docutils literal notranslate"><span class="pre">psynet.pageConfig</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">ColorText</span><span class="p">(</span><span class="n">Control</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_participant_page_config</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">experiment</span><span class="p">,</span> <span class="n">participant</span><span class="p">):</span>
+        <span class="c1"># The text this participant entered last time, stored in</span>
+        <span class="c1"># participant.var.color_text, or None the first time.</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"color_text_previous"</span><span class="p">:</span> <span class="n">participant</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"color_text"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)}</span>
+</pre></div>
+</div>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="kd">const</span><span class="w"> </span><span class="nx">previous</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">psynet</span><span class="p">.</span><span class="nx">pageConfig</span><span class="p">.</span><span class="nx">color_text_previous</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">previous</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">root</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">"#color-text"</span><span class="p">).</span><span class="nx">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">previous</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>A page that a <a class="reference internal" href="../../reference/api/timeline.html#psynet.timeline.PageMaker" title="psynet.timeline.PageMaker"><code class="xref py py-class docutils literal notranslate"><span class="pre">PageMaker</span></code></a> builds for each participant
+can pass what it needs to the control’s constructor instead, and return it
+from <code class="docutils literal notranslate"><span class="pre">get_page_config()</span></code>.</p>
+<p>Each key can come from only one place: the page’s <code class="docutils literal notranslate"><span class="pre">page_config</span></code> or one of its
+components, such as its prompt or control. If two of them use the same key,
+PsyNet raises an error. For a
+key from <code class="docutils literal notranslate"><span class="pre">get_page_config()</span></code> it does so when the page is built, but for a key
+from <code class="docutils literal notranslate"><span class="pre">get_participant_page_config()</span></code> only when the page is shown, so a test has to
+reach the page to catch it.</p>
+<section id="sharing-javascript-functions-between-components">
+<h3>Sharing JavaScript functions between components<a class="headerlink" href="#sharing-javascript-functions-between-components" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">page_config</span></code> should contain data, not functions. To provide a function that
+another component can call, for example a prompt function called by its
+control, attach it to the page-scoped <code class="docutils literal notranslate"><span class="pre">psynet.page</span></code> namespace:</p>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="c1">// Prompt setup</span>
+<span class="nx">psynet</span><span class="p">.</span><span class="nx">page</span><span class="p">.</span><span class="nx">prompt</span><span class="p">.</span><span class="nx">playStimulus</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// ...</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p>The control can then call it:</p>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="nx">psynet</span><span class="p">.</span><span class="nx">page</span><span class="p">.</span><span class="nx">prompt</span><span class="p">.</span><span class="nx">playStimulus</span><span class="p">();</span>
+</pre></div>
+</div>
+<p>PsyNet resets <code class="docutils literal notranslate"><span class="pre">psynet.page</span></code> when the participant moves to another page, so
+no stale functions are left behind. If the function is not owned by the prompt
+or control, use a descriptive shared namespace such as <code class="docutils literal notranslate"><span class="pre">psynet.page.myTask</span></code>
+instead of a global function on <code class="docutils literal notranslate"><span class="pre">window</span></code>.</p>
+</section>
+</section>
+<section id="managing-javascript-lifecycles">
+<h2>Managing JavaScript lifecycles<a class="headerlink" href="#managing-javascript-lifecycles" title="Link to this heading">¶</a></h2>
+<p>PsyNet moves between timeline pages without reloading the browser document,
+so it distinguishes loading code from activating page behavior:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">js_dependencies</span></code> contains URLs of classic JavaScript files loaded once per
+browser document. Components return the same URLs from
+<code class="docutils literal notranslate"><span class="pre">get_js_dependencies()</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">js_page_code</span></code> contains short inline activation bodies. Components return
+equivalent snippets from <code class="docutils literal notranslate"><span class="pre">get_js_page_code()</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">js_page_modules</span></code> contains URLs of JavaScript modules whose named export
+<code class="docutils literal notranslate"><span class="pre">activate(context)</span></code> runs for each hosting page. Components return the same
+URLs from <code class="docutils literal notranslate"><span class="pre">get_js_page_modules()</span></code>.</p></li>
+</ul>
+<p>The activation context contains <code class="docutils literal notranslate"><span class="pre">root</span></code> (the page’s <code class="docutils literal notranslate"><span class="pre">#main-body</span></code> element),
+<code class="docutils literal notranslate"><span class="pre">trial</span></code>, <code class="docutils literal notranslate"><span class="pre">config</span></code> (the current <code class="docutils literal notranslate"><span class="pre">psynet.pageConfig</span></code>), <code class="docutils literal notranslate"><span class="pre">page</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">psynet</span></code>. <code class="docutils literal notranslate"><span class="pre">vars</span></code> is a deprecated name of <code class="docutils literal notranslate"><span class="pre">config</span></code>. Page code receives
+<code class="docutils literal notranslate"><span class="pre">config</span></code> as its last argument, after <code class="docutils literal notranslate"><span class="pre">psynet</span></code>.
+Page code is wrapped in an asynchronous activation function with the same
+context. Page code and module <code class="docutils literal notranslate"><span class="pre">activate()</span></code> functions may return asynchronous
+cleanup. Most do not need one: PsyNet removes the page DOM, stops trial-owned
+timers and handlers, and resets page response state automatically.</p>
+<p>For example, a short component hook can return activation code directly:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">get_js_page_code</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">return</span> <span class="s2">"root.querySelector('#answer').focus();"</span>
+</pre></div>
+</div>
+<p>Each page-code entry has its own local scope. Use <code class="docutils literal notranslate"><span class="pre">config</span></code> or <code class="docutils literal notranslate"><span class="pre">psynet.page</span></code> to
+communicate with other behavior rather than relying on local declarations from
+another snippet. Page code is compiled in the browser; components with
+substantial, reusable, or imported behavior should use a page module instead.</p>
+<p>Cleanup is needed for resources that survive normal page teardown. For example,
+a listener attached to <code class="docutils literal notranslate"><span class="pre">window</span></code> survives removal of the page DOM:</p>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="k">export</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">activate</span><span class="p">({</span><span class="nx">root</span><span class="p">})</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">function</span><span class="w"> </span><span class="nx">updateWidth</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nx">root</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">"#width"</span><span class="p">).</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">window</span><span class="p">.</span><span class="nx">innerWidth</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nb">window</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">"resize"</span><span class="p">,</span><span class="w"> </span><span class="nx">updateWidth</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">updateWidth</span><span class="p">();</span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">cleanup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nb">window</span><span class="p">.</span><span class="nx">removeEventListener</span><span class="p">(</span><span class="s2">"resize"</span><span class="p">,</span><span class="w"> </span><span class="nx">updateWidth</span><span class="p">);</span>
+<span class="w">    </span><span class="p">};</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>PsyNet runs returned cleanup functions in reverse activation order before
+leaving the page. WebSockets (see <a class="reference internal" href="../multiplayer/realtime_interaction.html#realtime-interaction"><span class="std std-ref">Real-time interaction</span></a>, or
+<a class="reference internal" href="../multiplayer/live_game_tutorial.html#live-game-tutorial"><span class="std std-ref">Building a live game</span></a> for a game that a group plays together), workers,
+observers, and raw timers are other common cases requiring cleanup. <code class="docutils literal notranslate"><span class="pre">psynet.addPageEventListener(...)</span></code> and
+<code class="docutils literal notranslate"><span class="pre">psynet.addPageCleanupCallback(...)</span></code> register listeners and callbacks that
+PsyNet removes or runs when the page ends.</p>
+<p>The browser imports and caches each module file once. PsyNet calls its exported
+<code class="docutils literal notranslate"><span class="pre">activate()</span></code> function again whenever the behavior is used on a new page, so
+library top-level code does not rerun while page state is still initialized
+fresh.</p>
+<p><code class="docutils literal notranslate"><span class="pre">DOMContentLoaded</span></code> does not fire for each page. Put page setup in
+<code class="docutils literal notranslate"><span class="pre">activate()</span></code> or <code class="docutils literal notranslate"><span class="pre">js_page_code</span></code>, and use
+<a class="reference internal" href="event_management.html"><span class="doc">trial events</span></a> such as <code class="docutils literal notranslate"><span class="pre">pageReady</span></code> only for timing,
+for example auto-advance.</p>
+<section id="managing-static-files-for-custom-components">
+<h3>Managing static files for custom components<a class="headerlink" href="#managing-static-files-for-custom-components" title="Link to this heading">¶</a></h3>
+<p>A component that belongs to one experiment keeps its files in that
+experiment’s <code class="docutils literal notranslate"><span class="pre">static</span></code> directory and uses normal experiment URLs:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">ColorText</span><span class="p">(</span><span class="n">Control</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_js_page_modules</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">[</span><span class="s2">"/static/color-text.js"</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>Reusable components shipped in a Python package keep their resources inside
+the package and construct namespaced URLs with
+<a class="reference internal" href="../../reference/api/static_resources.html#psynet.static_resources.package_static_url" title="psynet.static_resources.package_static_url"><code class="xref py py-func docutils literal notranslate"><span class="pre">psynet.static_resources.package_static_url()</span></code></a>. PsyNet’s built-in
+components use the <code class="docutils literal notranslate"><span class="pre">psynet</span></code> namespace, whose root is <code class="docutils literal notranslate"><span class="pre">psynet/static</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">psynet.static_resources</span><span class="w"> </span><span class="kn">import</span> <span class="n">package_static_url</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">MyPrompt</span><span class="p">(</span><span class="n">Prompt</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_js_dependencies</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">[</span>
+            <span class="n">package_static_url</span><span class="p">(</span>
+                <span class="s2">"psynet"</span><span class="p">,</span>
+                <span class="s2">"libraries/my-library/library.js"</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_js_page_modules</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">[</span>
+            <span class="n">package_static_url</span><span class="p">(</span>
+                <span class="s2">"psynet"</span><span class="p">,</span>
+                <span class="s2">"scripts/my-prompt.js"</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">]</span>
+</pre></div>
+</div>
+<p>PsyNet already registers its own package root, so experiments using built-in
+components do not need to copy files into their <code class="docutils literal notranslate"><span class="pre">static</span></code> directories. New
+built-in components use namespaced package URLs rather than adding entries to
+<code class="docutils literal notranslate"><span class="pre">Experiment.extra_files()</span></code>.</p>
+<p>Third-party packages register one static root through the <code class="docutils literal notranslate"><span class="pre">psynet.static</span></code>
+Python entry-point group. PsyNet publishes it under
+<code class="docutils literal notranslate"><span class="pre">/static/packages/&lt;namespace&gt;/</span></code> before dynamic pages are created. Package
+authors must include the static root in their wheel and source distribution.
+<a class="reference internal" href="../../developer/package_static_resources.html"><span class="doc">Package-owned static resources</span></a> covers package layout,
+entry-point configuration, custom roots, zip-backed resources, validation,
+testing, and wheel packaging.</p>
+</section>
+</section>
+<section id="writing-the-whole-page">
+<span id="custom-front-ends-js-page"></span><h2>Writing the whole page<a class="headerlink" href="#writing-the-whole-page" title="Link to this heading">¶</a></h2>
+<p>A <a class="reference internal" href="../../reference/api/page.html#psynet.page.JSPage" title="psynet.page.JSPage"><code class="xref py py-class docutils literal notranslate"><span class="pre">JSPage</span></code></a> is your own HTML and one JavaScript module,
+for a one-off page, such as a sign-up form, as much as for trials. PsyNet
+treats its answer like any other page’s: <code class="docutils literal notranslate"><span class="pre">validate</span></code> checks it on the
+server, and <code class="docutils literal notranslate"><span class="pre">save_answer</span></code> stores it on the participant:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">psynet.page</span><span class="w"> </span><span class="kn">import</span> <span class="n">JSPage</span>
+
+<span class="n">JSPage</span><span class="p">(</span>
+    <span class="s2">"nickname"</span><span class="p">,</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    &lt;form id="nickname"&gt;</span>
+<span class="sd">      &lt;label&gt;Your nickname &lt;input name="nickname" required&gt;&lt;/label&gt;</span>
+<span class="sd">      &lt;button disabled&gt;Continue&lt;/button&gt;</span>
+<span class="sd">    &lt;/form&gt;</span>
+<span class="sd">    """</span><span class="p">,</span>
+    <span class="n">module</span><span class="o">=</span><span class="s2">"/static/nickname.js"</span><span class="p">,</span>
+    <span class="n">validate</span><span class="o">=</span><span class="k">lambda</span> <span class="n">answer</span><span class="p">:</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">answer</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">else</span> <span class="s2">"Enter a nickname."</span><span class="p">,</span>
+    <span class="n">save_answer</span><span class="o">=</span><span class="s2">"nickname"</span><span class="p">,</span>
+    <span class="n">bot_response</span><span class="o">=</span><span class="s2">"Alex"</span><span class="p">,</span>
+    <span class="n">time_estimate</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<div class="illustration"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 214" class="wide" role="img" aria-label="PsyNet gives your JavaScript the trial&#x27;s data, your code draws it, and sends back the answer" font-family="Inter, system-ui, sans-serif">
+  <g class="in" style="--i:0">
+    <rect x="20" y="40" width="176" height="100" rx="16" fill="var(--raised, #fff)"/>
+    <text x="38" y="70" font-size="13.5" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="var(--ink, #1b1b1d)">contents</text>
+    <text x="38" y="94" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="var(--soft, #626266)">{"color": "blue",</text>
+    <text x="38" y="110.9" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="var(--soft, #626266)"> "size": 40}</text>
+    <text x="108" y="170" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink, #1b1b1d)">PsyNet</text>
+    <text x="108" y="190" font-size="13.5" text-anchor="middle" fill="var(--soft, #626266)">chooses the trial</text>
+  </g>
+  <g class="in" style="--i:1">
+    <path d="M208 74L268 74M262.4 69.8L268 74L262.4 78.2" fill="none" stroke="var(--faint, #8a8a8f)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g class="in" style="--i:2">
+    <rect x="282" y="14" width="156" height="140" rx="22" fill="var(--ink, #1b1b1d)"/>
+    <rect x="288" y="20" width="144" height="128" rx="17" fill="var(--raised, #fff)"/>
+    <circle cx="360" cy="80" r="30" fill="#009fe3"/>
+    <text x="360" y="134" font-size="12.5" font-weight="500" text-anchor="middle" fill="var(--ink, #1b1b1d)">Tap the circle</text>
+  </g>
+  <text x="360" y="178" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink, #1b1b1d)">Your page</text>
+  <text x="360" y="198" font-size="13.5" text-anchor="middle" fill="var(--soft, #626266)">draws whatever you like</text>
+  <g class="in" style="--i:3">
+    <path d="M452 84L512 84M506.4 79.8L512 84L506.4 88.2" fill="none" stroke="var(--faint, #8a8a8f)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g class="in" style="--i:4">
+    <rect x="524" y="40" width="176" height="100" rx="16" fill="var(--raised, #fff)"/>
+    <text x="542" y="70" font-size="13.5" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="var(--ink, #1b1b1d)">answer</text>
+    <text x="542" y="94" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="var(--soft, #626266)">{"x": 214,</text>
+    <text x="542" y="110.9" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="var(--soft, #626266)"> "rt": 0.63}</text>
+    <text x="612" y="170" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink, #1b1b1d)">PsyNet</text>
+    <text x="612" y="190" font-size="13.5" text-anchor="middle" fill="var(--soft, #626266)">scores and saves it</text>
+  </g>
+</svg>
+</div><p>The module’s <code class="docutils literal notranslate"><span class="pre">activate</span></code> sets the page up and returns <code class="docutils literal notranslate"><span class="pre">update</span></code>, which
+PsyNet calls once the page can be answered, with a <code class="docutils literal notranslate"><span class="pre">response</span></code> handle to
+answer it with:</p>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="k">export</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">activate</span><span class="p">({</span><span class="nx">root</span><span class="p">})</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">form</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">root</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">"#nickname"</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">button</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">form</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">"button"</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nx">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">    </span><span class="nx">form</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">"submit"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">event</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nx">event</span><span class="p">.</span><span class="nx">preventDefault</span><span class="p">();</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">response</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">        </span><span class="nx">response</span><span class="p">.</span><span class="nx">answer</span><span class="p">(</span><span class="nx">form</span><span class="p">.</span><span class="nx">elements</span><span class="p">.</span><span class="nx">nickname</span><span class="p">.</span><span class="nx">value</span><span class="p">);</span>
+<span class="w">        </span><span class="nx">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">        </span><span class="nx">button</span><span class="p">.</span><span class="nx">disabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="w">    </span><span class="p">});</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nx">update</span><span class="p">({</span><span class="nx">response</span><span class="o">:</span><span class="w"> </span><span class="nx">handle</span><span class="p">})</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nx">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">handle</span><span class="p">;</span>
+<span class="w">            </span><span class="nx">button</span><span class="p">.</span><span class="nx">disabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">    </span><span class="p">};</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>If <code class="docutils literal notranslate"><span class="pre">validate</span></code> turns the answer down, PsyNet shows its message and calls
+<code class="docutils literal notranslate"><span class="pre">update</span></code> again with a new handle, so the form can be corrected and sent
+again. For a page without an answer, such as a custom instructions screen,
+pass <code class="docutils literal notranslate"><span class="pre">bot_response=None</span></code> and answer with <code class="docutils literal notranslate"><span class="pre">response.answer(null)</span></code>. Trials
+on a <code class="docutils literal notranslate"><span class="pre">JSPage</span></code> work the same way and can stay on screen from one trial to
+the next; see <a class="reference internal" href="../trials/keeping_a_task_on_one_page.html"><span class="doc">Keeping a task on one page</span></a>.</p>
+</section>
+<section id="custom-page-templates">
+<h2>Custom page templates<a class="headerlink" href="#custom-page-templates" title="Link to this heading">¶</a></h2>
+<p>For a page you write yourself, a <code class="docutils literal notranslate"><span class="pre">JSPage</span></code> (see <a class="reference internal" href="#writing-the-whole-page">Writing the whole page</a>)
+is usually simplest. Subclass <a class="reference internal" href="../../reference/api/timeline.html#psynet.timeline.Page" title="psynet.timeline.Page"><code class="xref py py-class docutils literal notranslate"><span class="pre">Page</span></code></a> instead only
+when the page needs a Jinja template, for example when migrating a template
+from an older version of PsyNet. Pass the template as
+<code class="docutils literal notranslate"><span class="pre">template_fragment_path</span></code> (a file in <code class="docutils literal notranslate"><span class="pre">templates/</span></code>) or
+<code class="docutils literal notranslate"><span class="pre">template_fragment_str</span></code>, along with <code class="docutils literal notranslate"><span class="pre">label</span></code> and <code class="docutils literal notranslate"><span class="pre">time_estimate</span></code>, and
+override <code class="docutils literal notranslate"><span class="pre">get_bot_response</span></code>. The template provides only the contents of
+the page body.</p>
+<p>PsyNet wraps this fragment in the standard timeline page shell, including the
+timeline header, main body container, footer, page asset bundle, and
+<code class="docutils literal notranslate"><span class="pre">psynet-template-data</span></code>. A fragment template must not include <code class="docutils literal notranslate"><span class="pre">{%</span> <span class="pre">extends</span>
+<span class="pre">&quot;timeline-page.html&quot;</span> <span class="pre">%}</span></code>, <code class="docutils literal notranslate"><span class="pre">{%</span> <span class="pre">block</span> <span class="pre">main_body</span> <span class="pre">%}</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;html&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;head&gt;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&lt;body&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;script&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;style&gt;</span></code> or <code class="docutils literal notranslate"><span class="pre">&lt;link</span> <span class="pre">rel=&quot;stylesheet&quot;&gt;</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">JSPage</span></code>’s HTML follows the same rules. Every page supplies its own CSS
+and JavaScript through explicit page arguments; a <code class="docutils literal notranslate"><span class="pre">JSPage</span></code> takes its one
+module as <code class="docutils literal notranslate"><span class="pre">module</span></code> instead of <code class="docutils literal notranslate"><span class="pre">js_page_modules</span></code>:</p>
+<ul class="simple">
+<li><p>Prefer <code class="docutils literal notranslate"><span class="pre">template_fragment_path</span></code> for experiment templates stored in
+<code class="docutils literal notranslate"><span class="pre">templates/</span></code>. <code class="docutils literal notranslate"><span class="pre">template_fragment_str</span></code> is useful for small generated
+fragments.</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">css_links</span></code> for page-local CSS files stored in <code class="docutils literal notranslate"><span class="pre">static/</span></code>, rather
+than embedding non-trivial CSS in Python.</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">js_dependencies</span></code> for JavaScript libraries that are loaded once per
+browser document.</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">js_page_code</span></code> for short inline activation snippets.</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">js_page_modules</span></code> for JavaScript behavior activated for each page.
+Each file exports <code class="docutils literal notranslate"><span class="pre">activate(context)</span></code> and may return a cleanup function.</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">css</span></code> only for small generated or one-off style snippets.</p></li>
+</ul>
+<p>Custom prompts and controls supply the same assets from Python through
+<code class="docutils literal notranslate"><span class="pre">get_css()</span></code>, <code class="docutils literal notranslate"><span class="pre">get_css_links()</span></code>, <code class="docutils literal notranslate"><span class="pre">get_js_dependencies()</span></code>,
+<code class="docutils literal notranslate"><span class="pre">get_js_page_code()</span></code>, <code class="docutils literal notranslate"><span class="pre">get_js_page_modules()</span></code>, <code class="docutils literal notranslate"><span class="pre">get_page_config()</span></code> and
+<code class="docutils literal notranslate"><span class="pre">get_participant_page_config()</span></code>.</p>
+<p>These rules exist because PsyNet swaps pages in place by default, without
+reloading the browser document; <a class="reference internal" href="../../developer/page_lifecycle.html"><span class="doc">Page rendering and lifecycle</span></a> describes
+how. PsyNet raises an error when a page’s template breaks them. With the
+<code class="docutils literal notranslate"><span class="pre">inplace_timeline_transitions</span></code> configuration key set to <code class="docutils literal notranslate"><span class="pre">false</span></code> (see
+<a class="reference internal" href="../../reference/configuration.html"><span class="doc">Configuration</span></a>), PsyNet reloads the document for every page
+and only warns. <a class="reference internal" href="../../whats_new/upgrading_to_psynet_14.html"><span class="doc">Upgrading to PsyNet 14</span></a> explains each error
+and how to migrate older templates.</p>
+</section>
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="graphics.html" rel="prev"><span>Previous</span><b>Graphics</b></a><a class="next" href="custom_routes.html" rel="next"><span>Next</span><b>Exchanging data with the server</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#custom-prompts">Custom prompts</a></li>
+<li><a class="reference internal" href="#custom-controls">Custom controls</a></li>
+<li><a class="reference internal" href="#passing-configuration-to-javascript">Passing configuration to JavaScript</a><ul>
+<li><a class="reference internal" href="#sharing-javascript-functions-between-components">Sharing JavaScript functions between components</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#managing-javascript-lifecycles">Managing JavaScript lifecycles</a><ul>
+<li><a class="reference internal" href="#managing-static-files-for-custom-components">Managing static files for custom components</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#writing-the-whole-page">Writing the whole page</a></li>
+<li><a class="reference internal" href="#custom-page-templates">Custom page templates</a></li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/code/pages/custom_front_ends.rst">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../../introduction/index.html">About</a>
+    <a href="../../introduction/team.html">Team</a>
+    <a href="../../introduction/citing.html">Cite</a>
+    <a href="../../developer/index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

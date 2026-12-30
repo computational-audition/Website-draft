@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Implement PsyNet experiments | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=c601f6da" />
+<script src="../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../_static/site.js" defer></script>
+<script src="../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../genindex.html">
+<link rel="search" title="Search" href="../search.html">
+<link rel="next" title="Validation" href="implement-experiment/references/validation.html">
+<link rel="prev" title="Recruitment platform notes for pre-screening" href="filter-participants/references/recruitment-platform-notes.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../learn.html">Learn</a>
+    <a href="../build.html" aria-current="true">Build</a>
+    <a href="../run.html">Run</a>
+    <a href="../demos/index.html">Demos</a>
+    <a href="../reference/index.html">Reference</a>
+    <a href="../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="skills/implement-experiment.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../learn.html">Learn</a><a href="../build.html">Build</a><a href="../run.html">Run</a><a href="../demos/index.html">Demos</a><a href="../reference/index.html">Reference</a><a href="../whats_new/index.html">What's new</a></div>
+  <div><a href="../developer/index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Build<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Build"><a class="top" href="../build.html">Build</a><ul>
+      <li><a href="../design/index.html">Design</a></li>
+      <li><a href="../code/index.html">Code</a></li>
+      <li><a href="../test/index.html">Test</a></li>
+      <li class="open"><a href="index.html">Agent Skills</a><ul>
+      <li><a href="basic-data.html">Basic data</a></li>
+      <li><a href="basic-data-group-experiment.html">Process group experiment data</a></li>
+      <li><a href="deploy-experiment.html">PsyNet Deployment Ops</a></li>
+      <li><a href="develop-experiment-back-end.html">Develop experiment back end</a></li>
+      <li><a href="develop-experiment-front-end.html">Develop experiment front end</a></li>
+      <li><a href="explore-psynet-repository.html">Explore PsyNet repository</a></li>
+      <li><a href="filter-participants.html">Implement task-specific pre-screening</a></li>
+      <li class="open"><a href="#" aria-current="page">Implement PsyNet experiments</a><ul>
+      <li><a href="implement-experiment/references/validation.html">Validation</a></li></ul></li>
+      <li><a href="make-experiment-adaptive.html">Make an experiment adaptive</a></li>
+      <li><a href="monitor-experiment.html">PsyNet experiment monitoring</a></li>
+      <li><a href="participant-quality-telemetry.html">PsyNet participant quality telemetry</a></li>
+      <li><a href="participant-response-models.html">Participant response models</a></li>
+      <li><a href="plan-server-resources.html">Plan server resources</a></li>
+      <li><a href="playwright-testing.html">Playwright testing</a></li>
+      <li><a href="power-analysis.html">Power analysis</a></li>
+      <li><a href="precision-estimation.html">Precision estimation</a></li>
+      <li><a href="prepare-for-cint.html">Prepare for Cint</a></li>
+      <li><a href="prepare-for-translation.html">Prepare for translation</a></li>
+      <li><a href="produce-experiment-audit.html">Produce an experiment audit</a></li>
+      <li><a href="psychophysics.html">Psychophysics experiments</a></li>
+      <li><a href="public-tunnel.html">Public tunnel</a></li>
+      <li><a href="realtime-synchronous-experiments.html">Implement real-time synchronous PsyNet experiments</a></li>
+      <li><a href="record-participant-video.html">Record participant visual evidence</a></li>
+      <li><a href="simulate-participants.html">PsyNet simulated participants</a></li>
+      <li><a href="synchronous-experiments.html">Implement synchronous PsyNet experiments</a></li>
+      <li><a href="tapping-experiments.html">Tapping experiments</a></li>
+      <li><a href="turn-pure-experiment-to-ai-hybrid.html">Turn a pure-human experiment into an AI hybrid</a></li>
+      <li><a href="upgrade-to-psynet-14.html">Upgrade to PsyNet 14</a></li>
+      <li><a href="verify-ai-model-usability.html">Verify AI model usability</a></li></ul></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../build.html">Build</a><span aria-hidden="true">/</span><a href="index.html">Agent Skills</a></nav>
+  <article class="doc" role="main">
+  <section id="implement-psynet-experiments">
+<h1>Implement PsyNet experiments<a class="headerlink" href="#implement-psynet-experiments" title="Link to this heading">¶</a></h1>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is an Agent Skill: a workflow written mainly for coding agents, and also
+useful as a checklist for people. PsyNet installs it into experiments at
+<code class="docutils literal notranslate"><span class="pre">.cursor/skills/psynet/implement-experiment/SKILL.md</span></code>; in Cursor, run <code class="docutils literal notranslate"><span class="pre">/implement-experiment</span></code>. Edit
+it in the PsyNet repository at <code class="docutils literal notranslate"><span class="pre">.cursor/skills/experiment/implement-experiment/</span></code>.</p>
+</div>
+<section id="read-first">
+<h2>Read first<a class="headerlink" href="#read-first" title="Link to this heading">¶</a></h2>
+<p>Read these pages before acting. The “Documentation” section of the experiment’s <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code> explains how to find and search them.</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../code/project/agentic_programming.html"><span class="doc">Working with a coding agent</span></a> — the coding-agent workflow for experiments</p></li>
+<li><p><a class="reference internal" href="../code/project/creating_an_experiment.html"><span class="doc">Starting from a demo or an existing experiment</span></a> — starting from a demo or an existing experiment</p></li>
+<li><p><a class="reference internal" href="../code/project/running_and_debugging.html"><span class="doc">Running and debugging locally</span></a> — running locally and inspecting the dashboard</p></li>
+<li><p><a class="reference internal" href="../test/backend.html"><span class="doc">Testing back-end logic</span></a> — bots and <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span> <span class="pre">local</span></code></p></li>
+</ul>
+</section>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Use the <code class="docutils literal notranslate"><span class="pre">explore-psynet-repository</span></code> skill to find the closest demo and the
+relevant documentation before starting.</p></li>
+<li><p>Read <code class="docutils literal notranslate"><span class="pre">references/validation.md</span></code> before finalizing functional, interactive, or
+performance checks.</p></li>
+<li><p>Read <code class="docutils literal notranslate"><span class="pre">simulate-participants/SKILL.md</span></code> before designing multi-profile,
+stochastic, mock-LLM, or export-validation simulations.</p></li>
+<li><p>Read <code class="docutils literal notranslate"><span class="pre">produce-experiment-audit/references/populating-an-audit.md</span></code> for the
+audit population contract. Standalone experiments use nested <code class="docutils literal notranslate"><span class="pre">audit/</span></code> via
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">audit</span> <span class="pre">init</span></code> (skill <code class="docutils literal notranslate"><span class="pre">produce-experiment-audit</span></code>).</p></li>
+</ul>
+<p>Repository-specific wrapper skills may add extra conventions around planning or
+review; do not invent workshop-only layouts in this skill.</p>
+</section>
+<section id="preview-links">
+<h2>Preview links<a class="headerlink" href="#preview-links" title="Link to this heading">¶</a></h2>
+<p>When a temporary public preview is needed, follow “Preview a running
+experiment” in <code class="docutils literal notranslate"><span class="pre">public-tunnel/SKILL.md</span></code>.</p>
+</section>
+<section id="steps">
+<h2>Steps<a class="headerlink" href="#steps" title="Link to this heading">¶</a></h2>
+<section id="planning">
+<h3>Planning<a class="headerlink" href="#planning" title="Link to this heading">¶</a></h3>
+<p>The planning phase is responsible for turning the original natural-language specification into a detailed implementation plan.
+The plan should be saved in <code class="docutils literal notranslate"><span class="pre">audit/PLAN.md</span></code> (required core audit section id <code class="docutils literal notranslate"><span class="pre">plan</span></code>).
+Include the following sections:</p>
+<section id="science-optional">
+<h4>Science (optional)<a class="headerlink" href="#science-optional" title="Link to this heading">¶</a></h4>
+<p>Decide whether to include this based on the prompt.
+The section is most relevant if the prompt is asking specifically about
+research questions, hypotheses, and the like.</p>
+</section>
+<section id="methods">
+<h4>Methods<a class="headerlink" href="#methods" title="Link to this heading">¶</a></h4>
+<p>This section should look something like methods sections in a scientific paper.
+It should describe the experiment, including:</p>
+<ul class="simple">
+<li><p>Design: includes conditions, variables, randomizations.</p></li>
+<li><p>Materials: includes stimuli, questionnaires, etc.</p></li>
+<li><p>Procedures: includes participant workflow, trial structure, stimulus presentation, response collection.</p></li>
+</ul>
+<p>Format in academic prose.</p>
+</section>
+<section id="power-analysis">
+<h4>Power analysis<a class="headerlink" href="#power-analysis" title="Link to this heading">¶</a></h4>
+<p>Follow <code class="docutils literal notranslate"><span class="pre">power-analysis/SKILL.md</span></code>. Keep sample size and other design quantities
+provisional until its human-review and power-analysis workflow is complete, then
+incorporate the selected design and supporting evidence into <code class="docutils literal notranslate"><span class="pre">audit/PLAN.md</span></code>
+(potentially rerunning the simulations if required).</p>
+<p>The power analysis lives in the <strong>Power analysis</strong> section of
+<code class="docutils literal notranslate"><span class="pre">audit/simulate/design/simulation.ipynb</span></code>.</p>
+<p>If the design is adaptive, include the selection policy in that same
+simulation: compare it with a realistic non-adaptive alternative under
+matched participants, items, and budgets, and check that the advantage
+survives plausible misspecification. The adaptive-experiment skill describes
+the procedure simulator and those comparisons; do not run a second,
+unrelated Monte Carlo campaign.</p>
+</section>
+<section id="implementation">
+<h4>Implementation<a class="headerlink" href="#implementation" title="Link to this heading">¶</a></h4>
+<p>This section focuses on the software implementation of the experiment, including:</p>
+<ul class="simple">
+<li><p>What PsyNet constructs to use (trials, trial makers, modules, etc.)</p></li>
+<li><p>The general shape of the timeline</p></li>
+<li><p>The strategy for generating the stimuli</p></li>
+<li><p>Any external dependencies</p></li>
+</ul>
+</section>
+</section>
+<section id="human-review">
+<h3>Human review<a class="headerlink" href="#human-review" title="Link to this heading">¶</a></h3>
+<p>Once the plan is complete, ask the human user to review it and provide feedback.
+Only continue when they are happy.</p>
+<p>You may skip waiting for human confirmation when doing infrastructure testing
+or dogfooding the implementation/audit workflow itself; record that assumption
+briefly in <code class="docutils literal notranslate"><span class="pre">audit/PLAN.md</span></code> or <code class="docutils literal notranslate"><span class="pre">audit/TIMELINE.md</span></code> and continue.</p>
+</section>
+<section id="developing-the-experiment">
+<h3>Developing the experiment<a class="headerlink" href="#developing-the-experiment" title="Link to this heading">¶</a></h3>
+<section id="setup">
+<h4>Setup<a class="headerlink" href="#setup" title="Link to this heading">¶</a></h4>
+<p>Prefer <strong><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">setup</span></code></strong> as the general-purpose route for creating and
+refreshing experiment files and the constrained environment. Do not hand-write
+boilerplate (<code class="docutils literal notranslate"><span class="pre">Dockerfile</span></code>, <code class="docutils literal notranslate"><span class="pre">test.py</span></code>, <code class="docutils literal notranslate"><span class="pre">.gitignore</span></code>, <code class="docutils literal notranslate"><span class="pre">deploy.toml</span></code>, managed
+skills) when setup/scaffold can produce it. Experiment-local <code class="docutils literal notranslate"><span class="pre">docker/</span></code> helper
+scripts are obsolete; use <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span> <span class="pre">--docker</span> <span class="pre">--no-browsers</span></code>.</p>
+<p>Canonical setup guidance: <code class="docutils literal notranslate"><span class="pre">code/project/agentic_programming</span></code> (see Read first)
+and the experiment’s <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code>, which <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">setup</span></code> writes.</p>
+<p><strong>1. Choose a starting point</strong></p>
+<ul class="simple">
+<li><p>Start from an empty directory with a valid Python package name (not
+<code class="docutils literal notranslate"><span class="pre">code</span></code>, not names that cannot be imported), for example
+<code class="docutils literal notranslate"><span class="pre">~/psynet-experiments/&lt;name&gt;/</span></code>.</p></li>
+<li><p>Or copy the authored files of the closest PsyNet demo (or a prior
+experiment) into it. Demos ship authored files only (<code class="docutils literal notranslate"><span class="pre">experiment.py</span></code>,
+<code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code>, assets); boilerplate and <code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code> are
+intentionally omitted. <code class="docutils literal notranslate"><span class="pre">explore-psynet-repository</span></code> explains where to find
+demo code when PsyNet was installed with pip.</p></li>
+</ul>
+<p><strong>2. Bootstrap, then run setup</strong></p>
+<p>From the experiment directory:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>venv<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.14
+<span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>psynet<span class="w">          </span><span class="c1"># thin bootstrap only</span>
+psynet<span class="w"> </span>setup<span class="w">                   </span><span class="c1"># scaffolds files, pins, constraints, install</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">setup</span></code> is the default path: it creates missing boilerplate (including
+<code class="docutils literal notranslate"><span class="pre">.cursor/skills/psynet/</span></code> when absent), pins PsyNet, ensures <code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code>,
+installs the experiment runtime (<code class="docutils literal notranslate"><span class="pre">psynet[experiment]</span></code>), and initializes Git when
+needed. Without a terminal, setup stops if the folder has no <code class="docutils literal notranslate"><span class="pre">experiment.py</span></code>
+and contains files that aren’t part of a PsyNet experiment (<code class="docutils literal notranslate"><span class="pre">static/</span></code>,
+<code class="docutils literal notranslate"><span class="pre">audit/</span></code>, <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">init</span></code> files, licence files and caches are fine); if those files belong to this experiment, re-run
+with <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">setup</span> <span class="pre">--yes</span></code>. After setup, use
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span> <span class="pre">--docker</span> <span class="pre">--no-browsers</span></code> when the experiment should run in
+Docker mode.</p>
+<p>When splitting logic out of <code class="docutils literal notranslate"><span class="pre">experiment.py</span></code>, follow
+<code class="docutils literal notranslate"><span class="pre">develop-experiment-back-end/SKILL.md</span></code>: import sibling modules with
+<code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">.</span> <span class="pre">import</span> <span class="pre">my_module</span></code>.</p>
+<p><strong>3. Optional: editable PsyNet checkout (contributors)</strong></p>
+<p>Skip this step unless you are changing PsyNet itself alongside the
+experiment. When developing against an editable checkout (for example
+<code class="docutils literal notranslate"><span class="pre">~/PsyNet</span></code>), keep a <strong>dedicated</strong> experiment <code class="docutils literal notranslate"><span class="pre">.venv</span></code> (do not sync into the
+checkout’s own <code class="docutils literal notranslate"><span class="pre">.venv</span></code>):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>~/PsyNet
+psynet<span class="w"> </span>setup<span class="w"> </span>--psynet-source<span class="w"> </span>editable
+</pre></div>
+</div>
+<p>The initial editable install may be thin bootstrap only (<code class="docutils literal notranslate"><span class="pre">click</span></code>); <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">setup</span></code>
+rewrites <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code> to <code class="docutils literal notranslate"><span class="pre">-e</span> <span class="pre">file://...#egg=psynet[experiment]</span></code> and syncs
+<code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code> so the experiment runtime lands in the dedicated venv.</p>
+<p>If setup already ran and you only need missing files later,
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">scripts</span> <span class="pre">scaffold</span></code> is enough. Use <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">scripts</span> <span class="pre">update</span></code> only when you
+intentionally want to refresh managed templates/skills from the installed
+PsyNet. Do not treat <code class="docutils literal notranslate"><span class="pre">scripts</span> <span class="pre">update</span></code> as a substitute for first-time setup.</p>
+<p><strong>4. After setup</strong></p>
+<ul class="simple">
+<li><p>Confirm <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">--version</span></code>, then <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">services</span> <span class="pre">ensure</span></code> (or let
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span></code> / <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span> <span class="pre">local</span></code> ensure services).</p></li>
+<li><p>Launch with <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span> <span class="pre">--no-browsers</span></code> or validate with
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span> <span class="pre">local</span></code>.</p></li>
+</ul>
+<p><strong>One <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code> at a time</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span> <span class="pre">local</span></code>, <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">audit</span> <span class="pre">simulate</span></code> and <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">performance-test</span> <span class="pre">local</span></code>
+run in their own database, Redis and port, so they can run alongside another
+experiment. <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code> sessions share port 5000, the database, Redis
+and Dallinger’s development folder, so a second one refuses to start while
+another is running. Before <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code>, check that nothing else is listening on
+port 5000 (<code class="docutils literal notranslate"><span class="pre">lsof</span> <span class="pre">-nP</span> <span class="pre">-iTCP:5000</span> <span class="pre">-sTCP:LISTEN</span></code>). If another experiment is
+running, ask the user to stop it rather than stopping it yourself, and record
+the wait in the audit timeline. Remote launches (<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">deploy</span> <span class="pre">ssh</span></code>,
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">ssh</span></code> and <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">performance-test</span> <span class="pre">ssh</span></code>) prepare in a scratch database and Redis of
+their own, so they leave local data alone, but they don’t run at the same time
+as a local server or test session in the same directory.</p>
+</section>
+<section id="coding">
+<h4>Coding<a class="headerlink" href="#coding" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p>Build a minimal runnable experiment first, then add complexity.</p></li>
+<li><p>Develop front end and back end components as relevant,
+using the <code class="docutils literal notranslate"><span class="pre">develop-experiment-front-end</span></code> and <code class="docutils literal notranslate"><span class="pre">develop-experiment-back-end</span></code> skills.
+Write participant-flow Playwright tests with <code class="docutils literal notranslate"><span class="pre">playwright-testing</span></code>.</p></li>
+<li><p>Add short comment where the PsyNet pattern is not obvious.</p></li>
+<li><p>Where possible, keep the implementation close to PsyNet’s native style.
+Prefer built-in pages, controls, events, chatrooms, grouping, and timeline
+constructs over bespoke browser scripts. If custom JavaScript is unavoidable,
+keep it small, isolated, and justified by a requirement that PsyNet cannot
+express natively.</p></li>
+<li><p>For websocket or other live multi-participant interactions within one trial,
+use the <code class="docutils literal notranslate"><span class="pre">realtime-synchronous-experiments</span></code> skill alongside this general
+implementation workflow.</p></li>
+<li><p>Put pregenerated public media in <code class="docutils literal notranslate"><span class="pre">static/</span></code> and pass <code class="docutils literal notranslate"><span class="pre">/static/...</span></code> URLs to
+prompts (<code class="docutils literal notranslate"><span class="pre">psynet.media.static_url_for</span></code>). Use PsyNet assets for recordings
+and generated files.</p></li>
+<li><p>Don’t default to <code class="docutils literal notranslate"><span class="pre">MainConsent</span></code> or another built-in consent form: each names
+the institution it was written for (<code class="docutils literal notranslate"><span class="pre">code/participants/consent</span></code>). Unless the
+user names the form to use, write a custom consent page with clearly marked
+placeholder text, and list “replace the placeholder consent with the
+institution’s ethics-approved text” as a pre-deployment item in
+<code class="docutils literal notranslate"><span class="pre">audit/REPORT.md</span></code>.</p></li>
+<li><p>Once the timeline’s time estimates are set, run <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">estimate</span></code> and set
+the recruiter’s listing in <code class="docutils literal notranslate"><span class="pre">config.txt</span></code> from it: for Prolific,
+set <code class="docutils literal notranslate"><span class="pre">prolific_estimated_completion_minutes</span></code> to at least the estimate, and a
+<code class="docutils literal notranslate"><span class="pre">base_payment</span></code> that alone meets Prolific’s minimum hourly rate; the command
+warns if either falls short (<code class="docutils literal notranslate"><span class="pre">code/participants/payment</span></code>). The scaffolded
+values are placeholders.</p></li>
+</ul>
+</section>
+</section>
+<section id="run-simulations">
+<h3>Run simulations<a class="headerlink" href="#run-simulations" title="Link to this heading">¶</a></h3>
+<p>Use <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">audit</span> <span class="pre">simulate</span></code> to simulate participants and produce an example dataset.
+This dataset should contain a decent number of participants representative of a real study;
+set <code class="docutils literal notranslate"><span class="pre">Exp.test_n_bots</span></code>, or pass <code class="docutils literal notranslate"><span class="pre">--n-bots</span> <span class="pre">N</span></code> for one run. From the experiment root:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>audit<span class="w"> </span>simulate<span class="w"> </span>--n-bots<span class="w"> </span><span class="m">40</span>
+</pre></div>
+</div>
+<p>The command writes the only export to
+<code class="docutils literal notranslate"><span class="pre">audit/simulate/analysis/simulated_export/</span></code> and marks <code class="docutils literal notranslate"><span class="pre">simulate_export</span></code>
+present.</p>
+<p>For profile design, data-path parity, mock-LLM patterns, and simulation
+limitations, follow <code class="docutils literal notranslate"><span class="pre">simulate-participants/SKILL.md</span></code>.</p>
+</section>
+<section id="develop-analysis-scripts">
+<h3>Develop analysis scripts<a class="headerlink" href="#develop-analysis-scripts" title="Link to this heading">¶</a></h3>
+<p>Write scripts to analyze the generated data. Use a Jupyter notebook for this,
+with the canonical filename <code class="docutils literal notranslate"><span class="pre">audit/simulate/analysis/analysis.ipynb</span></code>.
+The notebook should be self-contained for review, including all code, tables,
+and plots.
+If the implementation is inspired by a published paper, replicate the analyses reported in the paper as closely as possible.</p>
+<p>The analysis-notebook tooling is not part of <code class="docutils literal notranslate"><span class="pre">psynet[experiment]</span></code>. Add the
+packages the notebooks use to <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code> and rerun <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">setup</span></code>,
+which relocks <code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code> and installs them. Do not <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">pip</span> <span class="pre">install</span></code> them
+ad hoc: the next <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">setup</span></code> synchronizes <code class="docutils literal notranslate"><span class="pre">.venv</span></code> with <code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code> and
+removes unlisted packages (see <code class="docutils literal notranslate"><span class="pre">code/project/dependencies</span></code>). The same applies to
+statistics packages: <code class="docutils literal notranslate"><span class="pre">psynet[experiment]</span></code> doesn’t include SciPy or statsmodels,
+so add <code class="docutils literal notranslate"><span class="pre">scipy</span></code> or <code class="docutils literal notranslate"><span class="pre">statsmodels</span></code> too if the analysis or design simulation needs
+them. Deployments install these packages too, which only makes the image larger.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span># requirements.txt, below the PsyNet pin
+plotly
+jupyter
+nbconvert
+nbformat
+ipykernel
+</pre></div>
+</div>
+<p>Then execute the notebook headlessly so its outputs are embedded for review:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>setup
+<span class="c1"># nbconvert uses the notebook directory as cwd; resolve data paths from the</span>
+<span class="c1"># experiment root (for example Path(__file__) is unavailable in notebooks—</span>
+<span class="c1"># walk parents until experiment.py is found, or pass an absolute data path).</span>
+
+jupyter<span class="w"> </span>nbconvert<span class="w"> </span>--to<span class="w"> </span>notebook<span class="w"> </span>--execute<span class="w"> </span>--inplace<span class="w"> </span>audit/simulate/analysis/analysis.ipynb
+</pre></div>
+</div>
+<p>Write, plot and check the notebook as described in
+<code class="docutils literal notranslate"><span class="pre">produce-experiment-audit/references/populating-an-audit.md</span></code> (“Writing
+notebooks for readers”, “Analysis and reporting” and “Figure layout for
+rendered audits”).</p>
+</section>
+<section id="review">
+<h3>Review<a class="headerlink" href="#review" title="Link to this heading">¶</a></h3>
+<p>Review the outcomes of the previous steps and identify any serious issues that need to be addressed.
+Return to previous steps if necessary to address these.</p>
+</section>
+<section id="final-report">
+<h3>Final report<a class="headerlink" href="#final-report" title="Link to this heading">¶</a></h3>
+<p>Compile a final report of the experiment (<code class="docutils literal notranslate"><span class="pre">audit/REPORT.md</span></code>), summarizing the
+process taken and any findings that arose. This is the core audit report section.
+When a temporary public preview is needed, use <code class="docutils literal notranslate"><span class="pre">public-tunnel</span></code>.</p>
+</section>
+<section id="completion-gate">
+<h3>Completion gate<a class="headerlink" href="#completion-gate" title="Link to this heading">¶</a></h3>
+<p>Do not treat an experiment implementation as complete until the simulation
+export, canonical analysis notebook, and <code class="docutils literal notranslate"><span class="pre">audit/REPORT.md</span></code> are present, or until a
+blocker for each missing artifact is recorded honestly:</p>
+<ul class="simple">
+<li><p>From the experiment root, update <code class="docutils literal notranslate"><span class="pre">audit/audit.json</span></code> (prefer
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">audit</span> <span class="pre">mark-present</span> <span class="pre">&lt;artifact_id&gt;</span></code>) and record blockers in the audit
+packet. Validate and render with <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">audit</span> <span class="pre">validate</span></code> / <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">audit</span> <span class="pre">render</span></code>
+from the experiment directory (packet is <code class="docutils literal notranslate"><span class="pre">./audit/</span></code>). See <code class="docutils literal notranslate"><span class="pre">produce-experiment-audit</span></code>.</p></li>
+<li><p>Offer to open the rendered audit for the human: run
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">audit</span> <span class="pre">serve</span> <span class="pre">--render</span></code>, share the local URL, and leave the server
+running. Do not ask the human to remember or type that command.</p></li>
+</ul>
+<p>Closing the audit packet is inventory and bookkeeping, not a second evidence
+campaign. Do not re-run performance tests, simulations, or other expensive
+checks solely because the audit skill checklist mentions them when review-ready
+files already exist.</p>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+</section>
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="filter-participants/references/recruitment-platform-notes.html" rel="prev"><span>Previous</span><b>Recruitment platform notes for pre-screening</b></a><a class="next" href="implement-experiment/references/validation.html" rel="next"><span>Next</span><b>Validation</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#read-first">Read first</a></li>
+<li><a class="reference internal" href="#prerequisites">Prerequisites</a></li>
+<li><a class="reference internal" href="#preview-links">Preview links</a></li>
+<li><a class="reference internal" href="#steps">Steps</a><ul>
+<li><a class="reference internal" href="#planning">Planning</a><ul>
+<li><a class="reference internal" href="#science-optional">Science (optional)</a></li>
+<li><a class="reference internal" href="#methods">Methods</a></li>
+<li><a class="reference internal" href="#power-analysis">Power analysis</a></li>
+<li><a class="reference internal" href="#implementation">Implementation</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#human-review">Human review</a></li>
+<li><a class="reference internal" href="#developing-the-experiment">Developing the experiment</a><ul>
+<li><a class="reference internal" href="#setup">Setup</a></li>
+<li><a class="reference internal" href="#coding">Coding</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#run-simulations">Run simulations</a></li>
+<li><a class="reference internal" href="#develop-analysis-scripts">Develop analysis scripts</a></li>
+<li><a class="reference internal" href="#review">Review</a></li>
+<li><a class="reference internal" href="#final-report">Final report</a></li>
+<li><a class="reference internal" href="#completion-gate">Completion gate</a></li>
+</ul>
+</li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/skills/implement-experiment.md">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../introduction/index.html">About</a>
+    <a href="../introduction/team.html">Team</a>
+    <a href="../introduction/citing.html">Cite</a>
+    <a href="../developer/index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

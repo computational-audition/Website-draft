@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Starting from a demo or an existing experiment &#8212; PsyNet documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/demo_carousel.css?v=9d2f2d60" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=501727f4" />
+  
+  
+  <script defer src="../../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=eef4a3d2"></script>
+    <script src="../../_static/tabs.js?v=3ee01567"></script>
+    <script src="../../_static/js/demo_carousel.js?v=30ba205a"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'code/project/creating_an_experiment';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/js/custom.js?v=ca86d9ac"></script>
+    <link rel="icon" href="../../_static/psynet.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Experiment directory" href="experiment_directory.html" />
+    <link rel="prev" title="Working with a coding agent" href="agentic_programming.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">PsyNet documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Starting a project</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="agentic_programming.html">Working with a coding agent</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Starting from a demo or an existing experiment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="experiment_directory.html">Experiment directory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dependencies.html">Managing dependencies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="running_and_debugging.html">Running and debugging locally</a></li>
+<li class="toctree-l1"><a class="reference internal" href="version_control_with_git.html">Using Git with an experiment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="using_local_psynet_and_dallinger.html">Using a local copy of PsyNet or Dallinger</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Timeline</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../writing_a_timeline.html">Writing a timeline</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Pages</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../writing_pages.html">Writing pages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pages/control_gallery.html">Control gallery</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pages/recording.html">Recording video and audio, and handling uploads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pages/event_management.html">Event management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pages/theming.html">Theming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pages/graphics.html">Graphics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pages/custom_front_ends.html">Custom front ends</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pages/custom_routes.html">Exchanging data with the server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pages/unity_integration.html">Unity integration</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Trials</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../writing_a_trial_maker.html">Writing a static trial maker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../trials/keeping_a_task_on_one_page.html">Keeping a task on one page</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../writing_a_chain_experiment.html">Writing a chain experiment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../trials/create_and_rate.html">Create and rate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../trials/participant_and_trial_failure.html">Handling failed participants and trials</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Stimuli and media</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../using_stimuli.html">Using stimuli and media</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stimuli_on_s3.html">Hosting stimuli on S3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../trials/assets.html">Managing assets</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Participants</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../participants/consent.html">Consent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../participants/prescreening_and_questionnaires.html">Pre-screening and questionnaires</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../participants/creating_prescreening_tasks.html">Creating pre-screening tasks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../participants/payment.html">Payment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../participants/internationalization.html">Internationalization</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Groups</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../multiplayer/writing_a_round_based_experiment.html">Writing a round-based experiment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../multiplayer/chatroom.html">Chatrooms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../multiplayer/pseudonyms.html">Pseudonyms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../multiplayer/synchronization.html">Groups and barriers in detail</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../multiplayer/late_slow_and_leaving_players.html">Late, slow and leaving players: case studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../multiplayer/live_game_tutorial.html">Building a live game</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../multiplayer/live_games.html">Live games: reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../multiplayer/realtime_interaction.html">Real-time interaction</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Database</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="classes_and_sqlalchemy.html">Querying and storing database objects</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Exercises</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../exercises/timeline.html">Timeline exercise</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../exercises/graphics.html">Graphics exercise</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../exercises/js_synth.html">JSSynth exercises</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../exercises/donation_game.html">Donation game exercise</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Writing code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Starting from a demo or an existing experiment</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="starting-from-a-demo-or-an-existing-experiment">
+<h1>Starting from a demo or an existing experiment<a class="headerlink" href="#starting-from-a-demo-or-an-existing-experiment" title="Link to this heading">#</a></h1>
+<p>The quickest start is a copy of a demo from the <code class="docutils literal notranslate"><span class="pre">demos</span></code> directory of the
+<a class="reference external" href="https://gitlab.com/PsyNetDev/PsyNet">PsyNet repository</a>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">demos/features</span></code> has focused demos of single building blocks;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">demos/pipelines</span></code> has end-to-end pipelines for common paradigms;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">demos/experiments</span></code> has more complete experiments.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">demos/features/pages</span></code> and <code class="docutils literal notranslate"><span class="pre">demos/features/timeline</span></code> cover the core
+building blocks: info pages, modular pages, prompts, controls, page makers,
+code blocks, conditions and loops. <a class="reference internal" href="../../demos/index.html"><span class="doc">Demos</span></a> describes
+every demo.</p>
+<p>An experiment from elsewhere, such as a published experiment repository, is
+set up the same way.</p>
+<section id="set-up-the-copy">
+<h2>Set up the copy<a class="headerlink" href="#set-up-the-copy" title="Link to this heading">#</a></h2>
+<p>The tools in <a class="reference internal" href="../../install.html"><span class="doc">Install</span></a> must be installed first.</p>
+<ol class="arabic">
+<li><p>Copy the directory to a location outside your PsyNet checkout, for example
+<code class="docutils literal notranslate"><span class="pre">~/psynet-experiments/chord_ratings</span></code>. The folder name follows the same
+rule as in <a class="reference internal" href="../../quickstart.html"><span class="doc">Quickstart</span></a>: it must not be the name of an existing
+Python module such as <code class="docutils literal notranslate"><span class="pre">code</span></code> or <code class="docutils literal notranslate"><span class="pre">test</span></code>.</p></li>
+<li><p>Open the directory in your IDE and a terminal in it.</p></li>
+<li><p>Install PsyNet into a fresh virtual environment and run <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">setup</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>venv<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.14
+<span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"psynet @ git+https://gitlab.com/PsyNetDev/PsyNet@1872a7144760753c09a43111ed78de6a9ccfce73"</span>
+psynet<span class="w"> </span>setup
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">pip</span> <span class="pre">install</span></code> line installs the PsyNet version that this
+documentation was built from. To install a different version, see
+<a class="reference internal" href="dependencies.html#choosing-a-psynet-version"><span class="std std-ref">Choose a PsyNet version</span></a>. PsyNet supports Python 3.11 through 3.14
+and recommends Python 3.14.</p>
+</li>
+<li><p>Start the local services and run the experiment:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>services<span class="w"> </span>ensure
+psynet<span class="w"> </span>debug<span class="w"> </span><span class="nb">local</span>
+</pre></div>
+</div>
+</li>
+</ol>
+<p>Demos ship only their authored files and an unpinned <code class="docutils literal notranslate"><span class="pre">psynet</span></code> line in
+<code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code>. <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">setup</span></code> adds the rest:</p>
+<ul class="simple">
+<li><p>it pins the installed PsyNet version in <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code>;</p></li>
+<li><p>it generates <code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code>, or reuses it if it is up to date with
+<code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code>;</p></li>
+<li><p>it adds the boilerplate files described in
+<a class="reference internal" href="experiment_directory.html"><span class="doc">Experiment directory</span></a>;</p></li>
+<li><p>it synchronizes the virtual environment with <code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code>, removing
+packages the experiment does not list, so each experiment needs its own
+<code class="docutils literal notranslate"><span class="pre">.venv</span></code>;</p></li>
+<li><p>it initializes a Git repository if there isn’t one.</p></li>
+</ul>
+<p>Commit the generated <code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code>.</p>
+<p>If your IDE doesn’t pick up the virtual environment, select the Python
+interpreter in <code class="docutils literal notranslate"><span class="pre">.venv</span></code> in its interpreter settings.</p>
+</section>
+<section id="set-up-an-existing-experiment-on-another-computer">
+<h2>Set up an existing experiment on another computer<a class="headerlink" href="#set-up-an-existing-experiment-on-another-computer" title="Link to this heading">#</a></h2>
+<p>Clone the repository, then run the same four commands as above.
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">setup</span></code> reuses the committed <code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code> and only
+synchronizes the environment. If the experiment pins an older PsyNet version,
+follow <a class="reference internal" href="dependencies.html#dependencies-updating-psynet"><span class="std std-ref">Update PsyNet</span></a>.</p>
+</section>
+<section id="run-demos-without-copying-them">
+<h2>Run demos without copying them<a class="headerlink" href="#run-demos-without-copying-them" title="Link to this heading">#</a></h2>
+<p>To try several demos before choosing one, clone the PsyNet repository and
+install it in editable mode with the demos’ dependencies:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://gitlab.com/PsyNetDev/PsyNet.git
+<span class="nb">cd</span><span class="w"> </span>PsyNet
+uv<span class="w"> </span>venv<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.14
+<span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s1">'.[dev,demos]'</span>
+</pre></div>
+</div>
+<p>Then start the local services and run a demo from its directory:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>services<span class="w"> </span>ensure
+<span class="nb">cd</span><span class="w"> </span>demos/features/timeline
+psynet<span class="w"> </span>debug<span class="w"> </span><span class="nb">local</span>
+</pre></div>
+</div>
+<p>All demos share this environment. When a demo inside the repository runs,
+PsyNet generates its boilerplate files, which Git ignores, and leaves
+<code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code> unchanged without creating <code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code>. After
+taking a few pages as a participant, open the dashboard’s database tab to see
+the rows stored for you and your trials.</p>
+</section>
+<section id="restore-missing-boilerplate">
+<h2>Restore missing boilerplate<a class="headerlink" href="#restore-missing-boilerplate" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">scripts</span> <span class="pre">scaffold</span></code> recreates missing boilerplate files without
+touching existing ones. <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">scripts</span> <span class="pre">update</span></code> overwrites them with the
+templates from the installed PsyNet version, except <code class="docutils literal notranslate"><span class="pre">config.txt</span></code>,
+<code class="docutils literal notranslate"><span class="pre">README.md</span></code> and <code class="docutils literal notranslate"><span class="pre">deploy.toml</span></code>.</p>
+</section>
+<section id="edit-the-experiment">
+<h2>Edit the experiment<a class="headerlink" href="#edit-the-experiment" title="Link to this heading">#</a></h2>
+<p>Start with small changes, such as the text of a question. Text changes
+appear when you save the file and refresh the browser. Changes to stimuli or
+assets need a restart: press <kbd class="kbd docutils literal notranslate">Ctrl</kbd>+<kbd class="kbd docutils literal notranslate">C</kbd> in the terminal, then run
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code> again. <a class="reference internal" href="running_and_debugging.html"><span class="doc">Running and debugging locally</span></a>
+covers debug mode in more detail.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="agentic_programming.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Working with a coding agent</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="experiment_directory.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Experiment directory</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#set-up-the-copy">Set up the copy</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#set-up-an-existing-experiment-on-another-computer">Set up an existing experiment on another computer</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#run-demos-without-copying-them">Run demos without copying them</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#restore-missing-boilerplate">Restore missing boilerplate</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#edit-the-experiment">Edit the experiment</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/code/project/creating_an_experiment.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitLab
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

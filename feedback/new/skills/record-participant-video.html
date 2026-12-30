@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Record participant visual evidence | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=c601f6da" />
+<script src="../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../_static/site.js" defer></script>
+<script src="../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../genindex.html">
+<link rel="search" title="Search" href="../search.html">
+<link rel="next" title="Linux participant recording" href="record-participant-video/references/linux-recording.html">
+<link rel="prev" title="Implement real-time synchronous PsyNet experiments" href="realtime-synchronous-experiments.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../learn.html">Learn</a>
+    <a href="../build.html" aria-current="true">Build</a>
+    <a href="../run.html">Run</a>
+    <a href="../demos/index.html">Demos</a>
+    <a href="../reference/index.html">Reference</a>
+    <a href="../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="skills/record-participant-video.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../learn.html">Learn</a><a href="../build.html">Build</a><a href="../run.html">Run</a><a href="../demos/index.html">Demos</a><a href="../reference/index.html">Reference</a><a href="../whats_new/index.html">What's new</a></div>
+  <div><a href="../developer/index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Build<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Build"><a class="top" href="../build.html">Build</a><ul>
+      <li><a href="../design/index.html">Design</a></li>
+      <li><a href="../code/index.html">Code</a></li>
+      <li><a href="../test/index.html">Test</a></li>
+      <li class="open"><a href="index.html">Agent Skills</a><ul>
+      <li><a href="basic-data.html">Basic data</a></li>
+      <li><a href="basic-data-group-experiment.html">Process group experiment data</a></li>
+      <li><a href="deploy-experiment.html">PsyNet Deployment Ops</a></li>
+      <li><a href="develop-experiment-back-end.html">Develop experiment back end</a></li>
+      <li><a href="develop-experiment-front-end.html">Develop experiment front end</a></li>
+      <li><a href="explore-psynet-repository.html">Explore PsyNet repository</a></li>
+      <li><a href="filter-participants.html">Implement task-specific pre-screening</a></li>
+      <li><a href="implement-experiment.html">Implement PsyNet experiments</a></li>
+      <li><a href="make-experiment-adaptive.html">Make an experiment adaptive</a></li>
+      <li><a href="monitor-experiment.html">PsyNet experiment monitoring</a></li>
+      <li><a href="participant-quality-telemetry.html">PsyNet participant quality telemetry</a></li>
+      <li><a href="participant-response-models.html">Participant response models</a></li>
+      <li><a href="plan-server-resources.html">Plan server resources</a></li>
+      <li><a href="playwright-testing.html">Playwright testing</a></li>
+      <li><a href="power-analysis.html">Power analysis</a></li>
+      <li><a href="precision-estimation.html">Precision estimation</a></li>
+      <li><a href="prepare-for-cint.html">Prepare for Cint</a></li>
+      <li><a href="prepare-for-translation.html">Prepare for translation</a></li>
+      <li><a href="produce-experiment-audit.html">Produce an experiment audit</a></li>
+      <li><a href="psychophysics.html">Psychophysics experiments</a></li>
+      <li><a href="public-tunnel.html">Public tunnel</a></li>
+      <li><a href="realtime-synchronous-experiments.html">Implement real-time synchronous PsyNet experiments</a></li>
+      <li class="open"><a href="#" aria-current="page">Record participant visual evidence</a><ul>
+      <li><a href="record-participant-video/references/linux-recording.html">Linux participant recording</a></li>
+      <li><a href="record-participant-video/references/macos-recording.html">macOS participant recording</a></li></ul></li>
+      <li><a href="simulate-participants.html">PsyNet simulated participants</a></li>
+      <li><a href="synchronous-experiments.html">Implement synchronous PsyNet experiments</a></li>
+      <li><a href="tapping-experiments.html">Tapping experiments</a></li>
+      <li><a href="turn-pure-experiment-to-ai-hybrid.html">Turn a pure-human experiment into an AI hybrid</a></li>
+      <li><a href="upgrade-to-psynet-14.html">Upgrade to PsyNet 14</a></li>
+      <li><a href="verify-ai-model-usability.html">Verify AI model usability</a></li></ul></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../build.html">Build</a><span aria-hidden="true">/</span><a href="index.html">Agent Skills</a></nav>
+  <article class="doc" role="main">
+  <section id="record-participant-visual-evidence">
+<h1>Record participant visual evidence<a class="headerlink" href="#record-participant-visual-evidence" title="Link to this heading">¶</a></h1>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is an Agent Skill: a workflow written mainly for coding agents, and also
+useful as a checklist for people. PsyNet installs it into experiments at
+<code class="docutils literal notranslate"><span class="pre">.cursor/skills/psynet/record-participant-video/SKILL.md</span></code>; in Cursor, run <code class="docutils literal notranslate"><span class="pre">/record-participant-video</span></code>. Edit
+it in the PsyNet repository at <code class="docutils literal notranslate"><span class="pre">.cursor/skills/experiment/record-participant-video/</span></code>.</p>
+</div>
+<section id="read-first">
+<h2>Read first<a class="headerlink" href="#read-first" title="Link to this heading">¶</a></h2>
+<p>Read these pages before acting. The “Documentation” section of the experiment’s <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code> explains how to find and search them.</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../test/frontend.html"><span class="doc">Testing front-end logic</span></a> — participant walks, screenshots, and video</p></li>
+</ul>
+</section>
+<section id="goal">
+<h2>Goal<a class="headerlink" href="#goal" title="Link to this heading">¶</a></h2>
+<p>Create an MP4 recording of the participant-facing PsyNet flow that includes:</p>
+<ul class="simple">
+<li><p>The browser viewport seen by the participant.</p></li>
+<li><p>Experiment audio when the experiment produces audio.</p></li>
+<li><p>Enough of the flow for reviewers to judge instructions, trials, responses,
+feedback, and completion behavior.</p></li>
+</ul>
+<p>Drive the participant browser with Playwright, and use headless Playwright
+for quick exploration and debugging. Use agent browser control only when
+Playwright cannot exercise the flow. Use <code class="docutils literal notranslate"><span class="pre">ffmpeg</span></code> for video recording because
+browser-only video capture can miss system audio. <code class="docutils literal notranslate"><span class="pre">ffmpeg</span></code> records a screen,
+so run the recorded browser headed, on a virtual display such as Xvfb where
+possible rather than the user’s desktop.</p>
+<p>Participant videos must be short, review-focused evidence artifacts. Do not
+commit or publish videos longer than 3 minutes. For long or repetitive
+experiments, use a Playwright-run visual review profile or concise
+representative excerpt instead of every trial, as long as the excerpt
+demonstrates the instructions, representative trials, responses, and completion
+behavior, and automated checks or exported data cover the full experimental
+structure.</p>
+<p>If an already-recorded flow is complete but slightly too long, prefer an
+accelerated copy over a hard truncation when the full sequence matters for
+review. Make the speed-up only as aggressive as needed to fit under 3 minutes,
+verify the result remains understandable, and do not use speed-up when real-time
+timing, audio quality, or participant pacing is itself the evidence being judged.</p>
+<p>Published <code class="docutils literal notranslate"><span class="pre">audit/artifacts/participant.mp4</span></code> files must be no larger than 1280x720.
+Prefer 15 fps for UI walkthrough evidence unless smooth motion is essential.
+Use H.264 with CRF 30-34, AAC audio when audio is needed, and <code class="docutils literal notranslate"><span class="pre">+faststart</span></code> so
+reviewers can stream the file promptly.</p>
+</section>
+<section id="evidence-strategy">
+<h2>Evidence strategy<a class="headerlink" href="#evidence-strategy" title="Link to this heading">¶</a></h2>
+<p>Use screenshots as the primary visual review artifact for static UI states:
+instructions, consent/ad pages, representative trials, feedback, validation
+errors, completion pages, and edge-case states. Save targeted screenshots under
+<code class="docutils literal notranslate"><span class="pre">audit/artifacts/screenshots/</span></code>, using ordered descriptive names such as
+<code class="docutils literal notranslate"><span class="pre">01-instructions.png</span></code> or <code class="docutils literal notranslate"><span class="pre">03-masked-trial.png</span></code>.
+Capture the participant viewport only. In Playwright, set <code class="docutils literal notranslate"><span class="pre">fullPage:</span> <span class="pre">false</span></code>
+explicitly so the image matches what fits on screen. Full-page captures stitch
+content below the fold and mislead reviewers about the experimental interface.</p>
+<p>Run the layout check from <code class="docutils literal notranslate"><span class="pre">playwright-testing/SKILL.md</span></code> <strong>before</strong> each
+screenshot, so a passing image cannot hide overflow or footer occlusion.</p>
+<p>When screenshots need review-facing captions, add
+<code class="docutils literal notranslate"><span class="pre">audit/artifacts/screenshots/manifest.json</span></code> with a <code class="docutils literal notranslate"><span class="pre">captions</span></code> object that maps
+each screenshot’s path relative to <code class="docutils literal notranslate"><span class="pre">audit/artifacts/</span></code> to a concise description
+of what the image demonstrates, for example
+<code class="docutils literal notranslate"><span class="pre">{&quot;captions&quot;:</span> <span class="pre">{&quot;screenshots/01-instructions.png&quot;:</span> <span class="pre">&quot;Task</span> <span class="pre">instructions.&quot;}}</span></code>.
+Keys relative to the manifest (<code class="docutils literal notranslate"><span class="pre">&quot;01-instructions.png&quot;</span></code>) are ignored; see the
+screenshots panel in <code class="docutils literal notranslate"><span class="pre">test/audit_reference</span></code>.</p>
+<p>Use video for behavior that screenshots cannot prove well: audio playback,
+timing-sensitive displays, animation, masking, continuous interaction, live
+multi-participant coordination, or a concise canonical walkthrough. When a new
+trial type is the main contribution, record a very short focused clip of that
+trial type rather than analyzing a long full-flow video.</p>
+<p>For Playwright evidence scripts:</p>
+<ul class="simple">
+<li><p>Write the walk with <code class="docutils literal notranslate"><span class="pre">playwright-testing/SKILL.md</span></code>. Reuse that script for
+screenshots and the participant recording when possible.</p></li>
+<li><p>When recording video with Playwright’s built-in <code class="docutils literal notranslate"><span class="pre">recordVideo</span></code>, install
+Playwright’s own ffmpeg binary first with <code class="docutils literal notranslate"><span class="pre">npx</span> <span class="pre">playwright</span> <span class="pre">install</span> <span class="pre">ffmpeg</span></code>. It is
+separate from the system <code class="docutils literal notranslate"><span class="pre">ffmpeg</span></code>; without it the first recorded run fails with
+“Video rendering requires ffmpeg binary”. Playwright records <code class="docutils literal notranslate"><span class="pre">.webm</span></code>, so
+re-encode to the canonical <code class="docutils literal notranslate"><span class="pre">audit/artifacts/participant.mp4</span></code> (H.264, ≤1280x720,
+<code class="docutils literal notranslate"><span class="pre">+faststart</span></code>) afterwards.</p></li>
+<li><p>Pace the recording with explicit waits, <code class="docutils literal notranslate"><span class="pre">slowMo</span></code>, or experiment <code class="docutils literal notranslate"><span class="pre">time_factor</span></code>
+settings so the actions remain understandable. Do not blast through the flow,
+but do not wait for agent-speed browser control either.</p></li>
+<li><p>Write screenshots and logs from that test to <code class="docutils literal notranslate"><span class="pre">audit/artifacts/</span></code>, not only to
+Playwright’s default transient output folders.</p></li>
+<li><p>Keep the canonical experiment path unchanged. Use a documented minimal visual
+review profile only to make screenshots or short recordings reviewable.</p></li>
+<li><p>Detect experiment completion with the locale-independent <code class="docutils literal notranslate"><span class="pre">/recruiter-exit</span></code>
+URL rather than matching English page text; text matching breaks for
+non-English locales (for example when recording the same flow in several
+languages). Also note that PsyNet’s end page presents its “Finish” button as
+a single <code class="docutils literal notranslate"><span class="pre">button.push-button</span></code>, so a runner that requires two or more push
+buttons before clicking will deadlock there.</p></li>
+</ul>
+</section>
+<section id="workflow">
+<h2>Workflow<a class="headerlink" href="#workflow" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Start the PsyNet experiment with <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span> <span class="pre">--no-browsers</span></code> and
+capture the generated ad page URL.</p></li>
+<li><p>Write or reuse a Playwright runner as in <code class="docutils literal notranslate"><span class="pre">playwright-testing/SKILL.md</span></code> that
+completes the participant path and captures the targeted screenshots needed
+for review.</p></li>
+<li><p>Confirm the viewports from that skill’s layout checks. Larger sizes hide
+overflow that still produces a scrollbar on a typical laptop.</p></li>
+<li><p>For multi-participant flows, use separate browser profiles or Playwright
+contexts for each participant, for example separate Chrome <code class="docutils literal notranslate"><span class="pre">--user-data-dir</span></code>
+directories. Do not rely on multiple windows from one shared profile; shared
+browser/session state can cause misleading grouping or identity failures.</p></li>
+<li><p>Start <code class="docutils literal notranslate"><span class="pre">ffmpeg</span></code> screen and audio capture before running the scripted flow.</p></li>
+<li><p>Run the Playwright participant flow at a readable pace.</p></li>
+<li><p>Stop recording after the completion page or after the relevant behavior has
+been demonstrated.</p></li>
+<li><p>Save the final file as <code class="docutils literal notranslate"><span class="pre">audit/artifacts/participant.mp4</span></code>.</p></li>
+<li><p>Play the MP4 back, or otherwise inspect it, before treating it as valid
+evidence.</p></li>
+</ol>
+<p>If recording fails, do not imply the participant video is complete. Record the
+failure as an audit blocker with <code class="docutils literal notranslate"><span class="pre">&quot;severity&quot;:</span> <span class="pre">&quot;error&quot;</span></code> (and in
+<code class="docutils literal notranslate"><span class="pre">audit/REPORT.md</span></code> or <code class="docutils literal notranslate"><span class="pre">audit/TIMELINE.md</span></code> as appropriate). If only the audio is
+missing, for example in a headless run, keep the video and record the missing
+audio as a <code class="docutils literal notranslate"><span class="pre">&quot;warning&quot;</span></code> blocker on the video artifact (see “Checks and
+blockers” in <code class="docutils literal notranslate"><span class="pre">test/audit_reference</span></code>).</p>
+<p>For audio-sensitive evidence, do not rely on a shared desktop/audio session
+without calibration. Use the calibrated Linux workflow below, or record and
+document why calibration was not possible.</p>
+<p>When sharing a recorded video inline in a Cursor final response, warn the user
+if the evidence depends on audio: the Cursor agent video player may not play the
+audio track. Tell them to download the MP4 directly or open it in a local media
+player to hear the audio.</p>
+</section>
+<section id="platform-recording">
+<h2>Platform recording<a class="headerlink" href="#platform-recording" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Linux / Cursor Cloud:</strong> read <code class="docutils literal notranslate"><span class="pre">references/linux-recording.md</span></code> for X11,
+PulseAudio null-sink routing, ffmpeg capture, and audio verification.</p></li>
+<li><p><strong>macOS:</strong> read <code class="docutils literal notranslate"><span class="pre">references/macos-recording.md</span></code> for avfoundation capture
+with virtual audio devices.</p></li>
+</ul>
+</section>
+<section id="evidence-notes">
+<h2>Evidence notes<a class="headerlink" href="#evidence-notes" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Prefer a short successful recording over a long unfocused one. For repetitive
+experiments, show the interaction pattern once or a few times and rely on
+automated validation or exported data to prove completeness.</p></li>
+<li><p>Keep participant videos at or below 3 minutes and 1280x720. Re-encode or trim
+before committing if the recording exceeds either limit.</p></li>
+<li><p>For audio-focused experiments, add supporting evidence such as generated
+stimulus files, event logs, exported data, or command logs.</p></li>
+</ul>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="realtime-synchronous-experiments.html" rel="prev"><span>Previous</span><b>Implement real-time synchronous PsyNet experiments</b></a><a class="next" href="record-participant-video/references/linux-recording.html" rel="next"><span>Next</span><b>Linux participant recording</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#read-first">Read first</a></li>
+<li><a class="reference internal" href="#goal">Goal</a></li>
+<li><a class="reference internal" href="#evidence-strategy">Evidence strategy</a></li>
+<li><a class="reference internal" href="#workflow">Workflow</a></li>
+<li><a class="reference internal" href="#platform-recording">Platform recording</a></li>
+<li><a class="reference internal" href="#evidence-notes">Evidence notes</a></li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/skills/record-participant-video.md">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../introduction/index.html">About</a>
+    <a href="../introduction/team.html">Team</a>
+    <a href="../introduction/citing.html">Cite</a>
+    <a href="../developer/index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

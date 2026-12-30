@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Async jobs &#8212; PsyNet documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/demo_carousel.css?v=9d2f2d60" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=501727f4" />
+  
+  
+  <script defer src="../../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=eef4a3d2"></script>
+    <script src="../../_static/tabs.js?v=3ee01567"></script>
+    <script src="../../_static/js/demo_carousel.js?v=30ba205a"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/api/async_job';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/js/custom.js?v=ca86d9ac"></script>
+    <link rel="icon" href="../../_static/psynet.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Bot" href="bot.html" />
+    <link rel="prev" title="Redis" href="redis.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">PsyNet documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../configuration.html">Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../command_line.html">Command line</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">API reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="experiment.html">Experiment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="command_line.html">Command-line implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils.html">Utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="error.html">Error</a></li>
+<li class="toctree-l2"><a class="reference internal" href="version.html">Version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="artifact.html">Artifact storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="timeline.html">Timeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="end.html">End logic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="consent.html">Consent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="page.html">Page</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modular_page.html">ModularPage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="graphics.html">Graphics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="js_synth.html">JSSynth</a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio_mixer.html">AudioMixer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="static_resources.html">Static resources</a></li>
+<li class="toctree-l2"><a class="reference internal" href="equipment.html">Equipment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="server_api.html">Server API</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="trial/index.html">Trial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="trial/audio.html">Audio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/chain.html">Chain</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/create_and_rate.html">Create and rate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/dense.html">Dense</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/generic.html">Generic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/gibbs.html">Gibbs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/audio_gibbs.html">AudioGibbs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/graph.html">Graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/imitation_chain.html">ImitationChain</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/main.html">Main</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/media_gibbs.html">MediaGibbs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/mcmcp.html">MCMCP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/record.html">Record</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/staircase.html">Staircase paradigms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/static.html">Static</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/video.html">Video</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="asset.html">Asset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="media.html">Media</a></li>
+<li class="toctree-l2"><a class="reference internal" href="participant.html">Participant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="exit.html">Participant exit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="prescreen.html">Prescreen</a></li>
+<li class="toctree-l2"><a class="reference internal" href="demography.html">Demography</a></li>
+<li class="toctree-l2"><a class="reference internal" href="recruiters.html">Recruiters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lucid.html">Cint/Lucid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="capacity.html">Capacity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sync.html">Sync</a></li>
+<li class="toctree-l2"><a class="reference internal" href="live_game.html">Live games</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chatroom.html">Chatroom</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pseudonym.html">Pseudonyms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group_prompt.html">Group prompt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="data.html">Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="field.html">Field</a></li>
+<li class="toctree-l2"><a class="reference internal" href="serialize.html">Serialize</a></li>
+<li class="toctree-l2"><a class="reference internal" href="redis.html">Redis</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Async jobs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bot.html">Bot</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">API reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Async jobs</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="async-jobs">
+<h1>Async jobs<a class="headerlink" href="#async-jobs" title="Link to this heading">#</a></h1>
+<section id="job-priority">
+<span id="async-job-priority"></span><h2>Job priority<a class="headerlink" href="#job-priority" title="Link to this heading">#</a></h2>
+<p>Each <a class="reference internal" href="#psynet.async_job.WorkerAsyncJob" title="psynet.async_job.WorkerAsyncJob"><code class="xref py py-class docutils literal notranslate"><span class="pre">WorkerAsyncJob</span></code></a> runs at <code class="docutils literal notranslate"><span class="pre">&quot;high&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;low&quot;</span></code>
+priority. Workers take jobs from the high-priority queue first, so a
+participant who is waiting for an analysis does not queue behind analyses
+that nobody is waiting for. Unless you choose a priority, PsyNet picks one:</p>
+<ul>
+<li><p><a class="reference internal" href="timeline.html#psynet.timeline.AsyncCodeBlock" title="psynet.timeline.AsyncCodeBlock"><code class="xref py py-class docutils literal notranslate"><span class="pre">AsyncCodeBlock</span></code></a>: high with <code class="docutils literal notranslate"><span class="pre">wait=True</span></code>, low with
+<code class="docutils literal notranslate"><span class="pre">wait=False</span></code>.</p></li>
+<li><p><a class="reference internal" href="trial/main.html#psynet.trial.main.Trial.async_post_trial" title="psynet.trial.main.Trial.async_post_trial"><code class="xref py py-meth docutils literal notranslate"><span class="pre">async_post_trial()</span></code></a>: high if</p>
+<ul class="simple">
+<li><p>the trial maker checks performance (<code class="docutils literal notranslate"><span class="pre">check_performance_at_end</span></code> or
+<code class="docutils literal notranslate"><span class="pre">check_performance_every_trial</span></code>);</p></li>
+<li><p>the trial maker is a within-participant chain trial maker
+(<code class="docutils literal notranslate"><span class="pre">chain_type=&quot;within&quot;</span></code>), because the participant’s next trial in a
+chain waits for the previous trial to be finalized; or</p></li>
+<li><p>the trial class overrides <a class="reference internal" href="trial/main.html#psynet.trial.main.Trial.show_feedback" title="psynet.trial.main.Trial.show_feedback"><code class="xref py py-meth docutils literal notranslate"><span class="pre">show_feedback()</span></code></a>
+or <code class="xref py py-meth docutils literal notranslate"><span class="pre">gives_feedback()</span></code> and keeps
+<code class="docutils literal notranslate"><span class="pre">wait_for_feedback</span> <span class="pre">=</span> <span class="pre">True</span></code>.</p></li>
+</ul>
+<p>Low otherwise. Across-participant chains are low because participants are
+usually given another chain while one grows; if your participants often
+wait for chains (for example with <code class="docutils literal notranslate"><span class="pre">wait_for_networks=True</span></code> and few
+chains), set <code class="docutils literal notranslate"><span class="pre">async_post_trial_priority</span> <span class="pre">=</span> <span class="pre">&quot;high&quot;</span></code>.</p>
+</li>
+<li><p><a class="reference internal" href="trial/main.html#psynet.trial.main.TrialNetwork.async_post_grow_network" title="psynet.trial.main.TrialNetwork.async_post_grow_network"><code class="xref py py-meth docutils literal notranslate"><span class="pre">async_post_grow_network()</span></code></a> and
+<a class="reference internal" href="trial/main.html#psynet.trial.main.TrialNode.async_on_deploy" title="psynet.trial.main.TrialNode.async_on_deploy"><code class="xref py py-meth docutils literal notranslate"><span class="pre">async_on_deploy()</span></code></a>: high, because
+participants may wait for the next node.</p></li>
+<li><p>A <a class="reference internal" href="#psynet.async_job.WorkerAsyncJob" title="psynet.async_job.WorkerAsyncJob"><code class="xref py py-class docutils literal notranslate"><span class="pre">WorkerAsyncJob</span></code></a> you create yourself: high.</p></li>
+</ul>
+<p>To override the choice:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">AsyncCodeBlock</span><span class="p">(</span><span class="n">save_summary</span><span class="p">,</span> <span class="n">wait</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">priority</span><span class="o">=</span><span class="s2">"high"</span><span class="p">,</span> <span class="n">cpu_heavy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">MyTrial</span><span class="p">(</span><span class="n">StaticTrial</span><span class="p">):</span>
+    <span class="n">async_post_trial_priority</span> <span class="o">=</span> <span class="s2">"low"</span>
+
+<span class="n">WorkerAsyncJob</span><span class="p">(</span><span class="n">send_reminder_email</span><span class="p">,</span> <span class="n">priority</span><span class="o">=</span><span class="s2">"low"</span><span class="p">,</span> <span class="n">cpu_heavy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">enqueue</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Priority only decides which waiting job starts next; a running job is never
+interrupted. If every worker is busy with long low-priority jobs, a
+high-priority job still waits for one of them to finish, and its
+<code class="docutils literal notranslate"><span class="pre">timeout</span></code> does not count while it waits (see <a class="reference internal" href="#async-job-timeout"><span class="std std-ref">Timeouts</span></a>).
+Priority has no effect on a <a class="reference internal" href="#psynet.async_job.LocalAsyncJob" title="psynet.async_job.LocalAsyncJob"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocalAsyncJob</span></code></a>, which runs in a thread
+of the web process. A CPU-heavy job keeps its priority in the CPU workers
+(see <a class="reference internal" href="#async-job-cpu-heavy"><span class="std std-ref">CPU-heavy jobs</span></a>). The CPU table printed after <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span> <span class="pre">local</span></code> (see
+<a class="reference internal" href="../../test/scalability.html"><span class="doc">Testing scalability</span></a>) has one row per job label, priority, place the
+job runs in and <code class="docutils literal notranslate"><span class="pre">cpu_heavy</span></code> declaration.</p>
+</section>
+<section id="cpu-heavy-jobs">
+<span id="async-job-cpu-heavy"></span><h2>CPU-heavy jobs<a class="headerlink" href="#cpu-heavy-jobs" title="Link to this heading">#</a></h2>
+<p>A worker process runs up to <code class="docutils literal notranslate"><span class="pre">worker_greenlets_per_process</span></code> jobs at once
+(20 by default), which take turns whenever one waits, for example on a web
+API or the database. A job that computes for long, such as an audio
+analysis or model fit, doesn’t wait, so it stalls the others in its process
+until it finishes, including jobs that hold database locks participants’
+requests need. Such jobs run in CPU workers instead: each worker process
+starts <code class="docutils literal notranslate"><span class="pre">cpu_processes_per_worker</span></code> of them (1 by default), and they run
+one job at a time.</p>
+<p>Every job of yours says which kind it is; PsyNet raises an error otherwise:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">AsyncCodeBlock</span><span class="p">(</span><span class="n">call_language_model</span><span class="p">,</span> <span class="n">wait</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">expected_wait</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">cpu_heavy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">SingingTrial</span><span class="p">(</span><span class="n">StaticTrial</span><span class="p">):</span>
+    <span class="n">async_post_trial_cpu_heavy</span> <span class="o">=</span> <span class="kc">True</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">async_post_trial</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="o">...</span>
+
+<span class="n">WorkerAsyncJob</span><span class="p">(</span><span class="n">refit_model</span><span class="p">,</span> <span class="n">cpu_heavy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">enqueue</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Network and node hooks are declared the same way, with
+<code class="docutils literal notranslate"><span class="pre">async_post_grow_network_cpu_heavy</span></code> on a network class that defines
+<a class="reference internal" href="trial/main.html#psynet.trial.main.TrialNetwork.async_post_grow_network" title="psynet.trial.main.TrialNetwork.async_post_grow_network"><code class="xref py py-meth docutils literal notranslate"><span class="pre">async_post_grow_network()</span></code></a> and
+<code class="docutils literal notranslate"><span class="pre">async_on_deploy_cpu_heavy</span></code> on a node class that defines
+<a class="reference internal" href="trial/main.html#psynet.trial.main.TrialNode.async_on_deploy" title="psynet.trial.main.TrialNode.async_on_deploy"><code class="xref py py-meth docutils literal notranslate"><span class="pre">async_on_deploy()</span></code></a>.</p>
+<p>Recording trials such as <a class="reference internal" href="trial/audio.html#psynet.trial.audio.AudioRecordTrial" title="psynet.trial.audio.AudioRecordTrial"><code class="xref py py-class docutils literal notranslate"><span class="pre">AudioRecordTrial</span></code></a>
+declare their analysis CPU-heavy already, and the media imitation-chain and
+media Gibbs nodes declare their stimulus synthesis CPU-heavy. A job that waits without letting
+other jobs run, such as a network call made by a C extension, stalls the
+worker too, so declare it CPU-heavy even though it uses little CPU.</p>
+<p>The CPU table printed after <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span> <span class="pre">local</span></code> warns about a job declared
+<code class="docutils literal notranslate"><span class="pre">cpu_heavy=False</span></code> that used most of its run time and at least half a
+second of CPU, and notes a job declared <code class="docutils literal notranslate"><span class="pre">cpu_heavy=True</span></code> that mostly
+waited, if it ran for at least half a second on average. A job’s CPU time in a worker process includes that of jobs running
+beside it, so check the warning against what the job does.</p>
+<p>CPU-heavy jobs go to the <code class="docutils literal notranslate"><span class="pre">cpu_high</span></code> or <code class="docutils literal notranslate"><span class="pre">cpu_low</span></code> queue by priority, and
+CPU workers take <code class="docutils literal notranslate"><span class="pre">cpu_high</span></code> jobs first. With <code class="docutils literal notranslate"><span class="pre">cpu_processes_per_worker</span> <span class="pre">=</span>
+<span class="pre">0</span></code>, CPU-heavy jobs run in the worker processes with the others, on their
+priority’s queue.</p>
+</section>
+<section id="timeouts">
+<span id="async-job-timeout"></span><h2>Timeouts<a class="headerlink" href="#timeouts" title="Link to this heading">#</a></h2>
+<p>A job that runs for longer than its <code class="docutils literal notranslate"><span class="pre">timeout</span></code> fails, and so do its trial
+and node. The timeout counts from when the job starts running, so time spent
+waiting in the queue does not count. Jobs created without a <code class="docutils literal notranslate"><span class="pre">timeout</span></code> get
+<a class="reference internal" href="#psynet.async_job.AsyncJob.default_timeout" title="psynet.async_job.AsyncJob.default_timeout"><code class="xref py py-attr docutils literal notranslate"><span class="pre">default_timeout</span></code></a>, one hour. Trial,
+network and node jobs use the trial maker’s <code class="docutils literal notranslate"><span class="pre">async_timeout_sec</span></code> (five
+minutes by default). An RQ worker stops a
+<a class="reference internal" href="#psynet.async_job.WorkerAsyncJob" title="psynet.async_job.WorkerAsyncJob"><code class="xref py py-class docutils literal notranslate"><span class="pre">WorkerAsyncJob</span></code></a> function when it times out; a
+<a class="reference internal" href="#psynet.async_job.LocalAsyncJob" title="psynet.async_job.LocalAsyncJob"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocalAsyncJob</span></code></a> function keeps running in its
+thread, but the job is already marked failed.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">WorkerAsyncJob</span><span class="p">(</span><span class="n">refit_model</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">4</span> <span class="o">*</span> <span class="mi">3600</span><span class="p">,</span> <span class="n">cpu_heavy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">enqueue</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>A job that has not started within an hour of being enqueued
+(<a class="reference internal" href="#psynet.async_job.AsyncJob.max_queue_wait_sec" title="psynet.async_job.AsyncJob.max_queue_wait_sec"><code class="xref py py-attr docutils literal notranslate"><span class="pre">max_queue_wait_sec</span></code></a>) is failed as
+probably lost if it can no longer start: a
+<a class="reference internal" href="#psynet.async_job.WorkerAsyncJob" title="psynet.async_job.WorkerAsyncJob"><code class="xref py py-class docutils literal notranslate"><span class="pre">WorkerAsyncJob</span></code></a> that RQ no longer has, for
+example because its launch failed or Redis restarted, or that RQ failed,
+stopped or cancelled, or a <a class="reference internal" href="#psynet.async_job.LocalAsyncJob" title="psynet.async_job.LocalAsyncJob"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocalAsyncJob</span></code></a>, which
+starts as soon as it is launched. A worker job still waiting in the RQ queue
+is a genuine backlog and keeps waiting, however long that takes, and a job a
+worker has finished is never failed. Lost jobs are not re-run.</p>
+</section>
+<section id="pending-jobs">
+<h2>Pending jobs<a class="headerlink" href="#pending-jobs" title="Link to this heading">#</a></h2>
+<p>Low-priority jobs can build up a backlog that is still running after the
+last participant has left. PsyNet protects that backlog on docker-ssh
+deployments:</p>
+<ul class="simple">
+<li><p>idle hibernation does not put the app to sleep while any job is pending;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">export</span> <span class="pre">ssh</span></code> and <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">export</span> <span class="pre">local</span></code> end with a warning that
+jobs are still pending, because the export does not contain their
+results; if the jobs cannot be
+checked, the export prints a warning and completes;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">destroy</span> <span class="pre">ssh</span></code> wakes the app if it is asleep, then refuses to
+destroy it while jobs are pending, or asks you to confirm when run
+interactively. It also refuses if the jobs cannot be checked, unless
+the app was deployed with <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">ssh</span></code> (see below).</p></li>
+</ul>
+<p>Wait for the backlog to finish, export again, and then destroy the app. For
+example, <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">destroy</span> <span class="pre">ssh</span></code> prints:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>WARNING: my-study: 12 async jobs are still pending (12 low priority);
+the oldest was enqueued 25 minutes ago. Destroying the app now loses their
+results. Wait for them to finish, then run `psynet export ssh` again
+before destroying the app.
+</pre></div>
+</div>
+<p>Pass <code class="docutils literal notranslate"><span class="pre">--discard-pending-jobs</span></code> to destroy the app anyway, for example when
+the jobs can never finish; the command still says how many jobs it discards.
+The check queries the app’s database from its web container over SSH, so it
+works whatever the app’s ingress, including a Cloudflare tunnel that is
+briefly down. The app cannot be checked if, for example, it runs an older
+PsyNet version, its web container is not running, or it does not answer
+within 30 seconds. <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">destroy</span> <span class="pre">ssh</span></code> then says why and does not destroy
+the app: start its web container and run the command again, or check in the
+app’s logs that its jobs have finished and pass <code class="docutils literal notranslate"><span class="pre">--discard-pending-jobs</span></code>.
+Apps deployed with <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">ssh</span></code> or <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">performance-test</span> <span class="pre">ssh</span></code>
+are destroyed anyway, because debug apps’ data is treated as disposable. This includes a debug app that recruits real participants, for
+example through Prolific, so deploy real studies with <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">deploy</span> <span class="pre">ssh</span></code>.
+PsyNet recognises these apps by the <code class="docutils literal notranslate"><span class="pre">debug_ssh_app</span></code> config variable that
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">ssh</span></code> sets; apps deployed by older PsyNet versions lack it
+and are refused like any other app.
+When <code class="docutils literal notranslate"><span class="pre">destroy</span> <span class="pre">ssh</span></code> destroys several apps, it skips those it refuses and
+destroys the others, then exits with status 1.</p>
+<p>A job is pending from <a class="reference internal" href="#psynet.async_job.AsyncJob.enqueue" title="psynet.async_job.AsyncJob.enqueue"><code class="xref py py-meth docutils literal notranslate"><span class="pre">enqueue()</span></code></a> until it
+finishes, fails, times out or is cancelled, and
+<a class="reference internal" href="#psynet.async_job.LocalAsyncJob" title="psynet.async_job.LocalAsyncJob"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocalAsyncJob</span></code></a> jobs count too, because hibernation
+and destroying stop the web process they run in. The experiment’s clock
+fails timed-out and lost jobs (see <a class="reference internal" href="#async-job-timeout"><span class="std std-ref">Timeouts</span></a>) within about a
+minute, so they stop counting as pending; a backlog that is still waiting
+in the RQ queue keeps counting however old it is.</p>
+</section>
+<section id="api">
+<h2>API<a class="headerlink" href="#api" title="Link to this heading">#</a></h2>
+<p id="module-psynet.async_job">Database-backed jobs that run a function outside the current request.</p>
+<p>An <a class="reference internal" href="#psynet.async_job.AsyncJob" title="psynet.async_job.AsyncJob"><code class="xref py py-class docutils literal notranslate"><span class="pre">AsyncJob</span></code></a> stores a function and its arguments as a row in the
+<code class="docutils literal notranslate"><span class="pre">async_job</span></code> table, so that slow work (e.g. <code class="docutils literal notranslate"><span class="pre">async_post_trial</span></code>, asset
+deposits, or <a class="reference internal" href="timeline.html#psynet.timeline.AsyncCodeBlock" title="psynet.timeline.AsyncCodeBlock"><code class="xref py py-class docutils literal notranslate"><span class="pre">AsyncCodeBlock</span></code></a> functions) can run
+without blocking the participant’s request. <a class="reference internal" href="#psynet.async_job.WorkerAsyncJob" title="psynet.async_job.WorkerAsyncJob"><code class="xref py py-class docutils literal notranslate"><span class="pre">WorkerAsyncJob</span></code></a> runs the
+function on an RQ worker and supports cancellation; <a class="reference internal" href="#psynet.async_job.LocalAsyncJob" title="psynet.async_job.LocalAsyncJob"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocalAsyncJob</span></code></a>
+runs it in a thread of the current process. Every job has a timeout,
+<a class="reference internal" href="#psynet.async_job.AsyncJob.default_timeout" title="psynet.async_job.AsyncJob.default_timeout"><code class="xref py py-attr docutils literal notranslate"><span class="pre">AsyncJob.default_timeout</span></code></a> unless given, counted from when it starts;
+the experiment’s clock fails overdue jobs, and jobs lost before they started,
+with <a class="reference internal" href="#psynet.async_job.AsyncJob.check_timeouts" title="psynet.async_job.AsyncJob.check_timeouts"><code class="xref py py-meth docutils literal notranslate"><span class="pre">AsyncJob.check_timeouts()</span></code></a>.</p>
+<p>Constructing a job does not run it. Call <a class="reference internal" href="#psynet.async_job.AsyncJob.enqueue" title="psynet.async_job.AsyncJob.enqueue"><code class="xref py py-meth docutils literal notranslate"><span class="pre">AsyncJob.enqueue()</span></code></a>, which adds
+the job to the database session and launches it only once the transaction
+commits, so the job never starts before the rows it depends on are saved,
+and a rolled-back transaction launches nothing. A job that is created but
+never enqueued is reported with a warning when its transaction commits.</p>
+<p>Jobs are linked to the objects they work on (participant, trial, node,
+network, response, asset) through the <code class="docutils literal notranslate"><span class="pre">async_jobs</span></code> relationships on those
+models. When a job fails, <a class="reference internal" href="#psynet.async_job.AsyncJob.failure_cascade" title="psynet.async_job.AsyncJob.failure_cascade"><code class="xref py py-attr docutils literal notranslate"><span class="pre">AsyncJob.failure_cascade</span></code></a> fails its trial
+and node, and the error is recorded as an <a class="reference internal" href="error.html#psynet.error.ErrorRecord" title="psynet.error.ErrorRecord"><code class="xref py py-class docutils literal notranslate"><span class="pre">ErrorRecord</span></code></a>
+pointing at the job.</p>
+<p>A <a class="reference internal" href="#psynet.async_job.WorkerAsyncJob" title="psynet.async_job.WorkerAsyncJob"><code class="xref py py-class docutils literal notranslate"><span class="pre">WorkerAsyncJob</span></code></a> has a priority, <code class="docutils literal notranslate"><span class="pre">&quot;high&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;low&quot;</span></code>, naming the
+RQ queue it is enqueued on; workers take jobs from the <code class="docutils literal notranslate"><span class="pre">high</span></code> queue first.
+A CPU-heavy job goes to Dallinger’s CPU queue of the same priority instead
+(<code class="docutils literal notranslate"><span class="pre">cpu_high</span></code> or <code class="docutils literal notranslate"><span class="pre">cpu_low</span></code>), when the <code class="docutils literal notranslate"><span class="pre">cpu_processes_per_worker</span></code> setting
+starts CPU workers to run it.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.async_job.AsyncJob">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.async_job.</span></span><span class="sig-name descname"><span class="pre">AsyncJob</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/async_job.html#AsyncJob"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.async_job.AsyncJob" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Base</span></code>, <a class="reference internal" href="data.html#psynet.data.SQLMixin" title="psynet.data.SQLMixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">SQLMixin</span></code></a></p>
+<p>A function call that runs asynchronously once its transaction commits.</p>
+<p>Use a subclass, <a class="reference internal" href="#psynet.async_job.WorkerAsyncJob" title="psynet.async_job.WorkerAsyncJob"><code class="xref py py-class docutils literal notranslate"><span class="pre">WorkerAsyncJob</span></code></a> or <a class="reference internal" href="#psynet.async_job.LocalAsyncJob" title="psynet.async_job.LocalAsyncJob"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocalAsyncJob</span></code></a>, and
+call <a class="reference internal" href="#psynet.async_job.AsyncJob.enqueue" title="psynet.async_job.AsyncJob.enqueue"><code class="xref py py-meth docutils literal notranslate"><span class="pre">enqueue()</span></code></a> to run the job.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>function</strong> (<em>callable</em>) – The function to call. Instance methods of database objects are
+supported; the object is reloaded in the job’s session.</p></li>
+<li><p><strong>arguments</strong> (<em>dict</em><em>, </em><em>optional</em>) – Keyword arguments for <code class="docutils literal notranslate"><span class="pre">function</span></code>.</p></li>
+<li><p><strong>trial</strong> (<em>optional</em>) – Objects the job works on. They are linked to the job through their
+<code class="docutils literal notranslate"><span class="pre">async_jobs</span></code> relationships, and the participant and trial maker are
+inferred from them when not given.</p></li>
+<li><p><strong>response</strong> (<em>optional</em>) – Objects the job works on. They are linked to the job through their
+<code class="docutils literal notranslate"><span class="pre">async_jobs</span></code> relationships, and the participant and trial maker are
+inferred from them when not given.</p></li>
+<li><p><strong>participant</strong> (<em>optional</em>) – Objects the job works on. They are linked to the job through their
+<code class="docutils literal notranslate"><span class="pre">async_jobs</span></code> relationships, and the participant and trial maker are
+inferred from them when not given.</p></li>
+<li><p><strong>node</strong> (<em>optional</em>) – Objects the job works on. They are linked to the job through their
+<code class="docutils literal notranslate"><span class="pre">async_jobs</span></code> relationships, and the participant and trial maker are
+inferred from them when not given.</p></li>
+<li><p><strong>network</strong> (<em>optional</em>) – Objects the job works on. They are linked to the job through their
+<code class="docutils literal notranslate"><span class="pre">async_jobs</span></code> relationships, and the participant and trial maker are
+inferred from them when not given.</p></li>
+<li><p><strong>asset</strong> (<em>optional</em>) – Objects the job works on. They are linked to the job through their
+<code class="docutils literal notranslate"><span class="pre">async_jobs</span></code> relationships, and the participant and trial maker are
+inferred from them when not given.</p></li>
+<li><p><strong>label</strong> (<em>str</em><em>, </em><em>optional</em>) – A label for the job; defaults to the function’s name.</p></li>
+<li><p><strong>unique</strong> (<em>bool</em><em> or </em><em>dict</em><em>, </em><em>optional</em>) – If <code class="docutils literal notranslate"><span class="pre">True</span></code>, enqueueing fails with an <code class="docutils literal notranslate"><span class="pre">IntegrityError</span></code> when a job
+with the same label, function and arguments already exists. A dict
+is used as the uniqueness key instead.</p></li>
+<li><p><strong>priority</strong> (<em>str</em><em>, </em><em>optional</em>) – <code class="docutils literal notranslate"><span class="pre">&quot;high&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;low&quot;</span></code>; see <a class="reference internal" href="#psynet.async_job.WorkerAsyncJob" title="psynet.async_job.WorkerAsyncJob"><code class="xref py py-class docutils literal notranslate"><span class="pre">WorkerAsyncJob</span></code></a>. It is stored
+on a <a class="reference internal" href="#psynet.async_job.LocalAsyncJob" title="psynet.async_job.LocalAsyncJob"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocalAsyncJob</span></code></a> too, but has no effect there.</p></li>
+<li><p><strong>timeout</strong> (<em>float</em><em>, </em><em>optional</em>) – Seconds after which the job fails if it has not finished, counted
+from when it starts running; time spent waiting to start does not
+count, but see <a class="reference internal" href="#psynet.async_job.AsyncJob.max_queue_wait_sec" title="psynet.async_job.AsyncJob.max_queue_wait_sec"><code class="xref py py-attr docutils literal notranslate"><span class="pre">max_queue_wait_sec</span></code></a>. Defaults to
+<a class="reference internal" href="#psynet.async_job.AsyncJob.default_timeout" title="psynet.async_job.AsyncJob.default_timeout"><code class="xref py py-attr docutils literal notranslate"><span class="pre">default_timeout</span></code></a>.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.async_job.AsyncJob.time_taken">
+<span class="sig-name descname"><span class="pre">time_taken</span></span><a class="headerlink" href="#psynet.async_job.AsyncJob.time_taken" title="Link to this definition">#</a></dt>
+<dd><p>Wall-clock seconds the job took to run.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.async_job.AsyncJob.queue_delay">
+<span class="sig-name descname"><span class="pre">queue_delay</span></span><a class="headerlink" href="#psynet.async_job.AsyncJob.queue_delay" title="Link to this definition">#</a></dt>
+<dd><p>Seconds between enqueueing the job and the job starting.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.async_job.AsyncJob.cpu_time">
+<span class="sig-name descname"><span class="pre">cpu_time</span></span><a class="headerlink" href="#psynet.async_job.AsyncJob.cpu_time" title="Link to this definition">#</a></dt>
+<dd><p>CPU seconds used by the job’s thread while its function ran,
+measured with <code class="xref py py-func docutils literal notranslate"><span class="pre">time.thread_time()</span></code>. CPU used by other processes,
+such as the database server, is not counted. Worker and web
+processes run on gevent, so the measurement also counts other
+greenlets that ran while this job waited on I/O: other jobs in a
+worker, and page requests too for a <a class="reference internal" href="#psynet.async_job.LocalAsyncJob" title="psynet.async_job.LocalAsyncJob"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocalAsyncJob</span></code></a> in the
+web process. It is exact for jobs that run alone and an upper bound
+otherwise.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.async_job.AsyncJob.default_timeout">
+<span class="sig-name descname"><span class="pre">default_timeout</span></span><a class="headerlink" href="#psynet.async_job.AsyncJob.default_timeout" title="Link to this definition">#</a></dt>
+<dd><p>Seconds a job created without a <code class="docutils literal notranslate"><span class="pre">timeout</span></code> may run before it fails
+(3600, i.e. 1 hour).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.async_job.AsyncJob.max_queue_wait_sec">
+<span class="sig-name descname"><span class="pre">max_queue_wait_sec</span></span><a class="headerlink" href="#psynet.async_job.AsyncJob.max_queue_wait_sec" title="Link to this definition">#</a></dt>
+<dd><p>Seconds after being enqueued (3600, i.e. 1 hour) after which
+<a class="reference internal" href="#psynet.async_job.AsyncJob.check_timeouts" title="psynet.async_job.AsyncJob.check_timeouts"><code class="xref py py-meth docutils literal notranslate"><span class="pre">check_timeouts()</span></code></a> fails a job that has not started, if it is
+lost, for example because its launch failed, Redis restarted, or the
+web process running a <a class="reference internal" href="#psynet.async_job.LocalAsyncJob" title="psynet.async_job.LocalAsyncJob"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocalAsyncJob</span></code></a> stopped. A worker job
+is lost if RQ no longer has it or failed, stopped or cancelled it;
+one still waiting in RQ is a genuine backlog and keeps waiting. A
+lost job is failed rather than re-run.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.async_job.AsyncJob.call_function">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">call_function</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">async_job_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/async_job.html#AsyncJob.call_function"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.async_job.AsyncJob.call_function" title="Link to this definition">#</a></dt>
+<dd><p>Calls the defining function of a given async job.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.async_job.AsyncJob.check_timeouts">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">check_timeouts</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/async_job.html#AsyncJob.check_timeouts"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.async_job.AsyncJob.check_timeouts" title="Link to this definition">#</a></dt>
+<dd><p>Fail jobs that have timed out or were lost before starting.</p>
+<p>A job times out once it has run for longer than its <code class="docutils literal notranslate"><span class="pre">timeout</span></code>. A job
+that has not started <a class="reference internal" href="#psynet.async_job.AsyncJob.max_queue_wait_sec" title="psynet.async_job.AsyncJob.max_queue_wait_sec"><code class="xref py py-attr docutils literal notranslate"><span class="pre">max_queue_wait_sec</span></code></a> after being enqueued
+is failed if it is lost (see <code class="xref py py-meth docutils literal notranslate"><span class="pre">_is_lost_before_start()</span></code>);
+otherwise it keeps waiting. Failed jobs are no longer pending. Each
+job is committed separately, and a job that cannot be failed is
+logged and skipped.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.async_job.AsyncJob.creation_time">
+<span class="sig-name descname"><span class="pre">creation_time</span></span><a class="headerlink" href="#psynet.async_job.AsyncJob.creation_time" title="Link to this definition">#</a></dt>
+<dd><p>the time at which the Network was created.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.async_job.AsyncJob.details">
+<span class="sig-name descname"><span class="pre">details</span></span><a class="headerlink" href="#psynet.async_job.AsyncJob.details" title="Link to this definition">#</a></dt>
+<dd><p>a generic column for storing structured JSON data</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.async_job.AsyncJob.enqueue">
+<span class="sig-name descname"><span class="pre">enqueue</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/async_job.html#AsyncJob.enqueue"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.async_job.AsyncJob.enqueue" title="Link to this definition">#</a></dt>
+<dd><p>Save the job and launch it once the current transaction commits.</p>
+<p>If the transaction rolls back, the job is discarded and never
+launched.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The job itself, so it can be enqueued as it is created.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#psynet.async_job.AsyncJob" title="psynet.async_job.AsyncJob">AsyncJob</a></p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>RuntimeError</strong> – If the job has already been enqueued.</p></li>
+<li><p><strong>sqlalchemy.exc.IntegrityError</strong> – If the job was created with <code class="docutils literal notranslate"><span class="pre">unique</span></code> and a matching job exists.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.async_job.AsyncJob.failed">
+<span class="sig-name descname"><span class="pre">failed</span></span><a class="headerlink" href="#psynet.async_job.AsyncJob.failed" title="Link to this definition">#</a></dt>
+<dd><p>boolean indicating whether the Network has failed which
+prompts Dallinger to ignore it unless specified otherwise. Objects are
+usually failed to indicate something has gone wrong.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.async_job.AsyncJob.failed_reason">
+<span class="sig-name descname"><span class="pre">failed_reason</span></span><a class="headerlink" href="#psynet.async_job.AsyncJob.failed_reason" title="Link to this definition">#</a></dt>
+<dd><p>an optional reason the object was failed. If the object is failed as
+part of a cascading failure triggered from another object, the chain
+of objects will be captured in this field.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="psynet.async_job.AsyncJob.failure_cascade">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">failure_cascade</span></span><a class="headerlink" href="#psynet.async_job.AsyncJob.failure_cascade" title="Link to this definition">#</a></dt>
+<dd><p>These are the objects that will be failed if the job fails. Ultimately we might want to
+add more objects to this list, for example participants, assets, and networks,
+but currently we’re not confident that PsyNet supports failing those objects in that kind of way.
+An asset’s job (e.g. an async deposit) fails the asset’s trial, which could otherwise
+never be finalized; a trial that is already finalized is left alone.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.async_job.AsyncJob.get_process">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">get_process</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">process_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/async_job.html#AsyncJob.get_process"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.async_job.AsyncJob.get_process" title="Link to this definition">#</a></dt>
+<dd><p>Deprecated alias of <code class="xref py py-meth docutils literal notranslate"><span class="pre">get_async_job()</span></code>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.async_job.AsyncJob.id">
+<span class="sig-name descname"><span class="pre">id</span></span><a class="headerlink" href="#psynet.async_job.AsyncJob.id" title="Link to this definition">#</a></dt>
+<dd><p>a unique number for every entry. 1, 2, 3 and so on…</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.async_job.AsyncJob.log_time_started">
+<span class="sig-name descname"><span class="pre">log_time_started</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/async_job.html#AsyncJob.log_time_started"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.async_job.AsyncJob.log_time_started" title="Link to this definition">#</a></dt>
+<dd><p>Record the start time and start the timeout.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.async_job.AsyncJob.preprocess_args">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">preprocess_args</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">arguments</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/async_job.html#AsyncJob.preprocess_args"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.async_job.AsyncJob.preprocess_args" title="Link to this definition">#</a></dt>
+<dd><p>Preprocesses the arguments that are passed to the job’s function.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.async_job.AsyncJob.property1">
+<span class="sig-name descname"><span class="pre">property1</span></span><a class="headerlink" href="#psynet.async_job.AsyncJob.property1" title="Link to this definition">#</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.async_job.AsyncJob.property2">
+<span class="sig-name descname"><span class="pre">property2</span></span><a class="headerlink" href="#psynet.async_job.AsyncJob.property2" title="Link to this definition">#</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.async_job.AsyncJob.property3">
+<span class="sig-name descname"><span class="pre">property3</span></span><a class="headerlink" href="#psynet.async_job.AsyncJob.property3" title="Link to this definition">#</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.async_job.AsyncJob.property4">
+<span class="sig-name descname"><span class="pre">property4</span></span><a class="headerlink" href="#psynet.async_job.AsyncJob.property4" title="Link to this definition">#</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.async_job.AsyncJob.property5">
+<span class="sig-name descname"><span class="pre">property5</span></span><a class="headerlink" href="#psynet.async_job.AsyncJob.property5" title="Link to this definition">#</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.async_job.AsyncJob.time_of_death">
+<span class="sig-name descname"><span class="pre">time_of_death</span></span><a class="headerlink" href="#psynet.async_job.AsyncJob.time_of_death" title="Link to this definition">#</a></dt>
+<dd><p>the time at which failing occurred</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.async_job.AsyncJob.type">
+<span class="sig-name descname"><span class="pre">type</span></span><a class="headerlink" href="#psynet.async_job.AsyncJob.type" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.async_job.AsyncJob.vars">
+<span class="sig-name descname"><span class="pre">vars</span></span><a class="headerlink" href="#psynet.async_job.AsyncJob.vars" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.async_job.LocalAsyncJob">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.async_job.</span></span><span class="sig-name descname"><span class="pre">LocalAsyncJob</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/async_job.html#LocalAsyncJob"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.async_job.LocalAsyncJob" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#psynet.async_job.AsyncJob" title="psynet.async_job.AsyncJob"><code class="xref py py-class docutils literal notranslate"><span class="pre">AsyncJob</span></code></a></p>
+<p>An async job that runs in a new thread of the current process.</p>
+<p>Accepts the same parameters as <a class="reference internal" href="#psynet.async_job.AsyncJob" title="psynet.async_job.AsyncJob"><code class="xref py py-class docutils literal notranslate"><span class="pre">AsyncJob</span></code></a>.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.async_job.LocalAsyncJob.creation_time">
+<span class="sig-name descname"><span class="pre">creation_time</span></span><a class="headerlink" href="#psynet.async_job.LocalAsyncJob.creation_time" title="Link to this definition">#</a></dt>
+<dd><p>the time at which the Network was created.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.async_job.LocalAsyncJob.details">
+<span class="sig-name descname"><span class="pre">details</span></span><a class="headerlink" href="#psynet.async_job.LocalAsyncJob.details" title="Link to this definition">#</a></dt>
+<dd><p>a generic column for storing structured JSON data</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.async_job.LocalAsyncJob.failed">
+<span class="sig-name descname"><span class="pre">failed</span></span><a class="headerlink" href="#psynet.async_job.LocalAsyncJob.failed" title="Link to this definition">#</a></dt>
+<dd><p>boolean indicating whether the Network has failed which
+prompts Dallinger to ignore it unless specified otherwise. Objects are
+usually failed to indicate something has gone wrong.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.async_job.LocalAsyncJob.failed_reason">
+<span class="sig-name descname"><span class="pre">failed_reason</span></span><a class="headerlink" href="#psynet.async_job.LocalAsyncJob.failed_reason" title="Link to this definition">#</a></dt>
+<dd><p>an optional reason the object was failed. If the object is failed as
+part of a cascading failure triggered from another object, the chain
+of objects will be captured in this field.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.async_job.LocalAsyncJob.id">
+<span class="sig-name descname"><span class="pre">id</span></span><a class="headerlink" href="#psynet.async_job.LocalAsyncJob.id" title="Link to this definition">#</a></dt>
+<dd><p>a unique number for every entry. 1, 2, 3 and so on…</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.async_job.LocalAsyncJob.property1">
+<span class="sig-name descname"><span class="pre">property1</span></span><a class="headerlink" href="#psynet.async_job.LocalAsyncJob.property1" title="Link to this definition">#</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.async_job.LocalAsyncJob.property2">
+<span class="sig-name descname"><span class="pre">property2</span></span><a class="headerlink" href="#psynet.async_job.LocalAsyncJob.property2" title="Link to this definition">#</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.async_job.LocalAsyncJob.property3">
+<span class="sig-name descname"><span class="pre">property3</span></span><a class="headerlink" href="#psynet.async_job.LocalAsyncJob.property3" title="Link to this definition">#</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.async_job.LocalAsyncJob.property4">
+<span class="sig-name descname"><span class="pre">property4</span></span><a class="headerlink" href="#psynet.async_job.LocalAsyncJob.property4" title="Link to this definition">#</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.async_job.LocalAsyncJob.property5">
+<span class="sig-name descname"><span class="pre">property5</span></span><a class="headerlink" href="#psynet.async_job.LocalAsyncJob.property5" title="Link to this definition">#</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.async_job.LocalAsyncJob.time_of_death">
+<span class="sig-name descname"><span class="pre">time_of_death</span></span><a class="headerlink" href="#psynet.async_job.LocalAsyncJob.time_of_death" title="Link to this definition">#</a></dt>
+<dd><p>the time at which failing occurred</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.async_job.LocalAsyncJob.type">
+<span class="sig-name descname"><span class="pre">type</span></span><a class="headerlink" href="#psynet.async_job.LocalAsyncJob.type" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.async_job.LocalAsyncJob.vars">
+<span class="sig-name descname"><span class="pre">vars</span></span><a class="headerlink" href="#psynet.async_job.LocalAsyncJob.vars" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.async_job.WorkerAsyncJob">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.async_job.</span></span><span class="sig-name descname"><span class="pre">WorkerAsyncJob</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/async_job.html#WorkerAsyncJob"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.async_job.WorkerAsyncJob" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#psynet.async_job.AsyncJob" title="psynet.async_job.AsyncJob"><code class="xref py py-class docutils literal notranslate"><span class="pre">AsyncJob</span></code></a></p>
+<p>An async job that runs on an RQ worker.</p>
+<p>Accepts the parameters of <a class="reference internal" href="#psynet.async_job.AsyncJob" title="psynet.async_job.AsyncJob"><code class="xref py py-class docutils literal notranslate"><span class="pre">AsyncJob</span></code></a>. The worker also stops the
+job’s function when its <code class="docutils literal notranslate"><span class="pre">timeout</span></code> expires.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>priority</strong> (str, default <code class="docutils literal notranslate"><span class="pre">&quot;high&quot;</span></code>) – The RQ queue the job runs on, <code class="docutils literal notranslate"><span class="pre">&quot;high&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;low&quot;</span></code>. Workers take
+jobs from the <code class="docutils literal notranslate"><span class="pre">high</span></code> queue before the <code class="docutils literal notranslate"><span class="pre">low</span></code> queue, but do not
+interrupt a running job: a high-priority job still waits for a free
+worker if every worker is busy.</p></li>
+<li><p><strong>cpu_heavy</strong> (<em>bool</em>) – Required. <code class="docutils literal notranslate"><span class="pre">True</span></code> for a job that computes for long without waiting
+on the network or the database, such as an audio analysis; <code class="docutils literal notranslate"><span class="pre">False</span></code>
+for a job that mostly waits, such as a web API call. A worker runs
+many jobs at once in one process, and a CPU-heavy job would stall all
+of them. If <code class="docutils literal notranslate"><span class="pre">cpu_processes_per_worker</span></code> is above 0 (PsyNet’s default
+is 1), a CPU-heavy job runs on the <code class="docutils literal notranslate"><span class="pre">cpu_high</span></code> or <code class="docutils literal notranslate"><span class="pre">cpu_low</span></code> queue,
+in a process that runs one job at a time and takes <code class="docutils literal notranslate"><span class="pre">cpu_high</span></code> jobs
+first; otherwise it runs on its priority’s queue. A job that waits without yielding to gevent,
+such as a network call made by a C extension, stalls the worker too,
+so mark it <code class="docutils literal notranslate"><span class="pre">True</span></code> even though it uses little CPU. <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span>
+<span class="pre">local</span></code> warns when a job’s measured CPU time contradicts its
+declaration.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.async_job.WorkerAsyncJob.cancel">
+<span class="sig-name descname"><span class="pre">cancel</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/async_job.html#WorkerAsyncJob.cancel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.async_job.WorkerAsyncJob.cancel" title="Link to this definition">#</a></dt>
+<dd><p>Cancel the job.</p>
+<p>The caller’s transaction saves the change; the queued RQ job is
+cancelled once that transaction commits, and not at all if it rolls
+back.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.async_job.WorkerAsyncJob.creation_time">
+<span class="sig-name descname"><span class="pre">creation_time</span></span><a class="headerlink" href="#psynet.async_job.WorkerAsyncJob.creation_time" title="Link to this definition">#</a></dt>
+<dd><p>the time at which the Network was created.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.async_job.WorkerAsyncJob.details">
+<span class="sig-name descname"><span class="pre">details</span></span><a class="headerlink" href="#psynet.async_job.WorkerAsyncJob.details" title="Link to this definition">#</a></dt>
+<dd><p>a generic column for storing structured JSON data</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.async_job.WorkerAsyncJob.failed">
+<span class="sig-name descname"><span class="pre">failed</span></span><a class="headerlink" href="#psynet.async_job.WorkerAsyncJob.failed" title="Link to this definition">#</a></dt>
+<dd><p>boolean indicating whether the Network has failed which
+prompts Dallinger to ignore it unless specified otherwise. Objects are
+usually failed to indicate something has gone wrong.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.async_job.WorkerAsyncJob.failed_reason">
+<span class="sig-name descname"><span class="pre">failed_reason</span></span><a class="headerlink" href="#psynet.async_job.WorkerAsyncJob.failed_reason" title="Link to this definition">#</a></dt>
+<dd><p>an optional reason the object was failed. If the object is failed as
+part of a cascading failure triggered from another object, the chain
+of objects will be captured in this field.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.async_job.WorkerAsyncJob.get_redis_queue">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">get_redis_queue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/async_job.html#WorkerAsyncJob.get_redis_queue"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.async_job.WorkerAsyncJob.get_redis_queue" title="Link to this definition">#</a></dt>
+<dd><p>Return the RQ queue with the given name, such as <code class="docutils literal notranslate"><span class="pre">&quot;high&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;cpu_high&quot;</span></code>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.async_job.WorkerAsyncJob.id">
+<span class="sig-name descname"><span class="pre">id</span></span><a class="headerlink" href="#psynet.async_job.WorkerAsyncJob.id" title="Link to this definition">#</a></dt>
+<dd><p>a unique number for every entry. 1, 2, 3 and so on…</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.async_job.WorkerAsyncJob.property1">
+<span class="sig-name descname"><span class="pre">property1</span></span><a class="headerlink" href="#psynet.async_job.WorkerAsyncJob.property1" title="Link to this definition">#</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.async_job.WorkerAsyncJob.property2">
+<span class="sig-name descname"><span class="pre">property2</span></span><a class="headerlink" href="#psynet.async_job.WorkerAsyncJob.property2" title="Link to this definition">#</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.async_job.WorkerAsyncJob.property3">
+<span class="sig-name descname"><span class="pre">property3</span></span><a class="headerlink" href="#psynet.async_job.WorkerAsyncJob.property3" title="Link to this definition">#</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.async_job.WorkerAsyncJob.property4">
+<span class="sig-name descname"><span class="pre">property4</span></span><a class="headerlink" href="#psynet.async_job.WorkerAsyncJob.property4" title="Link to this definition">#</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.async_job.WorkerAsyncJob.property5">
+<span class="sig-name descname"><span class="pre">property5</span></span><a class="headerlink" href="#psynet.async_job.WorkerAsyncJob.property5" title="Link to this definition">#</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.async_job.WorkerAsyncJob.time_of_death">
+<span class="sig-name descname"><span class="pre">time_of_death</span></span><a class="headerlink" href="#psynet.async_job.WorkerAsyncJob.time_of_death" title="Link to this definition">#</a></dt>
+<dd><p>the time at which failing occurred</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.async_job.WorkerAsyncJob.type">
+<span class="sig-name descname"><span class="pre">type</span></span><a class="headerlink" href="#psynet.async_job.WorkerAsyncJob.type" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.async_job.WorkerAsyncJob.vars">
+<span class="sig-name descname"><span class="pre">vars</span></span><a class="headerlink" href="#psynet.async_job.WorkerAsyncJob.vars" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.async_job.check_cpu_heavy">
+<span class="sig-prename descclassname"><span class="pre">psynet.async_job.</span></span><span class="sig-name descname"><span class="pre">check_cpu_heavy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cpu_heavy</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">where</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'cpu_heavy'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/async_job.html#check_cpu_heavy"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.async_job.check_cpu_heavy" title="Link to this definition">#</a></dt>
+<dd><p>Raise <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> unless <code class="docutils literal notranslate"><span class="pre">cpu_heavy</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code> or <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">where</span></code> names what needs the declaration, such as <code class="docutils literal notranslate"><span class="pre">&quot;WorkerAsyncJob&quot;</span></code>,
+and <code class="docutils literal notranslate"><span class="pre">name</span></code> the argument or attribute that declares it.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.async_job.check_priority">
+<span class="sig-prename descclassname"><span class="pre">psynet.async_job.</span></span><span class="sig-name descname"><span class="pre">check_priority</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">priority</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/async_job.html#check_priority"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.async_job.check_priority" title="Link to this definition">#</a></dt>
+<dd><p>Raise <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> unless <code class="docutils literal notranslate"><span class="pre">priority</span></code> is one of <code class="xref py py-data docutils literal notranslate"><span class="pre">PRIORITIES</span></code>.</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="redis.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Redis</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="bot.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Bot</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#job-priority">Job priority</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cpu-heavy-jobs">CPU-heavy jobs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#timeouts">Timeouts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pending-jobs">Pending jobs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#api">API</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.AsyncJob"><code class="docutils literal notranslate"><span class="pre">AsyncJob</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.AsyncJob.time_taken"><code class="docutils literal notranslate"><span class="pre">AsyncJob.time_taken</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.AsyncJob.queue_delay"><code class="docutils literal notranslate"><span class="pre">AsyncJob.queue_delay</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.AsyncJob.cpu_time"><code class="docutils literal notranslate"><span class="pre">AsyncJob.cpu_time</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.AsyncJob.default_timeout"><code class="docutils literal notranslate"><span class="pre">AsyncJob.default_timeout</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.AsyncJob.max_queue_wait_sec"><code class="docutils literal notranslate"><span class="pre">AsyncJob.max_queue_wait_sec</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.AsyncJob.call_function"><code class="docutils literal notranslate"><span class="pre">AsyncJob.call_function()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.AsyncJob.check_timeouts"><code class="docutils literal notranslate"><span class="pre">AsyncJob.check_timeouts()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.AsyncJob.creation_time"><code class="docutils literal notranslate"><span class="pre">AsyncJob.creation_time</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.AsyncJob.details"><code class="docutils literal notranslate"><span class="pre">AsyncJob.details</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.AsyncJob.enqueue"><code class="docutils literal notranslate"><span class="pre">AsyncJob.enqueue()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.AsyncJob.failed"><code class="docutils literal notranslate"><span class="pre">AsyncJob.failed</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.AsyncJob.failed_reason"><code class="docutils literal notranslate"><span class="pre">AsyncJob.failed_reason</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.AsyncJob.failure_cascade"><code class="docutils literal notranslate"><span class="pre">AsyncJob.failure_cascade</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.AsyncJob.get_process"><code class="docutils literal notranslate"><span class="pre">AsyncJob.get_process()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.AsyncJob.id"><code class="docutils literal notranslate"><span class="pre">AsyncJob.id</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.AsyncJob.log_time_started"><code class="docutils literal notranslate"><span class="pre">AsyncJob.log_time_started()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.AsyncJob.preprocess_args"><code class="docutils literal notranslate"><span class="pre">AsyncJob.preprocess_args()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.AsyncJob.property1"><code class="docutils literal notranslate"><span class="pre">AsyncJob.property1</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.AsyncJob.property2"><code class="docutils literal notranslate"><span class="pre">AsyncJob.property2</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.AsyncJob.property3"><code class="docutils literal notranslate"><span class="pre">AsyncJob.property3</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.AsyncJob.property4"><code class="docutils literal notranslate"><span class="pre">AsyncJob.property4</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.AsyncJob.property5"><code class="docutils literal notranslate"><span class="pre">AsyncJob.property5</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.AsyncJob.time_of_death"><code class="docutils literal notranslate"><span class="pre">AsyncJob.time_of_death</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.AsyncJob.type"><code class="docutils literal notranslate"><span class="pre">AsyncJob.type</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.AsyncJob.vars"><code class="docutils literal notranslate"><span class="pre">AsyncJob.vars</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.LocalAsyncJob"><code class="docutils literal notranslate"><span class="pre">LocalAsyncJob</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.LocalAsyncJob.creation_time"><code class="docutils literal notranslate"><span class="pre">LocalAsyncJob.creation_time</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.LocalAsyncJob.details"><code class="docutils literal notranslate"><span class="pre">LocalAsyncJob.details</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.LocalAsyncJob.failed"><code class="docutils literal notranslate"><span class="pre">LocalAsyncJob.failed</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.LocalAsyncJob.failed_reason"><code class="docutils literal notranslate"><span class="pre">LocalAsyncJob.failed_reason</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.LocalAsyncJob.id"><code class="docutils literal notranslate"><span class="pre">LocalAsyncJob.id</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.LocalAsyncJob.property1"><code class="docutils literal notranslate"><span class="pre">LocalAsyncJob.property1</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.LocalAsyncJob.property2"><code class="docutils literal notranslate"><span class="pre">LocalAsyncJob.property2</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.LocalAsyncJob.property3"><code class="docutils literal notranslate"><span class="pre">LocalAsyncJob.property3</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.LocalAsyncJob.property4"><code class="docutils literal notranslate"><span class="pre">LocalAsyncJob.property4</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.LocalAsyncJob.property5"><code class="docutils literal notranslate"><span class="pre">LocalAsyncJob.property5</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.LocalAsyncJob.time_of_death"><code class="docutils literal notranslate"><span class="pre">LocalAsyncJob.time_of_death</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.LocalAsyncJob.type"><code class="docutils literal notranslate"><span class="pre">LocalAsyncJob.type</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.LocalAsyncJob.vars"><code class="docutils literal notranslate"><span class="pre">LocalAsyncJob.vars</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.WorkerAsyncJob"><code class="docutils literal notranslate"><span class="pre">WorkerAsyncJob</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.WorkerAsyncJob.cancel"><code class="docutils literal notranslate"><span class="pre">WorkerAsyncJob.cancel()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.WorkerAsyncJob.creation_time"><code class="docutils literal notranslate"><span class="pre">WorkerAsyncJob.creation_time</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.WorkerAsyncJob.details"><code class="docutils literal notranslate"><span class="pre">WorkerAsyncJob.details</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.WorkerAsyncJob.failed"><code class="docutils literal notranslate"><span class="pre">WorkerAsyncJob.failed</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.WorkerAsyncJob.failed_reason"><code class="docutils literal notranslate"><span class="pre">WorkerAsyncJob.failed_reason</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.WorkerAsyncJob.get_redis_queue"><code class="docutils literal notranslate"><span class="pre">WorkerAsyncJob.get_redis_queue()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.WorkerAsyncJob.id"><code class="docutils literal notranslate"><span class="pre">WorkerAsyncJob.id</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.WorkerAsyncJob.property1"><code class="docutils literal notranslate"><span class="pre">WorkerAsyncJob.property1</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.WorkerAsyncJob.property2"><code class="docutils literal notranslate"><span class="pre">WorkerAsyncJob.property2</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.WorkerAsyncJob.property3"><code class="docutils literal notranslate"><span class="pre">WorkerAsyncJob.property3</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.WorkerAsyncJob.property4"><code class="docutils literal notranslate"><span class="pre">WorkerAsyncJob.property4</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.WorkerAsyncJob.property5"><code class="docutils literal notranslate"><span class="pre">WorkerAsyncJob.property5</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.WorkerAsyncJob.time_of_death"><code class="docutils literal notranslate"><span class="pre">WorkerAsyncJob.time_of_death</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.WorkerAsyncJob.type"><code class="docutils literal notranslate"><span class="pre">WorkerAsyncJob.type</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.WorkerAsyncJob.vars"><code class="docutils literal notranslate"><span class="pre">WorkerAsyncJob.vars</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.check_cpu_heavy"><code class="docutils literal notranslate"><span class="pre">check_cpu_heavy()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.async_job.check_priority"><code class="docutils literal notranslate"><span class="pre">check_priority()</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/reference/api/async_job.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitLab
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

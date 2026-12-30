@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Page rendering and lifecycle | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=c601f6da" />
+<script src="../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../_static/site.js" defer></script>
+<script src="../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../genindex.html">
+<link rel="search" title="Search" href="../search.html">
+<link rel="next" title="Failure semantics" href="failure_semantics.html">
+<link rel="prev" title="ASV performance tests" href="asv_performance_tests.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../learn.html">Learn</a>
+    <a href="../build.html">Build</a>
+    <a href="../run.html">Run</a>
+    <a href="../demos/index.html">Demos</a>
+    <a href="../reference/index.html">Reference</a>
+    <a href="../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="developer/page_lifecycle.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../learn.html">Learn</a><a href="../build.html">Build</a><a href="../run.html">Run</a><a href="../demos/index.html">Demos</a><a href="../reference/index.html">Reference</a><a href="../whats_new/index.html">What's new</a></div>
+  <div><a href="index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Contributing<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Contributing"><a class="top" href="index.html">Contributing</a><p class="caption">Getting set up</p><ul>
+      <li><a href="additional_developer_installation.html">Setting up a development checkout</a></li></ul><p class="caption">Making changes</p><ul>
+      <li><a href="contributing_a_feature_or_bugfix.html">Contributing a feature/bugfix</a></li>
+      <li><a href="branch_review.html">Branch review in Cursor</a></li>
+      <li><a href="skills/index.html">Maintainer skills</a></li>
+      <li><a href="running_tests.html">Running tests</a></li>
+      <li><a href="asv_performance_tests.html">ASV performance tests</a></li>
+      <li><a href="https://psynetdev.gitlab.io/PsyNet/benchmarks/">Benchmarks</a></li></ul><p class="caption">How PsyNet works</p><ul>
+      <li><a href="#" aria-current="page">Page rendering and lifecycle</a></li>
+      <li><a href="failure_semantics.html">Failure semantics</a></li>
+      <li><a href="synchronization_internals.html">Synchronization internals</a></li>
+      <li><a href="timeline_hold_traces.html">Timeline-hold traces and invariants</a></li>
+      <li><a href="sqlalchemy_performance.html">SQLAlchemy performance investigation notes</a></li></ul><p class="caption">Documentation and translation</p><ul>
+      <li><a href="updating_documentation.html">Updating documentation</a></li>
+      <li><a href="page_blocks.html">Page blocks</a></li>
+      <li><a href="translating_psynet.html">Translating PsyNet</a></li>
+      <li><a href="../dashboards/translation.html">Translation dashboard</a></li></ul><p class="caption">Releases</p><ul>
+      <li><a href="making_a_release.html">Making a release</a></li></ul><p class="caption">Extending PsyNet</p><ul>
+      <li><a href="package_static_resources.html">Package-owned static resources</a></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="index.html">Contributing</a></nav>
+  <article class="doc" role="main">
+  <section id="page-rendering-and-lifecycle">
+<h1>Page rendering and lifecycle<a class="headerlink" href="#page-rendering-and-lifecycle" title="Link to this heading">¶</a></h1>
+<p>This document describes how PsyNet renders timeline pages, moves between them,
+and manages page-owned browser resources. It is intended for maintainers adding
+or changing Page, Prompt, Control, and frontend lifecycle behavior.</p>
+<section id="two-navigation-modes">
+<h2>Two navigation modes<a class="headerlink" href="#two-navigation-modes" title="Link to this heading">¶</a></h2>
+<p>PsyNet supports two ways to move between timeline pages.</p>
+<div class="illustration"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 210" class="wide" role="img" aria-label="With full-page navigation the browser loads a new document for each page. In place, the document stays open and only its content is replaced" font-family="Inter, system-ui, sans-serif">
+  <text x="180" y="172" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink, #1b1b1d)">Full-page navigation</text>
+  <text x="180" y="192" font-size="13.5" text-anchor="middle" fill="var(--soft, #626266)">a new document for every page</text>
+  <text x="540" y="172" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink, #1b1b1d)">In-place navigation</text>
+  <text x="540" y="192" font-size="13.5" text-anchor="middle" fill="var(--soft, #626266)">one document, new content</text>
+  <g class="in" style="--i:0">
+    <rect x="20" y="24" width="96" height="110" rx="14" fill="var(--raised, #fff)"/>
+    <circle cx="36" cy="39" r="3.4" fill="var(--line, #c9c9cd)"/>
+    <circle cx="47" cy="39" r="3.4" fill="var(--line, #c9c9cd)"/>
+    <circle cx="58" cy="39" r="3.4" fill="var(--line, #c9c9cd)"/>
+    <rect x="32" y="50" width="72" height="70" rx="8" fill="#009fe3"/>
+  </g>
+  <path d="M119 80L129 80M123.4 75.8L129 80L123.4 84.2" fill="none" stroke="var(--faint, #8a8a8f)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g class="in" style="--i:1">
+    <rect x="132" y="24" width="96" height="110" rx="14" fill="var(--raised, #fff)"/>
+    <circle cx="148" cy="39" r="3.4" fill="var(--line, #c9c9cd)"/>
+    <circle cx="159" cy="39" r="3.4" fill="var(--line, #c9c9cd)"/>
+    <circle cx="170" cy="39" r="3.4" fill="var(--line, #c9c9cd)"/>
+    <rect x="144" y="50" width="72" height="70" rx="8" fill="#f9b233"/>
+  </g>
+  <path d="M231 80L241 80M235.4 75.8L241 80L235.4 84.2" fill="none" stroke="var(--faint, #8a8a8f)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g class="in" style="--i:2">
+    <rect x="244" y="24" width="96" height="110" rx="14" fill="var(--raised, #fff)"/>
+    <circle cx="260" cy="39" r="3.4" fill="var(--line, #c9c9cd)"/>
+    <circle cx="271" cy="39" r="3.4" fill="var(--line, #c9c9cd)"/>
+    <circle cx="282" cy="39" r="3.4" fill="var(--line, #c9c9cd)"/>
+    <rect x="256" y="50" width="72" height="70" rx="8" fill="#be1622"/>
+  </g>
+  <rect x="470" y="24" width="140" height="110" rx="14" fill="var(--raised, #fff)"/>
+  <circle cx="486" cy="39" r="3.4" fill="var(--line, #c9c9cd)"/>
+  <circle cx="497" cy="39" r="3.4" fill="var(--line, #c9c9cd)"/>
+  <circle cx="508" cy="39" r="3.4" fill="var(--line, #c9c9cd)"/>
+  <rect x="500" y="45" width="72" height="66" rx="8" fill="#be1622" opacity="0.35"/>
+  <rect x="509" y="50" width="72" height="66" rx="8" fill="#f9b233" opacity="0.65"/>
+  <rect x="518" y="55" width="72" height="66" rx="8" fill="#009fe3" opacity="1"/>
+</svg>
+</div><section id="full-page-navigation">
+<h3>Full-page navigation<a class="headerlink" href="#full-page-navigation" title="Link to this heading">¶</a></h3>
+<p>The browser requests <code class="docutils literal notranslate"><span class="pre">/timeline</span></code> and receives a complete HTML document.
+Classic <code class="docutils literal notranslate"><span class="pre">js_dependencies</span></code> are emitted as blocking <code class="docutils literal notranslate"><span class="pre">&lt;script</span> <span class="pre">src&gt;</span></code> tags in
+the head so they finish loading before <code class="docutils literal notranslate"><span class="pre">#main-body</span></code> scripts run. After the
+document loads, PsyNet still runs the guarded loader, which skips files already
+present and fails loudly if a declared dependency did not load. It then
+activates page code and modules.</p>
+<p>This path is used for the first timeline page, explicit legacy reload mode, and
+page types that require a document reload.</p>
+</section>
+<section id="in-place-navigation">
+<h3>In-place navigation<a class="headerlink" href="#in-place-navigation" title="Link to this heading">¶</a></h3>
+<p>With <code class="docutils literal notranslate"><span class="pre">inplace_timeline_transitions</span> <span class="pre">=</span> <span class="pre">true</span></code>, an approved <code class="docutils literal notranslate"><span class="pre">/response</span></code> request
+also contains the rendered next-page fragment. The existing document remains
+open while PsyNet replaces the timeline header, hold region, main body, and page
+bootstrap data. The footer and Leave modal are optional and are inserted,
+removed, or replaced when present.</p>
+<p>Keeping the document open avoids a full reload, but it also means that PsyNet
+must explicitly reproduce the resource cleanup and initialization that a reload
+would normally provide.</p>
+</section>
+<section id="pages-rendered-in-advance">
+<h3>Pages rendered in advance<a class="headerlink" href="#pages-rendered-in-advance" title="Link to this heading">¶</a></h3>
+<p>A page can carry <code class="docutils literal notranslate"><span class="pre">upcoming_pages</span></code> in its bootstrap data and fragment
+payload: the pages the browser may show before the server confirms them,
+each with the page UUID the participant will get on reaching it. When the
+participant answers, <code class="docutils literal notranslate"><span class="pre">psynet.js</span></code> swaps in the next one and queues the answer
+for <code class="docutils literal notranslate"><span class="pre">/response</span></code>. A reply whose page UUID matches is adopted without another
+swap; any other reply replaces the page as usual.</p>
+<p>A page UUID follows from the participant, how many pages they have been shown
+and what the page is (<code class="docutils literal notranslate"><span class="pre">make_page_uuid</span></code>), so the server knows each upcoming
+page’s UUID without storing it: a trial page is keyed by its trial, other
+pages by their position in the timeline. <code class="docutils literal notranslate"><span class="pre">_upcoming_pages_payload</span></code> sets it
+on each page rendered in advance before rendering it. Timeline pages are
+shared by all participants, so <code class="docutils literal notranslate"><span class="pre">Timeline._pages_rendered_in_advance</span></code> renders
+a copy of the next page.</p>
+</section>
+<section id="going-back">
+<h3>Going back<a class="headerlink" href="#going-back" title="Link to this heading">¶</a></h3>
+<p>The same rules decide whether a top-level page can go back to the page before
+it (<code class="docutils literal notranslate"><span class="pre">Timeline._page_to_go_back_to</span></code>). In addition, the page must have a Next
+button, for Back to sit beside, and the earlier page must collect no answer
+(its control is a <code class="docutils literal notranslate"><span class="pre">NullControl</span></code>), so going back never revises an answer.
+<code class="docutils literal notranslate"><span class="pre">Timeline._back_button</span></code> also shows Back, disabled, on a page that the next page can go back to, and the render passes the result to the template as <code class="docutils literal notranslate"><span class="pre">back_button</span></code>. The
+page also sends the browser the earlier page as <code class="docutils literal notranslate"><span class="pre">previous_page</span></code>, rendered
+with the page UUID and progress it will have, like the pages rendered in
+advance (<code class="docutils literal notranslate"><span class="pre">Page._page_uuid</span></code> and <code class="docutils literal notranslate"><span class="pre">Page._progress</span></code>). The Back button queues a <code class="docutils literal notranslate"><span class="pre">/response</span></code> with
+<code class="docutils literal notranslate"><span class="pre">back</span></code> set instead of an answer. If no answers are queued, the browser shows
+<code class="docutils literal notranslate"><span class="pre">previous_page</span></code> at once and sends the request in the background; otherwise
+it waits for the queued answers to be sent and shows the page in the reply.
+<code class="docutils literal notranslate"><span class="pre">Timeline.go_back</span></code> moves <code class="docutils literal notranslate"><span class="pre">elt_id</span></code> back, takes back the earlier page’s time
+credit and progress, and consumes that page again, so it gets the predicted
+page UUID. A rejected Back reloads the page.</p>
+</section>
+</section>
+<section id="server-side-rendering">
+<h2>Server-side rendering<a class="headerlink" href="#server-side-rendering" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">Page.render()</span></code> has two output shapes:</p>
+<ul class="simple">
+<li><p>Full mode renders the complete timeline document.</p></li>
+<li><p>Partial mode renders the internal <code class="docutils literal notranslate"><span class="pre">#psynet-timeline-fragment</span></code> payload used
+by <code class="docutils literal notranslate"><span class="pre">/response</span></code>. Child templates that extend <code class="docutils literal notranslate"><span class="pre">timeline-page.html</span></code> are
+rewritten to <code class="docutils literal notranslate"><span class="pre">timeline-fragment.html</span></code> so Jinja does not compile Dallinger’s
+layout and then throw it away. Child <code class="docutils literal notranslate"><span class="pre">stylesheets</span></code> extras (wait-page CSS,
+consent stylesheet links) are emitted into <code class="docutils literal notranslate"><span class="pre">#psynet-fragment-assets</span></code>.
+Complete templates that do not extend the timeline page still render the
+full document, then extract the fragment.</p></li>
+</ul>
+<p>Jinja translation environments are cached per locale on the Flask app, and
+compiled template strings are reused, so hold-resume HTML is not dominated by
+rebuilding the document shell on every request.</p>
+<p>BeautifulSoup is not the inplace bottleneck. PsyNet skips it for fragment
+roots, for full pages without <code class="docutils literal notranslate"><span class="pre">type=&quot;module&quot;</span></code> scripts, and for prompt markup
+that has no <code class="docutils literal notranslate"><span class="pre">&lt;script&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;style&gt;</span></code>, or <code class="docutils literal notranslate"><span class="pre">&lt;link&gt;</span></code> tags. Executable script
+rewrites skip bodies of <code class="docutils literal notranslate"><span class="pre">script</span></code>, <code class="docutils literal notranslate"><span class="pre">style</span></code>, and <code class="docutils literal notranslate"><span class="pre">template</span></code> so JSON
+bootstrap data is not mutated. Soup remains the fallback when the fragment
+root cannot be extracted, and when copying tagged head CSS from a full-document
+partial render.</p>
+<p>Before extracting a partial fragment, PsyNet:</p>
+<ul class="simple">
+<li><p>validates the page/template contract;</p></li>
+<li><p>makes executable embedded scripts inert;</p></li>
+<li><p>includes child stylesheet extras and page CSS in the fragment assets;</p></li>
+<li><p>includes a fresh <code class="docutils literal notranslate"><span class="pre">#psynet-template-data</span></code> JSON payload.</p></li>
+</ul>
+<p>Full-page renders apply the same contract check. They also emit
+<code class="docutils literal notranslate"><span class="pre">js_dependencies</span></code> as blocking head scripts so first-page body markup can use
+those libraries before managed page JavaScript activates.</p>
+<p>Timeline requests separate state mutation from rendering:</p>
+<ol class="arabic simple">
+<li><p>A short write transaction locks the participant, advances or records the
+timeline state, and resolves the provisional page.</p></li>
+<li><p>If that phase records barrier arrivals, PsyNet commits them and evaluates
+the affected barrier instances in short coordination transactions.
+Last-arrival hold-wake publishes go out as soon as each of those inner
+commits lands, so waiting partners can overlay-resume while this request
+still renders. The barrier poller still defers wakes until its sweep
+returns, so it does not notify partners while later poller skips still
+lock their rows.</p></li>
+<li><p>PsyNet resolves the final page, runs <code class="docutils literal notranslate"><span class="pre">pre_render()</span></code>, and commits any
+preparation writes, releasing locks. Remaining queued hold wakes publish
+after that commit. How <code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/timeline</span></code> re-reads the live cursor, skips a
+ready hold, or recovers a dropped last-arrival check is described in
+<a class="reference internal" href="#timeline-hold-resume-protocol"><span class="std std-ref">Resume protocol</span></a>.</p></li>
+<li><p>HTML, JSON, or an inplace fragment is rendered in a fresh PostgreSQL
+read-only transaction with SQLAlchemy autoflush disabled.</p></li>
+<li><p>PsyNet verifies that rendering created no new, dirty, or deleted ORM
+objects, then rolls back the read transaction.</p></li>
+</ol>
+<p><code class="docutils literal notranslate"><span class="pre">pre_render()</span></code> is therefore the supported hook for render preparation that
+needs database writes. Calling <code class="docutils literal notranslate"><span class="pre">commit()</span></code>, flushing ORM mutations, or issuing
+SQL writes from <code class="docutils literal notranslate"><span class="pre">render()</span></code> or templates raises an error. If another request
+advances the participant between the write commit and render, HTML requests
+redirect to the current timeline page. <code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/timeline?mode=json</span></code> returns
+HTTP 409 with <code class="docutils literal notranslate"><span class="pre">{&quot;status&quot;:</span> <span class="pre">&quot;stale&quot;,</span> <span class="pre">...}</span></code>; an already committed
+<code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/response</span></code> returns a synchronization rejection so the participant can
+refresh without submitting the answer twice.</p>
+<section id="custom-response-processing">
+<h3>Custom response processing<a class="headerlink" href="#custom-response-processing" title="Link to this heading">¶</a></h3>
+<p>Overrides of <a class="reference internal" href="../reference/api/experiment.html#psynet.experiment.Experiment.process_response" title="psynet.experiment.Experiment.process_response"><code class="xref py py-meth docutils literal notranslate"><span class="pre">process_response()</span></code></a> run in the
+write phase and must return <a class="reference internal" href="../reference/api/experiment.html#psynet.experiment.ResponseResult" title="psynet.experiment.ResponseResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">ResponseResult</span></code></a>.
+<code class="docutils literal notranslate"><span class="pre">ResponseResult.payload</span></code> contains the response data, <code class="docutils literal notranslate"><span class="pre">page</span></code> retains the
+resolved page for post-commit rendering, and <code class="docutils literal notranslate"><span class="pre">flask_response</span></code> can bypass the
+normal payload path. The method takes a keyword-only
+<code class="docutils literal notranslate"><span class="pre">timeline_hold_resume</span></code> flag (default <code class="docutils literal notranslate"><span class="pre">False</span></code>). Overrides should accept
+<code class="docutils literal notranslate"><span class="pre">**kwargs</span></code> (or that keyword) so <code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/response</span></code> can pass it. For
+example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">psynet.experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">ResponseResult</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">process_response</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ResponseResult</span><span class="p">:</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">process_response</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+    <span class="n">result</span><span class="o">.</span><span class="n">payload</span><span class="p">[</span><span class="s2">"custom_status"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"ready"</span>
+    <span class="k">return</span> <span class="n">result</span>
+</pre></div>
+</div>
+<p>The former <code class="docutils literal notranslate"><span class="pre">response_approved</span></code> and <code class="docutils literal notranslate"><span class="pre">render_partial_timeline_payload</span></code> hooks
+are no longer part of this pipeline. Put database preparation in
+<code class="docutils literal notranslate"><span class="pre">pre_render()</span></code>, customize response data through <code class="docutils literal notranslate"><span class="pre">ResponseResult</span></code>, and keep
+<code class="docutils literal notranslate"><span class="pre">render()</span></code> read-only.</p>
+<p>Before <code class="docutils literal notranslate"><span class="pre">process_response</span></code>, and inside the same <code class="docutils literal notranslate"><span class="pre">forbid_commits</span></code> block,
+<code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/response</span></code> calls the page’s
+<a class="reference internal" href="../reference/api/timeline.html#psynet.timeline.Page.check_ready_for_response" title="psynet.timeline.Page.check_ready_for_response"><code class="xref py py-meth docutils literal notranslate"><span class="pre">check_ready_for_response()</span></code></a>. <code class="docutils literal notranslate"><span class="pre">ModularPage</span></code> passes
+the call to its control. A <code class="xref py py-class docutils literal notranslate"><span class="pre">ResponseNotReady</span></code> ends the
+request with a rejection before anything is written: no <code class="docutils literal notranslate"><span class="pre">Response</span></code> row, and
+no <code class="docutils literal notranslate"><span class="pre">time_taken</span></code> on the trial. Its <code class="docutils literal notranslate"><span class="pre">retry_after</span></code> goes in the rejection
+payload, and the route answers without calling the experiment’s
+<code class="docutils literal notranslate"><span class="pre">response_rejected</span></code>, since the participant has nothing to correct. <code class="docutils literal notranslate"><span class="pre">psynet.waitIfRetryLater</span></code> then shows
+the message in a status notice and resends the same submission after that
+many seconds, and the bot driver sleeps and resends. Neither limits its
+attempts, so the page has to stop refusing by itself.
+A <a class="reference internal" href="../reference/api/live_game.html#psynet.live_game.LiveGamePage" title="psynet.live_game.LiveGamePage"><code class="xref py py-class docutils literal notranslate"><span class="pre">LiveGamePage</span></code></a>’s control uses this to keep a game page open until its game’s
+result is saved, and raises an error for a game that is still running more
+than a minute after it should have ended, which can no longer end.</p>
+<p>Participant-facing write phases use a bounded PostgreSQL <code class="docutils literal notranslate"><span class="pre">lock_timeout</span></code> so
+unexpected contention fails safely instead of occupying a web worker
+indefinitely. <code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/timeline?mode=json</span></code> and <code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/response</span></code> return
+HTTP 503 with a JSON <code class="docutils literal notranslate"><span class="pre">busy</span></code> payload so the browser and automated drivers can
+retry. Ordinary browser submissions and automated drivers retry with growing
+gaps, starting no retry more than about 10 seconds after the first attempt,
+because under load a partner’s barrier check can hold the participant row for
+several seconds; only then does the browser ask the participant to try again.
+Each attempt may also wait up to the lock timeout on the server. Browser HTML <code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/timeline</span></code> returns an HTML 503 page that refreshes
+automatically. Browser hold-resume submissions retry a busy 503 once in the same
+POST. If that retry is also busy, the browser schedules one delayed queued
+hold wake. A further busy response reschedules the hold safety poll instead of
+retrying immediately, so the browser cannot livelock on contention. Whole timeline requests are not retried
+automatically on the server because author code blocks may contain
+non-idempotent external side effects. Barrier definitions and per-group visit
+instances are created in the arrival request’s transaction. Each instance
+stores a versioned JSON specification of its release behavior rather than an
+opaque Python-object snapshot. The poller claims an instance with an advisory
+transaction lock, rather than locking mutable metadata that another request
+needs to update. When the last participant
+arrives at a barrier, PsyNet commits the normal write phase and evaluates the
+barrier in a short coordination transaction before rendering. This preserves
+the fast route without holding partner rows through author code or
+<code class="docutils literal notranslate"><span class="pre">pre_render()</span></code>. Last-arrival does not skip partner timeline cursors after
+that check commits; partners leave on overlay wake (websocket on-open, a 2 s
+safety poll, or a later GET). The last arriver self-skips the hold they just
+released. A hold consumed immediately after skipping a released wait
+(last-arrival self-skip, overlay resume, GET recovery, or a poller skip)
+is marked silent so the overlay stays a spinner while partners catch up.
+After <code class="docutils literal notranslate"><span class="pre">CATCH_UP_SPINNER_SECONDS</span></code> (3 s) a silent hold that is still waiting,
+for example for a partner who never arrives, shows its waiting message.
+The overlay chip and websocket are reused when the next page is also a hold.
+The visit claim is held on a second connection until that check finishes.
+The ORM session does not take that key while the extra transaction is open.
+A blocking wait for that claim that hits <code class="docutils literal notranslate"><span class="pre">lock_timeout</span></code> returns HTTP 503
+rather than first-painting the live hold. Websocket wakes from those
+coordination commits publish as soon as the release commits, so waiting
+partners may overlay-resume while this request still renders. Last-arrival
+waits for the instance advisory claim the poller uses, then locks waiters
+with <code class="docutils literal notranslate"><span class="pre">NOWAIT</span></code>. If a waiter row is still busy, the request retries that
+check once immediately (still <code class="docutils literal notranslate"><span class="pre">NOWAIT</span></code>). It does not wait for the other
+request to commit; if the retry still misses, the last arriver first-paints
+the live cursor. SAVEPOINT releases inside a check are not treated as
+durable commits for those wakes; a later root rollback discards them. The
+barrier poller locks waiters with <code class="docutils literal notranslate"><span class="pre">FOR</span> <span class="pre">UPDATE</span> <span class="pre">NOWAIT</span></code> so a participant
+write cannot stall other groups; if any waiter is busy, that barrier is
+skipped until the next tick. When the <strong>poller</strong> releases waiters, it skips
+those waiters after that commit and keeps wake publishes unpublished until
+the sweep returns, so those partners do not hold-resume onto each remaining
+barrier one tick at a time. The sync-group recount job likewise skip-locks
+one group at a time.</p>
+<p>The fragment must contain the elements the persistent document replaces:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">#timeline-header</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">#timeline-hold-region</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">#main-body</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">#psynet-template-data</span></code></p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">#footer</span></code> and <code class="docutils literal notranslate"><span class="pre">#early-exit-modal</span></code> are optional. Pages that hide the footer
+or have nothing to put in it omit those nodes; the client inserts, removes, or
+replaces them instead of requiring them.</p>
+</section>
+</section>
+<section id="page-bootstrap-data">
+<h2>Page bootstrap data<a class="headerlink" href="#page-bootstrap-data" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">#psynet-template-data</span></code> is the server-to-browser contract for the active
+page. It includes page metadata, <code class="docutils literal notranslate"><span class="pre">page_config</span></code>, event definitions, media requests,
+managed JavaScript resources, routes, feature flags, and localized strings.</p>
+<p>On an in-place transition, <code class="docutils literal notranslate"><span class="pre">psynet.refreshTemplateData()</span></code> updates the
+persistent JavaScript object from the newly inserted JSON element before any
+new-page behavior is activated.</p>
+</section>
+<section id="in-place-transition-sequence">
+<h2>In-place transition sequence<a class="headerlink" href="#in-place-transition-sequence" title="Link to this heading">¶</a></h2>
+<p>The browser transition has three phases.</p>
+<section id="deactivate-the-old-page">
+<h3>1. Deactivate the old page<a class="headerlink" href="#deactivate-the-old-page" title="Link to this heading">¶</a></h3>
+<p>PsyNet:</p>
+<ul class="simple">
+<li><p>stops the current trial and its timers;</p></li>
+<li><p>runs cleanup returned by <code class="docutils literal notranslate"><span class="pre">js_page_modules</span></code> in reverse activation order;</p></li>
+<li><p>stops page media and invalidates outstanding media loads;</p></li>
+<li><p>clears Lucid termination state;</p></li>
+<li><p>runs registered page cleanup callbacks and event-listener cleanup;</p></li>
+<li><p>closes the page’s live game connection, if it has one;</p></li>
+<li><p>resets page-scoped response and JavaScript state.</p></li>
+</ul>
+</section>
+<section id="commit-the-new-fragment">
+<h3>2. Commit the new fragment<a class="headerlink" href="#commit-the-new-fragment" title="Link to this heading">¶</a></h3>
+<p>PsyNet validates the fragment shape, preloads linked stylesheets, applies
+page-local styles, and replaces the four persistent timeline elements.</p>
+</section>
+<section id="activate-the-new-page">
+<h3>3. Activate the new page<a class="headerlink" href="#activate-the-new-page" title="Link to this heading">¶</a></h3>
+<p>PsyNet then:</p>
+<ol class="arabic simple">
+<li><p>refreshes template/bootstrap data;</p></li>
+<li><p>constructs the new trial;</p></li>
+<li><p>loads <code class="docutils literal notranslate"><span class="pre">js_dependencies</span></code> not already present in the document;</p></li>
+<li><p>replays classic scripts embedded in rendered HTML;</p></li>
+<li><p>executes deprecated <code class="docutils literal notranslate"><span class="pre">js_links</span></code> and <code class="docutils literal notranslate"><span class="pre">scripts</span></code> as classic scripts when
+present (these arguments also force a full page reload, so this path is
+mainly relevant on the resulting clean document load);</p></li>
+<li><p>activates <code class="docutils literal notranslate"><span class="pre">js_page_code</span></code>;</p></li>
+<li><p>imports and activates <code class="docutils literal notranslate"><span class="pre">js_page_modules</span></code>;</p></li>
+<li><p>initializes trial progress, media, controls, and <code class="docutils literal notranslate"><span class="pre">trialConstruct</span></code> behavior;</p></li>
+<li><p>marks the page ready and registers the <code class="docutils literal notranslate"><span class="pre">pageReady</span></code> trial event;</p></li>
+<li><p>stops dimming an in-place page and calls page modules’ <code class="docutils literal notranslate"><span class="pre">update</span></code>;</p></li>
+<li><p>prepares and starts the trial, then enables response and submission.</p></li>
+</ol>
+</section>
+</section>
+<section id="readiness-and-trial-startup">
+<h2>Readiness and trial startup<a class="headerlink" href="#readiness-and-trial-startup" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">pageReady</span></code> is both a browser navigation flag and a trial event. PsyNet sets
+the flag before registering the event, so handlers triggered by <code class="docutils literal notranslate"><span class="pre">pageReady</span></code>
+may safely call <code class="docutils literal notranslate"><span class="pre">nextPage()</span></code>.</p>
+<p>Under the default event graph, automatic pages use:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>trialConstruct → pageReady → trialPrepare → trialStart
+</pre></div>
+</div>
+<p>Manual-start pages require both <code class="docutils literal notranslate"><span class="pre">pageReady</span></code> and <code class="docutils literal notranslate"><span class="pre">trialManualRequest</span></code> before
+<code class="docutils literal notranslate"><span class="pre">trialPrepare</span></code>. This prevents trial-start, response-enable, submit-enable, and
+auto-advance behavior from running while navigation is still blocked.</p>
+<section id="background-capture-and-task-startup">
+<h3>Background capture and task startup<a class="headerlink" href="#background-capture-and-task-startup" title="Link to this heading">¶</a></h3>
+<p>Background recording resolves its permission decision before <code class="docutils literal notranslate"><span class="pre">trialConstruct</span></code>.
+Page modules can register task handlers during activation, but must start the task
+from <code class="docutils literal notranslate"><span class="pre">trialStart</span></code> rather than executing it inside <code class="docutils literal notranslate"><span class="pre">activate()</span></code>. The built-in
+jsPsych integration follows this boundary. The Unity template also defers loading
+its engine until <code class="docutils literal notranslate"><span class="pre">trialStart</span></code>, so a task cannot run behind the permission dialog.</p>
+<p>The browser document owns capture streams and the upload queue. Normal page
+cleanup must not stop those streams or cancel accepted uploads. Each logical page
+has its own recorder and collected bytes. PsyNet drains uploads before initiating
+a full-document transition or recruiter exit. Manual navigation warns while
+uploads remain pending; leaving anyway can abandon them. Deliberate early-exit
+and error redirects suppress that warning and can abandon pending uploads.
+See <a class="reference internal" href="../code/pages/recording.html"><span class="doc">Recording video and audio, and handling uploads</span></a> for the public recording API and failure policy.</p>
+</section>
+</section>
+<section id="javascript-resource-categories">
+<h2>JavaScript resource categories<a class="headerlink" href="#javascript-resource-categories" title="Link to this heading">¶</a></h2>
+<section id="dependencies">
+<h3>Dependencies<a class="headerlink" href="#dependencies" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">js_dependencies</span></code> and <code class="docutils literal notranslate"><span class="pre">get_js_dependencies()</span></code> identify classic JavaScript
+libraries loaded once per browser document. Their top-level code is not rerun
+when a later page declares the same URL.</p>
+<p>Built-in and third-party component packages can publish dependency files through
+<a class="reference internal" href="package_static_resources.html"><span class="doc">Package-owned static resources</span></a> without requiring experiment-level file copies.</p>
+</section>
+<section id="page-code">
+<h3>Page code<a class="headerlink" href="#page-code" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">js_page_code</span></code> and <code class="docutils literal notranslate"><span class="pre">get_js_page_code()</span></code> provide short inline activation
+bodies. PsyNet wraps each body in the same asynchronous activation context used
+for page modules. Page code may return cleanup.</p>
+<p>This is a convenience API for small snippets. Reusable or substantial behavior
+should use a page module.</p>
+</section>
+<section id="page-modules">
+<h3>Page modules<a class="headerlink" href="#page-modules" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">js_page_modules</span></code> and <code class="docutils literal notranslate"><span class="pre">get_js_page_modules()</span></code> identify ES modules with a
+named <code class="docutils literal notranslate"><span class="pre">activate(context)</span></code> export. Modules are imported and cached normally,
+while <code class="docutils literal notranslate"><span class="pre">activate()</span></code> runs for every hosting page.</p>
+<p>The activation context contains <code class="docutils literal notranslate"><span class="pre">root</span></code>, <code class="docutils literal notranslate"><span class="pre">trial</span></code>, <code class="docutils literal notranslate"><span class="pre">config</span></code> (the page’s
+<code class="docutils literal notranslate"><span class="pre">page_config</span></code>), <code class="docutils literal notranslate"><span class="pre">page</span></code>, and <code class="docutils literal notranslate"><span class="pre">psynet</span></code>, plus <code class="docutils literal notranslate"><span class="pre">vars</span></code>, a deprecated name
+of <code class="docutils literal notranslate"><span class="pre">config</span></code>. <code class="docutils literal notranslate"><span class="pre">activate()</span></code> may return an asynchronous cleanup function, or
+an object <code class="docutils literal notranslate"><span class="pre">{update,</span> <span class="pre">cleanup}</span></code>. PsyNet calls
+<code class="docutils literal notranslate"><span class="pre">update({contents,</span> <span class="pre">upcomingContents,</span> <span class="pre">response,</span> <span class="pre">signal})</span></code> after the page is
+ready, aborting the previous call’s <code class="docutils literal notranslate"><span class="pre">signal</span></code> first and the last one when the
+page is left; see <a class="reference internal" href="../code/trials/keeping_a_task_on_one_page.html"><span class="doc">Keeping a task on one page</span></a>. Answers
+given through <code class="docutils literal notranslate"><span class="pre">response</span></code> go to <code class="docutils literal notranslate"><span class="pre">/response</span></code> in the background, in order,
+from the answer queue in <code class="docutils literal notranslate"><span class="pre">psynet.js</span></code>. A reply that keeps a <code class="docutils literal notranslate"><span class="pre">JSPage</span></code> on
+screen is adopted without an in-place swap (<code class="docutils literal notranslate"><span class="pre">psynet.keptPageFragment</span></code>): it
+must be a <code class="docutils literal notranslate"><span class="pre">JSPage</span></code> with the shown page’s layout key and, if a trial was
+shown in advance, that trial’s page UUID and contents. A page UUID is
+made from the participant’s id, how many pages they have been shown and what
+the page is (its trial, or its position in the timeline; see
+<code class="docutils literal notranslate"><span class="pre">make_page_uuid</span></code>), so the server can tell the browser the page UUIDs of the
+next trials’ pages without storing them.</p>
+<p>Most page code and modules do not require cleanup because PsyNet already
+removes page DOM, stops trial-owned resources, and resets response state.
+Cleanup is needed for resources outside those boundaries, such as WebSockets,
+raw timers, workers, observers, persistent global listeners, and in-flight
+requests.</p>
+<p>All ES modules must enter through <code class="docutils literal notranslate"><span class="pre">js_page_modules</span></code>. Embedded
+<code class="docutils literal notranslate"><span class="pre">&lt;script</span> <span class="pre">type=&quot;module&quot;&gt;</span></code> tags are rejected. Page modules can use
+standard <code class="docutils literal notranslate"><span class="pre">import</span></code> statements for further module dependencies.</p>
+</section>
+<section id="embedded-html-scripts">
+<h3>Embedded HTML scripts<a class="headerlink" href="#embedded-html-scripts" title="Link to this heading">¶</a></h3>
+<p>Framework templates and supported page content can contain classic <code class="docutils literal notranslate"><span class="pre">&lt;script&gt;</span></code>
+elements colocated with their markup.</p>
+<p>On a full load, the browser executes them naturally, after blocking head
+<code class="docutils literal notranslate"><span class="pre">js_dependencies</span></code>. For an in-place transition, PsyNet makes them inert during
+rendering and replays them in DOM order after the guarded loader has fetched
+any new <code class="docutils literal notranslate"><span class="pre">js_dependencies</span></code>. Adjacent inline scripts are grouped in a
+page-local function, while linked classic scripts are loaded once per document.</p>
+<p>This mechanism is useful for short behavior tightly coupled to PsyNet-owned
+Jinja macros. New Prompt and Control contributions should prefer
+<code class="docutils literal notranslate"><span class="pre">get_js_page_code()</span></code> for short snippets or <code class="docutils literal notranslate"><span class="pre">get_js_page_modules()</span></code> for
+reusable behavior because their lifecycle and testing boundaries are explicit.
+Author-owned external templates should remain markup-only.</p>
+</section>
+</section>
+<section id="failure-handling">
+<h2>Failure handling<a class="headerlink" href="#failure-handling" title="Link to this heading">¶</a></h2>
+<p>Errors before fragment commit leave the old DOM visible but inactive and direct
+the participant to refresh.</p>
+<p>Errors after commit trigger a second deactivation pass so partially initialized
+trial, module, media, and page state are unwound before the same refresh
+boundary is shown. Transition failure UI is handled once at the response
+boundary, and controls remain disabled because the browser and server may
+already represent different pages.</p>
+</section>
+<section id="special-transition-paths">
+<h2>Special transition paths<a class="headerlink" href="#special-transition-paths" title="Link to this heading">¶</a></h2>
+<section id="same-session-pages">
+<h3>Same-session pages<a class="headerlink" href="#same-session-pages" title="Link to this heading">¶</a></h3>
+<p>Pages sharing a non-null <code class="docutils literal notranslate"><span class="pre">session_id</span></code> update <code class="docutils literal notranslate"><span class="pre">psynet.page</span></code> and dispatch
+<code class="docutils literal notranslate"><span class="pre">pageUpdated</span></code> without replacing the fragment. This supports persistent
+sessions such as Unity integrations. The submission UUID and page timer advance
+with the logical page even though its DOM stays in place, and accepted
+recordings upload under their original page identity.</p>
+</section>
+<section id="document-owning-pages">
+<h3>Document-owning pages<a class="headerlink" href="#document-owning-pages" title="Link to this heading">¶</a></h3>
+<p>Pages can set <code class="docutils literal notranslate"><span class="pre">requires_full_page_reload</span> <span class="pre">=</span> <span class="pre">True</span></code> (constructor argument or
+class attribute) when they own document-level state that should not
+participate in fragment teardown, or as a temporary per-page opt-out while
+migrating older custom frontends. PsyNet reloads when either the current or
+next page sets this flag. Deprecated <code class="docutils literal notranslate"><span class="pre">js_links</span></code> and <code class="docutils literal notranslate"><span class="pre">scripts</span></code> also set
+this flag automatically because classic global script semantics are not
+emulated across in-place transitions.</p>
+<p>UnityPage and JsPsychPage use this policy. Unity owns a persistent runtime;
+jsPsych installs document-level interaction and hardware listeners whose
+lifecycle varies across jsPsych versions. A clean document boundary is safer
+than maintaining version-specific SPA cleanup.</p>
+<p>When a transition uses a full reload, the client omits
+<code class="docutils literal notranslate"><span class="pre">include_timeline_fragment</span></code> for the leaving reload page and the server skips
+rendering a fragment for the next reload page. Same-session handling takes
+precedence, so Unity pages sharing a <code class="docutils literal notranslate"><span class="pre">session_id</span></code> can still update their
+persistent session without reloading.</p>
+</section>
+<section id="timeline-holds">
+<h3>Timeline holds<a class="headerlink" href="#timeline-holds" title="Link to this heading">¶</a></h3>
+<p>Timeline holds pause server-side advancement without replacing the visible
+page. They are used by default barriers and by <a class="reference internal" href="../reference/api/page.html#psynet.page.wait_while" title="psynet.page.wait_while"><code class="xref py py-func docutils literal notranslate"><span class="pre">psynet.page.wait_while()</span></code></a>.
+Condition holds first evaluate their condition and are skipped entirely when
+there is nothing to wait for.
+The server advances to an internal hold checkpoint and returns hold
+configuration on the page (<code class="docutils literal notranslate"><span class="pre">page.attributes.timeline_hold</span></code>) instead of a
+timeline fragment. The browser updates only its
+submission UUID, makes the visible controls inert, and renders a compact status
+indicator in <code class="docutils literal notranslate"><span class="pre">#timeline-hold-region</span></code>. That region is fixed-position, so the
+indicator floats above the participant’s content instead of reflowing it when a
+hold starts or ends. It stacks below the Leave confirmation so an open Leave
+dialog covers the wait chip.</p>
+<p>The visible page retains its own <code class="docutils literal notranslate"><span class="pre">window.pageUuid</span></code>, <code class="docutils literal notranslate"><span class="pre">session_id</span></code>,
+<code class="docutils literal notranslate"><span class="pre">requires_full_page_reload</span></code>, media, timers, and managed JavaScript until the
+hold finishes. Consequently, release can still perform a same-session update
+or honor the visible page’s full-reload requirement. Refreshing during a hold
+loads a neutral fallback page and reconnects to the same durable hold record.</p>
+<p>Workers and barriers queue participant-targeted wake messages in the current
+database transaction. Only after commit, PsyNet sends them with
+<code class="docutils literal notranslate"><span class="pre">publish_to_participants</span></code> as directed messages, which reach only that
+participant’s checked connections (see <a class="reference internal" href="../code/multiplayer/realtime_interaction.html#realtime-interaction"><span class="std std-ref">Real-time interaction</span></a>); the
+browser handles them in its <code class="docutils literal notranslate"><span class="pre">onDirect</span></code> callback. Nothing is published on the
+per-participant channel (<code class="docutils literal notranslate"><span class="pre">psynet_timeline_hold_&lt;id&gt;</span></code>), because any browser
+can read a channel. Delivery is an optimization rather than authority: the
+browser always submits an idempotent resume check, and the server re-evaluates
+the condition. <code class="docutils literal notranslate"><span class="pre">check_interval</span></code> remains the bounded fallback for missed
+wakes and arbitrary conditions without a framework event.</p>
+<p>Dallinger subscribes the server to Redis only after the WebSocket opens, so a
+wake sent in that gap could be lost. Hold and arrival-update sockets therefore
+connect with <code class="docutils literal notranslate"><span class="pre">confirmListening</span></code>: the browser publishes a probe on the
+per-participant channel, which carries nothing else, repeating it each
+second until it echoes back, and <code class="docutils literal notranslate"><span class="pre">onOpen</span></code> (with its resume check) runs only
+after that echo. Dallinger registers a socket for directed messages before it
+reads the socket’s frames, so the echo normally means wakes reach it too; if
+not, the safety poll covers a missed wake. Dallinger treats everything
+before the first colon of a browser-sent message as the channel name, so these
+channel names must not contain a colon. A hold whose barrier released it before
+the deadline does not time out, even if the participant’s next check arrives
+after the deadline.</p>
+<p>When the last hold on a page ends, the browser closes the hold-channel
+WebSocket. The next hold reconnects. Partner-ready notices arrive as directed
+messages on the same socket; the extra arrival-update socket opens only while
+the participant is in an active sync group and not already on a hold. If
+membership is not already loaded, a cheap existence check decides whether to
+open that socket. Directed delivery is an optimization: when that socket
+opens, the browser also fetches <code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/timeline/arrival_notice</span></code> so a partner
+who arrived during connect is still shown. Hold-resume POSTs set
+<code class="docutils literal notranslate"><span class="pre">timeline_hold_resume</span></code> so that if a partner already advanced this waiter
+(rotating <code class="docutils literal notranslate"><span class="pre">page_uuid</span></code>), the server still returns the current page for an
+in-place update. A genuine reject, or a missing timeline fragment, still
+reloads <code class="docutils literal notranslate"><span class="pre">/timeline</span></code> instead of leaving the overlay in place.</p>
+<p>Holds emit <code class="docutils literal notranslate"><span class="pre">timelineHoldStarted</span></code> and <code class="docutils literal notranslate"><span class="pre">timelineHoldEnded</span></code> browser events
+when the waiting overlay appears and disappears. Their <code class="docutils literal notranslate"><span class="pre">detail.holdId</span></code>
+identifies the wait. When one hold leads straight into another, for example
+stacked group barriers, the overlay stays up and the browser emits
+<code class="docutils literal notranslate"><span class="pre">timelineHoldChanged</span></code> instead, with <code class="docutils literal notranslate"><span class="pre">detail.holdId</span></code> and
+<code class="docutils literal notranslate"><span class="pre">detail.previousHoldId</span></code>. <code class="docutils literal notranslate"><span class="pre">timelineHoldEnded</span></code> then carries the last hold’s
+id. Authors that deliberately want a
+separate waiting screen should use <a class="reference internal" href="../reference/api/page.html#psynet.page.WaitPage" title="psynet.page.WaitPage"><code class="xref py py-class docutils literal notranslate"><span class="pre">psynet.page.WaitPage</span></code></a> directly or
+pass it explicitly as <code class="docutils literal notranslate"><span class="pre">wait_page</span></code>/<code class="docutils literal notranslate"><span class="pre">waiting_logic</span></code>.</p>
+<p>By default, holds credit actual participant-visible waiting time up to
+<code class="docutils literal notranslate"><span class="pre">max_wait_time</span></code>. This may differ from the <code class="docutils literal notranslate"><span class="pre">expected_wait</span></code> used for progress,
+advertised duration, and reward estimation. <code class="docutils literal notranslate"><span class="pre">fix_time_credit=True</span></code> restores
+fixed expected credit when predictable per-participant payment is preferred.
+This policy also applies to <code class="docutils literal notranslate"><span class="pre">AsyncCodeBlock(wait=True)</span></code> and framework
+feedback/asset-processing waits because they use
+<a class="reference internal" href="../reference/api/page.html#psynet.page.wait_while" title="psynet.page.wait_while"><code class="xref py py-func docutils literal notranslate"><span class="pre">psynet.page.wait_while()</span></code></a>.
+Timeout failures use <code class="docutils literal notranslate"><span class="pre">timeline_hold:&lt;hold_id&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">fail_on_timeout</span></code> failure
+tags.</p>
+<p>Timeline-hold resume checks use the durable hold record directly. They do not
+create <a class="reference internal" href="../reference/api/timeline.html#psynet.timeline.Response" title="psynet.timeline.Response"><code class="xref py py-class docutils literal notranslate"><span class="pre">Response</span></code></a> rows or call the internal hold page’s
+<code class="docutils literal notranslate"><span class="pre">process_response()</span></code>, validation, or <code class="docutils literal notranslate"><span class="pre">on_complete()</span></code> hooks. Analyze waiting
+through <code class="docutils literal notranslate"><span class="pre">TimelineHoldRecord</span></code> and participant wait-time fields rather than by
+counting response rows. If this waiter’s later request already advanced the
+cursor, the hold-resume POST still carries the hold page’s uuid. The server
+recognizes that uuid when it still matches this participant’s hold record.
+Ordinary submits and hold-resume overlays both catch up onto a later hold. An
+unknown uuid is still a sync mismatch.</p>
+<section id="resume-protocol">
+<span id="timeline-hold-resume-protocol"></span><h4>Resume protocol<a class="headerlink" href="#resume-protocol" title="Link to this heading">¶</a></h4>
+<p>Named traces and the invariants tests must witness are in
+<a class="reference internal" href="timeline_hold_traces.html"><span class="doc">Timeline-hold traces and invariants</span></a>. Use that page when checking whether a
+race can happen; the rest of this section is the lock protocol.</p>
+<p>Skipping a ready hold is one step, <code class="docutils literal notranslate"><span class="pre">Experiment._advance_past_ready_holds</span></code>.
+The caller must already hold the participant row. Last-arrival uses it after
+the check commit so this request does not first-paint the hold it just
+released; partners resume on their own hold-resume POST or <code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/timeline</span></code>.
+<code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/response</span></code> uses it in the same write that processed the submit;
+<code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/timeline</span></code> uses it only after a dedicated relock.</p>
+<p>Those routes do not share a lock protocol:</p>
+<ul class="simple">
+<li><p>Ordinary <code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/response</span></code> waits up to <code class="docutils literal notranslate"><span class="pre">timeline_lock_timeout_seconds</span></code>.
+Hold-resume POSTs that still wait do not take the participant row, so
+last-arrival can lock waiters with <code class="docutils literal notranslate"><span class="pre">NOWAIT</span></code>. Those overlay checks also
+skip <code class="docutils literal notranslate"><span class="pre">account_wait</span></code>; wait credit is recorded when the hold actually
+resumes. A hold-resume that will advance takes the participant with
+<code class="docutils literal notranslate"><span class="pre">NOWAIT</span></code> so it cannot sit behind the last arriver’s row lock.
+<code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/response</span></code> still reports <code class="docutils literal notranslate"><span class="pre">Server-Timing</span></code> phases
+(<code class="docutils literal notranslate"><span class="pre">process</span></code>, <code class="docutils literal notranslate"><span class="pre">barriers</span></code>, <code class="docutils literal notranslate"><span class="pre">render</span></code>, <code class="docutils literal notranslate"><span class="pre">app</span></code>).
+<code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/timeline</span></code> reports <code class="docutils literal notranslate"><span class="pre">lock</span></code>, <code class="docutils literal notranslate"><span class="pre">page</span></code>, <code class="docutils literal notranslate"><span class="pre">barriers</span></code>, <code class="docutils literal notranslate"><span class="pre">render</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">app</span></code>. <code class="docutils literal notranslate"><span class="pre">lock</span></code> is the participant <code class="docutils literal notranslate"><span class="pre">FOR</span> <span class="pre">UPDATE</span></code> on the bare row plus
+the participant load that follows it (two statements); <code class="docutils literal notranslate"><span class="pre">page</span></code> is
+<code class="docutils literal notranslate"><span class="pre">get_current_page</span></code> through the first commit; <code class="docutils literal notranslate"><span class="pre">barriers</span></code> is hold skip
+plus last-arrival checks; <code class="docutils literal notranslate"><span class="pre">render</span></code> is the HTML (or JSON) body. A phase
+that never ran is omitted from the header, so a lock timeout is <code class="docutils literal notranslate"><span class="pre">lock</span></code>
+plus <code class="docutils literal notranslate"><span class="pre">app</span></code> without a fake <code class="docutils literal notranslate"><span class="pre">page;dur=0</span></code>. Browser wall time minus <code class="docutils literal notranslate"><span class="pre">app</span></code>
+is queueing plus network. <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code> (Flask) is one process, so
+last-arrival and waiter POSTs cannot overlap. There is no worker-count flag
+for that Flask reloader; use <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">--legacy</span></code> for gunicorn workers.
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">--legacy</span></code> starts gunicorn; both Playwright CI jobs use that
+path, so CI does not exercise the default single-process Flask reloader.
+The default vs legacy <em>job</em> split is in-place vs full reload, not
+Flask vs gunicorn. Worker-pool <code class="docutils literal notranslate"><span class="pre">queue~</span></code> happens in both job modes: the
+last arriver’s request (entry <code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/timeline</span></code>, or a later last-arrival
+<code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/response</span></code>) occupies one worker while each waiter POSTs hold-resume.
+Playwright hold tests set workers to the session count plus two spares.
+Remaining <code class="docutils literal notranslate"><span class="pre">queue~</span></code>
+means the pool is still busy: two waiters leaving together can overlap
+next-page <code class="docutils literal notranslate"><span class="pre">render</span></code>. Do not subtract that wait from overlay linger.
+Overlay linger is last-wake→last-end wallclock; Playwright logs it and
+fails only if it exceeds the 30000ms hang cap, which also applies to
+<code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/timeline</span></code> and load-participant.
+A short HTTP 503 on hold-resume is <code class="docutils literal notranslate"><span class="pre">NOWAIT</span></code>
+overlap, not a missed wake.</p></li>
+<li><p>After the arrival write commits, queued barrier checks run in short
+transactions. Websocket wakes from those inner commits publish as soon
+as the release commits, so waiting partners may overlay-resume while
+this request still renders. Last-arrival waits for the instance
+advisory claim (the lock the 0.5 s poller tries) so a GET does not
+first-paint a hold while the poller still owns that visit. A waiter
+arrival whose pending check would not release anyone tries that claim
+without waiting, so it does not occupy a worker in <code class="docutils literal notranslate"><span class="pre">lock_timeout</span></code>.
+<code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/response</span></code> uses the same peek after the arrival write commits,
+as do checks queued after a ready-hold skip. A spec error during that
+peek leaves the group waiting instead of failing the arriver. That
+claim is a transaction lock on a dedicated connection, held until the
+check finishes. The poller keeps the claim until its own
+skip-after-commit finishes. If the last arriver’s wait for that claim
+times out, <code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/timeline</span></code> returns HTTP 503 rather than rendering the
+live hold. Waiter rows stay <code class="docutils literal notranslate"><span class="pre">NOWAIT</span></code>. If a partner row is still busy,
+that GET retries the check once immediately (still no lock wait). It
+does not wait for the other request to commit. If that retry still
+misses, the last arriver first-paints the live cursor; the poller
+finishes the skip only when it won the release. A missed check still
+relocks this arriver and self-skips a hold that is already released,
+so first-paint is not that hold. If the poller already released the
+visit, the last arriver’s claim can see zero waiters. The last
+arriver’s GET expires its identity map, skips the hold it just
+cleared, and follows the live cursor. Last-arrival does not skip
+partner timeline cursors after the check commit; partners leave on
+overlay wake. The skip walk reads the hold under this participant’s row
+lock, so no other session can move the cursor during the walk. A hold
+that is not ready is returned as is, without comparing it with a fresh
+<code class="docutils literal notranslate"><span class="pre">get_current_elt</span></code>. Page makers can return a new object for the same
+barrier hold, and consecutive <code class="docutils literal notranslate"><span class="pre">wait_while</span></code> holds share a <code class="docutils literal notranslate"><span class="pre">hold_id</span></code>,
+so neither object identity nor <code class="docutils literal notranslate"><span class="pre">hold_id</span></code> can identify a single visit.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/timeline</span></code> then re-reads the live cursor. If a partner already
+advanced this waiter, GET prepares that live page. If the hold is ready,
+GET takes blocking <code class="docutils literal notranslate"><span class="pre">FOR</span> <span class="pre">UPDATE</span></code> only after <code class="docutils literal notranslate"><span class="pre">is_ready_to_resume</span></code> (timeout
+and fail must not run yet), skips, commits, and re-reads again. If the hold
+is not ready, GET may recover a dropped last-arrival check without
+<code class="docutils literal notranslate"><span class="pre">FOR</span> <span class="pre">UPDATE</span></code>, so the last arriver can still lock waiters with <code class="docutils literal notranslate"><span class="pre">NOWAIT</span></code>.
+That recovery tries the visit claim and first-paints the hold on a miss; it
+does not wait for last-arrival to drop the claim. Bots POST
+<code class="docutils literal notranslate"><span class="pre">timeline_hold_resume</span></code> on hold overlays and pause briefly while still
+waiting, so parallel drivers do not take blocking <code class="docutils literal notranslate"><span class="pre">FOR</span> <span class="pre">UPDATE</span></code> on an
+unready hold.
+When that skip advances <code class="docutils literal notranslate"><span class="pre">page_uuid</span></code> during read-only render, GET returns
+302 to the same URL so the next document follows the live cursor. First-paint
+checks must wait for the following 200 HTML, not the empty redirect body.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SET</span> <span class="pre">LOCAL</span> <span class="pre">lock_timeout</span></code> expires at each of those commits, so GET
+reapplies it before the next lock or <code class="docutils literal notranslate"><span class="pre">pre_render()</span></code>.</p></li>
+</ul>
+<p>Leftover inactive visits are a separate path. Last-arrival keeps
+<code class="docutils literal notranslate"><span class="pre">instance.active</span></code>, so it does not look up another waiting pool.
+<code class="docutils literal notranslate"><span class="pre">Barrier._other_active_pool</span></code> returns immediately in that case. An inactive
+leftover with waiters migrates them onto the live visit and then evaluates
+that visit’s reconstructed barrier. Extra SQL belongs only on that inactive
+path; see <a class="reference internal" href="sqlalchemy_performance.html#barrier-arrival-sql-budgets"><span class="std std-ref">Barrier last-arrival SQL budgets</span></a>.</p>
+</section>
+</section>
+<section id="bots">
+<h3>Bots<a class="headerlink" href="#bots" title="Link to this heading">¶</a></h3>
+<p>Bot submissions do not request timeline fragments. Bots advance server state
+and obtain the next page through the normal server-side page interface. Hold
+overlays POST <code class="docutils literal notranslate"><span class="pre">timeline_hold_resume</span></code> so a still-waiting driver does not take
+blocking <code class="docutils literal notranslate"><span class="pre">FOR</span> <span class="pre">UPDATE</span></code> on the participant row. If the overlay is still
+waiting after that submit, the driver pauses briefly before the next page
+instead of busy-looping ordinary Next. Timeline GETs use HTML so
+<code class="docutils literal notranslate"><span class="pre">render_pages=True</span></code> still compiles page templates, and retry structured
+busy 503s for about 10 seconds so a poller skip that briefly holds the row does not
+fail the bot. A stale HTML render redirects to the live page. Bot POSTs
+retry those busy 503s the same way. If this waiter already advanced, or last-arrival
+skipped its own later hold, an ordinary POST of the previous hold uuid is
+catch-up, not a multi-tab reject. Hold-resume overlays catch up the same way
+so the browser can swap in place.</p>
+</section>
+</section>
+<section id="live-game-sockets">
+<h2>Live game sockets<a class="headerlink" href="#live-game-sockets" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">psynet.liveGame</span></code> joins a <a class="reference internal" href="../reference/api/live_game.html#psynet.live_game.LiveGamePage" title="psynet.live_game.LiveGamePage"><code class="xref py py-class docutils literal notranslate"><span class="pre">LiveGamePage</span></code></a> to its
+live game, over Dallinger’s <code class="docutils literal notranslate"><span class="pre">/experiment-socket</span></code> route. The page’s
+control, a <code class="docutils literal notranslate"><span class="pre">LiveGameControl</span></code> in <code class="docutils literal notranslate"><span class="pre">psynet/live_game/control.py</span></code>,
+contributes everything the page needs through the component hooks:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">get_js_dependencies</span></code> loads <code class="docutils literal notranslate"><span class="pre">live-game.js</span></code>, so only documents that
+show a game page load it;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">get_js_page_code</span></code> calls <code class="docutils literal notranslate"><span class="pre">PsyNetLiveGame.activatePage</span></code>, which creates
+<code class="docutils literal notranslate"><span class="pre">psynet.liveGame</span></code> for the first game page a document shows, shows the
+no-game notice, opens the page’s game socket at <code class="docutils literal notranslate"><span class="pre">timelinePageReady</span></code> if
+the page’s own JavaScript hasn’t already, and returns the cleanup that
+closes it;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">get_participant_page_config</span></code> adds the game’s id and channel to the page’s
+<code class="docutils literal notranslate"><span class="pre">page_config</span></code> each time the page renders. It raises an error for a participant
+who hasn’t reached the barrier of the <code class="docutils literal notranslate"><span class="pre">PlayLiveGame</span></code> the page belongs to.</p></li>
+</ul>
+<p>The socket’s scope is the participant’s <code class="docutils literal notranslate"><span class="pre">websocketScope</span></code>, a <code class="docutils literal notranslate"><span class="pre">.</span></code>,
+<code class="docutils literal notranslate"><span class="pre">dallinger.pageScope</span></code>, another <code class="docutils literal notranslate"><span class="pre">.</span></code> and a count of the game sockets the
+document has opened. <code class="docutils literal notranslate"><span class="pre">dallinger.pageScope</span></code> names the document, which tells
+two tabs apart, and the count tells apart the game pages one document shows
+in turn, so the real-time engine never takes a new page’s messages for an
+earlier page’s. <code class="docutils literal notranslate"><span class="pre">Experiment.accept_websocket_connection</span></code> checks the part
+before the first <code class="docutils literal notranslate"><span class="pre">.</span></code>, and accepts up to 64 letters, digits and dots after
+it. PsyNet’s own directed messages, such as a timeline hold’s wake, name the
+bare <code class="docutils literal notranslate"><span class="pre">websocketScope</span></code>, so game sockets don’t receive them.</p>
+<p>The same game page open in a second tab plays as the same player. Once one tab
+moves the participant on, the other’s submission is refused, like any stale
+tab’s.</p>
+<p>When the page’s <code class="docutils literal notranslate"><span class="pre">auto_advance</span></code> is on, which is the default, the game
+socket’s <code class="docutils literal notranslate"><span class="pre">onResultSaved</span></code> and <code class="docutils literal notranslate"><span class="pre">onRefused</span></code> call <code class="docutils literal notranslate"><span class="pre">psynet.nextPage()</span></code>. If
+the page isn’t ready yet, as when a reload finds the game already ended,
+the call waits for <code class="docutils literal notranslate"><span class="pre">timelinePageReady</span></code>, and is dropped if the participant
+has left the page by then. The page hides its Next button while its game
+socket is connected, and shows it again once the socket has been closed for
+ten seconds.</p>
+</section>
+<section id="adding-new-frontend-components">
+<h2>Adding new frontend components<a class="headerlink" href="#adding-new-frontend-components" title="Link to this heading">¶</a></h2>
+<p>For new Prompt and Control components:</p>
+<ul class="simple">
+<li><p>keep templates focused on markup;</p></li>
+<li><p>use <code class="docutils literal notranslate"><span class="pre">get_page_config()</span></code> for serialized page configuration;</p></li>
+<li><p>use <code class="docutils literal notranslate"><span class="pre">get_participant_page_config(experiment,</span> <span class="pre">participant)</span></code> for configuration that
+depends on the participant, read each time the page renders;</p></li>
+<li><p>use <code class="docutils literal notranslate"><span class="pre">get_js_dependencies()</span></code> for classic load-once libraries;</p></li>
+<li><p>use <code class="docutils literal notranslate"><span class="pre">get_js_page_code()</span></code> for short inline activation snippets;</p></li>
+<li><p>use <code class="docutils literal notranslate"><span class="pre">get_js_page_modules()</span></code> for per-page module behavior;</p></li>
+<li><p>return cleanup only for resources that survive normal PsyNet teardown;</p></li>
+<li><p>test initial and in-place activation when behavior depends on ordering.</p></li>
+</ul>
+<p>Custom Page templates should use <code class="docutils literal notranslate"><span class="pre">template_fragment_path</span></code> or
+<code class="docutils literal notranslate"><span class="pre">template_fragment_str</span></code> and rely on the standard timeline shell.</p>
+</section>
+<section id="future-direction">
+<h2>Future direction<a class="headerlink" href="#future-direction" title="Link to this heading">¶</a></h2>
+<p>Embedded-script replay remains because many built-in framework macros colocate
+small scripts with their Jinja markup. Removing it immediately would require a
+large, breaking migration and would reduce useful locality for simple macros.</p>
+<p>The expected long-term migration is:</p>
+<ol class="arabic simple">
+<li><p>use <code class="docutils literal notranslate"><span class="pre">js_page_code</span></code> or <code class="docutils literal notranslate"><span class="pre">js_page_modules</span></code> for all new components;</p></li>
+<li><p>migrate existing built-in prompts and controls incrementally;</p></li>
+<li><p>add browser coverage for each migrated component;</p></li>
+<li><p>evaluate deprecating author-provided embedded classic scripts separately;</p></li>
+<li><p>remove embedded-script replay only after no supported framework or author
+path depends on it.</p></li>
+</ol>
+<p>When that condition is met, <code class="docutils literal notranslate"><span class="pre">_make_embedded_scripts_inert()</span></code>,
+<code class="docutils literal notranslate"><span class="pre">getEmbeddedScripts()</span></code>, and <code class="docutils literal notranslate"><span class="pre">executeScriptSequence()</span></code> can be removed.</p>
+</section>
+<section id="key-implementation-and-test-locations">
+<h2>Key implementation and test locations<a class="headerlink" href="#key-implementation-and-test-locations" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">psynet/timeline.py</span></code> — Page rendering and fragment extraction.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">psynet/templates/timeline-page.html</span></code> — full and partial timeline shapes.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">psynet/resources/scripts/psynet.js</span></code> — browser lifecycle orchestration.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">psynet/resources/scripts/websocket-channel.js</span></code> — shared WebSocket channel
+framing and reconnect lifecycle.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">psynet/resources/scripts/live-game.js</span></code> — <code class="docutils literal notranslate"><span class="pre">psynet.liveGame</span></code>, a game
+page’s connection to its live game.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">psynet/live_game/</span></code> — live games on the server: the game class, its
+method wrappers, <code class="docutils literal notranslate"><span class="pre">PlayLiveGame</span></code>, the control and the ready step.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tests/isolated/test_live_game.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/javascript/live-game.test.mjs</span></code>
+and <code class="docutils literal notranslate"><span class="pre">tests/playwright/live_game.spec.js</span></code> — live games.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">psynet/timeline_hold.py</span></code> — durable hold state, accounting, and wake
+publication.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">psynet/experiment.py</span></code> — GET hold resolution (<code class="docutils literal notranslate"><span class="pre">_resolve_get_timeline_hold</span></code>,
+<code class="docutils literal notranslate"><span class="pre">_skip_ready_hold_on_get</span></code>) and the shared skip
+(<code class="docutils literal notranslate"><span class="pre">_advance_past_ready_holds</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">psynet/sync.py</span></code> — visit-claim waits gated by <code class="docutils literal notranslate"><span class="pre">Barrier.would_release</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tests/isolated/test_timeline.py</span></code> — render/fragment contracts.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tests/playwright/inplace_timeline_transitions.spec.js</span></code> — browser lifecycle
+and failure boundaries.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tests/playwright/managed_page_javascript.spec.js</span></code> — managed JavaScript in
+both transition modes.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tests/playwright/legacy_page_javascript.spec.js</span></code> — deprecated <code class="docutils literal notranslate"><span class="pre">scripts</span></code>
+and <code class="docutils literal notranslate"><span class="pre">js_links</span></code> force full reloads with classic globals.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tests/playwright/timeline_hold.spec.js</span></code> — condition, timeout, refresh,
+feedback, reload, and same-session hold behavior.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tests/playwright/stacked_group_holds.spec.js</span></code> — concurrent last arrivals
+and stacked group-hold release.</p></li>
+</ul>
+</section>
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="asv_performance_tests.html" rel="prev"><span>Previous</span><b>ASV performance tests</b></a><a class="next" href="failure_semantics.html" rel="next"><span>Next</span><b>Failure semantics</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#two-navigation-modes">Two navigation modes</a><ul>
+<li><a class="reference internal" href="#full-page-navigation">Full-page navigation</a></li>
+<li><a class="reference internal" href="#in-place-navigation">In-place navigation</a></li>
+<li><a class="reference internal" href="#pages-rendered-in-advance">Pages rendered in advance</a></li>
+<li><a class="reference internal" href="#going-back">Going back</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#server-side-rendering">Server-side rendering</a><ul>
+<li><a class="reference internal" href="#custom-response-processing">Custom response processing</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#page-bootstrap-data">Page bootstrap data</a></li>
+<li><a class="reference internal" href="#in-place-transition-sequence">In-place transition sequence</a><ul>
+<li><a class="reference internal" href="#deactivate-the-old-page">1. Deactivate the old page</a></li>
+<li><a class="reference internal" href="#commit-the-new-fragment">2. Commit the new fragment</a></li>
+<li><a class="reference internal" href="#activate-the-new-page">3. Activate the new page</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#readiness-and-trial-startup">Readiness and trial startup</a><ul>
+<li><a class="reference internal" href="#background-capture-and-task-startup">Background capture and task startup</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#javascript-resource-categories">JavaScript resource categories</a><ul>
+<li><a class="reference internal" href="#dependencies">Dependencies</a></li>
+<li><a class="reference internal" href="#page-code">Page code</a></li>
+<li><a class="reference internal" href="#page-modules">Page modules</a></li>
+<li><a class="reference internal" href="#embedded-html-scripts">Embedded HTML scripts</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#failure-handling">Failure handling</a></li>
+<li><a class="reference internal" href="#special-transition-paths">Special transition paths</a><ul>
+<li><a class="reference internal" href="#same-session-pages">Same-session pages</a></li>
+<li><a class="reference internal" href="#document-owning-pages">Document-owning pages</a></li>
+<li><a class="reference internal" href="#timeline-holds">Timeline holds</a><ul>
+<li><a class="reference internal" href="#resume-protocol">Resume protocol</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#bots">Bots</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#live-game-sockets">Live game sockets</a></li>
+<li><a class="reference internal" href="#adding-new-frontend-components">Adding new frontend components</a></li>
+<li><a class="reference internal" href="#future-direction">Future direction</a></li>
+<li><a class="reference internal" href="#key-implementation-and-test-locations">Key implementation and test locations</a></li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/developer/page_lifecycle.rst">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../introduction/index.html">About</a>
+    <a href="../introduction/team.html">Team</a>
+    <a href="../introduction/citing.html">Cite</a>
+    <a href="index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

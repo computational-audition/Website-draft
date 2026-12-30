@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Command-line implementation | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=c601f6da" />
+<script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../../_static/site.js" defer></script>
+<script src="../../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../../genindex.html">
+<link rel="search" title="Search" href="../../search.html">
+<link rel="next" title="Utils" href="utils.html">
+<link rel="prev" title="Experiment" href="experiment.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../../learn.html">Learn</a>
+    <a href="../../build.html">Build</a>
+    <a href="../../run.html">Run</a>
+    <a href="../../demos/index.html">Demos</a>
+    <a href="../index.html" aria-current="true">Reference</a>
+    <a href="../../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="reference/api/command_line.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../../learn.html">Learn</a><a href="../../build.html">Build</a><a href="../../run.html">Run</a><a href="../../demos/index.html">Demos</a><a href="../index.html">Reference</a><a href="../../whats_new/index.html">What's new</a></div>
+  <div><a href="../../developer/index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Reference<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Reference"><a class="top" href="../index.html">Reference</a><ul>
+      <li><a href="../configuration.html">Configuration</a></li>
+      <li><a href="../command_line.html">Command line</a></li>
+      <li class="open"><a href="index.html">API reference</a><p class="caption">Project</p><ul>
+      <li><a href="experiment.html">Experiment</a></li>
+      <li><a href="#" aria-current="page">Command-line implementation</a></li>
+      <li><a href="utils.html">Utils</a></li>
+      <li><a href="error.html">Error</a></li>
+      <li><a href="version.html">Version</a></li>
+      <li><a href="artifact.html">Artifact storage</a></li></ul><p class="caption">Timeline</p><ul>
+      <li><a href="timeline.html">Timeline</a></li>
+      <li><a href="end.html">End logic</a></li>
+      <li><a href="consent.html">Consent</a></li></ul><p class="caption">Pages</p><ul>
+      <li><a href="page.html">Page</a></li>
+      <li><a href="modular_page.html">ModularPage</a></li>
+      <li><a href="graphics.html">Graphics</a></li>
+      <li><a href="js_synth.html">JSSynth</a></li>
+      <li><a href="audio_mixer.html">AudioMixer</a></li>
+      <li><a href="static_resources.html">Static resources</a></li>
+      <li><a href="equipment.html">Equipment</a></li>
+      <li><a href="server_api.html">Server API</a></li></ul><p class="caption">Trials</p><ul>
+      <li><a href="trial/index.html">Trial</a></li></ul><p class="caption">Stimuli and media</p><ul>
+      <li><a href="asset.html">Asset</a></li>
+      <li><a href="media.html">Media</a></li></ul><p class="caption">Participants</p><ul>
+      <li><a href="participant.html">Participant</a></li>
+      <li><a href="exit.html">Participant exit</a></li>
+      <li><a href="prescreen.html">Prescreen</a></li>
+      <li><a href="demography.html">Demography</a></li>
+      <li><a href="recruiters.html">Recruiters</a></li>
+      <li><a href="lucid.html">Cint/Lucid</a></li>
+      <li><a href="capacity.html">Capacity</a></li></ul><p class="caption">Groups</p><ul>
+      <li><a href="sync.html">Sync</a></li>
+      <li><a href="live_game.html">Live games</a></li>
+      <li><a href="chatroom.html">Chatroom</a></li>
+      <li><a href="pseudonym.html">Pseudonyms</a></li>
+      <li><a href="group_prompt.html">Group prompt</a></li></ul><p class="caption">Database</p><ul>
+      <li><a href="data.html">Data</a></li>
+      <li><a href="field.html">Field</a></li>
+      <li><a href="serialize.html">Serialize</a></li>
+      <li><a href="redis.html">Redis</a></li>
+      <li><a href="async_job.html">Async jobs</a></li></ul><p class="caption">Testing</p><ul>
+      <li><a href="bot.html">Bot</a></li></ul></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../index.html">Reference</a><span aria-hidden="true">/</span><a href="index.html">API reference</a></nav>
+  <article class="doc" role="main">
+  <section id="command-line-implementation">
+<h1>Command-line implementation<a class="headerlink" href="#command-line-implementation" title="Link to this heading">¶</a></h1>
+<p>The Python functions behind the <code class="docutils literal notranslate"><span class="pre">psynet</span></code> commands. For the commands
+themselves, see <a class="reference internal" href="../command_line.html"><span class="doc">Command line</span></a>.</p>
+<dl class="py data" id="module-psynet.command_line">
+<dt class="sig sig-object py" id="psynet.command_line.DEFAULT_DEVELOP_PARENT">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">DEFAULT_DEVELOP_PARENT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'/tmp/psynet_develop'</span></span><a class="headerlink" href="#psynet.command_line.DEFAULT_DEVELOP_PARENT" title="Link to this definition">¶</a></dt>
+<dd><p>Parent of PsyNet’s default development folder. Flask puts a development
+folder’s parent on <code class="docutils literal notranslate"><span class="pre">sys.path</span></code>, and its reloader then watches every
+<code class="docutils literal notranslate"><span class="pre">.py</span></code> file under it, so this folder should hold that folder only.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.command_line.ListOfStrings">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">ListOfStrings</span></span><a class="reference internal" href="../../_modules/psynet/command_line.html#ListOfStrings"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.ListOfStrings" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ParamType</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.command_line.ListOfStrings.convert">
+<span class="sig-name descname"><span class="pre">convert</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">param</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ctx</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#ListOfStrings.convert"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.ListOfStrings.convert" title="Link to this definition">¶</a></dt>
+<dd><p>Convert the value to the correct type. This is not called if
+the value is <code class="docutils literal notranslate"><span class="pre">None</span></code> (the missing value).</p>
+<p>This must accept string values from the command line, as well as
+values that are already the correct type. It may also convert
+other compatible types.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">param</span></code> and <code class="docutils literal notranslate"><span class="pre">ctx</span></code> arguments may be <code class="docutils literal notranslate"><span class="pre">None</span></code> in certain
+situations, such as when converting prompt input.</p>
+<p>If the value cannot be converted, call <code class="xref py py-meth docutils literal notranslate"><span class="pre">fail()</span></code> with a
+descriptive message.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>value</strong> – The value to convert.</p></li>
+<li><p><strong>param</strong> – The parameter that is using this type to convert
+its value. May be <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>ctx</strong> – The current context that arrived at this value. May
+be <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.command_line.ListOfStrings.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'list_of_strings'</span></span><a class="headerlink" href="#psynet.command_line.ListOfStrings.name" title="Link to this definition">¶</a></dt>
+<dd><p>the descriptive name of this type</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.build_remote_experiment_command">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">build_remote_experiment_command</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">app</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cmd</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#build_remote_experiment_command"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.build_remote_experiment_command" title="Link to this definition">¶</a></dt>
+<dd><p>Build a remote shell command that runs <code class="docutils literal notranslate"><span class="pre">cmd</span></code> inside the app’s web container.</p>
+<p><code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">compose</span> <span class="pre">exec</span> <span class="pre">-T</span></code> disables TTY allocation, which is what makes the
+command safe to run when the local process has no interactive terminal.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.check_dockerfile">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">check_dockerfile</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#check_dockerfile"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.check_dockerfile" title="Link to this definition">¶</a></dt>
+<dd><p>Check that a Dockerfile exists and uses the correct format.</p>
+<p>This function performs two checks:</p>
+<ol class="arabic simple">
+<li><p>Ensures a Dockerfile exists in the experiment directory</p></li>
+<li><p>Ensures the Dockerfile uses the new format (Python base image)
+rather than the outdated PsyNet base image format</p></li>
+</ol>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>click.UsageError</strong> – If Dockerfile is missing or uses outdated format</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.check_psynet_requirement_includes_experiment_extra">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">check_psynet_requirement_includes_experiment_extra</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#check_psynet_requirement_includes_experiment_extra"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.check_psynet_requirement_includes_experiment_extra" title="Link to this definition">¶</a></dt>
+<dd><p>Require the PsyNet pin to install the experiment runtime.</p>
+<p>A pin of plain <code class="docutils literal notranslate"><span class="pre">psynet</span></code> installs only the command-line tools. The
+deployment image then has no Dallinger, and the clock process fails to
+start. A missing pin is left to
+<a class="reference internal" href="#psynet.command_line.check_psynet_requirement_is_unambiguous" title="psynet.command_line.check_psynet_requirement_is_unambiguous"><code class="xref py py-func docutils literal notranslate"><span class="pre">check_psynet_requirement_is_unambiguous()</span></code></a>, which runs first.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – If the PsyNet requirement omits the <code class="docutils literal notranslate"><span class="pre">[experiment]</span></code> extra.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.check_psynet_requirement_is_unambiguous">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">check_psynet_requirement_is_unambiguous</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#check_psynet_requirement_is_unambiguous"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.check_psynet_requirement_is_unambiguous" title="Link to this definition">¶</a></dt>
+<dd><p>Validate that <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code> pins PsyNet unambiguously.</p>
+<p>The check requires a deterministic PsyNet specification so deployments are
+reproducible. Accepted formats are documented on
+<code class="xref py py-func docutils literal notranslate"><span class="pre">psynet.experiment_scaffold.is_unambiguous_psynet_requirement()</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>click.ClickException</strong> – If the PsyNet requirement is missing or ambiguous.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.confirm_deploying_development_psynet">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">confirm_deploying_development_psynet</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#confirm_deploying_development_psynet"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.confirm_deploying_development_psynet" title="Link to this definition">¶</a></dt>
+<dd><p>Ask before a live remote deployment installs a development PsyNet.</p>
+<p>Release pins (<code class="docutils literal notranslate"><span class="pre">14.0.0</span></code>, <code class="docutils literal notranslate"><span class="pre">14.0.0rc1</span></code> or the tag <code class="docutils literal notranslate"><span class="pre">v14.0.0</span></code>) pass
+silently. A commit, an alpha, or an entry accepted only because
+<code class="docutils literal notranslate"><span class="pre">SKIP_CHECK_PSYNET_VERSION_REQUIREMENT</span></code> is set is a development version.
+Setting that variable replaces the question with a warning.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>click.exceptions.Exit</strong> – With exit code 1 if the user declines to deploy a development version.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.db_connection">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">db_connection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">location</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">app</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">server</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#db_connection"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.db_connection" title="Link to this definition">¶</a></dt>
+<dd><p>Get a database connection.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.export_">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">export_</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ctx</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">get_exp_variables</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">app</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">local</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">assets</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'collected'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_parallel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">no_source</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">docker_ssh</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">server</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dns_host</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">username</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">password</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transfer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'auto'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_project_mismatch</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pending_jobs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#export_"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.export_" title="Link to this definition">¶</a></dt>
+<dd><p>Export data from an experiment.</p>
+<p>The data is exported into the specified export directory with the following structure:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>export_path/
+├── database/
+│   ├── participant.csv
+│   ├── trial.csv
+│   └── …
+├── participant_identifiers.csv
+├── lucid_entrant_identifiers.csv   # Lucid experiments only
+├── manifest.json
+├── basic_data.json OR basic_data/  # optional
+├── assets/                         # omitted when --assets none
+│   ├── manifest.csv
+│   └── &lt;semantic export paths&gt;
+└── logs.jsonl                      # SSH exports when available
+</pre></div>
+</div>
+<p>Table CSVs under <code class="docutils literal notranslate"><span class="pre">database/</span></code> use pseudonymous participant identifiers so
+the archive remains loadable. Original recruiter identifiers are written to
+the sidecar CSV files. This is identifier separation, not anonymization.
+Empty tables are omitted from <code class="docutils literal notranslate"><span class="pre">database/</span></code>; <code class="docutils literal notranslate"><span class="pre">manifest.json</span></code> still records
+a row count of zero for them. Boolean columns are written as <code class="docutils literal notranslate"><span class="pre">True</span></code> /
+<code class="docutils literal notranslate"><span class="pre">False</span></code> rather than PostgreSQL <code class="docutils literal notranslate"><span class="pre">t</span></code> / <code class="docutils literal notranslate"><span class="pre">f</span></code>.
+<code class="docutils literal notranslate"><span class="pre">manifest.json</span></code> records the deployment git commit instead of bundling
+source code.</p>
+<p><code class="docutils literal notranslate"><span class="pre">--archive</span></code> (debug/deploy) accepts <code class="docutils literal notranslate"><span class="pre">export.zip</span></code>, a <code class="docutils literal notranslate"><span class="pre">database/</span></code>
+directory, or an extracted export directory containing <code class="docutils literal notranslate"><span class="pre">database/</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">get_exp_variables</span></code> is a zero-argument callable returning the experiment’s
+database variables. It is only called when the export actually needs them,
+because for remote experiments it opens an SSH tunnel to the experiment
+database. Server-built exports do not need them: they take the experiment’s
+identity from an authenticated preflight instead.</p>
+<p><code class="docutils literal notranslate"><span class="pre">pending_jobs</span></code> is a remote app’s async job summary, taken before the
+export (see <code class="xref py py-func docutils literal notranslate"><span class="pre">_fetch_ssh_pending_async_jobs()</span></code>); local exports read their
+own. A warning about pending jobs ends the output.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.export_launch_data">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">export_launch_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">deployment_id</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#export_launch_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.export_launch_data" title="Link to this definition">¶</a></dt>
+<dd><p>Retrieves dashboard credentials from the current config and
+saves them to disk, returning the path of the saved file.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.is_chromedriver_process">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">is_chromedriver_process</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">process</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#is_chromedriver_process"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.is_chromedriver_process" title="Link to this definition">¶</a></dt>
+<dd><p>Return whether <code class="docutils literal notranslate"><span class="pre">process</span></code> is a chromedriver started by this shell’s tests.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.is_psynet_chrome_process">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">is_psynet_chrome_process</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">process</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#is_psynet_chrome_process"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.is_psynet_chrome_process" title="Link to this definition">¶</a></dt>
+<dd><p>Return whether <code class="docutils literal notranslate"><span class="pre">process</span></code> is a Chrome window this shell’s local run opened.</p>
+<p>Matches debug windows pointed at this run’s port and test-driver browsers
+whose profile carries this run’s <a class="reference internal" href="#psynet.command_line.psynet_browser_prefix" title="psynet.command_line.psynet_browser_prefix"><code class="xref py py-func docutils literal notranslate"><span class="pre">psynet_browser_prefix()</span></code></a>, so cleanup
+leaves browsers belonging to other local experiments alone.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.list_psynet_worker_processes">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">list_psynet_worker_processes</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#list_psynet_worker_processes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.list_psynet_worker_processes" title="Link to this definition">¶</a></dt>
+<dd><p>List local Dallinger web, worker and real-time processes using this shell’s database.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.log">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">log</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">chevrons</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#log"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.log" title="Link to this definition">¶</a></dt>
+<dd><p>Print a message to stdout, as one plain line.</p>
+<p><code class="docutils literal notranslate"><span class="pre">chevrons</span></code> is ignored; messages used to start with a blank line and
+<code class="docutils literal notranslate"><span class="pre">❯❯</span></code>. Nothing is printed unless <code class="docutils literal notranslate"><span class="pre">verbose</span></code>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.mark_audit_artifact_present">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">mark_audit_artifact_present</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">relative_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#mark_audit_artifact_present"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.mark_audit_artifact_present" title="Link to this definition">¶</a></dt>
+<dd><p>Mark the canonical artifact for <code class="docutils literal notranslate"><span class="pre">relative_path</span></code> present in the packet.</p>
+<p>Updates the artifact’s declared path to <code class="docutils literal notranslate"><span class="pre">relative_path</span></code> so a custom
+manifest cannot be marked present against a different file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.mark_performance_result_present">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">mark_performance_result_present</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">all_results</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#mark_performance_result_present"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.mark_performance_result_present" title="Link to this definition">¶</a></dt>
+<dd><p>Mark <code class="docutils literal notranslate"><span class="pre">performance_result</span></code> present after a successful audit run.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.performance_results_have_successful_bots">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">performance_results_have_successful_bots</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">all_results</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#performance_results_have_successful_bots"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.performance_results_have_successful_bots" title="Link to this definition">¶</a></dt>
+<dd><p>Return True when any <code class="xref py py-class docutils literal notranslate"><span class="pre">PerformanceTestResult</span></code> completed a bot.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.prolific_listing_warnings">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">prolific_listing_warnings</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">completion_time_s</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">listed_minutes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">base_payment</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">currency</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#prolific_listing_warnings"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.prolific_listing_warnings" title="Link to this definition">¶</a></dt>
+<dd><p>Compare the Prolific listing in <code class="docutils literal notranslate"><span class="pre">config.txt</span></code> with PsyNet’s estimates.</p>
+<p>Prolific requires <code class="docutils literal notranslate"><span class="pre">base_payment</span></code> alone, without bonuses, to meet its
+minimum hourly rate over participants’ median completion time. The check
+therefore uses the longer of the listed and estimated durations.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.psynet_browser_prefix">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">psynet_browser_prefix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">kind</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#psynet_browser_prefix"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.psynet_browser_prefix" title="Link to this definition">¶</a></dt>
+<dd><p>Return the temporary-file prefix for browsers started by this shell’s tests.</p>
+<p><code class="docutils literal notranslate"><span class="pre">kind</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;chrome&quot;</span></code> (profile directory) or <code class="docutils literal notranslate"><span class="pre">&quot;chromedriver&quot;</span></code> (log file).
+The prefix includes a hash of <code class="docutils literal notranslate"><span class="pre">DATABASE_URL</span></code>, which identifies a local
+run in the same way as <a class="reference internal" href="#psynet.command_line.list_psynet_worker_processes" title="psynet.command_line.list_psynet_worker_processes"><code class="xref py py-func docutils literal notranslate"><span class="pre">list_psynet_worker_processes()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.resolve_audit_artifact_path">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">resolve_audit_artifact_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">relative_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#resolve_audit_artifact_path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.resolve_audit_artifact_path" title="Link to this definition">¶</a></dt>
+<dd><p>Resolve <code class="docutils literal notranslate"><span class="pre">./audit/&lt;relative_path&gt;</span></code>, creating parents.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>relative_path</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></span>) – Path relative to the resolved audit folder.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.resolve_audit_root">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">resolve_audit_root</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#resolve_audit_root"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.resolve_audit_root" title="Link to this definition">¶</a></dt>
+<dd><p>Resolve <code class="docutils literal notranslate"><span class="pre">./audit</span></code> for audit CLI commands.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.run_pre_checks">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">run_pre_checks</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mode</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">local_</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">heroku</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">docker</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">app</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">local_packages</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">check_consents</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#run_pre_checks"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.run_pre_checks" title="Link to this definition">¶</a></dt>
+<dd><p>Check the experiment before a launch.</p>
+<p><code class="docutils literal notranslate"><span class="pre">check_consents=False</span></code> skips the consent page check, for apps that only
+bots take part in and for <code class="docutils literal notranslate"><span class="pre">--no-consent</span></code> debug deploys.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.run_pre_checks_sandbox">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">run_pre_checks_sandbox</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">local_packages</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#run_pre_checks_sandbox"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.run_pre_checks_sandbox" title="Link to this definition">¶</a></dt>
+<dd><p>Check the PsyNet and Dallinger pins before a debug deploy.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>local_packages</strong> (<em>tuple</em><em> of </em><em>str</em>) – Packages built into the image from local checkouts. Their pins do not
+decide what runs, so they are not checked.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.run_remote_experiment_command">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">run_remote_experiment_command</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">executor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">app</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cmd</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout_s</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#run_remote_experiment_command"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.run_remote_experiment_command" title="Link to this definition">¶</a></dt>
+<dd><p>Run <code class="docutils literal notranslate"><span class="pre">cmd</span></code> in the app’s web container, echoing its output as it arrives.</p>
+<p>Dallinger’s <code class="docutils literal notranslate"><span class="pre">Executor.run_and_echo</span></code> also watches local stdin so that the user
+can quit by pressing <code class="docutils literal notranslate"><span class="pre">q</span></code>; that makes it exit immediately when stdin is closed
+or not a terminal, which silently truncates long-running remote tests. This
+helper only reads the remote channel, and raises <code class="docutils literal notranslate"><span class="pre">click.ClickException</span></code> if
+the remote command fails.</p>
+<p>Output is read to end-of-file rather than until the remote exit status is
+available. The exit status arrives before the last of the output, so polling
+on it drops whatever is still in flight – typically the test summary, which
+is the part worth reading.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">timeout_s</span></code>, the command is stopped after that many seconds and
+<code class="docutils literal notranslate"><span class="pre">click.ClickException</span></code> says so.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.sql_profiled_command">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">sql_profiled_command</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">func</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#sql_profiled_command"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.sql_profiled_command" title="Link to this definition">¶</a></dt>
+<dd><p>Wrap a Click command to enable aggregated SQL profiling.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>func</strong> (<em>callable</em>) – Command function with <code class="docutils literal notranslate"><span class="pre">sql_profile</span></code> keyword arguments.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Wrapped command that enables profiling and prints aggregation.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>callable</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.stop_local_debug_process">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">stop_local_debug_process</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">process</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#stop_local_debug_process"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.stop_local_debug_process" title="Link to this definition">¶</a></dt>
+<dd><p>Stop a local <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span></code> pexpect process and reap leftover workers.</p>
+<p>Waits for the process to exit after Ctrl-C (escalating to SIGTERM/SIGKILL
+if needed), then terminates any orphaned <code class="docutils literal notranslate"><span class="pre">dallinger_heroku_*</span></code> worker
+processes so they cannot keep database connections open.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.user_confirms">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">user_confirms</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">question</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#user_confirms"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.user_confirms" title="Link to this definition">¶</a></dt>
+<dd><p>Like click.confirm but safe for using within our wrapped Docker commands.</p>
+<p>A piped answer isn’t echoed, so the prompt line is ended here instead.</p>
+</dd></dl>
+
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="experiment.html" rel="prev"><span>Previous</span><b>Experiment</b></a><a class="next" href="utils.html" rel="next"><span>Next</span><b>Utils</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#psynet.command_line.DEFAULT_DEVELOP_PARENT"><code class="docutils literal notranslate"><span class="pre">DEFAULT_DEVELOP_PARENT</span></code></a></li>
+<li><a class="reference internal" href="#psynet.command_line.ListOfStrings"><code class="docutils literal notranslate"><span class="pre">ListOfStrings</span></code></a><ul>
+<li><a class="reference internal" href="#psynet.command_line.ListOfStrings.convert"><code class="docutils literal notranslate"><span class="pre">ListOfStrings.convert()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.command_line.ListOfStrings.name"><code class="docutils literal notranslate"><span class="pre">ListOfStrings.name</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#psynet.command_line.build_remote_experiment_command"><code class="docutils literal notranslate"><span class="pre">build_remote_experiment_command()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.command_line.check_dockerfile"><code class="docutils literal notranslate"><span class="pre">check_dockerfile()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.command_line.check_psynet_requirement_includes_experiment_extra"><code class="docutils literal notranslate"><span class="pre">check_psynet_requirement_includes_experiment_extra()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.command_line.check_psynet_requirement_is_unambiguous"><code class="docutils literal notranslate"><span class="pre">check_psynet_requirement_is_unambiguous()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.command_line.confirm_deploying_development_psynet"><code class="docutils literal notranslate"><span class="pre">confirm_deploying_development_psynet()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.command_line.db_connection"><code class="docutils literal notranslate"><span class="pre">db_connection()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.command_line.export_"><code class="docutils literal notranslate"><span class="pre">export_()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.command_line.export_launch_data"><code class="docutils literal notranslate"><span class="pre">export_launch_data()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.command_line.is_chromedriver_process"><code class="docutils literal notranslate"><span class="pre">is_chromedriver_process()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.command_line.is_psynet_chrome_process"><code class="docutils literal notranslate"><span class="pre">is_psynet_chrome_process()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.command_line.list_psynet_worker_processes"><code class="docutils literal notranslate"><span class="pre">list_psynet_worker_processes()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.command_line.log"><code class="docutils literal notranslate"><span class="pre">log()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.command_line.mark_audit_artifact_present"><code class="docutils literal notranslate"><span class="pre">mark_audit_artifact_present()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.command_line.mark_performance_result_present"><code class="docutils literal notranslate"><span class="pre">mark_performance_result_present()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.command_line.performance_results_have_successful_bots"><code class="docutils literal notranslate"><span class="pre">performance_results_have_successful_bots()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.command_line.prolific_listing_warnings"><code class="docutils literal notranslate"><span class="pre">prolific_listing_warnings()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.command_line.psynet_browser_prefix"><code class="docutils literal notranslate"><span class="pre">psynet_browser_prefix()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.command_line.resolve_audit_artifact_path"><code class="docutils literal notranslate"><span class="pre">resolve_audit_artifact_path()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.command_line.resolve_audit_root"><code class="docutils literal notranslate"><span class="pre">resolve_audit_root()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.command_line.run_pre_checks"><code class="docutils literal notranslate"><span class="pre">run_pre_checks()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.command_line.run_pre_checks_sandbox"><code class="docutils literal notranslate"><span class="pre">run_pre_checks_sandbox()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.command_line.run_remote_experiment_command"><code class="docutils literal notranslate"><span class="pre">run_remote_experiment_command()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.command_line.sql_profiled_command"><code class="docutils literal notranslate"><span class="pre">sql_profiled_command()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.command_line.stop_local_debug_process"><code class="docutils literal notranslate"><span class="pre">stop_local_debug_process()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.command_line.user_confirms"><code class="docutils literal notranslate"><span class="pre">user_confirms()</span></code></a></li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/reference/api/command_line.rst">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../../introduction/index.html">About</a>
+    <a href="../../introduction/team.html">Team</a>
+    <a href="../../introduction/citing.html">Cite</a>
+    <a href="../../developer/index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

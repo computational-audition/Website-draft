@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Validation | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../../../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../../../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../../../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../../../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../../../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../../../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=c601f6da" />
+<script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../../../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../../../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../../../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../../../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../../../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../../../_static/site.js" defer></script>
+<script src="../../../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../../../genindex.html">
+<link rel="search" title="Search" href="../../../search.html">
+<link rel="next" title="Make an experiment adaptive" href="../../make-experiment-adaptive.html">
+<link rel="prev" title="Implement PsyNet experiments" href="../../implement-experiment.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../../../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../../../learn.html">Learn</a>
+    <a href="../../../build.html" aria-current="true">Build</a>
+    <a href="../../../run.html">Run</a>
+    <a href="../../../demos/index.html">Demos</a>
+    <a href="../../../reference/index.html">Reference</a>
+    <a href="../../../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../../../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="skills/implement-experiment/references/validation.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../../../learn.html">Learn</a><a href="../../../build.html">Build</a><a href="../../../run.html">Run</a><a href="../../../demos/index.html">Demos</a><a href="../../../reference/index.html">Reference</a><a href="../../../whats_new/index.html">What's new</a></div>
+  <div><a href="../../../developer/index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Build<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Build"><a class="top" href="../../../build.html">Build</a><ul>
+      <li><a href="../../../design/index.html">Design</a></li>
+      <li><a href="../../../code/index.html">Code</a></li>
+      <li><a href="../../../test/index.html">Test</a></li>
+      <li class="open"><a href="../../index.html">Agent Skills</a><ul>
+      <li><a href="../../basic-data.html">Basic data</a></li>
+      <li><a href="../../basic-data-group-experiment.html">Process group experiment data</a></li>
+      <li><a href="../../deploy-experiment.html">PsyNet Deployment Ops</a></li>
+      <li><a href="../../develop-experiment-back-end.html">Develop experiment back end</a></li>
+      <li><a href="../../develop-experiment-front-end.html">Develop experiment front end</a></li>
+      <li><a href="../../explore-psynet-repository.html">Explore PsyNet repository</a></li>
+      <li><a href="../../filter-participants.html">Implement task-specific pre-screening</a></li>
+      <li class="open"><a href="../../implement-experiment.html">Implement PsyNet experiments</a><ul>
+      <li><a href="#" aria-current="page">Validation</a></li></ul></li>
+      <li><a href="../../make-experiment-adaptive.html">Make an experiment adaptive</a></li>
+      <li><a href="../../monitor-experiment.html">PsyNet experiment monitoring</a></li>
+      <li><a href="../../participant-quality-telemetry.html">PsyNet participant quality telemetry</a></li>
+      <li><a href="../../participant-response-models.html">Participant response models</a></li>
+      <li><a href="../../plan-server-resources.html">Plan server resources</a></li>
+      <li><a href="../../playwright-testing.html">Playwright testing</a></li>
+      <li><a href="../../power-analysis.html">Power analysis</a></li>
+      <li><a href="../../precision-estimation.html">Precision estimation</a></li>
+      <li><a href="../../prepare-for-cint.html">Prepare for Cint</a></li>
+      <li><a href="../../prepare-for-translation.html">Prepare for translation</a></li>
+      <li><a href="../../produce-experiment-audit.html">Produce an experiment audit</a></li>
+      <li><a href="../../psychophysics.html">Psychophysics experiments</a></li>
+      <li><a href="../../public-tunnel.html">Public tunnel</a></li>
+      <li><a href="../../realtime-synchronous-experiments.html">Implement real-time synchronous PsyNet experiments</a></li>
+      <li><a href="../../record-participant-video.html">Record participant visual evidence</a></li>
+      <li><a href="../../simulate-participants.html">PsyNet simulated participants</a></li>
+      <li><a href="../../synchronous-experiments.html">Implement synchronous PsyNet experiments</a></li>
+      <li><a href="../../tapping-experiments.html">Tapping experiments</a></li>
+      <li><a href="../../turn-pure-experiment-to-ai-hybrid.html">Turn a pure-human experiment into an AI hybrid</a></li>
+      <li><a href="../../upgrade-to-psynet-14.html">Upgrade to PsyNet 14</a></li>
+      <li><a href="../../verify-ai-model-usability.html">Verify AI model usability</a></li></ul></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../../../build.html">Build</a><span aria-hidden="true">/</span><a href="../../index.html">Agent Skills</a><span aria-hidden="true">/</span><a href="../../implement-experiment.html">Implement PsyNet experiments</a></nav>
+  <article class="doc" role="main">
+  <section id="validation">
+<h1>Validation<a class="headerlink" href="#validation" title="Link to this heading">¶</a></h1>
+<p>Use this reference before claiming a PsyNet experiment is functionally complete
+or before collecting final participant-flow evidence. It owns final check
+commands, evidence path conventions, and PsyNet-specific validation pitfalls. For
+day-to-day backend testing strategy, use
+<code class="docutils literal notranslate"><span class="pre">develop-experiment-back-end/SKILL.md</span></code>. For participant-flow Playwright, use
+<code class="docutils literal notranslate"><span class="pre">playwright-testing/SKILL.md</span></code>.</p>
+<section id="functional-checks">
+<h2>Functional checks<a class="headerlink" href="#functional-checks" title="Link to this heading">¶</a></h2>
+<p>Run functional checks from the experiment directory:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span><span class="nb">test</span><span class="w"> </span><span class="nb">local</span>
+psynet<span class="w"> </span>audit<span class="w"> </span>simulate
+</pre></div>
+</div>
+<p>Do not run <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">experiment.py</span></code> as an import or syntax check.
+See <code class="docutils literal notranslate"><span class="pre">develop-experiment-back-end/SKILL.md</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span> <span class="pre">local</span></code> is the <strong>logic</strong> gate: bots walk the timeline and check
+answers, but they never render a layout. Participant-flow Playwright is the
+<strong>layout</strong> gate; see “Layout checks” in <code class="docutils literal notranslate"><span class="pre">playwright-testing/SKILL.md</span></code>.
+Do not treat a green bot run as evidence that pages fit the window.</p>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">audit</span> <span class="pre">simulate</span></code> writes <code class="docutils literal notranslate"><span class="pre">audit/simulate/analysis/simulated_export/</span></code> and marks
+<code class="docutils literal notranslate"><span class="pre">simulate_export</span></code> present. Both commands accept <code class="docutils literal notranslate"><span class="pre">--n-bots</span> <span class="pre">N</span></code> to override
+<code class="docutils literal notranslate"><span class="pre">Exp.test_n_bots</span></code> for one run.</p>
+</section>
+<section id="performance-evidence">
+<h2>Performance evidence<a class="headerlink" href="#performance-evidence" title="Link to this heading">¶</a></h2>
+<p>When the work needs performance evidence, run this sustained load test after
+functional checks pass. If the experiment runs async jobs, first measure their
+CPU use with <code class="docutils literal notranslate"><span class="pre">plan-server-resources/SKILL.md</span></code>. Do not rely on experiment defaults such as
+<code class="docutils literal notranslate"><span class="pre">test_n_bots</span> <span class="pre">=</span> <span class="pre">1</span></code>. Use the audit-scoped route so results land in the packet
+immediately. From the experiment root:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>audit<span class="w"> </span>performance-test<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--n-bots<span class="w"> </span><span class="m">40</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--duration-minutes<span class="w"> </span><span class="m">5</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--time-factor<span class="w"> </span><span class="m">1</span>.0
+</pre></div>
+</div>
+<p>That writes <code class="docutils literal notranslate"><span class="pre">audit/artifacts/performance.json</span></code> and marks <code class="docutils literal notranslate"><span class="pre">performance_result</span></code>
+present. Judge the run by median and p95 <code class="docutils literal notranslate"><span class="pre">/timeline</span></code> and <code class="docutils literal notranslate"><span class="pre">/response</span></code> times, not
+by how many bots finished. Zero finished bots is expected when the window is
+shorter than the experiment. If those percentiles are high, profile SQL with
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span> <span class="pre">local</span> <span class="pre">--sql-profile</span></code> before changing the scientific policy (see
+the performance-testing tutorial). Use top-level
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">performance-test</span> <span class="pre">local</span> <span class="pre">--json-output</span> <span class="pre">&lt;path&gt;</span></code> for a custom non-audit
+file.
+If the experiment customizes <code class="docutils literal notranslate"><span class="pre">run_bot</span></code>, accept the <code class="docutils literal notranslate"><span class="pre">bot</span></code> argument and
+<code class="docutils literal notranslate"><span class="pre">**kwargs</span></code>, and pass that same <code class="docutils literal notranslate"><span class="pre">bot</span></code> on to <code class="docutils literal notranslate"><span class="pre">super().run_bot(bot,</span> <span class="pre">**kwargs)</span></code>.
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">performance-test</span></code>, <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span> <span class="pre">local</span> <span class="pre">--parallel</span></code> and <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">run-bot</span></code>
+all call <code class="docutils literal notranslate"><span class="pre">exp.run_bot(bot,</span> <span class="pre">time_factor=...)</span></code> with a new <code class="docutils literal notranslate"><span class="pre">BotDriver</span></code>. In
+<code class="docutils literal notranslate"><span class="pre">performance-test</span></code> and <code class="docutils literal notranslate"><span class="pre">test</span> <span class="pre">local</span> <span class="pre">--parallel</span></code> the bots run as threads in one
+process and share one experiment instance, so store per-bot traits on <code class="docutils literal notranslate"><span class="pre">bot.var</span></code>
+in <code class="docutils literal notranslate"><span class="pre">initialize_bot</span></code> (the <code class="docutils literal notranslate"><span class="pre">BotDriver</span></code> has no <code class="docutils literal notranslate"><span class="pre">var</span></code>), not in globals or on
+<code class="docutils literal notranslate"><span class="pre">self</span></code>, and do not call <code class="docutils literal notranslate"><span class="pre">random.seed()</span></code>.</p>
+<p>Short smoke runs are fine for a first pass or infrastructure testing; use
+top-level <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">performance-test</span> <span class="pre">local</span></code> so they do not become packet evidence.
+When the experiment is nearing finalizing, prefer a sustained run (and a window
+on the order of the estimated duration if you want completions). Skip
+an expensive re-run when a suitable <code class="docutils literal notranslate"><span class="pre">audit/artifacts/performance.json</span></code> already
+exists for the current implementation.</p>
+<section id="choosing-how-many-participants-to-run-at-once">
+<h3>Choosing how many participants to run at once<a class="headerlink" href="#choosing-how-many-participants-to-run-at-once" title="Link to this heading">¶</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>performance-test<span class="w"> </span><span class="nb">local</span><span class="w"> </span>--n-bots<span class="w"> </span>auto<span class="w"> </span>--json-output<span class="w"> </span>performance.json
+</pre></div>
+</div>
+<p>The printed summary tables are an overview. Take exact numbers from the JSON,
+not by reading values off the tables’ columns.</p>
+<p>The capacity search uses short tests in which all bots arrive together. For
+experiments with async jobs (audio analysis, REPP tapping, LLM calls) or
+long holds, every bot hits each job and hold at once, so the search
+underestimates how many participants the server can handle. In the JSON, compare each result’s <code class="docutils literal notranslate"><span class="pre">startup_phase</span></code>
+and <code class="docutils literal notranslate"><span class="pre">steady_state_phase</span></code>, and read the validation test (<code class="docutils literal notranslate"><span class="pre">&quot;confirmation&quot;:</span> <span class="pre">true</span></code>
+in the JSON), a long run at the recommended number of participants with
+spread-out arrivals. When they
+disagree, trust the long run with spread-out arrivals. That run starts on
+the data the search left, so if it fails after the database grew a lot,
+rerun on the server with <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">performance-test</span> <span class="pre">ssh</span> <span class="pre">--reset-database</span></code>
+before recommending a lower number. Only high-priority async jobs, which participants wait for,
+count against <code class="docutils literal notranslate"><span class="pre">--max-queue-p95-s</span></code>; a low-priority backlog (<code class="docutils literal notranslate"><span class="pre">queue_waits.low</span></code>
+in the JSON) is only reported, but if the summary warns that it grew during
+a steady state, the workers can’t keep up long-term. That check uses the
+validation test if there is one, otherwise the largest passing test or the
+first failing one. For CPU-heavy jobs,
+also work out worker throughput: one CPU worker keeps up with about
+(session length) ÷ (job run time × jobs per participant) participants, with
+<code class="docutils literal notranslate"><span class="pre">avg</span></code> (the mean wall time) from <code class="docutils literal notranslate"><span class="pre">async_job_stats</span></code>, because a CPU worker is
+busy for the job’s whole run and <code class="docutils literal notranslate"><span class="pre">cpu_avg</span></code> misses subprocesses’ CPU time. If the queue fails the next count, check
+that the CPU-heavy jobs are marked <code class="docutils literal notranslate"><span class="pre">cpu_heavy</span></code> (so they run in CPU workers)
+and raise <code class="docutils literal notranslate"><span class="pre">worker_processes</span></code> until there is about one CPU worker per spare
+CPU core (spare cores ÷ <code class="docutils literal notranslate"><span class="pre">cpu_processes_per_worker</span></code>). Report how you reached the recommended number of participants.</p>
+<p>Each search test lasts one session but at most 5 minutes, so in a longer
+experiment the search only loads its first few minutes, such as consent and
+instructions. If the pages that load the server most come later, consider
+an abridged version of the experiment for the search, for example a copy of
+the experiment directory, that reaches those pages within its first 2
+minutes. Shorten or skip the light pages, such as long instructions,
+practice and questionnaires, but keep the heavy pages and their work
+unchanged: trial pages, uploads, async jobs and holds. Then run a long test
+of the full experiment at the number of participants the abridged search
+recommends, with <code class="docutils literal notranslate"><span class="pre">--n-bots</span> <span class="pre">&lt;recommended&gt;</span> <span class="pre">--arrival-minutes</span> <span class="pre">&lt;session</span> <span class="pre">minutes&gt;</span></code>
+and at least two sessions of <code class="docutils literal notranslate"><span class="pre">--duration-minutes</span></code>, and report both runs.</p>
+<p>For chain experiments, also check how many participants got fewer trials
+because every chain was busy (a line under TRIALS PER BOT, and
+<code class="docutils literal notranslate"><span class="pre">busy_early_finishes</span></code> in the JSON). They are not failed, but more than one
+bot and above 1% of bots started fails the
+test, and the search’s recommended number of participants comes from it,
+as for slow responses. Arrival patterns change the rate, so judge it from the
+validation test. Besides recommending fewer participants, <code class="docutils literal notranslate"><span class="pre">wait_for_networks=True</span></code> or more
+chains reduce it and may allow more participants at once.</p>
+</section>
+</section>
+<section id="interactive-evidence">
+<h2>Interactive evidence<a class="headerlink" href="#interactive-evidence" title="Link to this heading">¶</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>debug<span class="w"> </span><span class="nb">local</span><span class="w"> </span>--no-browsers
+</pre></div>
+</div>
+<p>Capture the generated ad page URL. Use headless Playwright for quick
+exploration too, and write repeatable screenshots, assertions and participant
+recordings as Playwright scripts with <code class="docutils literal notranslate"><span class="pre">playwright-testing/SKILL.md</span></code>.
+For canonical participant recordings, follow
+<code class="docutils literal notranslate"><span class="pre">record-participant-video/SKILL.md</span></code>.</p>
+<p>For grouped experiments, set explicit <code class="docutils literal notranslate"><span class="pre">max_wait_time</span></code> values on groupers and
+barriers before recording participant flows; browser windows and headed
+automation often enter sequentially, and default waits can be too short for
+reliable evidence collection.</p>
+</section>
+<section id="evidence-notes">
+<h2>Evidence notes<a class="headerlink" href="#evidence-notes" title="Link to this heading">¶</a></h2>
+<p>The experiment audit packet lives under <code class="docutils literal notranslate"><span class="pre">audit/</span></code> (see
+<code class="docutils literal notranslate"><span class="pre">produce-experiment-audit</span></code>). Put review artifacts under <code class="docutils literal notranslate"><span class="pre">audit/artifacts/</span></code>,
+simulated-data analysis under <code class="docutils literal notranslate"><span class="pre">audit/simulate/analysis/</span></code>, optional design
+simulation under <code class="docutils literal notranslate"><span class="pre">audit/simulate/design/</span></code>, and command logs under
+<code class="docutils literal notranslate"><span class="pre">audit/logs/</span></code>. Keep
+<code class="docutils literal notranslate"><span class="pre">audit/audit.json</span></code> in sync with <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">audit</span> <span class="pre">mark-present</span> <span class="pre">&lt;artifact_id&gt;</span></code> /
+blockers as files land. Run those commands from the experiment root.</p>
+<p>Record what you ran and what happened in those directories. If a command cannot
+run because system services are unavailable, record that clearly rather than
+pretending validation passed.</p>
+</section>
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="../../implement-experiment.html" rel="prev"><span>Previous</span><b>Implement PsyNet experiments</b></a><a class="next" href="../../make-experiment-adaptive.html" rel="next"><span>Next</span><b>Make an experiment adaptive</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#functional-checks">Functional checks</a></li>
+<li><a class="reference internal" href="#performance-evidence">Performance evidence</a><ul>
+<li><a class="reference internal" href="#choosing-how-many-participants-to-run-at-once">Choosing how many participants to run at once</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#interactive-evidence">Interactive evidence</a></li>
+<li><a class="reference internal" href="#evidence-notes">Evidence notes</a></li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/skills/implement-experiment/references/validation.md">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../../../introduction/index.html">About</a>
+    <a href="../../../introduction/team.html">Team</a>
+    <a href="../../../introduction/citing.html">Cite</a>
+    <a href="../../../developer/index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

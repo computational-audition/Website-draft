@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Plan server resources | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=c601f6da" />
+<script src="../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../_static/site.js" defer></script>
+<script src="../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../genindex.html">
+<link rel="search" title="Search" href="../search.html">
+<link rel="next" title="Playwright testing" href="playwright-testing.html">
+<link rel="prev" title="Participant response models" href="participant-response-models.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../learn.html">Learn</a>
+    <a href="../build.html" aria-current="true">Build</a>
+    <a href="../run.html">Run</a>
+    <a href="../demos/index.html">Demos</a>
+    <a href="../reference/index.html">Reference</a>
+    <a href="../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="skills/plan-server-resources.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../learn.html">Learn</a><a href="../build.html">Build</a><a href="../run.html">Run</a><a href="../demos/index.html">Demos</a><a href="../reference/index.html">Reference</a><a href="../whats_new/index.html">What's new</a></div>
+  <div><a href="../developer/index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Build<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Build"><a class="top" href="../build.html">Build</a><ul>
+      <li><a href="../design/index.html">Design</a></li>
+      <li><a href="../code/index.html">Code</a></li>
+      <li><a href="../test/index.html">Test</a></li>
+      <li class="open"><a href="index.html">Agent Skills</a><ul>
+      <li><a href="basic-data.html">Basic data</a></li>
+      <li><a href="basic-data-group-experiment.html">Process group experiment data</a></li>
+      <li><a href="deploy-experiment.html">PsyNet Deployment Ops</a></li>
+      <li><a href="develop-experiment-back-end.html">Develop experiment back end</a></li>
+      <li><a href="develop-experiment-front-end.html">Develop experiment front end</a></li>
+      <li><a href="explore-psynet-repository.html">Explore PsyNet repository</a></li>
+      <li><a href="filter-participants.html">Implement task-specific pre-screening</a></li>
+      <li><a href="implement-experiment.html">Implement PsyNet experiments</a></li>
+      <li><a href="make-experiment-adaptive.html">Make an experiment adaptive</a></li>
+      <li><a href="monitor-experiment.html">PsyNet experiment monitoring</a></li>
+      <li><a href="participant-quality-telemetry.html">PsyNet participant quality telemetry</a></li>
+      <li><a href="participant-response-models.html">Participant response models</a></li>
+      <li><a href="#" aria-current="page">Plan server resources</a></li>
+      <li><a href="playwright-testing.html">Playwright testing</a></li>
+      <li><a href="power-analysis.html">Power analysis</a></li>
+      <li><a href="precision-estimation.html">Precision estimation</a></li>
+      <li><a href="prepare-for-cint.html">Prepare for Cint</a></li>
+      <li><a href="prepare-for-translation.html">Prepare for translation</a></li>
+      <li><a href="produce-experiment-audit.html">Produce an experiment audit</a></li>
+      <li><a href="psychophysics.html">Psychophysics experiments</a></li>
+      <li><a href="public-tunnel.html">Public tunnel</a></li>
+      <li><a href="realtime-synchronous-experiments.html">Implement real-time synchronous PsyNet experiments</a></li>
+      <li><a href="record-participant-video.html">Record participant visual evidence</a></li>
+      <li><a href="simulate-participants.html">PsyNet simulated participants</a></li>
+      <li><a href="synchronous-experiments.html">Implement synchronous PsyNet experiments</a></li>
+      <li><a href="tapping-experiments.html">Tapping experiments</a></li>
+      <li><a href="turn-pure-experiment-to-ai-hybrid.html">Turn a pure-human experiment into an AI hybrid</a></li>
+      <li><a href="upgrade-to-psynet-14.html">Upgrade to PsyNet 14</a></li>
+      <li><a href="verify-ai-model-usability.html">Verify AI model usability</a></li></ul></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../build.html">Build</a><span aria-hidden="true">/</span><a href="index.html">Agent Skills</a></nav>
+  <article class="doc" role="main">
+  <section id="plan-server-resources">
+<h1>Plan server resources<a class="headerlink" href="#plan-server-resources" title="Link to this heading">¶</a></h1>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is an Agent Skill: a workflow written mainly for coding agents, and also
+useful as a checklist for people. PsyNet installs it into experiments at
+<code class="docutils literal notranslate"><span class="pre">.cursor/skills/psynet/plan-server-resources/SKILL.md</span></code>; in Cursor, run <code class="docutils literal notranslate"><span class="pre">/plan-server-resources</span></code>. Edit
+it in the PsyNet repository at <code class="docutils literal notranslate"><span class="pre">.cursor/skills/experiment/plan-server-resources/</span></code>.</p>
+</div>
+<section id="read-first">
+<h2>Read first<a class="headerlink" href="#read-first" title="Link to this heading">¶</a></h2>
+<p>Read these pages before acting. The “Documentation” section of the experiment’s <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code> explains how to find and search them.</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../test/scalability.html"><span class="doc">Testing scalability</span></a> — <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">performance-test</span></code> and how to read its report</p></li>
+<li><p><a class="reference internal" href="../reference/api/async_job.html"><span class="doc">Async jobs</span></a> — job priority, and async job columns including <code class="docutils literal notranslate"><span class="pre">cpu_time</span></code></p></li>
+</ul>
+</section>
+<section id="measure-async-job-cpu">
+<h2>Measure async job CPU<a class="headerlink" href="#measure-async-job-cpu" title="Link to this heading">¶</a></h2>
+<p>Run the bots locally from the experiment directory:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span><span class="nb">test</span><span class="w"> </span><span class="nb">local</span>
+</pre></div>
+</div>
+<p>When the bots finish, the log shows one row per place the job runs, async
+job label, priority and <code class="docutils literal notranslate"><span class="pre">cpu_heavy</span></code> setting, for jobs that finished:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Async job CPU time (Measured CPU-heavy: mean CPU &gt;= 50% of mean wall time):
+  Runs in  Label           Priority  Count  Mean CPU (s)  Max CPU (s)  Mean wall (s)  cpu_heavy  Measured CPU-heavy
+  worker   AsyncCodeBlock  high          2         0.027        0.052          0.085  False      no
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Runs</span> <span class="pre">in</span></code> is <code class="docutils literal notranslate"><span class="pre">worker</span></code> for <code class="docutils literal notranslate"><span class="pre">WorkerAsyncJob</span></code> jobs, which run in worker
+processes, and <code class="docutils literal notranslate"><span class="pre">web</span></code> for <code class="docutils literal notranslate"><span class="pre">LocalAsyncJob</span></code> jobs, such as asset deposits. These
+run in a thread of the process that enqueued them, which is usually the web
+process; one enqueued from a worker job runs in that worker. Local jobs skip
+the worker queues, so their priority and <code class="docutils literal notranslate"><span class="pre">cpu_heavy</span></code> are <code class="docutils literal notranslate"><span class="pre">-</span></code>. The last two
+columns put each worker job’s <code class="docutils literal notranslate"><span class="pre">cpu_heavy</span></code> setting next to the measurement; a
+row that ends with <code class="docutils literal notranslate"><span class="pre">&lt;-</span> <span class="pre">Warning</span></code> or <code class="docutils literal notranslate"><span class="pre">&lt;-</span> <span class="pre">Note</span></code> contradicts its setting, and the
+matching message follows the table.</p>
+<p>If the log says <code class="docutils literal notranslate"><span class="pre">No</span> <span class="pre">async</span> <span class="pre">jobs</span> <span class="pre">finished.</span></code> and the experiment doesn’t use async
+jobs, it puts no load on the workers; go straight to the performance test. If
+it does use them, look for failed jobs in the log first.</p>
+<p>For per-job values, export the data (<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">export</span> <span class="pre">local</span></code>) and read the
+<code class="docutils literal notranslate"><span class="pre">cpu_time</span></code>, <code class="docutils literal notranslate"><span class="pre">time_taken</span></code> and <code class="docutils literal notranslate"><span class="pre">queue_delay</span></code> columns of
+<code class="docutils literal notranslate"><span class="pre">database/async_job.csv</span></code>.</p>
+</section>
+<section id="interpret-the-numbers">
+<h2>Interpret the numbers<a class="headerlink" href="#interpret-the-numbers" title="Link to this heading">¶</a></h2>
+<p>A <strong>CPU-heavy</strong> job, such as audio analysis or model fitting, keeps a CPU core
+busy while it runs, and would stall the other jobs of a worker process, which
+runs up to <code class="docutils literal notranslate"><span class="pre">worker_greenlets_per_process</span></code> jobs at once. Every job declares
+whether it is CPU-heavy (<code class="docutils literal notranslate"><span class="pre">cpu_heavy=</span></code> on <code class="docutils literal notranslate"><span class="pre">WorkerAsyncJob</span></code> and <code class="docutils literal notranslate"><span class="pre">AsyncCodeBlock</span></code>,
+<code class="docutils literal notranslate"><span class="pre">async_post_trial_cpu_heavy</span></code> on a trial class that defines <code class="docutils literal notranslate"><span class="pre">async_post_trial</span></code>,
+and likewise <code class="docutils literal notranslate"><span class="pre">async_post_grow_network_cpu_heavy</span></code> and <code class="docutils literal notranslate"><span class="pre">async_on_deploy_cpu_heavy</span></code>;
+recording trials declare <code class="docutils literal notranslate"><span class="pre">True</span></code>), and CPU-heavy jobs run in CPU workers. Each
+worker process starts <code class="docutils literal notranslate"><span class="pre">cpu_processes_per_worker</span></code> of them (default 1), which run
+one job at a time, so CPU-heavy jobs queue behind each other unless there are
+more worker processes. Set the number of worker processes with
+<code class="docutils literal notranslate"><span class="pre">worker_processes</span></code> in <code class="docutils literal notranslate"><span class="pre">config.txt</span></code>; on an SSH deployment each worker process is
+a separate worker container, with its CPU workers. If the log warns that a job
+declared <code class="docutils literal notranslate"><span class="pre">cpu_heavy=False</span></code> looks CPU-heavy, check what the job does and fix the
+declaration. Before a performance
+test, make a first estimate of <code class="docutils literal notranslate"><span class="pre">worker_processes</span></code>, aiming for the CPU workers
+70% busy. The performance test summary uses the same formula when the CPU
+workers were busy the whole time:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>CPU-worker seconds per participant = sum of (Count × Mean wall) over worker rows with cpu_heavy True / number of bots
+worker_processes                   = participants at once × CPU-worker seconds per participant / (session seconds × 0.7 × cpu_processes_per_worker)
+</pre></div>
+</div>
+<p>Count only the worker rows whose <code class="docutils literal notranslate"><span class="pre">cpu_heavy</span></code> column says <code class="docutils literal notranslate"><span class="pre">True</span></code>: CPU workers
+run one of them at a time, so each is busy for the job’s whole run time, which is why the
+formula uses Mean wall rather than Mean CPU. The other worker jobs mostly wait
+and share a worker process’s greenlets; the performance test sizes them
+separately and recommends whichever needs more processes, which is rarely
+them. With <code class="docutils literal notranslate"><span class="pre">cpu_processes_per_worker</span> <span class="pre">=</span> <span class="pre">0</span></code>, CPU-heavy jobs share the worker
+processes instead, so sum over all worker rows and drop that factor.</p>
+<p>For example, 2 bots that ran 6 <code class="docutils literal notranslate"><span class="pre">analyse_audio</span></code> jobs declared CPU-heavy,
+averaging 1.5 seconds, need 4.5 CPU-worker seconds per participant. With 100
+participants at once in a 10-minute session and one CPU worker per process,
+100 × 4.5 / (600 × 0.7) = 1.1, so start with <code class="docutils literal notranslate"><span class="pre">worker_processes</span> <span class="pre">=</span> <span class="pre">2</span></code>, on a
+server with a core for each CPU worker, plus two for the web server and
+database; the worker processes mostly wait.</p>
+<p>Do not count <code class="docutils literal notranslate"><span class="pre">web</span></code> rows toward <code class="docutils literal notranslate"><span class="pre">worker_processes</span></code>: more workers do not help
+them. A CPU-heavy <code class="docutils literal notranslate"><span class="pre">web</span></code> row competes with page requests in the web process,
+so expect slower responses in the performance test; if they are too slow,
+make the job cheaper or move its work into a <code class="docutils literal notranslate"><span class="pre">WorkerAsyncJob</span></code>.</p>
+<p>An <strong>I/O-bound</strong> job, such as an API call or an upload, mostly waits, so more
+cores do not help it.</p>
+<p><strong>Priority</strong> says whether a participant waits for a worker job (<code class="docutils literal notranslate"><span class="pre">high</span></code>) or
+not (<code class="docutils literal notranslate"><span class="pre">low</span></code>); worker processes and CPU workers both start <code class="docutils literal notranslate"><span class="pre">high</span></code> jobs first.
+Neither interrupts a running job, so a burst of long <code class="docutils literal notranslate"><span class="pre">low</span></code> analyses, such as
+analysing every main tapping trial, can still keep every CPU worker busy when a
+<code class="docutils literal notranslate"><span class="pre">high</span></code> one, such as a calibration or feedback analysis, arrives. Size the CPU
+workers (through <code class="docutils literal notranslate"><span class="pre">worker_processes</span></code>) so that one is usually free at peak. If a label has the wrong priority, override it as described in
+<code class="docutils literal notranslate"><span class="pre">reference/api/async_job</span></code>.</p>
+<p>While a job waits on I/O, its process runs other work, and <code class="docutils literal notranslate"><span class="pre">cpu_time</span></code> counts
+that too: other jobs in a worker, and page requests in the web process. With a
+few bots in <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span> <span class="pre">local</span></code>, <code class="docutils literal notranslate"><span class="pre">worker</span></code> jobs mostly run alone, so their
+numbers are close to exact; under load they are an upper bound. <code class="docutils literal notranslate"><span class="pre">web</span></code> jobs
+share the web process with the bots’ page requests, so a <code class="docutils literal notranslate"><span class="pre">web</span></code> row that waits
+on I/O, such as an upload, can look CPU-heavy when it isn’t. Your computer may
+also be faster or slower than the server.</p>
+<p><code class="docutils literal notranslate"><span class="pre">cpu_time</span></code> counts only the job’s own thread. CPU used by subprocesses (such as
+<code class="docutils literal notranslate"><span class="pre">ffmpeg</span></code>) or by library threads (such as NumPy’s BLAS) is missing, so a job
+that shells out can look I/O-bound. For such jobs, judge from <code class="docutils literal notranslate"><span class="pre">Mean</span> <span class="pre">wall</span></code>
+and confirm with the performance test.</p>
+</section>
+<section id="confirm-with-a-performance-test">
+<h2>Confirm with a performance test<a class="headerlink" href="#confirm-with-a-performance-test" title="Link to this heading">¶</a></h2>
+<p>Run <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">performance-test</span> <span class="pre">local</span></code> at the expected peak load, as described
+in <code class="docutils literal notranslate"><span class="pre">test/scalability</span></code>, then on the real server with
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">performance-test</span> <span class="pre">ssh</span></code>. In the “Async job times” section, a high queue
+share means jobs wait for a free worker, and the report says how busy the
+worker processes were in the steady state. The capacity summary’s
+“Recommended settings” paragraph then estimates <code class="docutils literal notranslate"><span class="pre">worker_processes</span></code> for the cap from the
+measured utilization, the start-up burst and the server’s cores, as
+described under “Async workers” in <code class="docutils literal notranslate"><span class="pre">test/scalability</span></code>.</p>
+</section>
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="participant-response-models.html" rel="prev"><span>Previous</span><b>Participant response models</b></a><a class="next" href="playwright-testing.html" rel="next"><span>Next</span><b>Playwright testing</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#read-first">Read first</a></li>
+<li><a class="reference internal" href="#measure-async-job-cpu">Measure async job CPU</a></li>
+<li><a class="reference internal" href="#interpret-the-numbers">Interpret the numbers</a></li>
+<li><a class="reference internal" href="#confirm-with-a-performance-test">Confirm with a performance test</a></li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/skills/plan-server-resources.md">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../introduction/index.html">About</a>
+    <a href="../introduction/team.html">Team</a>
+    <a href="../introduction/citing.html">Cite</a>
+    <a href="../developer/index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

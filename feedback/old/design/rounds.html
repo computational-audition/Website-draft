@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Round-based experiments &#8212; PsyNet documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/demo_carousel.css?v=9d2f2d60" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=501727f4" />
+  
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=eef4a3d2"></script>
+    <script src="../_static/tabs.js?v=3ee01567"></script>
+    <script src="../_static/js/demo_carousel.js?v=30ba205a"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'design/rounds';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/js/custom.js?v=ca86d9ac"></script>
+    <link rel="icon" href="../_static/psynet.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Live games" href="live_games.html" />
+    <link rel="prev" title="Groups" href="groups.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">PsyNet documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="timeline.html">The timeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pages.html">Pages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="trials.html">Static trial makers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chains.html">Chains</a></li>
+<li class="toctree-l1"><a class="reference internal" href="presenting_trials.html">Trials and pages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stimuli.html">Stimuli and media</a></li>
+<li class="toctree-l1"><a class="reference internal" href="participants.html">Participants</a></li>
+<li class="toctree-l1"><a class="reference internal" href="groups.html">Groups</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Round-based experiments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live_games.html">Live games</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">Glossary</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Designing experiments</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Round-based experiments</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="round-based-experiments">
+<span id="design-rounds"></span><h1>Round-based experiments<a class="headerlink" href="#round-based-experiments" title="Link to this heading">#</a></h1>
+<p>Many group experiments are played in <strong>rounds</strong>: each member decides on their
+own page, the group waits until everyone has, and then everyone sees the
+result, round after round. This page describes how rounds work, how
+partners can change from round to round, and what to do about slow players.
+<a class="reference internal" href="groups.html"><span class="doc">Groups</span></a> covers what every group experiment needs, such as forming
+groups and handling dropouts.</p>
+<section id="how-it-works">
+<h2>How it works<a class="headerlink" href="#how-it-works" title="Link to this heading">#</a></h2>
+<p>A round goes like this:</p>
+<ol class="arabic simple">
+<li><p>Each member of the group makes their decision on their own page, usually
+with a time limit.</p></li>
+<li><p>A <strong>barrier</strong> waits until every member has decided.</p></li>
+<li><p>When the last member arrives, the barrier can run code for the whole
+group, such as scoring the round, sharing the pot or counting the votes.</p></li>
+<li><p>Everyone sees the round’s result, and the next round starts.</p></li>
+</ol>
+<p>Each member’s decision in a round is a trial, so it’s saved like any other
+trial’s answer. The members’ trials in one round share a record of the
+group’s round, which holds what the group did together, such as the pot.</p>
+</section>
+<section id="cued-trials-or-a-synchronized-trial-maker">
+<span id="design-rounds-cued-or-synced"></span><h2>Cued trials or a synchronized trial maker<a class="headerlink" href="#cued-trials-or-a-synchronized-trial-maker" title="Link to this heading">#</a></h2>
+<p>A group’s rounds can be run in two ways, as <strong>cued trials</strong> or by a
+<strong>synchronized trial maker</strong>:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 40.0%" />
+<col style="width: 26.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>The design</p></th>
+<th class="head"><p>Use</p></th>
+<th class="head"><p>Demos</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>A game played in rounds without a stimulus set, such as an economic
+game, with the same group or new partners every round</p></td>
+<td><p><strong>Cued trials</strong>: a loop in the timeline with one
+<a class="reference internal" href="../reference/api/trial/main.html#psynet.trial.main.Trial.cue" title="psynet.trial.main.Trial.cue"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Trial.cue()</span></code></a> per player in each
+round. If partners change between rounds, a regrouper comes first in
+each round (see <a class="reference internal" href="#changing-partners-between-rounds">Changing partners between rounds</a>). The trials of
+a group’s round share a
+<a class="reference internal" href="../reference/api/sync.html#psynet.sync.SyncGroupRound" title="psynet.sync.SyncGroupRound"><code class="xref py py-class docutils literal notranslate"><span class="pre">SyncGroupRound</span></code></a> that holds the group’s results.</p></td>
+<td><p><a class="reference external" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/experiments/public_goods">public_goods</a>,
+<a class="reference external" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/experiments/ultimatum_pairing">ultimatum_pairing</a>,
+<a class="reference external" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/experiments/story_chain">story_chain</a>,
+<a class="reference external" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/experiments/microsociety">microsociety</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>A group working through a stimulus set or a chain together, each
+member getting a trial on the same stimulus</p></td>
+<td><p><strong>A synchronized trial maker</strong>: a trial maker with a group type
+(<code class="docutils literal notranslate"><span class="pre">sync_group_type</span></code>), which gives the members trials on the same
+nodes and keeps them in step from trial to trial. Each time it
+prepares the group’s trials, they share a new
+<a class="reference internal" href="../reference/api/sync.html#psynet.sync.SyncGroupRound" title="psynet.sync.SyncGroupRound"><code class="xref py py-class docutils literal notranslate"><span class="pre">SyncGroupRound</span></code></a>.</p></td>
+<td><p><a class="reference external" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/experiments/create_rate_sync">create_rate_sync</a>,
+<a class="reference external" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/experiments/gibbs_within_sync">gibbs_within_sync</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>In a trial maker, the group can also share its trials. One member acts as the
+<strong>leader</strong>: PsyNet picks the leader’s next node as if they were taking the
+trial maker alone, and the other members get trials on the same node, so
+everyone sees the same stimulus in each round.</p>
+</section>
+<section id="changing-partners-between-rounds">
+<h2>Changing partners between rounds<a class="headerlink" href="#changing-partners-between-rounds" title="Link to this heading">#</a></h2>
+<section id="new-groups-for-each-round">
+<h3>New groups for each round<a class="headerlink" href="#new-groups-for-each-round" title="Link to this heading">#</a></h3>
+<p>Many economic games give players a new partner every round, so that each
+player meets several others, and nobody can build a reputation with one
+partner or pay them back in the next round: in an ultimatum game, for
+example, each round’s proposer faces a responder they haven’t met. Other
+designs change groups only once, such as from discussing in threes to
+bargaining in pairs.</p>
+<p>To change groups once, end the first groups at a step that all their members
+reach, a <em>group closer</em>, and form the new groups with a second grouper (see
+<a class="reference internal" href="../code/multiplayer/synchronization.html#sync-regrouping"><span class="std std-ref">Regrouping</span></a>).</p>
+<p>To give players new partners every round, start each round with a
+<em>regrouper</em>. Each time players reach it, it takes them out of their previous
+group and splits those waiting into new groups at random, giving out roles,
+such as proposer and responder, at random too. It doesn’t split them as soon
+as two are waiting, which would pair whoever finished at the same moment,
+often the same people every round: it collects players and splits them at a
+deadline, for example every 10 seconds (<code class="docutils literal notranslate"><span class="pre">every=10</span></code>). With
+<code class="docutils literal notranslate"><span class="pre">avoid_repeats=True</span></code> it keeps players apart from last round’s partners
+when it can, and with <code class="docutils literal notranslate"><span class="pre">keep_roles=True</span></code> each player keeps the role of their
+first group, for example a proposer who stays a proposer.</p>
+<p>If the players don’t divide evenly into groups, the one who has played the
+most rounds (with <code class="docutils literal notranslate"><span class="pre">keep_roles</span></code>, of the same role) <em>sits out</em> the round:
+they see a page saying so, and play again
+in a later round. A player who is late for a split joins the next one. If no
+further split comes within the regrouper’s maximum waiting time, for example
+after the last round, they are failed by default
+(<code class="docutils literal notranslate"><span class="pre">max_wait_action=&quot;fail&quot;</span></code>), unless the regrouper lets them continue without
+a group (<code class="docutils literal notranslate"><span class="pre">max_wait_action=&quot;continue_without_group&quot;</span></code>).</p>
+</section>
+<section id="cohorts-that-regroup-each-round">
+<h3>Cohorts that regroup each round<a class="headerlink" href="#cohorts-that-regroup-each-round" title="Link to this heading">#</a></h3>
+<p>When a regrouper splits everyone waiting, who a player can meet depends on
+how busy the experiment is: at a busy moment their partner is drawn from
+eight players, at a quiet one from two. Experimental economists keep this the
+same for everyone with <em>matching groups</em>: a fixed set of players, say four,
+whose members are paired with each other every round, and never with anyone
+else. In PsyNet, a grouper first forms these <strong>cohorts</strong>, which stay together
+for the whole game, and the regrouper then splits each cohort into new groups
+every round.
+Because the regrouper knows who is in the cohort, a round can start as soon as
+the whole cohort is back; the deadline only matters when someone is missing.</p>
+</section>
+</section>
+<section id="slow-players">
+<h2>Slow players<a class="headerlink" href="#slow-players" title="Link to this heading">#</a></h2>
+<p>Rounds need a plan for slow players, because a player who stops responding
+holds up their partners. Give decision pages a time limit. A player who runs
+out of time moves on, and their partners see that they ran out of time instead
+of waiting. A player who falls further behind, for example because they closed
+the tab, is late at the barrier after the decision. Usually, fail them: a
+failed participant’s contribution is no longer useful, so their session
+ends promptly, and they are paid for what they completed. Their partners
+carry on where the design allows. In <code class="docutils literal notranslate"><span class="pre">ultimatum_pairing</span></code>, the partner of
+a player failed this way is released alone and paired again in the next
+round; in a fixed group, the others carry on while the group keeps its
+quorum. Letting the late player carry on without their group is an
+advanced option, for designs where that is meaningful.</p>
+<p>After any barrier, a partner may be gone, so a page that uses a partner’s
+input must handle it being missing (see
+<a class="reference internal" href="../code/multiplayer/late_slow_and_leaving_players.html#late-remaining-players"><span class="std std-ref">What the remaining players see when someone times out</span></a>).</p>
+<p>Decide when the game ends: after a fixed number of rounds, when a player has
+sat out too often, or when too few players remain to form a group.</p>
+<p>See <a class="reference internal" href="../code/multiplayer/late_slow_and_leaving_players.html"><span class="doc">Late, slow and leaving players: case studies</span></a> for worked
+examples of each case.</p>
+</section>
+<section id="where-the-data-goes">
+<h2>Where the data goes<a class="headerlink" href="#where-the-data-goes" title="Link to this heading">#</a></h2>
+<p>Each trial records the group, the player’s role and the round,
+and how the round ended for the player (<code class="docutils literal notranslate"><span class="pre">trial.sync_group_outcome</span></code>), so
+the data can be analyzed round by round. A group’s rounds can be read back
+in order with <a class="reference internal" href="../reference/api/sync.html#psynet.sync.SyncGroup.rounds" title="psynet.sync.SyncGroup.rounds"><code class="xref py py-meth docutils literal notranslate"><span class="pre">SyncGroup.rounds()</span></code></a>.</p>
+</section>
+<section id="examples">
+<h2>Examples<a class="headerlink" href="#examples" title="Link to this heading">#</a></h2>
+<p>Each diagram shows a demo’s timeline as a sequence of blocks; a dashed box
+repeats. Several also have a demo played as a <a class="reference internal" href="live_games.html"><span class="doc">live game</span></a>.
+<a class="reference internal" href="../demos/index.html"><span class="doc">Demos</span></a> lists every demo.</p>
+<section id="the-same-partners-every-round">
+<h3>The same partners every round<a class="headerlink" href="#the-same-partners-every-round" title="Link to this heading">#</a></h3>
+<p>In <a class="reference external" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/experiments/rock_paper_scissors">rock_paper_scissors</a>, the same pair plays three rounds.
+Each player chooses within a time limit, a barrier scores the round, and both
+see the result. Rounds don’t need new groups when partners stay the same.</p>
+<figure class="align-default">
+<img alt="A grouper forms pairs. Then, for three rounds, players choose with a time limit, a barrier scores the round, and both see the result and can chat." src="../_images/rock_paper_scissors.svg" />
+</figure>
+<p>Played live, in <a class="reference external" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/experiments/rock_paper_scissors_live">rock_paper_scissors_live</a>,
+the pair plays two games on one page, each throw shown to both as soon as
+both have chosen.</p>
+<p>In <a class="reference external" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/experiments/create_rate_sync">create_rate_sync</a>, each member of a group of three
+writes an answer, then rates the others’ answers, and the group sees which
+answer won. One barrier waits until all answers are in, and another counts the
+votes.</p>
+<figure class="align-default">
+<img alt="A grouper forms groups of three. Then, for each trial, members create an answer, wait at a barrier, rate the others' answers, wait at a barrier that counts the votes, and see the results." src="../_images/create_rate_sync.svg" />
+</figure>
+<p>In <a class="reference external" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/experiments/story_chain">story_chain</a>, a group of three writes a story one
+sentence at a time, taking turns in seat order. While one member writes, the
+others wait at a barrier that shows them the story so far. The writer’s
+sentence is stored on the turn as soon as they submit it. A writer who runs
+out of time adds nothing that turn; a member who leaves plays no more turns,
+and the next member in seat order writes in their place. The last one left
+is failed, because nobody writes a group story alone.</p>
+<figure class="align-default">
+<img alt="A grouper forms groups of three. Then, for each turn, the writer adds a sentence while the others wait at a barrier that shows them the story so far. Finally everyone rates the story." src="../_images/story_chain.svg" />
+</figure>
+</section>
+<section id="a-shared-chain-of-stimuli">
+<h3>A shared chain of stimuli<a class="headerlink" href="#a-shared-chain-of-stimuli" title="Link to this heading">#</a></h3>
+<p>In <a class="reference external" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/experiments/gibbs_within_sync">gibbs_within_sync</a>, a group of three shares a chain of
+stimuli. The leader’s next stimulus is chosen as if they were taking the
+experiment alone, and everyone rates that same stimulus. Newcomers can join a
+group that has lost members; each is admitted when the group’s next trial is
+prepared, which is an admission point.</p>
+<figure class="align-default">
+<img alt="A grouper forms groups of three that newcomers can join. Then, for each trial, a barrier prepares the trial and admits newcomers, and every member rates the leader's stimulus." src="../_images/gibbs_within_sync.svg" />
+</figure>
+</section>
+<section id="groups-that-start-short">
+<span id="design-rounds-start-short"></span><h3>Groups that start short<a class="headerlink" href="#groups-that-start-short" title="Link to this heading">#</a></h3>
+<p>In <a class="reference external" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/experiments/crowd_estimate">crowd_estimate</a>, groups of up to four play a
+wisdom-of-crowds game; a group of three may start after a short wait. For
+each of two questions, every member estimates the answer, a barrier shares
+the group’s median, and members see everyone’s estimate and may revise their
+own. A group needs three members, because the median of two estimates is
+just their mean, so the group’s quorum is three. A member who stops
+responding is failed, and the others carry on while at least three remain.
+Nobody answers alone: a participant who finds no group, or whose group
+falls below three, is failed too.</p>
+<figure class="align-default">
+<img alt="A grouper forms groups of up to four that latecomers can join, and a barrier starts the game and closes the group to latecomers. Then, for each question, members estimate, a barrier shares the group's median, and members revise their estimate on a group page that shows everyone's estimate." src="../_images/crowd_estimate.svg" />
+</figure>
+</section>
+<section id="pairs-from-a-cohort">
+<h3>Pairs from a cohort<a class="headerlink" href="#pairs-from-a-cohort" title="Link to this heading">#</a></h3>
+<p>In <a class="reference external" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/experiments/ultimatum_pairing">ultimatum_pairing</a>, a grouper forms cohorts of four,
+or of two or three once the first player has waited a minute. Each round, the
+regrouper splits the cohort into pairs of a proposer and a responder. The
+proposer offers part of 10 coins, and the responder accepts or rejects the
+offer. A latecomer can join a cohort that started short, and is admitted at
+the next split, which is an admission point. A player who stops responding
+is failed, and their partner is paired again at the next split.</p>
+<figure class="align-default">
+<img alt="A grouper forms cohorts of four that latecomers can join. Then, for each round, a regrouper admits latecomers and splits the cohort into pairs, players decide with a time limit, a barrier waits for the partner, and both see the outcome." src="../_images/ultimatum_pairing.svg" />
+</figure>
+<p>Played live, in <a class="reference external" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/experiments/bargaining_live">bargaining_live</a>, each round’s
+pairs bargain for up to a minute: either player can propose a split at any
+time, and either can accept the other’s.</p>
+</section>
+<section id="carrying-on-when-members-leave">
+<span id="design-rounds-carry-on"></span><h3>Carrying on when members leave<a class="headerlink" href="#carrying-on-when-members-leave" title="Link to this heading">#</a></h3>
+<p>In <a class="reference external" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/experiments/public_goods">public_goods</a>, a group of three plays three rounds.
+Each round, every player privately puts some of their tokens in a shared pot,
+within a time limit; the pot grows by half and is shared between the players
+of that round, who then see everyone’s contributions and what they earned,
+paid as a bonus. A player who runs out of time puts nothing in, but keeps
+their tokens and their share. A player who returns the study or stops
+responding is failed and earns nothing for that round, and the other
+two carry on and share the pot between them. When only one player is left,
+that round is cancelled and that player is failed too, as is a participant
+for whom no group formed; failed participants are paid for the rounds they
+completed.
+Each round is one trial per player that pays that round’s bonus, so the data
+and the payments agree.</p>
+<figure class="align-default">
+<img alt="A grouper forms groups of three that carry on with two. Then, for three rounds, players give tokens with a time limit, a barrier shares the pot, and everyone sees the results. Finally each player sees their bonus, or why the game ended early." src="../_images/public_goods.svg" />
+</figure>
+<p>Played live, in <a class="reference external" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/experiments/public_goods_live">public_goods_live</a>, each
+member sees the others’ contributions as they change, and can change their
+own until the round’s time is up.</p>
+</section>
+<section id="a-society-whose-members-change">
+<span id="design-rounds-society"></span><h3>A society whose members change<a class="headerlink" href="#a-society-whose-members-change" title="Link to this heading">#</a></h3>
+<p>In <a class="reference external" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/experiments/microsociety">microsociety</a>, three players
+form a fishing society that plays round after round. Each round, every
+member picks a fishing spot and catches some fish, a barrier scores the round, and everyone sees where
+the others fished and what they caught. A newcomer is admitted at the start
+of a round, where they see the society’s recent catches and the tips left by
+earlier members. When a newcomer has made the society four, its
+longest-serving member retires at the end of the round. Members also stop
+after six rounds, and leave a tip for future members before they go.</p>
+<figure class="align-default">
+<img alt="A grouper forms a society of three that newcomers can join. Then, for each round of a membership, a barrier starts the round and admits newcomers, members fish with a time limit, a barrier scores the round and may retire the oldest member, and everyone sees all catches. Finally each member leaves a tip." src="../_images/microsociety.svg" />
+</figure>
+<p>Played live, in <a class="reference external" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/experiments/microsociety_live">microsociety_live</a>, the
+society fishes on one lake without rounds: newcomers sail on while the
+others fish, and each member leaves in their own time.</p>
+</section>
+</section>
+<section id="what-to-check-when-reviewing-round-based-experiments">
+<h2>What to check when reviewing round-based experiments<a class="headerlink" href="#what-to-check-when-reviewing-round-based-experiments" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>What do a player’s partners see when the player runs out of time, or is
+failed for being late? Does every page after a barrier handle a partner’s
+input being missing?</p></li>
+<li><p>Is sitting out fair, and do rounds a player sits out count towards their
+total?</p></li>
+<li><p>Does each round’s record hold what the analysis needs from the group?</p></li>
+</ul>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="../code/multiplayer/writing_a_round_based_experiment.html"><span class="doc">Writing a round-based experiment</span></a> shows how these
+ideas appear in <code class="docutils literal notranslate"><span class="pre">experiment.py</span></code>, using the
+<code class="docutils literal notranslate"><span class="pre">demos/experiments/ultimatum_pairing</span></code> demo.</p>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="groups.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Groups</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="live_games.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Live games</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-it-works">How it works</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cued-trials-or-a-synchronized-trial-maker">Cued trials or a synchronized trial maker</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#changing-partners-between-rounds">Changing partners between rounds</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#new-groups-for-each-round">New groups for each round</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cohorts-that-regroup-each-round">Cohorts that regroup each round</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#slow-players">Slow players</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-the-data-goes">Where the data goes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#examples">Examples</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-same-partners-every-round">The same partners every round</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-shared-chain-of-stimuli">A shared chain of stimuli</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#groups-that-start-short">Groups that start short</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pairs-from-a-cohort">Pairs from a cohort</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#carrying-on-when-members-leave">Carrying on when members leave</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-society-whose-members-change">A society whose members change</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-to-check-when-reviewing-round-based-experiments">What to check when reviewing round-based experiments</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/design/rounds.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitLab
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>CINT (Lucid) &#8212; PsyNet documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/demo_carousel.css?v=9d2f2d60" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=501727f4" />
+  
+  
+  <script defer src="../../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=eef4a3d2"></script>
+    <script src="../../_static/tabs.js?v=3ee01567"></script>
+    <script src="../../_static/js/demo_carousel.js?v=30ba205a"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'deploy/recruiters/cint';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/js/custom.js?v=ca86d9ac"></script>
+    <link rel="icon" href="../../_static/psynet.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Lab Recruiter" href="lab_recruiter.html" />
+    <link rel="prev" title="Prolific" href="prolific.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">PsyNet documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../how_deployment_works.html">How deployment works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../setting_up_a_server.html">Setting up a server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../running_a_study.html">Running a study</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Choosing a recruiter</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="prolific.html">Prolific</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">CINT (Lucid)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lab_recruiter.html">Lab Recruiter</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../reference/index.html">Deployment reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/ssh_server.html">SSH servers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/aws_automatic_provisioning.html">AWS automatic provisioning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/manual_server_setup.html">Manual server setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/deploy_tokens.html">Deploy tokens</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/deploy_from_archive.html">Deploying from archive</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/ad_page.html">The ad page</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/deployment_monitor.html">Deployment monitor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/errors.html">Error logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/setting_up_slack.html">Setting up Slack notifications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/troubleshooting.html">Troubleshooting deployments</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Deploying experiments</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Choosing a recruiter</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">CINT (Lucid)</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="cint-lucid">
+<span id="lab-deployment-cint"></span><h1>CINT (Lucid)<a class="headerlink" href="#cint-lucid" title="Link to this heading">#</a></h1>
+<p><a class="reference external" href="https://www.cint.com/">CINT</a> (formerly Lucid) is a survey marketplace
+with participants in many countries and languages. PsyNet still calls it
+Lucid in code, commands and configuration keys. The CINT account
+credentials, <code class="docutils literal notranslate"><span class="pre">lucid_api_key</span></code> and <code class="docutils literal notranslate"><span class="pre">lucid_sha1_hashing_key</span></code>, go in
+<code class="docutils literal notranslate"><span class="pre">~/.dallingerconfig</span></code>.</p>
+<div class="lab-note admonition">
+<p class="admonition-title">In a lab</p>
+<p>CINT accounts are usually held by the lab. Ask your lab administrator
+for the API credentials and the marketplace login.</p>
+</div>
+<section id="experiment-configuration">
+<h2>Experiment configuration<a class="headerlink" href="#experiment-configuration" title="Link to this heading">#</a></h2>
+<p>Set <code class="docutils literal notranslate"><span class="pre">wage_per_hour</span></code> to the minimum wage in the target country (one
+source is
+<a class="reference external" href="https://docs.google.com/spreadsheets/d/1Yl-eEsLTxFAVyZECZfRQnDlYM8ykY9xlJpnsTpi5oKQ/edit">this spreadsheet</a>).
+Put the duration in the title, plus Chrome, headphones or a microphone if
+needed, but not the payment.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Exp</span><span class="p">(</span><span class="n">psynet</span><span class="o">.</span><span class="n">experiment</span><span class="o">.</span><span class="n">Experiment</span><span class="p">):</span>
+    <span class="n">config</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="o">**</span><span class="n">recruiter_settings</span><span class="p">,</span>
+        <span class="s2">"initial_recruitment_size"</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span>
+        <span class="s2">"locale"</span><span class="p">:</span> <span class="n">LOCALE</span><span class="p">,</span>  <span class="c1"># ISO 639-1 code of the experiment language, e.g. "tr"</span>
+        <span class="s2">"auto_recruit"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="s2">"wage_per_hour"</span><span class="p">:</span> <span class="mf">6.5</span><span class="p">,</span>  <span class="c1"># minimum wage of the target country</span>
+        <span class="s2">"publish_experiment"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="s2">"title"</span><span class="p">:</span> <span class="s2">"Put your experiment title here (Chrome browser, ~XX mins)"</span><span class="p">,</span>
+        <span class="s2">"contact_email_on_error"</span><span class="p">:</span> <span class="s2">"you@example.org"</span><span class="p">,</span>
+    <span class="p">}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">recruiter_settings</span></code> comes from
+<a class="reference internal" href="../../reference/api/recruiters.html#psynet.recruiters.get_lucid_settings" title="psynet.recruiters.get_lucid_settings"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_lucid_settings()</span></code></a>, which sets the recruiter
+and loads the qualification file. It also sets <code class="docutils literal notranslate"><span class="pre">currency</span></code> to <code class="docutils literal notranslate"><span class="pre">&quot;EUR&quot;</span></code>
+and <code class="docutils literal notranslate"><span class="pre">show_reward</span></code> to <code class="docutils literal notranslate"><span class="pre">False</span></code>; CINT recruitment fails with
+<code class="docutils literal notranslate"><span class="pre">show_reward</span> <span class="pre">=</span> <span class="pre">True</span></code>. Its parameters:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">lucid_recruitment_config_path</span></code>: path to the qualification JSON
+file (see <a class="reference internal" href="#lab-deployment-cint-qualifications"><span class="std std-ref">Qualifications</span></a>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">termination_time_in_s</span></code>: the maximum time a participant can spend
+on the experiment.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">initial_response_within_s</span></code>: participants who do not reach the
+consent page within this time are terminated (default 180).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bid_incidence</span></code>: the expected percentage of participants who pass
+the qualifications (default 66). Set it to a realistic value, but as
+high as possible, and adjust it from the CINT reports.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">inactivity_timeout_in_s</span></code>: participants who do not click, type, or
+move the mouse for this long are terminated (default 120).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">no_focus_timeout_in_s</span></code>: participants who move the mouse outside the
+window or open another tab for this long are terminated (default 60).
+<strong>This applies on all pages</strong>, so choose a realistic value.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">aggressive_no_focus_timeout_in_s</span></code>: the same, but used on the
+qualification verification pages (default 3). Verify the
+qualifications on the first page to remove careless participants
+early.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">collects_pii</span></code>: whether the survey collects personally identifiable
+information (default <code class="docutils literal notranslate"><span class="pre">False</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">debug_recruiter</span></code>: set to <code class="docutils literal notranslate"><span class="pre">True</span></code> only for local testing. <code class="docutils literal notranslate"><span class="pre">psynet</span>
+<span class="pre">debug</span> <span class="pre">local</span></code> then uses <code class="docutils literal notranslate"><span class="pre">dev-lucid-recruiter</span></code>, which runs the CINT
+recruitment code but simulates the server’s requests to CINT instead of
+sending them, so no survey is created. At the end, the participant’s
+browser is still sent to CINT, which shows an error page. Remote debug
+deployments such as <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">ssh</span></code> still use the real recruiter
+and create a survey on CINT.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">psynet.recruiters</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_lucid_settings</span>
+
+<span class="n">recruiter_settings</span> <span class="o">=</span> <span class="n">get_lucid_settings</span><span class="p">(</span>
+    <span class="n">lucid_recruitment_config_path</span><span class="o">=</span><span class="n">LUCID_CONFIG_PATH</span><span class="p">,</span>
+    <span class="n">termination_time_in_s</span><span class="o">=</span><span class="mi">120</span> <span class="o">*</span> <span class="mi">60</span><span class="p">,</span>
+    <span class="n">debug_recruiter</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">initial_response_within_s</span><span class="o">=</span><span class="mi">180</span><span class="p">,</span>
+    <span class="n">bid_incidence</span><span class="o">=</span><span class="mi">66</span><span class="p">,</span>
+    <span class="n">inactivity_timeout_in_s</span><span class="o">=</span><span class="mi">120</span><span class="p">,</span>
+    <span class="n">no_focus_timeout_in_s</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span>
+    <span class="n">aggressive_no_focus_timeout_in_s</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">get_lucid_settings</span></code> reads the qualification file when <code class="docutils literal notranslate"><span class="pre">experiment.py</span></code>
+is imported, so the file must exist before any local run or test.</p>
+<p>Set <code class="docutils literal notranslate"><span class="pre">publish_experiment</span></code> in the config as well, because CINT deployment
+stops with an error when it is missing. With <code class="docutils literal notranslate"><span class="pre">True</span></code>, a live deployment sets
+the survey live immediately. With <code class="docutils literal notranslate"><span class="pre">False</span></code>, the survey is created without
+going live, so you can check it in the marketplace first.</p>
+<section id="consent">
+<h3>Consent<a class="headerlink" href="#consent" title="Link to this heading">#</a></h3>
+<p>CINT recruitment requires <code class="docutils literal notranslate"><span class="pre">LucidConsent</span></code> as the first consent page,
+optionally followed by <code class="docutils literal notranslate"><span class="pre">AudiovisualConsent</span></code> or <code class="docutils literal notranslate"><span class="pre">OpenScienceConsent</span></code>.
+Deployment fails with any other combination.</p>
+</section>
+</section>
+<section id="qualifications">
+<span id="lab-deployment-cint-qualifications"></span><h2>Qualifications<a class="headerlink" href="#qualifications" title="Link to this heading">#</a></h2>
+<p>Qualifications decide which panel members can take the survey. CINT has a
+standard qualification library, and each CINT account can add its own
+custom qualifications.</p>
+<div class="lab-note admonition">
+<p class="admonition-title">In a lab</p>
+<p>Check your lab’s internal deployment documentation for custom
+qualifications available on the lab’s CINT account.</p>
+</div>
+<section id="standard-cint-qualifications">
+<h3>Standard CINT qualifications<a class="headerlink" href="#standard-cint-qualifications" title="Link to this heading">#</a></h3>
+<p>Every account has the standard qualifications, for example <strong>HAS_AUDIO</strong>,
+which checks that the participant can play audio.</p>
+</section>
+<section id="languages-and-countries">
+<h3>Languages and countries<a class="headerlink" href="#languages-and-countries" title="Link to this heading">#</a></h3>
+<p>CINT identifies languages with three capital letters and countries with two.
+These are CINT’s own codes, not always ISO codes. To list them, run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>lucid<span class="w"> </span>locale
+</pre></div>
+</div>
+</section>
+<section id="creating-qualification-files">
+<h3>Creating qualification files<a class="headerlink" href="#creating-qualification-files" title="Link to this heading">#</a></h3>
+<p>Each language and country needs a qualification JSON file, which PsyNet
+uses at deployment to set up the survey’s qualifications. Generate the files
+with <a class="reference internal" href="../../reference/api/lucid.html#psynet.lucid.qualifications.create_lucid_recruitment_config" title="psynet.lucid.qualifications.create_lucid_recruitment_config"><code class="xref py py-func docutils literal notranslate"><span class="pre">create_lucid_recruitment_config()</span></code></a>,
+for example in a script that you adapt:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">tqdm</span><span class="w"> </span><span class="kn">import</span> <span class="n">tqdm</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">psynet.lucid.qualifications</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_lucid_recruitment_config</span>
+
+<span class="n">country_language_tags</span> <span class="o">=</span> <span class="p">((</span><span class="s2">"DUT"</span><span class="p">,</span> <span class="s2">"NL"</span><span class="p">),)</span>
+
+<span class="k">for</span> <span class="n">language_tag</span><span class="p">,</span> <span class="n">country_tag</span> <span class="ow">in</span> <span class="n">tqdm</span><span class="p">(</span><span class="n">country_language_tags</span><span class="p">):</span>
+    <span class="n">config_path</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"qualifications/lucid/lucid-</span><span class="si">{</span><span class="n">language_tag</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">country_tag</span><span class="si">}</span><span class="s2">.json"</span>
+
+    <span class="n">create_lucid_recruitment_config</span><span class="p">(</span>
+        <span class="n">language_tag</span><span class="o">=</span><span class="n">language_tag</span><span class="p">,</span>
+        <span class="n">country_tag</span><span class="o">=</span><span class="n">country_tag</span><span class="p">,</span>
+        <span class="n">question_answer_dict</span><span class="o">=</span><span class="p">{</span>
+            <span class="s2">"HAS_AUDIO"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Yes"</span><span class="p">],</span>
+        <span class="p">},</span>
+        <span class="n">config_path</span><span class="o">=</span><span class="n">config_path</span><span class="p">,</span>
+        <span class="n">debug</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+<p>Generating the file needs the CINT API credentials. The keys of
+<code class="docutils literal notranslate"><span class="pre">question_answer_dict</span></code> must be qualification names on your CINT account;
+otherwise <code class="docutils literal notranslate"><span class="pre">create_lucid_recruitment_config</span></code> raises <code class="docutils literal notranslate"><span class="pre">Unknown</span> <span class="pre">question</span></code>.
+The function also adds some qualifications itself: <code class="docutils literal notranslate"><span class="pre">TIMEOUT</span> <span class="pre">v1</span></code> with the
+answer <code class="docutils literal notranslate"><span class="pre">Agree</span></code>; mobile and tablet exclusions unless
+<code class="docutils literal notranslate"><span class="pre">allow_mobile_devices</span></code> is set; and a Chrome requirement when
+<code class="docutils literal notranslate"><span class="pre">force_google_chrome</span></code> is set. <code class="docutils literal notranslate"><span class="pre">debug=True</span></code> prints the English and
+translated text of each qualification.</p>
+<p>In <code class="docutils literal notranslate"><span class="pre">experiment.py</span></code>, point <code class="docutils literal notranslate"><span class="pre">get_lucid_settings</span></code> at the file for the
+language and country you are recruiting:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LANGUAGE</span> <span class="o">=</span> <span class="s2">"DUT"</span>  <span class="c1"># CINT language code, not the ISO code</span>
+<span class="n">COUNTRY</span> <span class="o">=</span> <span class="s2">"NL"</span>  <span class="c1"># CINT country code, not always the ISO code</span>
+<span class="n">LOCALE</span> <span class="o">=</span> <span class="s2">"nl"</span>  <span class="c1"># ISO 639-1 code of the experiment language</span>
+<span class="n">LUCID_CONFIG_PATH</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"qualifications/lucid/lucid-</span><span class="si">{</span><span class="n">LANGUAGE</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">COUNTRY</span><span class="si">}</span><span class="s2">.json"</span>
+</pre></div>
+</div>
+</section>
+<section id="confirming-qualifications-in-the-experiment">
+<h3>Confirming qualifications in the experiment<a class="headerlink" href="#confirming-qualifications-in-the-experiment" title="Link to this heading">#</a></h3>
+<p>Ask the key qualification questions again at the start of the experiment.
+Participants who meet the criteria continue, and those who don’t are
+terminated before they spend time on the study, which improves data quality.
+<a class="reference internal" href="../../reference/api/lucid.html#psynet.lucid.qualifications.verify_lucid_qualifications" title="psynet.lucid.qualifications.verify_lucid_qualifications"><code class="xref py py-func docutils literal notranslate"><span class="pre">verify_lucid_qualifications()</span></code></a> asks the
+qualification questions from the file and ends the experiment for answers the
+qualification doesn’t allow:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">psynet.experiment</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">psynet.consent</span><span class="w"> </span><span class="kn">import</span> <span class="n">LucidConsent</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">psynet.timeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">Timeline</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">psynet.page</span><span class="w"> </span><span class="kn">import</span> <span class="n">SuccessfulEndPage</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">psynet.lucid.qualifications</span><span class="w"> </span><span class="kn">import</span> <span class="n">verify_lucid_qualifications</span>
+
+<span class="n">LANGUAGE</span> <span class="o">=</span> <span class="s2">"DUT"</span>
+<span class="n">COUNTRY</span> <span class="o">=</span> <span class="s2">"NL"</span>
+<span class="n">LUCID_CONFIG_PATH</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"qualifications/lucid/lucid-</span><span class="si">{</span><span class="n">LANGUAGE</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">COUNTRY</span><span class="si">}</span><span class="s2">.json"</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Exp</span><span class="p">(</span><span class="n">psynet</span><span class="o">.</span><span class="n">experiment</span><span class="o">.</span><span class="n">Experiment</span><span class="p">):</span>
+    <span class="n">timeline</span> <span class="o">=</span> <span class="n">Timeline</span><span class="p">(</span>
+        <span class="n">verify_lucid_qualifications</span><span class="p">(</span><span class="n">LUCID_CONFIG_PATH</span><span class="p">),</span>
+        <span class="n">LucidConsent</span><span class="p">(),</span>
+        <span class="n">SuccessfulEndPage</span><span class="p">(),</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+<p>To ask only some of the questions, pass <code class="docutils literal notranslate"><span class="pre">question_names</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">verify_lucid_qualifications</span><span class="p">(</span>
+    <span class="n">LUCID_CONFIG_PATH</span><span class="p">,</span>
+    <span class="n">question_names</span><span class="o">=</span><span class="p">[</span><span class="s2">"HAS_AUDIO"</span><span class="p">],</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="after-deploying">
+<h2>After deploying<a class="headerlink" href="#after-deploying" title="Link to this heading">#</a></h2>
+<p>After you deploy, log in to the CINT marketplace. Then open the dashboard
+link printed in the terminal and open <strong>Recruiter &gt; Lucid</strong>, which links to
+the marketplace pages for the survey and shows its reports.</p>
+<img alt="../../_images/dashboard-lucid-tab.png" src="../../_images/dashboard-lucid-tab.png" style="width: 8.5in;" />
+<ol class="arabic">
+<li><p><strong>Check the qualifications.</strong> Click <strong>Qualifications</strong> to open the
+survey’s qualifications on the marketplace and check that they are set
+correctly.</p>
+<img alt="../../_images/dashboard-qualifications-button.png" src="../../_images/dashboard-qualifications-button.png" style="width: 8.5in;" />
+<img alt="../../_images/survey-qualifications.png" src="../../_images/survey-qualifications.png" style="width: 8.5in;" />
+</li>
+<li><p><strong>Set the quota.</strong> Click <strong>Quota</strong> to open the survey’s quota settings on
+the marketplace.</p>
+<img alt="../../_images/dashboard-quota-button.png" src="../../_images/dashboard-quota-button.png" style="width: 8.5in;" />
+<p>CINT counts a quota in one of two ways. With <strong>Completes</strong> (the default),
+the survey fills as respondents complete it. With <strong>Prescreens</strong>, it
+fills as respondents complete the marketplace prescreener. Switching to
+<strong>Prescreens</strong> with a small quota at the start limits how many
+participants arrive at once, which protects the server from overload and
+the experiment from crashing. Under <strong>CALCULATION TYPE</strong>, choose
+<strong>Prescreens</strong> and start with a quota such as 10, then raise it as the
+experiment runs smoothly. Switch back to <strong>Completes</strong> if recruitment
+slows down.</p>
+<img alt="../../_images/quota-calculation-type.png" src="../../_images/quota-calculation-type.png" style="width: 8.5in;" />
+</li>
+</ol>
+</section>
+<section id="monitoring">
+<span id="lab-deployment-cint-monitoring"></span><h2>Monitoring<a class="headerlink" href="#monitoring" title="Link to this heading">#</a></h2>
+<p>The dashboard’s <strong>Recruiter &gt; Lucid</strong> page shows the survey’s reports.
+Participants can’t contact you through CINT, so check these reports and the
+dashboard’s errors regularly.</p>
+<ol class="arabic">
+<li><p>Check how many participants are working, terminated and completed. Check
+the <strong>Termination reasons</strong> too, as they can reveal a problem with the
+experiment.</p>
+<img alt="../../_images/dashboard-status.png" src="../../_images/dashboard-status.png" style="width: 8.5in;" />
+</li>
+<li><p>Check the survey metrics. They settle only after the survey has run for
+a while, so early values can be misleading.</p>
+<ul class="simple">
+<li><p><strong>Conversion rate</strong>: the percentage of respondents who complete the
+study after leaving the marketplace prescreener. Aim for more than
+10%. To raise it, build quotas into the marketplace so that
+respondents aren’t turned away by quotas in the experiment itself.</p></li>
+<li><p><strong>Dropoff rate</strong>: the percentage of respondents who passed the
+qualifications but didn’t return to the marketplace. Aim for less
+than 20%. If it is higher, look for setup errors, for example in
+routing or in how images and videos are displayed.</p></li>
+<li><p><strong>Incidence rate</strong>: the percentage of respondents expected to qualify
+after qualification targeting. It comes from the <code class="docutils literal notranslate"><span class="pre">bid_incidence</span></code>
+argument of <code class="docutils literal notranslate"><span class="pre">get_lucid_settings</span></code> (default 66). Keep it as high as is
+realistic.</p></li>
+<li><p><strong>EPC (earnings per click)</strong>: the gross amount in dollars a supplier
+can expect for each respondent they send to the survey, which shows
+whether the survey is priced well. $0.20 to $0.30 is healthy; below
+$0.15, the survey struggles to attract respondents.</p></li>
+</ul>
+<img alt="../../_images/dashboard-metrics.png" src="../../_images/dashboard-metrics.png" style="width: 8.5in;" />
+</li>
+<li><p>Check the <strong>Respondents</strong> graph for how many participants enter the
+survey over time. If the number is falling off, adjust the quota.</p>
+<img alt="../../_images/respondents-over-time.png" src="../../_images/respondents-over-time.png" style="width: 8.5in;" />
+</li>
+<li><p>Check participant status on each survey page. Click a bar to see the
+participant IDs and termination reasons. A high termination rate early
+in the survey is normal.</p>
+<img alt="../../_images/responses-per-participant.png" src="../../_images/responses-per-participant.png" style="width: 8.5in;" />
+</li>
+<li><p>Check the completion and termination <strong>LOI</strong> (length of interview). The
+completion LOI should match your time estimate, and the termination LOI
+should be as low as possible. If either is higher than expected, look for
+errors in the experiment.</p>
+<img alt="../../_images/length-of-interview.png" src="../../_images/length-of-interview.png" style="width: 8.5in;" />
+</li>
+</ol>
+</section>
+<section id="ending-the-study">
+<h2>Ending the study<a class="headerlink" href="#ending-the-study" title="Link to this heading">#</a></h2>
+<p>PsyNet ends the survey for you. Once the participants who have finished plus
+those still working cover the target, it pauses entry by lowering the
+survey’s quota, and it sets the survey to <strong>Complete</strong> once nobody is still
+working; if some of them fail and more participants are needed, it reopens
+entry. Don’t set the survey to <strong>Complete</strong> yourself while participants are
+still working: Lucid records anyone who returns after that as “Survey Closed”
+rather than as a complete. To stop early, first stop new entrants by lowering the
+survey’s quota to the number of completes it already has, wait until no
+participants are working, then set it to <strong>Complete</strong>.</p>
+<p>Then export the data again before destroying the app (see
+<a class="reference internal" href="../running_a_study.html"><span class="doc">Running a study</span></a>).</p>
+<img alt="../../_images/termination.png" src="../../_images/termination.png" style="width: 8.5in;" />
+<section id="reconciling-participants">
+<h3>Reconciling participants<a class="headerlink" href="#reconciling-participants" title="Link to this heading">#</a></h3>
+<p>If participants were terminated for the wrong reason, or the experiment
+had errors, reconcile the survey once its status is <strong>Complete</strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>lucid<span class="w"> </span>compensate<span class="w"> </span>SURVEY_NUMBER<span class="w"> </span>RID_1<span class="w"> </span>RID_2<span class="w"> </span><span class="o">[</span>…<span class="o">]</span><span class="w"> </span>RID_N
+</pre></div>
+</div>
+<p>The command marks the listed RIDs as completed and every other participant
+as terminated. List every RID that should count as completed, <strong>including
+those already marked as completed</strong>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>The <a class="reference internal" href="../../skills/prepare-for-cint.html"><span class="doc">Prepare for Cint</span></a> skill walks through preparing an
+experiment for CINT.</p>
+</div>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="prolific.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Prolific</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="lab_recruiter.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Lab Recruiter</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#experiment-configuration">Experiment configuration</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#consent">Consent</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#qualifications">Qualifications</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#standard-cint-qualifications">Standard CINT qualifications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#languages-and-countries">Languages and countries</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-qualification-files">Creating qualification files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#confirming-qualifications-in-the-experiment">Confirming qualifications in the experiment</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#after-deploying">After deploying</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#monitoring">Monitoring</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ending-the-study">Ending the study</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reconciling-participants">Reconciling participants</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/deploy/recruiters/cint.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitLab
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

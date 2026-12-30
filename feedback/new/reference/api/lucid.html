@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Cint/Lucid | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=c601f6da" />
+<script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../../_static/site.js" defer></script>
+<script src="../../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../../genindex.html">
+<link rel="search" title="Search" href="../../search.html">
+<link rel="next" title="Capacity" href="capacity.html">
+<link rel="prev" title="Recruiters" href="recruiters.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../../learn.html">Learn</a>
+    <a href="../../build.html">Build</a>
+    <a href="../../run.html">Run</a>
+    <a href="../../demos/index.html">Demos</a>
+    <a href="../index.html" aria-current="true">Reference</a>
+    <a href="../../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="reference/api/lucid.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../../learn.html">Learn</a><a href="../../build.html">Build</a><a href="../../run.html">Run</a><a href="../../demos/index.html">Demos</a><a href="../index.html">Reference</a><a href="../../whats_new/index.html">What's new</a></div>
+  <div><a href="../../developer/index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Reference<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Reference"><a class="top" href="../index.html">Reference</a><ul>
+      <li><a href="../configuration.html">Configuration</a></li>
+      <li><a href="../command_line.html">Command line</a></li>
+      <li class="open"><a href="index.html">API reference</a><p class="caption">Project</p><ul>
+      <li><a href="experiment.html">Experiment</a></li>
+      <li><a href="command_line.html">Command-line implementation</a></li>
+      <li><a href="utils.html">Utils</a></li>
+      <li><a href="error.html">Error</a></li>
+      <li><a href="version.html">Version</a></li>
+      <li><a href="artifact.html">Artifact storage</a></li></ul><p class="caption">Timeline</p><ul>
+      <li><a href="timeline.html">Timeline</a></li>
+      <li><a href="end.html">End logic</a></li>
+      <li><a href="consent.html">Consent</a></li></ul><p class="caption">Pages</p><ul>
+      <li><a href="page.html">Page</a></li>
+      <li><a href="modular_page.html">ModularPage</a></li>
+      <li><a href="graphics.html">Graphics</a></li>
+      <li><a href="js_synth.html">JSSynth</a></li>
+      <li><a href="audio_mixer.html">AudioMixer</a></li>
+      <li><a href="static_resources.html">Static resources</a></li>
+      <li><a href="equipment.html">Equipment</a></li>
+      <li><a href="server_api.html">Server API</a></li></ul><p class="caption">Trials</p><ul>
+      <li><a href="trial/index.html">Trial</a></li></ul><p class="caption">Stimuli and media</p><ul>
+      <li><a href="asset.html">Asset</a></li>
+      <li><a href="media.html">Media</a></li></ul><p class="caption">Participants</p><ul>
+      <li><a href="participant.html">Participant</a></li>
+      <li><a href="exit.html">Participant exit</a></li>
+      <li><a href="prescreen.html">Prescreen</a></li>
+      <li><a href="demography.html">Demography</a></li>
+      <li><a href="recruiters.html">Recruiters</a></li>
+      <li><a href="#" aria-current="page">Cint/Lucid</a></li>
+      <li><a href="capacity.html">Capacity</a></li></ul><p class="caption">Groups</p><ul>
+      <li><a href="sync.html">Sync</a></li>
+      <li><a href="live_game.html">Live games</a></li>
+      <li><a href="chatroom.html">Chatroom</a></li>
+      <li><a href="pseudonym.html">Pseudonyms</a></li>
+      <li><a href="group_prompt.html">Group prompt</a></li></ul><p class="caption">Database</p><ul>
+      <li><a href="data.html">Data</a></li>
+      <li><a href="field.html">Field</a></li>
+      <li><a href="serialize.html">Serialize</a></li>
+      <li><a href="redis.html">Redis</a></li>
+      <li><a href="async_job.html">Async jobs</a></li></ul><p class="caption">Testing</p><ul>
+      <li><a href="bot.html">Bot</a></li></ul></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../index.html">Reference</a><span aria-hidden="true">/</span><a href="index.html">API reference</a></nav>
+  <article class="doc" role="main">
+  <section id="cint-lucid">
+<h1>Cint/Lucid<a class="headerlink" href="#cint-lucid" title="Link to this heading">¶</a></h1>
+<p>Helpers for recruiting through Cint (formerly Lucid). See
+<a class="reference internal" href="../../deploy/recruiters/cint.html"><span class="doc">CINT (Lucid)</span></a> for the full workflow.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.lucid.qualifications.create_lucid_recruitment_config">
+<span class="sig-prename descclassname"><span class="pre">psynet.lucid.qualifications.</span></span><span class="sig-name descname"><span class="pre">create_lucid_recruitment_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">language_tag</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">country_tag</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">question_answer_dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">config_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_mobile_devices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">force_google_chrome</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unique_ip</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unique_pid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">industry_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">study_type_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">debug</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">qualifications_dict</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">service</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/lucid/qualifications.html#create_lucid_recruitment_config"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.lucid.qualifications.create_lucid_recruitment_config" title="Link to this definition">¶</a></dt>
+<dd><p>Build the Lucid (Cint) recruitment config for one language-country pair.</p>
+<p>Looks up each qualification and its translated answer options through the Lucid API,
+so it needs the Lucid API credentials. It also adds <code class="docutils literal notranslate"><span class="pre">TIMEOUT</span> <span class="pre">v1</span></code> (answer <code class="docutils literal notranslate"><span class="pre">Agree</span></code>),
+mobile and tablet exclusions unless <code class="docutils literal notranslate"><span class="pre">allow_mobile_devices</span></code> is true, and a Chrome
+requirement when <code class="docutils literal notranslate"><span class="pre">force_google_chrome</span></code> is true.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>language_tag</strong> (<em>str</em>) – Three-letter Lucid language code (not an ISO tag); the API lists valid codes on error.</p></li>
+<li><p><strong>country_tag</strong> (<em>str</em>) – Two-letter Lucid country code (not an ISO code); the API lists valid codes on error.</p></li>
+<li><p><strong>question_answer_dict</strong> (<em>dict</em>) – Maps qualification names on your Lucid account to lists of allowed English answers.
+Modified in place to add <code class="docutils literal notranslate"><span class="pre">TIMEOUT</span> <span class="pre">v1</span></code>.</p></li>
+<li><p><strong>config_path</strong> (<em>str</em><em>, </em><em>optional</em>) – If given, write the config to this JSON file and return <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>allow_mobile_devices</strong> (<em>bool</em><em>, </em><em>optional</em>) – Defaults to the <code class="docutils literal notranslate"><span class="pre">allow_mobile_devices</span></code> config value.</p></li>
+<li><p><strong>force_google_chrome</strong> (<em>bool</em><em>, </em><em>optional</em>) – Defaults to the <code class="docutils literal notranslate"><span class="pre">force_google_chrome</span></code> config value. Deprecated; see
+<code class="docutils literal notranslate"><span class="pre">force_google_chrome</span></code> in the experiment config docs. Note that the Lucid
+qualification (QuestionID 1035) gates on Chrome brand only — Edge, Brave, and
+Opera participants are excluded at the recruitment stage even though PsyNet’s
+entry check admits them.</p></li>
+<li><p><strong>unique_ip</strong> (<em>bool</em>) – Require a unique IP address per participant.</p></li>
+<li><p><strong>unique_pid</strong> (<em>bool</em>) – Require a unique panelist ID per participant.</p></li>
+<li><p><strong>industry_id</strong> (<em>int</em>) – Lucid industry ID; default 30 (Other). Options: 1 Automotive, 2 Beauty/Cosmetics,
+3 Beverages - Alcoholic, 4 Beverages - Non Alcoholic, 5 Education,
+6 Electronics/Computer/Software, 7 Entertainment (Movies, Music, TV, etc),
+8 Fashion/Clothing, 9 Financial Services/Insurance, 10 Food/Snacks,
+11 Gambling/Lottery, 12 Healthcare/Pharmaceuticals, 13 Home (Utilities, Appliances, …),
+14 Home Entertainment (DVD, VHS), 15 Home Improvement/Real Estate/Construction,
+16 IT (Servers, Databases, etc), 17 Personal Care/Toiletries, 18 Pets, 19 Politics,
+20 Publishing (Newspaper, Magazines, Books), 21 Restaurants, 22 Sports,
+23 Telecommunications (phone, cell phone, cable), 24 Tobacco (Smokers), 25 Toys,
+26 Transportation/Shipping, 27 Travel, 28 Video Games, 29 Websites/Internet/E-Commerce,
+30 Other, 31 Sensitive Content, 32 Explicit Content.</p></li>
+<li><p><strong>study_type_id</strong> (<em>int</em>) – Lucid study type ID; default 1 (Adhoc). Options: 1 Adhoc, 2 Diary, 5 IHUT,
+8 Community Build, 9 Face to Face, 11 Recruit - Panel, 13 Tracking - Monthly,
+14 Tracking - Quarterly, 15 Tracking - Weekly, 16 Wave Study, 17 Qualitative Screening,
+18 Internal Use, 21 Incidence Check, 22 Recontact, 23 Ad Effectiveness Research,
+24 Proof Exposed, 25 Proof Control.</p></li>
+<li><p><strong>debug</strong> (<em>bool</em>) – Print the English and translated text of each qualification.</p></li>
+<li><p><strong>qualifications_dict</strong> (<em>dict</em><em>, </em><em>optional</em>) – Maps qualification names to Lucid question IDs. Fetched from the API if omitted;
+pass it to save time when building several configs.</p></li>
+<li><p><strong>config</strong> (<em>dallinger.config.Configuration</em><em>, </em><em>optional</em>) – Experiment config; loaded if omitted.</p></li>
+<li><p><strong>service</strong> (<a class="reference internal" href="#psynet.lucid.LucidService" title="psynet.lucid.LucidService"><em>LucidService</em></a><em>, </em><em>optional</em>) – Lucid service; created with <a class="reference internal" href="#psynet.lucid.get_lucid_service" title="psynet.lucid.get_lucid_service"><code class="xref py py-func docutils literal notranslate"><span class="pre">psynet.lucid.get_lucid_service()</span></code></a> if omitted.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The config (with <code class="docutils literal notranslate"><span class="pre">survey</span></code>, <code class="docutils literal notranslate"><span class="pre">qualifications</span></code>, <code class="docutils literal notranslate"><span class="pre">country</span></code> and <code class="docutils literal notranslate"><span class="pre">language</span></code> keys),
+or <code class="docutils literal notranslate"><span class="pre">None</span></code> if <code class="docutils literal notranslate"><span class="pre">config_path</span></code> is given.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict or None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.lucid.qualifications.verify_lucid_qualifications">
+<span class="sig-prename descclassname"><span class="pre">psynet.lucid.qualifications.</span></span><span class="sig-name descname"><span class="pre">verify_lucid_qualifications</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">question_names</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/lucid/qualifications.html#verify_lucid_qualifications"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.lucid.qualifications.verify_lucid_qualifications" title="Link to this definition">¶</a></dt>
+<dd><p>Re-ask Lucid qualification questions in the experiment, ending it for disallowed answers.</p>
+<p>Each question is shown in the participant’s language with two buttons; choosing an
+answer not allowed by the qualification terminates the experiment.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>config_path</strong> (<em>str</em>) – JSON file written by <a class="reference internal" href="#psynet.lucid.qualifications.create_lucid_recruitment_config" title="psynet.lucid.qualifications.create_lucid_recruitment_config"><code class="xref py py-func docutils literal notranslate"><span class="pre">create_lucid_recruitment_config()</span></code></a>.</p></li>
+<li><p><strong>question_names</strong> (<em>list</em><em> of </em><em>str</em><em>, </em><em>optional</em>) – Qualifications to ask. Defaults to all except the built-in <code class="docutils literal notranslate"><span class="pre">MS_</span></code> ones.
+Each must have exactly two answer options.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Timeline elements, one page per question.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.lucid.get_lucid_service">
+<span class="sig-prename descclassname"><span class="pre">psynet.lucid.</span></span><span class="sig-name descname"><span class="pre">get_lucid_service</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recruitment_config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/lucid.html#get_lucid_service"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.lucid.get_lucid_service" title="Link to this definition">¶</a></dt>
+<dd><p>Create a <a class="reference internal" href="#psynet.lucid.LucidService" title="psynet.lucid.LucidService"><code class="xref py py-class docutils literal notranslate"><span class="pre">LucidService</span></code></a> client for the Lucid (Cint) API.</p>
+<p>Reads <code class="docutils literal notranslate"><span class="pre">lucid_api_key</span></code> and <code class="docutils literal notranslate"><span class="pre">lucid_sha1_hashing_key</span></code> from the experiment config
+when run in an experiment directory (one with <code class="docutils literal notranslate"><span class="pre">config.txt</span></code>), otherwise from
+<code class="docutils literal notranslate"><span class="pre">~/.dallingerconfig</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>config</strong> (<em>dallinger.config.Configuration</em><em>, </em><em>optional</em>) – Experiment config; loaded if omitted. Ignored outside an experiment directory.</p></li>
+<li><p><strong>recruitment_config</strong> (<em>dict</em><em>, </em><em>optional</em>) – Lucid recruitment config, as returned by
+<a class="reference internal" href="#psynet.lucid.qualifications.create_lucid_recruitment_config" title="psynet.lucid.qualifications.create_lucid_recruitment_config"><code class="xref py py-func docutils literal notranslate"><span class="pre">psynet.lucid.qualifications.create_lucid_recruitment_config()</span></code></a>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#psynet.lucid.LucidService" title="psynet.lucid.LucidService">LucidService</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.lucid.LucidService">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.lucid.</span></span><span class="sig-name descname"><span class="pre">LucidService</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">api_key</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sha1_hashing_key</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exp_config</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recruitment_config</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_wait_secs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default_locale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'eng_gb'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/lucid.html#LucidService"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.lucid.LucidService" title="Link to this definition">¶</a></dt>
+<dd><p>Facade for Lucid Marketplace services provided via its HTTP API.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.lucid.DevLucidService">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.lucid.</span></span><span class="sig-name descname"><span class="pre">DevLucidService</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">recruitment_config</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exp_config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/lucid.html#DevLucidService"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.lucid.DevLucidService" title="Link to this definition">¶</a></dt>
+<dd><p>A <a class="reference internal" href="#psynet.lucid.LucidService" title="psynet.lucid.LucidService"><code class="xref py py-class docutils literal notranslate"><span class="pre">LucidService</span></code></a> that simulates the Lucid API instead of calling it.</p>
+<p><code class="docutils literal notranslate"><span class="pre">dev-lucid-recruiter</span></code> uses it, so that local runs and deployments with
+that recruiter never create, change or close a Lucid survey, and the
+server never sends respondent completions or terminations to Lucid. The
+simulated survey stays <code class="docutils literal notranslate"><span class="pre">awarded</span></code>, like a created survey that is not yet
+live. Lucid API calls that the recruiter doesn’t make raise
+<code class="xref py py-class docutils literal notranslate"><span class="pre">LucidServiceException</span></code> instead of reaching Lucid.</p>
+<p>The participant’s browser is still sent to Lucid’s callback URL at the
+end; Lucid rejects it and shows an error page.</p>
+</dd></dl>
+
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="recruiters.html" rel="prev"><span>Previous</span><b>Recruiters</b></a><a class="next" href="capacity.html" rel="next"><span>Next</span><b>Capacity</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#psynet.lucid.qualifications.create_lucid_recruitment_config"><code class="docutils literal notranslate"><span class="pre">create_lucid_recruitment_config()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.lucid.qualifications.verify_lucid_qualifications"><code class="docutils literal notranslate"><span class="pre">verify_lucid_qualifications()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.lucid.get_lucid_service"><code class="docutils literal notranslate"><span class="pre">get_lucid_service()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.lucid.LucidService"><code class="docutils literal notranslate"><span class="pre">LucidService</span></code></a></li>
+<li><a class="reference internal" href="#psynet.lucid.DevLucidService"><code class="docutils literal notranslate"><span class="pre">DevLucidService</span></code></a></li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/reference/api/lucid.rst">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../../introduction/index.html">About</a>
+    <a href="../../introduction/team.html">Team</a>
+    <a href="../../introduction/citing.html">Cite</a>
+    <a href="../../developer/index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

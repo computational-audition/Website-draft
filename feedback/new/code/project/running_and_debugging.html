@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Running and debugging locally | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=c601f6da" />
+<script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../../_static/site.js" defer></script>
+<script src="../../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../../genindex.html">
+<link rel="search" title="Search" href="../../search.html">
+<link rel="next" title="Using Git with an experiment" href="version_control_with_git.html">
+<link rel="prev" title="Managing dependencies" href="dependencies.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../../learn.html">Learn</a>
+    <a href="../../build.html" aria-current="true">Build</a>
+    <a href="../../run.html">Run</a>
+    <a href="../../demos/index.html">Demos</a>
+    <a href="../../reference/index.html">Reference</a>
+    <a href="../../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="code/project/running_and_debugging.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../../learn.html">Learn</a><a href="../../build.html">Build</a><a href="../../run.html">Run</a><a href="../../demos/index.html">Demos</a><a href="../../reference/index.html">Reference</a><a href="../../whats_new/index.html">What's new</a></div>
+  <div><a href="../../developer/index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Build<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Build"><a class="top" href="../../build.html">Build</a><ul>
+      <li><a href="../../design/index.html">Design</a></li>
+      <li class="open"><a href="../index.html">Code</a><p class="caption">Starting a project</p><ul>
+      <li><a href="agentic_programming.html">Working with a coding agent</a></li>
+      <li><a href="creating_an_experiment.html">Starting from a demo or an existing experiment</a></li>
+      <li><a href="experiment_directory.html">Experiment directory</a></li>
+      <li><a href="dependencies.html">Managing dependencies</a></li>
+      <li><a href="#" aria-current="page">Running and debugging locally</a></li>
+      <li><a href="version_control_with_git.html">Using Git with an experiment</a></li>
+      <li><a href="using_local_psynet_and_dallinger.html">Using a local copy of PsyNet or Dallinger</a></li></ul><p class="caption">Timeline</p><ul>
+      <li><a href="../writing_a_timeline.html">Writing a timeline</a></li></ul><p class="caption">Pages</p><ul>
+      <li><a href="../writing_pages.html">Writing pages</a></li>
+      <li><a href="../pages/control_gallery.html">Control gallery</a></li>
+      <li><a href="../pages/recording.html">Recording video and audio, and handling uploads</a></li>
+      <li><a href="../pages/event_management.html">Event management</a></li>
+      <li><a href="../pages/theming.html">Theming</a></li>
+      <li><a href="../pages/graphics.html">Graphics</a></li>
+      <li><a href="../pages/custom_front_ends.html">Custom front ends</a></li>
+      <li><a href="../pages/custom_routes.html">Exchanging data with the server</a></li>
+      <li><a href="../pages/unity_integration.html">Unity integration</a></li></ul><p class="caption">Trials</p><ul>
+      <li><a href="../writing_a_trial_maker.html">Writing a static trial maker</a></li>
+      <li><a href="../trials/keeping_a_task_on_one_page.html">Keeping a task on one page</a></li>
+      <li><a href="../writing_a_chain_experiment.html">Writing a chain experiment</a></li>
+      <li><a href="../trials/create_and_rate.html">Create and rate</a></li>
+      <li><a href="../trials/participant_and_trial_failure.html">Handling failed participants and trials</a></li></ul><p class="caption">Stimuli and media</p><ul>
+      <li><a href="../using_stimuli.html">Using stimuli and media</a></li>
+      <li><a href="../stimuli_on_s3.html">Hosting stimuli on S3</a></li>
+      <li><a href="../trials/assets.html">Managing assets</a></li></ul><p class="caption">Participants</p><ul>
+      <li><a href="../participants/consent.html">Consent</a></li>
+      <li><a href="../participants/prescreening_and_questionnaires.html">Pre-screening and questionnaires</a></li>
+      <li><a href="../participants/creating_prescreening_tasks.html">Creating pre-screening tasks</a></li>
+      <li><a href="../participants/payment.html">Payment</a></li>
+      <li><a href="../participants/internationalization.html">Internationalization</a></li></ul><p class="caption">Groups</p><ul>
+      <li><a href="../multiplayer/writing_a_round_based_experiment.html">Writing a round-based experiment</a></li>
+      <li><a href="../multiplayer/chatroom.html">Chatrooms</a></li>
+      <li><a href="../multiplayer/pseudonyms.html">Pseudonyms</a></li>
+      <li><a href="../multiplayer/synchronization.html">Groups and barriers in detail</a></li>
+      <li><a href="../multiplayer/late_slow_and_leaving_players.html">Late, slow and leaving players: case studies</a></li>
+      <li><a href="../multiplayer/live_game_tutorial.html">Building a live game</a></li>
+      <li><a href="../multiplayer/live_games.html">Live games: reference</a></li>
+      <li><a href="../multiplayer/realtime_interaction.html">Real-time interaction</a></li></ul><p class="caption">Database</p><ul>
+      <li><a href="classes_and_sqlalchemy.html">Querying and storing database objects</a></li></ul><p class="caption">Exercises</p><ul>
+      <li><a href="../exercises/timeline.html">Timeline exercise</a></li>
+      <li><a href="../exercises/graphics.html">Graphics exercise</a></li>
+      <li><a href="../exercises/js_synth.html">JSSynth exercises</a></li>
+      <li><a href="../exercises/donation_game.html">Donation game exercise</a></li></ul></li>
+      <li><a href="../../test/index.html">Test</a></li>
+      <li><a href="../../skills/index.html">Agent Skills</a></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../../build.html">Build</a><span aria-hidden="true">/</span><a href="../index.html">Writing code</a></nav>
+  <article class="doc" role="main">
+  <section id="running-and-debugging-locally">
+<h1>Running and debugging locally<a class="headerlink" href="#running-and-debugging-locally" title="Link to this heading">¶</a></h1>
+<section id="run-the-experiment-in-debug-mode">
+<h2>Run the experiment in debug mode<a class="headerlink" href="#run-the-experiment-in-debug-mode" title="Link to this heading">¶</a></h2>
+<p>Start the local database and cache, then the experiment:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>services<span class="w"> </span>ensure
+psynet<span class="w"> </span>debug<span class="w"> </span><span class="nb">local</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">services</span> <span class="pre">ensure</span></code> offers to start PostgreSQL and Redis in Docker if
+they aren’t running. <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code> starts the same web, worker and
+clock processes that a deployed experiment runs, which takes 10 to 15
+seconds, then opens the dashboard and a participant session in your browser.
+Start-up ends with a block like this (with <code class="docutils literal notranslate"><span class="pre">--no-browsers</span></code>, nothing is
+opened, and this block is how you reach the experiment):</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">Ready.</span>
+<span class="go">  Participant link: http://127.0.0.1:5000/ad?recruiter=hotair&amp;generate_tokens=1&amp;mode=debug</span>
+<span class="go">  Dashboard:        http://127.0.0.1:5000/dashboard/develop (user admin, password ...)</span>
+<span class="go">  Full log:         /tmp/psynet_develop/dallinger_develop/logs.jsonl</span>
+<span class="go">Press Ctrl+C to stop.</span>
+</pre></div>
+</div>
+<p>Press <kbd class="kbd docutils literal notranslate">Ctrl</kbd>+<kbd class="kbd docutils literal notranslate">C</kbd> in the terminal to stop it.</p>
+<div class="illustration"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 262" class="wide" role="img" aria-label="The command psynet debug local opens the dashboard and the experiment as a participant sees it" font-family="Inter, system-ui, sans-serif">
+  <defs><path id="docs-person" d="M0-13.9a5.9 5.9 0 1 0 .01 0ZM0-2.2C4.2-2.2 6-.2 7.2 3 8 5.4 8.6 7.2 8.6 9.2 8.6 11.2 8 12 6.4 12H-6.4C-8 12-8.6 11.2-8.6 9.2-8.6 7.2-8 5.4-7.2 3-6-.2-4.2-2.2 0-2.2Z"/></defs>
+  <g class="in" style="--i:0">
+    <rect x="20" y="52" width="250" height="128" rx="14" fill="var(--night-box, #222224)"/>
+    <text x="38" y="82" font-size="13.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#f2f2f3" xml:space="preserve">$ psynet debug local</text>
+    <text x="38" y="104.3" font-size="13.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#f2f2f3" xml:space="preserve"></text>
+    <text x="38" y="126.5" font-size="13.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#a9a9ae" xml:space="preserve">Ready.</text>
+    <text x="38" y="148.8" font-size="13.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#a9a9ae" xml:space="preserve">Press Ctrl+C to stop.</text>
+    <text x="145" y="210" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink, #1b1b1d)">Your terminal</text>
+  </g>
+  <path d="M282 100Q300.4 87.4 322 82M315.6 79.2L322 82L317.6 87.5" fill="none" stroke="var(--faint, #8a8a8f)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M282 116L322 116M316.4 111.8L322 116L316.4 120.2" fill="none" stroke="var(--faint, #8a8a8f)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g class="in" style="--i:1">
+    <rect x="334" y="24" width="226" height="176" rx="14" fill="var(--raised, #fff)"/>
+    <circle cx="350" cy="39" r="3.4" fill="var(--line, #c9c9cd)"/>
+    <circle cx="361" cy="39" r="3.4" fill="var(--line, #c9c9cd)"/>
+    <circle cx="372" cy="39" r="3.4" fill="var(--line, #c9c9cd)"/>
+    <text x="447" y="43.5" font-size="12.5" font-weight="500" text-anchor="middle" fill="var(--soft, #626266)">Dashboard</text>
+    <use href="#docs-person" transform="translate(362 81.4) scale(1.1)" fill="#009fe3"/>
+    <use href="#docs-person" transform="translate(388 81.4) scale(1.1)" fill="#f9b233"/>
+    <use href="#docs-person" transform="translate(414 81.4) scale(1.1)" fill="#be1622"/>
+    <use href="#docs-person" transform="translate(440 81.4) scale(1.1)" fill="#009640"/>
+    <text x="350" y="122" font-size="12" font-weight="500" fill="var(--ink, #1b1b1d)">Started</text>
+    <rect x="412" y="116" width="130" height="5" rx="2.5" fill="var(--button, #ececee)"/>
+    <rect x="412" y="116" width="117" height="5" rx="2.5" fill="var(--ink, #1b1b1d)"/>
+    <text x="350" y="148" font-size="12" font-weight="500" fill="var(--ink, #1b1b1d)">Trials</text>
+    <rect x="412" y="142" width="130" height="5" rx="2.5" fill="var(--button, #ececee)"/>
+    <rect x="412" y="142" width="80.6" height="5" rx="2.5" fill="var(--ink, #1b1b1d)"/>
+    <text x="350" y="174" font-size="12" font-weight="500" fill="var(--ink, #1b1b1d)">Finished</text>
+    <rect x="412" y="168" width="130" height="5" rx="2.5" fill="var(--button, #ececee)"/>
+    <rect x="412" y="168" width="45.5" height="5" rx="2.5" fill="var(--ink, #1b1b1d)"/>
+  </g>
+  <text x="447" y="226" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink, #1b1b1d)">Dashboard</text>
+  <text x="447" y="246" font-size="13.5" text-anchor="middle" fill="var(--soft, #626266)">for you</text>
+  <g class="in" style="--i:2">
+    <rect x="576" y="24" width="124" height="176" rx="14" fill="var(--raised, #fff)"/>
+    <circle cx="592" cy="39" r="3.4" fill="var(--line, #c9c9cd)"/>
+    <circle cx="603" cy="39" r="3.4" fill="var(--line, #c9c9cd)"/>
+    <circle cx="614" cy="39" r="3.4" fill="var(--line, #c9c9cd)"/>
+    <rect x="588" y="46" width="100" height="3" rx="1.5" fill="var(--button, #ececee)"/>
+    <rect x="588" y="46" width="38" height="3" rx="1.5" fill="var(--ink, #1b1b1d)"/>
+    <text x="638" y="76" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink, #1b1b1d)">How pleasant</text>
+    <text x="638" y="91.6" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink, #1b1b1d)">is this chord?</text>
+    <path d="M608 115.5V120.6M614 114.5V121.6M620 109.4V126.7M626 113.7V122.4M632 105.5V130.6M638 114V122.1M644 105.7V130.4M650 112.5V123.6M656 109.7V126.4M662 113.9V122.2M668 115.7V120.4" fill="none" stroke="#009fe3" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="602" cy="146" r="9" fill="var(--button, #ececee)"/>
+    <circle cx="626" cy="146" r="9" fill="var(--button, #ececee)"/>
+    <circle cx="650" cy="146" r="9" fill="var(--ink, #1b1b1d)"/>
+    <circle cx="674" cy="146" r="9" fill="var(--button, #ececee)"/>
+    <rect x="588" y="168" width="100" height="20" rx="8" fill="var(--ink, #1b1b1d)"/>
+    <text x="638" y="182" font-size="11" font-weight="600" text-anchor="middle" fill="var(--on-ink, #fff)">Next</text>
+  </g>
+  <text x="638" y="226" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink, #1b1b1d)">Experiment</text>
+  <text x="638" y="246" font-size="13.5" text-anchor="middle" fill="var(--soft, #626266)">for participants</text>
+</svg>
+</div><p>When a script or a coding agent starts <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code> in a
+background shell without a terminal, keep its standard input open and skip
+the browsers, for example
+<code class="docutils literal notranslate"><span class="pre">tail</span> <span class="pre">-f</span> <span class="pre">/dev/null</span> <span class="pre">|</span> <span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span> <span class="pre">--no-browsers</span></code>. Otherwise the
+server can stop without a log message when standard input closes.</p>
+<p>Most code changes, such as editing a page, adding timeline elements or
+changing code block logic, take effect when you save the file and refresh the
+page. Changes to assets in the timeline need a restart.</p>
+<p>To run the experiment inside its Docker image instead, as it runs when
+deployed, use <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span> <span class="pre">--docker</span></code>.</p>
+</section>
+<section id="run-several-experiments-at-once">
+<span id="running-several-local-experiments"></span><h2>Run several experiments at once<a class="headerlink" href="#run-several-experiments-at-once" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span> <span class="pre">local</span></code> runs in its own database, Redis server and port
+automatically, so you can run tests while <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code> is serving
+another experiment, and run several test sessions at once. Test sessions in
+the same experiment directory wait for each other, because both would
+replace its generated files.</p>
+<p>By default every <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code> uses port 5000, the <code class="docutils literal notranslate"><span class="pre">dallinger</span></code>
+PostgreSQL database, the Redis server on port 6379 and the
+<code class="docutils literal notranslate"><span class="pre">/tmp/psynet_develop/dallinger_develop</span></code> folder, so only one can run at a time; a second
+refuses to start while another uses the same port or database. To run
+another alongside it, for example when several coding agents test
+different experiments on one machine, add <code class="docutils literal notranslate"><span class="pre">--isolated</span></code> (coding agents
+also add <code class="docutils literal notranslate"><span class="pre">--no-browsers</span></code>):</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>psynet<span class="w"> </span>debug<span class="w"> </span><span class="nb">local</span><span class="w"> </span>--isolated
+<span class="go">Local PostgreSQL and Redis: OK.</span>
+<span class="go">Using database dallinger_test_5100, Redis 127.0.0.1:6479 and port 5100.</span>
+<span class="go">Experiment files OK (config.txt, experiment.py; 0 MB).</span>
+<span class="go">07:56:05 web    Development server on http://127.0.0.1:5100 (auto-reload on, debugger PIN 477-455-893)</span>
+<span class="go">07:56:08 web    Experiment launch complete!</span>
+
+<span class="go">Ready.</span>
+<span class="go">  Participant link: http://127.0.0.1:5100/ad?recruiter=hotair&amp;generate_tokens=1&amp;mode=debug</span>
+<span class="go">  Dashboard:        http://127.0.0.1:5100/dashboard/develop (user admin, password ...)</span>
+<span class="go">  Full log:         /tmp/psynet_develop_5100_k2x9q1ab/dallinger_develop/logs.jsonl</span>
+<span class="go">  Other terminals:  export DATABASE_URL=... REDIS_URL=... base_port=5100</span>
+<span class="go">Press Ctrl+C to stop.</span>
+</pre></div>
+</div>
+<p>In the same experiment directory, <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">export</span> <span class="pre">local</span></code>, <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">run-bot</span></code>,
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">db</span></code> and <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">experiment-variables</span></code> find the server by
+themselves and say which database they use. For other commands, or from
+another directory, run the <code class="docutils literal notranslate"><span class="pre">Other</span> <span class="pre">terminals</span></code> line in that terminal first.
+If you set <code class="docutils literal notranslate"><span class="pre">DATABASE_URL</span></code>, <code class="docutils literal notranslate"><span class="pre">REDIS_URL</span></code> or <code class="docutils literal notranslate"><span class="pre">base_port</span></code> yourself, they
+don’t look for the server and use your settings instead.</p>
+<p>Like a test session, the server then gets a free port from 5100 upwards, a
+fresh database and its own Redis server (or, without <code class="docutils literal notranslate"><span class="pre">redis-server</span></code> on
+your <code class="docutils literal notranslate"><span class="pre">PATH</span></code>, a spare database number on the shared one). These are
+temporary: stopping the server with <kbd class="kbd docutils literal notranslate">Ctrl</kbd>+<kbd class="kbd docutils literal notranslate">C</kbd> drops the database,
+stops or empties Redis and removes the development folder, so export any
+data you want to keep while it runs. The development folder’s parent gets
+a random suffix and only you can open it, so other users’ files in <code class="docutils literal notranslate"><span class="pre">/tmp</span></code>
+can’t get in its way.
+<code class="docutils literal notranslate"><span class="pre">--isolated</span></code> doesn’t work with <code class="docutils literal notranslate"><span class="pre">--docker</span></code>, which always uses port 5000.</p>
+<p>To keep a second server’s data between runs, give its terminal its own
+database, Redis server, port and development folder instead:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">PGPASSWORD</span><span class="o">=</span>dallinger<span class="w"> </span>createdb<span class="w"> </span>-h<span class="w"> </span>localhost<span class="w"> </span>-U<span class="w"> </span>dallinger<span class="w"> </span>dallinger_2
+redis-server<span class="w"> </span>--port<span class="w"> </span><span class="m">6381</span><span class="w"> </span>--bind<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>--dir<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="k">)</span><span class="s2">"</span><span class="w"> </span>--save<span class="w"> </span><span class="s2">""</span><span class="w"> </span>--daemonize<span class="w"> </span>yes
+
+<span class="nb">export</span><span class="w"> </span><span class="nv">DATABASE_URL</span><span class="o">=</span>postgresql://dallinger:dallinger@localhost/dallinger_2
+<span class="nb">export</span><span class="w"> </span><span class="nv">REDIS_URL</span><span class="o">=</span>redis://localhost:6381
+<span class="nb">export</span><span class="w"> </span><span class="nv">base_port</span><span class="o">=</span><span class="m">5010</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">dallinger_develop_directory</span><span class="o">=</span>/tmp/psynet_develop_2/dallinger_develop
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code> in that terminal then serves on port 5010 and leaves
+the other experiment’s processes and browsers alone. Change all four
+settings: the startup check only catches a shared port or database, and two
+runs that share a development folder overwrite each other’s files. Give
+each development folder a parent folder that holds nothing else, such as
+<code class="docutils literal notranslate"><span class="pre">/tmp/psynet_develop_2</span></code>, not <code class="docutils literal notranslate"><span class="pre">/tmp</span></code> itself: the auto-reloader scans
+every Python file under that parent, including other servers’ development
+folders (which link to their experiments’ files), so anything else there
+slows it down and restarts the server when it changes.
+Use a separate Redis server rather than another database number on the same
+server: Redis delivers PsyNet’s live notifications (for example waking a
+participant who waits on a page) to every database on a server, so two
+experiments sharing one would wake each other’s participants.</p>
+<p>Two runs in the same experiment directory still conflict, because each
+creates and removes generated files there. Tests wait for each other
+automatically, but tests and servers refuse to start while a server
+uses the same directory, and servers refuse while tests use it; to debug and
+test at once, or to debug twice, use a separate copy (such as a git worktree)
+of the experiment.</p>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">services</span> <span class="pre">list</span></code> shows which ports, databases and Redis servers the
+sessions you are running already use.</p>
+</section>
+<section id="set-a-breakpoint">
+<h2>Set a breakpoint<a class="headerlink" href="#set-a-breakpoint" title="Link to this heading">¶</a></h2>
+<p>PsyNet runs experiment code in subprocesses, which ordinary IDE breakpoints
+don’t reach. Use <a class="reference internal" href="#psynet.debugger" title="psynet.debugger"><code class="xref py py-func docutils literal notranslate"><span class="pre">psynet.debugger()</span></code></a> instead:</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.debugger">
+<span class="sig-prename descclassname"><span class="pre">psynet.</span></span><span class="sig-name descname"><span class="pre">debugger</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#psynet.debugger" title="Link to this definition">¶</a></dt>
+<dd><p>Create a breakpoint using debugpy.</p>
+<p>Standard IDE breakpoints don’t work out of the box with PsyNet because it makes
+heavy use of subprocesses, which cannot easily be accessed using standard IDE breakpoints.
+This function provides a breakpoint that should work well in these contexts,
+specifically when running <cite>psynet debug local</cite>.
+It uses debugpy, which is the default debugger for VSCode/Cursor.
+The following instructions assume you are using one of these two IDEs.
+If you are using PyCharm, you should use PyCharm’s remote Python debugger instead.</p>
+<p>Before you can use this functionality, you need to make sure your IDE workspace directory contains
+an appropriate launch.json file. In VSCode/Cursor, this file should be placed in the .vscode directory.
+We recommend the following:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="o">{</span>
+<span class="w">    </span><span class="s2">"version"</span>:<span class="w"> </span><span class="s2">"0.2.0"</span>,
+<span class="w">    </span><span class="s2">"configurations"</span>:<span class="w"> </span><span class="o">[</span>
+
+<span class="w">        </span><span class="o">{</span>
+<span class="w">            </span><span class="s2">"name"</span>:<span class="w"> </span><span class="s2">"Breakpoints in psynet debug local"</span>,
+<span class="w">            </span><span class="s2">"type"</span>:<span class="w"> </span><span class="s2">"debugpy"</span>,
+<span class="w">            </span><span class="s2">"request"</span>:<span class="w"> </span><span class="s2">"attach"</span>,
+<span class="w">            </span><span class="s2">"connect"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">                </span><span class="s2">"host"</span>:<span class="w"> </span><span class="s2">"localhost"</span>,
+<span class="w">                </span><span class="s2">"port"</span>:<span class="w"> </span><span class="m">5678</span>
+<span class="w">            </span><span class="o">}</span>,
+<span class="w">            </span><span class="s2">"pathMappings"</span>:<span class="w"> </span><span class="o">[</span>
+<span class="w">                </span><span class="o">{</span>
+<span class="w">                    </span><span class="s2">"localRoot"</span>:<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">fileDirname</span><span class="si">}</span><span class="s2">"</span>,
+<span class="w">                    </span><span class="s2">"remoteRoot"</span>:<span class="w"> </span><span class="s2">"/tmp/psynet_develop/dallinger_develop"</span>
+<span class="w">                </span><span class="o">}</span>
+<span class="w">            </span><span class="o">]</span>
+<span class="w">        </span><span class="o">}</span>
+<span class="w">    </span><span class="o">]</span>
+<span class="o">}</span>
+</pre></div>
+</div>
+<p>Once you have this file, you simply place <code class="docutils literal notranslate"><span class="pre">psynet.debugger()</span></code> in the code where you want to create a breakpoint.
+Once you run <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code>, you should see a message in your console that says “Press F5 to start debugging”.
+Pressing F5 should start the debugger. For instructions on how to use the debugger,
+see the <a class="reference external" href="https://code.visualstudio.com/docs/debugtest/debugging#_debug-actions">VSCode documentation</a>.</p>
+</dd></dl>
+
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">setup</span></code> creates the <code class="docutils literal notranslate"><span class="pre">.vscode/launch.json</span></code> file that this function
+needs.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">psynet.debugger</span></code> doesn’t work in your setup, use
+<a class="reference external" href="https://pypi.org/project/rpdb/">rpdb</a>, a remote version of Python’s
+<a class="reference external" href="https://docs.python.org/3/library/pdb.html#debugger-commands">pdb debugger</a>.
+It is installed with PsyNet. To set a breakpoint, add:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">rpdb</span><span class="p">;</span> <span class="n">rpdb</span><span class="o">.</span><span class="n">set_trace</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>When the code reaches the breakpoint, connect to it from another terminal:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>nc<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span><span class="m">4444</span>
+</pre></div>
+</div>
+</section>
+<section id="track-down-an-error">
+<h2>Track down an error<a class="headerlink" href="#track-down-an-error" title="Link to this heading">¶</a></h2>
+<p>Errors appear in the terminal running <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code>, with a
+traceback showing where they happened. If the traceback ends in PsyNet code,
+read that part of the PsyNet source to see what it expected. A breakpoint
+just before the failing line shows the values of the local variables.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">experiment.py</span></code> or a module it imports fails to load, PsyNet prints a
+shorter traceback: the lines from your experiment folder, plus the line where
+the error was raised. To see the full traceback, run the command again with
+<code class="docutils literal notranslate"><span class="pre">PSYNET_SHOW_TRACEBACK=1</span></code> (any value other than <code class="docutils literal notranslate"><span class="pre">0</span></code>, <code class="docutils literal notranslate"><span class="pre">false</span></code> or <code class="docutils literal notranslate"><span class="pre">no</span></code>
+works), for example
+<code class="docutils literal notranslate"><span class="pre">PSYNET_SHOW_TRACEBACK=1</span> <span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code>.</p>
+<p>If the cause is still unclear, simplify the experiment until the error
+disappears, for example by commenting out parts of the timeline. Share the
+smallest version that still fails when you ask for help.</p>
+<p>When a new participant opens the experiment, the browser console shows
+<code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/load-participant</span> <span class="pre">403</span> <span class="pre">(Forbidden)</span></code>. This is expected: the start page
+first asks whether the participant already exists, Dallinger answers 403
+with <code class="docutils literal notranslate"><span class="pre">participant_not_found</span></code> for someone new, and PsyNet then creates the
+participant.</p>
+</section>
+<section id="see-psynet-s-detailed-log-messages">
+<span id="detailed-log-messages"></span><h2>See PsyNet’s detailed log messages<a class="headerlink" href="#see-psynet-s-detailed-log-messages" title="Link to this heading">¶</a></h2>
+<p>By default the server log shows warnings, errors and important events, such
+as the experiment launching and recruitment decisions. PsyNet logs routine
+steps at DEBUG level, for example which node a trial maker selected for a
+participant, each evaluation of a while loop’s condition, each received
+response and the timings of requests that took less than a second. To show
+them too, add this to <code class="docutils literal notranslate"><span class="pre">experiment.py</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+
+<span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"psynet"</span><span class="p">)</span><span class="o">.</span><span class="n">setLevel</span><span class="p">(</span><span class="n">logging</span><span class="o">.</span><span class="n">DEBUG</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="inspect-the-experiment-in-the-dashboard">
+<h2>Inspect the experiment in the dashboard<a class="headerlink" href="#inspect-the-experiment-in-the-dashboard" title="Link to this heading">¶</a></h2>
+<p>The dashboard (see <a class="reference internal" href="../../deploy/reference/deployment_monitor.html#experiment-dashboard"><span class="std std-ref">The experiment dashboard</span></a>) shows the current state of
+the experiment. Its <strong>Database</strong> tab lists the objects in the database, and
+<strong>Monitor &gt; Monitoring</strong> shows the experiment’s networks.</p>
+</section>
+<section id="query-the-database-directly">
+<h2>Query the database directly<a class="headerlink" href="#query-the-database-directly" title="Link to this heading">¶</a></h2>
+<p>The local experiment stores its data in PostgreSQL. Connect with:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psql<span class="w"> </span>-h<span class="w"> </span>localhost<span class="w"> </span>-U<span class="w"> </span>dallinger<span class="w"> </span>-d<span class="w"> </span>dallinger
+</pre></div>
+</div>
+<p>The password is <code class="docutils literal notranslate"><span class="pre">dallinger</span></code>. The main tables are <code class="docutils literal notranslate"><span class="pre">participant</span></code>,
+<code class="docutils literal notranslate"><span class="pre">trial</span></code>, <code class="docutils literal notranslate"><span class="pre">response</span></code> (page answers), <code class="docutils literal notranslate"><span class="pre">node</span></code> and <code class="docutils literal notranslate"><span class="pre">network</span></code> (trial maker
+nodes and chains) and <code class="docutils literal notranslate"><span class="pre">asset</span></code>; <code class="docutils literal notranslate"><span class="pre">\dt</span></code> lists them all. For example:</p>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="c1">-- Recent participants</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">worker_id</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">creation_time</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">participant</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">creation_time</span><span class="w"> </span><span class="k">DESC</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+<span class="c1">-- Latest answers</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">answer</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">response</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">DESC</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="dependencies.html" rel="prev"><span>Previous</span><b>Managing dependencies</b></a><a class="next" href="version_control_with_git.html" rel="next"><span>Next</span><b>Using Git with an experiment</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#run-the-experiment-in-debug-mode">Run the experiment in debug mode</a></li>
+<li><a class="reference internal" href="#run-several-experiments-at-once">Run several experiments at once</a></li>
+<li><a class="reference internal" href="#set-a-breakpoint">Set a breakpoint</a><ul>
+<li><a class="reference internal" href="#psynet.debugger"><code class="docutils literal notranslate"><span class="pre">debugger()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#track-down-an-error">Track down an error</a></li>
+<li><a class="reference internal" href="#see-psynet-s-detailed-log-messages">See PsyNet’s detailed log messages</a></li>
+<li><a class="reference internal" href="#inspect-the-experiment-in-the-dashboard">Inspect the experiment in the dashboard</a></li>
+<li><a class="reference internal" href="#query-the-database-directly">Query the database directly</a></li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/code/project/running_and_debugging.rst">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../../introduction/index.html">About</a>
+    <a href="../../introduction/team.html">Team</a>
+    <a href="../../introduction/citing.html">Cite</a>
+    <a href="../../developer/index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

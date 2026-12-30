@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Handling failed participants and trials | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=c601f6da" />
+<script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../../_static/site.js" defer></script>
+<script src="../../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../../genindex.html">
+<link rel="search" title="Search" href="../../search.html">
+<link rel="next" title="Using stimuli and media" href="../using_stimuli.html">
+<link rel="prev" title="Create and rate" href="create_and_rate.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../../learn.html">Learn</a>
+    <a href="../../build.html" aria-current="true">Build</a>
+    <a href="../../run.html">Run</a>
+    <a href="../../demos/index.html">Demos</a>
+    <a href="../../reference/index.html">Reference</a>
+    <a href="../../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="code/trials/participant_and_trial_failure.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../../learn.html">Learn</a><a href="../../build.html">Build</a><a href="../../run.html">Run</a><a href="../../demos/index.html">Demos</a><a href="../../reference/index.html">Reference</a><a href="../../whats_new/index.html">What's new</a></div>
+  <div><a href="../../developer/index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Build<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Build"><a class="top" href="../../build.html">Build</a><ul>
+      <li><a href="../../design/index.html">Design</a></li>
+      <li class="open"><a href="../index.html">Code</a><p class="caption">Starting a project</p><ul>
+      <li><a href="../project/agentic_programming.html">Working with a coding agent</a></li>
+      <li><a href="../project/creating_an_experiment.html">Starting from a demo or an existing experiment</a></li>
+      <li><a href="../project/experiment_directory.html">Experiment directory</a></li>
+      <li><a href="../project/dependencies.html">Managing dependencies</a></li>
+      <li><a href="../project/running_and_debugging.html">Running and debugging locally</a></li>
+      <li><a href="../project/version_control_with_git.html">Using Git with an experiment</a></li>
+      <li><a href="../project/using_local_psynet_and_dallinger.html">Using a local copy of PsyNet or Dallinger</a></li></ul><p class="caption">Timeline</p><ul>
+      <li><a href="../writing_a_timeline.html">Writing a timeline</a></li></ul><p class="caption">Pages</p><ul>
+      <li><a href="../writing_pages.html">Writing pages</a></li>
+      <li><a href="../pages/control_gallery.html">Control gallery</a></li>
+      <li><a href="../pages/recording.html">Recording video and audio, and handling uploads</a></li>
+      <li><a href="../pages/event_management.html">Event management</a></li>
+      <li><a href="../pages/theming.html">Theming</a></li>
+      <li><a href="../pages/graphics.html">Graphics</a></li>
+      <li><a href="../pages/custom_front_ends.html">Custom front ends</a></li>
+      <li><a href="../pages/custom_routes.html">Exchanging data with the server</a></li>
+      <li><a href="../pages/unity_integration.html">Unity integration</a></li></ul><p class="caption">Trials</p><ul>
+      <li><a href="../writing_a_trial_maker.html">Writing a static trial maker</a></li>
+      <li><a href="keeping_a_task_on_one_page.html">Keeping a task on one page</a></li>
+      <li><a href="../writing_a_chain_experiment.html">Writing a chain experiment</a></li>
+      <li><a href="create_and_rate.html">Create and rate</a></li>
+      <li><a href="#" aria-current="page">Handling failed participants and trials</a></li></ul><p class="caption">Stimuli and media</p><ul>
+      <li><a href="../using_stimuli.html">Using stimuli and media</a></li>
+      <li><a href="../stimuli_on_s3.html">Hosting stimuli on S3</a></li>
+      <li><a href="assets.html">Managing assets</a></li></ul><p class="caption">Participants</p><ul>
+      <li><a href="../participants/consent.html">Consent</a></li>
+      <li><a href="../participants/prescreening_and_questionnaires.html">Pre-screening and questionnaires</a></li>
+      <li><a href="../participants/creating_prescreening_tasks.html">Creating pre-screening tasks</a></li>
+      <li><a href="../participants/payment.html">Payment</a></li>
+      <li><a href="../participants/internationalization.html">Internationalization</a></li></ul><p class="caption">Groups</p><ul>
+      <li><a href="../multiplayer/writing_a_round_based_experiment.html">Writing a round-based experiment</a></li>
+      <li><a href="../multiplayer/chatroom.html">Chatrooms</a></li>
+      <li><a href="../multiplayer/pseudonyms.html">Pseudonyms</a></li>
+      <li><a href="../multiplayer/synchronization.html">Groups and barriers in detail</a></li>
+      <li><a href="../multiplayer/late_slow_and_leaving_players.html">Late, slow and leaving players: case studies</a></li>
+      <li><a href="../multiplayer/live_game_tutorial.html">Building a live game</a></li>
+      <li><a href="../multiplayer/live_games.html">Live games: reference</a></li>
+      <li><a href="../multiplayer/realtime_interaction.html">Real-time interaction</a></li></ul><p class="caption">Database</p><ul>
+      <li><a href="../project/classes_and_sqlalchemy.html">Querying and storing database objects</a></li></ul><p class="caption">Exercises</p><ul>
+      <li><a href="../exercises/timeline.html">Timeline exercise</a></li>
+      <li><a href="../exercises/graphics.html">Graphics exercise</a></li>
+      <li><a href="../exercises/js_synth.html">JSSynth exercises</a></li>
+      <li><a href="../exercises/donation_game.html">Donation game exercise</a></li></ul></li>
+      <li><a href="../../test/index.html">Test</a></li>
+      <li><a href="../../skills/index.html">Agent Skills</a></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../../build.html">Build</a><span aria-hidden="true">/</span><a href="../index.html">Writing code</a></nav>
+  <article class="doc" role="main">
+  <section id="handling-failed-participants-and-trials">
+<h1>Handling failed participants and trials<a class="headerlink" href="#handling-failed-participants-and-trials" title="Link to this heading">¶</a></h1>
+<p>A failed <strong>participant</strong> leaves the experiment early through the unsuccessful
+end and does not count as a successful completion. A failed <strong>trial</strong> stays in
+the database and the export, marked as failed, but PsyNet leaves it out of
+balancing, recruitment targets and chain growth. The two are independent: a
+participant can be failed while their completed trials stay valid, and a
+trial can fail without failing its participant.</p>
+<div class="illustration"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 222" class="wide" role="img" aria-label="Three cases: one trial fails and the participant goes on, a participant fails and their finished trials are kept, and a failed performance check also fails the participant&#x27;s trials" font-family="Inter, system-ui, sans-serif">
+  <defs><path id="docs-person" d="M0-13.9a5.9 5.9 0 1 0 .01 0ZM0-2.2C4.2-2.2 6-.2 7.2 3 8 5.4 8.6 7.2 8.6 9.2 8.6 11.2 8 12 6.4 12H-6.4C-8 12-8.6 11.2-8.6 9.2-8.6 7.2-8 5.4-7.2 3-6-.2-4.2-2.2 0-2.2Z"/></defs>
+  <use href="#docs-person" transform="translate(42 36.8) scale(1.6)" fill="#009fe3"/>
+  <g class="in" style="--i:0">
+    <rect x="78" y="18" width="34" height="40" rx="8" fill="var(--raised, #fff)"/>
+    <path d="M90 38l3.6 3.8 7 -8" fill="none" stroke="#009640" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g class="in" style="--i:0.3">
+    <rect x="120" y="18" width="34" height="40" rx="8" fill="var(--button, #ececee)"/>
+    <path d="M132.5 33.5l9 9m0 -9l-9 9" fill="none" stroke="#be1622" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g class="in" style="--i:0.6">
+    <rect x="162" y="18" width="34" height="40" rx="8" fill="var(--raised, #fff)"/>
+    <path d="M174 38l3.6 3.8 7 -8" fill="none" stroke="#009640" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g class="in" style="--i:0.9">
+    <rect x="204" y="18" width="34" height="40" rx="8" fill="var(--raised, #fff)"/>
+    <path d="M216 38l3.6 3.8 7 -8" fill="none" stroke="#009640" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g class="in" style="--i:1.2">
+    <rect x="246" y="18" width="34" height="40" rx="8" fill="var(--raised, #fff)"/>
+    <path d="M258 38l3.6 3.8 7 -8" fill="none" stroke="#009640" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path d="M294 38L322 38M316.4 33.8L322 38L316.4 42.2" fill="none" stroke="var(--faint, #8a8a8f)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="372" y="34" font-size="15" font-weight="600" fill="var(--ink, #1b1b1d)">A trial fails</text>
+  <text x="372" y="54" font-size="13.5" fill="var(--soft, #626266)">The participant goes on</text>
+  <use href="#docs-person" transform="translate(42 104.8) scale(1.6)" fill="#f9b233"/>
+  <g class="in" style="--i:1">
+    <rect x="78" y="86" width="34" height="40" rx="8" fill="var(--raised, #fff)"/>
+    <path d="M90 106l3.6 3.8 7 -8" fill="none" stroke="#009640" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g class="in" style="--i:1.3">
+    <rect x="120" y="86" width="34" height="40" rx="8" fill="var(--raised, #fff)"/>
+    <path d="M132 106l3.6 3.8 7 -8" fill="none" stroke="#009640" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g class="in" style="--i:1.6">
+    <rect x="162" y="86" width="34" height="40" rx="8" fill="var(--raised, #fff)"/>
+    <path d="M174 106l3.6 3.8 7 -8" fill="none" stroke="#009640" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g class="in" style="--i:1.9">
+    <rect x="204" y="86" width="34" height="40" rx="8" fill="var(--button, #ececee)"/>
+    <path d="M216.5 101.5l9 9m0 -9l-9 9" fill="none" stroke="#be1622" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g class="in" style="--i:2.4">
+    <path d="M252 106h26m-7-7l7 7-7 7" fill="none" stroke="var(--faint, #8a8a8f)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M290 90v32" fill="none" stroke="#be1622" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="372" y="102" font-size="15" font-weight="600" fill="var(--ink, #1b1b1d)">A participant leaves early</text>
+  <text x="372" y="122" font-size="13.5" fill="var(--soft, #626266)">Finished trials are kept</text>
+  <use href="#docs-person" transform="translate(42 172.8) scale(1.6)" fill="#009640"/>
+  <g class="in" style="--i:2">
+    <rect x="78" y="154" width="34" height="40" rx="8" fill="var(--button, #ececee)"/>
+    <path d="M90.5 169.5l9 9m0 -9l-9 9" fill="none" stroke="#be1622" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g class="in" style="--i:2.3">
+    <rect x="120" y="154" width="34" height="40" rx="8" fill="var(--button, #ececee)"/>
+    <path d="M132.5 169.5l9 9m0 -9l-9 9" fill="none" stroke="#be1622" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g class="in" style="--i:2.6">
+    <rect x="162" y="154" width="34" height="40" rx="8" fill="var(--button, #ececee)"/>
+    <path d="M174.5 169.5l9 9m0 -9l-9 9" fill="none" stroke="#be1622" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g class="in" style="--i:2.9">
+    <rect x="204" y="154" width="34" height="40" rx="8" fill="var(--button, #ececee)"/>
+    <path d="M216.5 169.5l9 9m0 -9l-9 9" fill="none" stroke="#be1622" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g class="in" style="--i:3.2">
+    <rect x="246" y="154" width="34" height="40" rx="8" fill="var(--button, #ececee)"/>
+    <path d="M258.5 169.5l9 9m0 -9l-9 9" fill="none" stroke="#be1622" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g class="in" style="--i:3.4">
+    <path d="M294 174h26m-7-7l7 7-7 7" fill="none" stroke="var(--faint, #8a8a8f)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M332 158v32" fill="none" stroke="#be1622" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="372" y="170" font-size="15" font-weight="600" fill="var(--ink, #1b1b1d)">A performance check fails</text>
+  <text x="372" y="190" font-size="13.5" fill="var(--soft, #626266)">In a static trial maker, their trials fail too</text>
+</svg>
+</div><section id="failing-a-trial">
+<h2>Failing a trial<a class="headerlink" href="#failing-a-trial" title="Link to this heading">¶</a></h2>
+<p>Call <a class="reference internal" href="../../reference/api/trial/main.html#psynet.trial.main.Trial.fail" title="psynet.trial.main.Trial.fail"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fail()</span></code></a> with a reason. The reason is stored
+in the trial’s <code class="docutils literal notranslate"><span class="pre">failed_reason</span></code> field. Failure cannot be undone. In
+<code class="docutils literal notranslate"><span class="pre">demos/experiments/create_and_rate/gap</span></code>, creators can reject their own
+recording:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="k">def</span><span class="w"> </span><span class="nf">format_answer</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">raw_answer</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="n">answer</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">format_answer</span><span class="p">(</span><span class="n">raw_answer</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">answer</span><span class="p">[</span><span class="s2">"decision_page"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"My own recording is bad"</span><span class="p">:</span>
+            <span class="c1"># Fail current recording</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="n">reason</span><span class="o">=</span><span class="s2">"My own recording is bad"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">answer</span>
+</pre></div>
+</div>
+<p>PsyNet also fails trials itself:</p>
+<ul class="simple">
+<li><p>when recording analysis returns <code class="docutils literal notranslate"><span class="pre">&quot;failed&quot;:</span> <span class="pre">True</span></code>;</p></li>
+<li><p>when the participant has not responded <code class="docutils literal notranslate"><span class="pre">response_timeout_sec</span></code> seconds
+after the trial was created, or with <code class="docutils literal notranslate"><span class="pre">prepare_trials_in_advance</span></code> after
+they reached it (a trial maker attribute, default five
+minutes; <code class="docutils literal notranslate"><span class="pre">None</span></code> turns the timeout off). If they submit later, the answer is still stored, but the trial
+stays failed and the participant is not failed. With
+<code class="docutils literal notranslate"><span class="pre">prepare_trials_in_advance</span></code>, the trials prepared after it, which the
+participant never reached, are failed at the same time with
+<code class="docutils literal notranslate"><span class="pre">failed_reason=&quot;not_presented&quot;</span></code>;</p></li>
+<li><p>when the participant fails or leaves before completing the trial;</p></li>
+<li><p>when background work for the trial raises an error: <code class="docutils literal notranslate"><span class="pre">async_post_trial</span></code>
+(<code class="docutils literal notranslate"><span class="pre">failed_reason=&quot;async_post_trial_failed&quot;</span></code>), an async job that
+fails or times out, such as an asset deposit, or <code class="docutils literal notranslate"><span class="pre">on_finalized</span></code> when PsyNet
+finalizes the trial in the background
+(<code class="docutils literal notranslate"><span class="pre">failed_reason=&quot;finalize_backstop_error&quot;</span></code>). Errors raised by this work
+are also recorded and reported to the researcher.</p></li>
+</ul>
+<p>A failed trial does not fail its participant. If the trial gives feedback,
+<a class="reference internal" href="../../reference/api/trial/main.html#psynet.trial.main.Trial.show_feedback" title="psynet.trial.main.Trial.show_feedback"><code class="xref py py-meth docutils literal notranslate"><span class="pre">show_feedback()</span></code></a> still runs and should check
+<code class="docutils literal notranslate"><span class="pre">self.failed</span></code>, because <code class="docutils literal notranslate"><span class="pre">score</span></code> and other results of
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">on_finalized()</span></code> may be missing.</p>
+</section>
+<section id="failing-a-participant">
+<h2>Failing a participant<a class="headerlink" href="#failing-a-participant" title="Link to this heading">¶</a></h2>
+<p>Call <a class="reference internal" href="../../reference/api/participant.html#psynet.participant.Participant.fail" title="psynet.participant.Participant.fail"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fail()</span></code></a> with a reason, which is
+appended to <code class="docutils literal notranslate"><span class="pre">participant.failure_tags</span></code>. PsyNet then:</p>
+<ul class="simple">
+<li><p>fails the participant’s incomplete trials, including the one on screen,
+and keeps their completed trials;</p></li>
+<li><p>removes them from any sync groups;</p></li>
+<li><p>sends them to the unsuccessful end, unless they have already finished.</p></li>
+</ul>
+<p>When <code class="docutils literal notranslate"><span class="pre">fail()</span></code> runs in the timeline, for example in a
+<a class="reference internal" href="../../reference/api/timeline.html#psynet.timeline.CodeBlock" title="psynet.timeline.CodeBlock"><code class="xref py py-class docutils literal notranslate"><span class="pre">CodeBlock</span></code></a>, the redirect is immediate. When it runs
+in a background process, such as a timeout or an action on the dashboard,
+the participant is redirected the next time they submit a page.</p>
+<p>A participant who has already finished can still be failed, for example after
+checking their data; they are not redirected. To run extra code whenever a
+participant is failed, place a <a class="reference internal" href="../../reference/api/timeline.html#psynet.timeline.ParticipantFailRoutine" title="psynet.timeline.ParticipantFailRoutine"><code class="xref py py-class docutils literal notranslate"><span class="pre">ParticipantFailRoutine</span></code></a>
+in the timeline. Do not override
+<a class="reference internal" href="../../reference/api/experiment.html#psynet.experiment.Experiment.fail_participant" title="psynet.experiment.Experiment.fail_participant"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fail_participant()</span></code></a>; PsyNet raises an
+error if an experiment does.</p>
+</section>
+<section id="participants-who-leave-early">
+<h2>Participants who leave early<a class="headerlink" href="#participants-who-leave-early" title="Link to this heading">¶</a></h2>
+<p>When the recruiter reports that a participant has abandoned or returned the
+study, or been reassigned, PsyNet fails the participant with the tag
+<code class="docutils literal notranslate"><span class="pre">premature_exit</span></code>. As with any participant failure, their incomplete trials
+fail and their completed trials stay. Participants who have already
+completed the experiment are not affected.</p>
+<p>To control how many participants or responses are collected, use
+<code class="docutils literal notranslate"><span class="pre">recruit_mode=&quot;n_participants&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">recruit_mode=&quot;n_trials&quot;</span></code> on the trial
+maker, not trial failure.</p>
+</section>
+<section id="performance-checks">
+<h2>Performance checks<a class="headerlink" href="#performance-checks" title="Link to this heading">¶</a></h2>
+<p>When a participant fails a trial maker’s performance check,
+<code class="docutils literal notranslate"><span class="pre">fail_trials_on_participant_performance_check</span></code> decides whether their
+completed trials in that trial maker fail too. Set it to <code class="docutils literal notranslate"><span class="pre">True</span></code> when failing
+the check means the responses should not be analyzed, as with bots, nonsense
+responses or failed attention checks. Set it to <code class="docutils literal notranslate"><span class="pre">False</span></code> when the check only
+decides whether the participant may continue, so the collected trials remain
+valid measurements. The setting applies to each trial maker separately.</p>
+<p>The defaults are:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Trial maker</p></th>
+<th class="head"><p>Completed trials after a failed performance check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="../../reference/api/trial/static.html#psynet.trial.static.StaticTrialMaker" title="psynet.trial.static.StaticTrialMaker"><code class="xref py py-class docutils literal notranslate"><span class="pre">StaticTrialMaker</span></code></a></p></td>
+<td><p>Failed</p></td>
+</tr>
+<tr class="row-odd"><td><p>Dense trial makers (<a class="reference internal" href="../../reference/api/trial/dense.html#module-psynet.trial.dense" title="psynet.trial.dense"><code class="xref py py-mod docutils literal notranslate"><span class="pre">psynet.trial.dense</span></code></a>)</p></td>
+<td><p>Failed</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../../reference/api/trial/chain.html#psynet.trial.chain.ChainTrialMaker" title="psynet.trial.chain.ChainTrialMaker"><code class="xref py py-class docutils literal notranslate"><span class="pre">ChainTrialMaker</span></code></a></p></td>
+<td><p>Kept</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../reference/api/trial/graph.html#psynet.trial.graph.GraphChainTrialMaker" title="psynet.trial.graph.GraphChainTrialMaker"><code class="xref py py-class docutils literal notranslate"><span class="pre">GraphChainTrialMaker</span></code></a></p></td>
+<td><p>Kept</p></td>
+</tr>
+<tr class="row-even"><td><p>Built-in pre-screening tasks</p></td>
+<td><p>Failed, except <code class="docutils literal notranslate"><span class="pre">FreeTappingRecordTest</span></code>, which keeps them</p></td>
+</tr>
+</tbody>
+</table>
+<p>Chain trial makers keep completed trials by default because failing a trial
+can also fail the nodes built from it, as described in the next section.</p>
+</section>
+<section id="failure-propagation">
+<h2>Failure propagation<a class="headerlink" href="#failure-propagation" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">propagate_failure</span></code> (default <code class="docutils literal notranslate"><span class="pre">True</span></code> for chain trial makers) decides
+whether failing a trial also fails the objects built from it. When a
+finalized trial contributed to the next node in a chain, failing the trial
+fails that node (<code class="docutils literal notranslate"><span class="pre">node.child</span></code>) and its descendants. An incomplete trial
+never contributed to a node, so failing it does not propagate. Enable
+propagation only where the later objects’ validity depends on the failed
+trial.</p>
+<p>Within-participant chains stay unfailed when their participant fails. Their
+completed trials follow the performance-check setting above.</p>
+</section>
+<section id="failed-trials-in-analysis">
+<h2>Failed trials in analysis<a class="headerlink" href="#failed-trials-in-analysis" title="Link to this heading">¶</a></h2>
+<p>Exported trial tables include <code class="docutils literal notranslate"><span class="pre">failed</span></code> and <code class="docutils literal notranslate"><span class="pre">failed_reason</span></code> columns, and
+the participant table includes <code class="docutils literal notranslate"><span class="pre">failure_tags</span></code>. The <code class="docutils literal notranslate"><span class="pre">presented_at</span></code> column
+records when the participant reached each trial, and is empty for trials they
+never reached, such as trials prepared in advance after the one where they
+stopped or failed. It records when the server reached the trial: a trial
+shown in advance whose previous answer never reached the server, for example
+because the participant closed the page, stays empty. Analyses normally leave out
+failed trials. In code, <code class="docutils literal notranslate"><span class="pre">participant.alive_trials</span></code> and
+<code class="docutils literal notranslate"><span class="pre">node.alive_trials</span></code> list the trials that have not failed, and queries can
+filter on the column:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">StaticTrial</span><span class="o">.</span><span class="n">query</span><span class="o">.</span><span class="n">filter_by</span><span class="p">(</span><span class="n">trial_maker_id</span><span class="o">=</span><span class="s2">"ratings"</span><span class="p">,</span> <span class="n">failed</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+</pre></div>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="../../reference/api/participant.html"><span class="doc">Participant</span></a> and <a class="reference internal" href="../../reference/api/trial/main.html"><span class="doc">Main</span></a> in
+the API reference.</p>
+</div>
+</section>
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="create_and_rate.html" rel="prev"><span>Previous</span><b>Create and rate</b></a><a class="next" href="../using_stimuli.html" rel="next"><span>Next</span><b>Using stimuli and media</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#failing-a-trial">Failing a trial</a></li>
+<li><a class="reference internal" href="#failing-a-participant">Failing a participant</a></li>
+<li><a class="reference internal" href="#participants-who-leave-early">Participants who leave early</a></li>
+<li><a class="reference internal" href="#performance-checks">Performance checks</a></li>
+<li><a class="reference internal" href="#failure-propagation">Failure propagation</a></li>
+<li><a class="reference internal" href="#failed-trials-in-analysis">Failed trials in analysis</a></li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/code/trials/participant_and_trial_failure.rst">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../../introduction/index.html">About</a>
+    <a href="../../introduction/team.html">Team</a>
+    <a href="../../introduction/citing.html">Cite</a>
+    <a href="../../developer/index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

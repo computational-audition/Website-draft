@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Contributing a feature/bugfix | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=c601f6da" />
+<script src="../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../_static/site.js" defer></script>
+<script src="../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../genindex.html">
+<link rel="search" title="Search" href="../search.html">
+<link rel="next" title="Branch review in Cursor" href="branch_review.html">
+<link rel="prev" title="Setting up a development checkout" href="additional_developer_installation.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../learn.html">Learn</a>
+    <a href="../build.html">Build</a>
+    <a href="../run.html">Run</a>
+    <a href="../demos/index.html">Demos</a>
+    <a href="../reference/index.html">Reference</a>
+    <a href="../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="developer/contributing_a_feature_or_bugfix.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../learn.html">Learn</a><a href="../build.html">Build</a><a href="../run.html">Run</a><a href="../demos/index.html">Demos</a><a href="../reference/index.html">Reference</a><a href="../whats_new/index.html">What's new</a></div>
+  <div><a href="index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Contributing<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Contributing"><a class="top" href="index.html">Contributing</a><p class="caption">Getting set up</p><ul>
+      <li><a href="additional_developer_installation.html">Setting up a development checkout</a></li></ul><p class="caption">Making changes</p><ul>
+      <li><a href="#" aria-current="page">Contributing a feature/bugfix</a></li>
+      <li><a href="branch_review.html">Branch review in Cursor</a></li>
+      <li><a href="skills/index.html">Maintainer skills</a></li>
+      <li><a href="running_tests.html">Running tests</a></li>
+      <li><a href="asv_performance_tests.html">ASV performance tests</a></li>
+      <li><a href="https://psynetdev.gitlab.io/PsyNet/benchmarks/">Benchmarks</a></li></ul><p class="caption">How PsyNet works</p><ul>
+      <li><a href="page_lifecycle.html">Page rendering and lifecycle</a></li>
+      <li><a href="failure_semantics.html">Failure semantics</a></li>
+      <li><a href="synchronization_internals.html">Synchronization internals</a></li>
+      <li><a href="timeline_hold_traces.html">Timeline-hold traces and invariants</a></li>
+      <li><a href="sqlalchemy_performance.html">SQLAlchemy performance investigation notes</a></li></ul><p class="caption">Documentation and translation</p><ul>
+      <li><a href="updating_documentation.html">Updating documentation</a></li>
+      <li><a href="page_blocks.html">Page blocks</a></li>
+      <li><a href="translating_psynet.html">Translating PsyNet</a></li>
+      <li><a href="../dashboards/translation.html">Translation dashboard</a></li></ul><p class="caption">Releases</p><ul>
+      <li><a href="making_a_release.html">Making a release</a></li></ul><p class="caption">Extending PsyNet</p><ul>
+      <li><a href="package_static_resources.html">Package-owned static resources</a></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="index.html">Contributing</a></nav>
+  <article class="doc" role="main">
+  <section id="contributing-a-feature-bugfix">
+<h1>Contributing a feature/bugfix<a class="headerlink" href="#contributing-a-feature-bugfix" title="Link to this heading">¶</a></h1>
+<p>PsyNet’s <code class="docutils literal notranslate"><span class="pre">master</span></code> branch is the default branch. Each change is made on its
+own feature or bugfix branch, created from <code class="docutils literal notranslate"><span class="pre">master</span></code> and merged back through
+a merge request once it has been reviewed. Releases are cut from <code class="docutils literal notranslate"><span class="pre">master</span></code>
+onto <code class="docutils literal notranslate"><span class="pre">release-MAJOR.MINOR</span></code> branches (see <a class="reference internal" href="making_a_release.html"><span class="doc">Making a release</span></a>).</p>
+<section id="step-1-creating-an-issue">
+<h2>Step 1: Creating an issue<a class="headerlink" href="#step-1-creating-an-issue" title="Link to this heading">¶</a></h2>
+<p>The process begins with identifying a particular <em>issue</em> that deserves to be fixed in PsyNet. This issue could be a problem with existing functionality (a <em>bug</em>) or a lack of desirable functionality (a missing <em>feature</em> ). Most version-control platforms (e.g., GitHub, GitLab) provide pages where project developers and user can file issues. For example, the PsyNet issues page can be found <a class="reference external" href="https://gitlab.com/PsyNetDev/PsyNet/-/work_items">here</a>, and looks something like this:</p>
+<figure class="align-center">
+<img alt="../_images/psynet_issues.png" src="../_images/psynet_issues.png" width="700" />
+</figure>
+<p><br />
+Let’s suppose that we want to address issue #288, ‘Add Node.participant and Network.participant attributes’.
+We click on the issue for more detail:</p>
+<figure class="align-center">
+<img alt="../_images/psynet_issue_details.png" src="../_images/psynet_issue_details.png" width="700" />
+</figure>
+<p><br /></p>
+</section>
+<section id="step-2-creating-a-merge-request">
+<h2>Step 2: Creating a merge request<a class="headerlink" href="#step-2-creating-a-merge-request" title="Link to this heading">¶</a></h2>
+<p>GitLab provides a useful button on the issue page for us to click: ‘Create merge request’.
+Go ahead and click it.
+It presents us with some options, specifically to choose the ‘source’ for our merge request,
+and to choose a name for the corresponding branch.
+We can leave the ‘source’ as the default, ‘master’, and we can leave the name as the default,
+which will be generated from the issue name.
+Click ‘Create merge request’ to continue.</p>
+<p>You will now see a page with some further options for your merge request.
+The Description is pre-filled from PsyNet’s merge request template, with the
+sections Motivation, Summary of changes, Behavior changes, Testing, and
+Automatic code review. You will fill these in once you have implemented the feature.</p>
+<p>Scroll down and ensure that you are listed as the Assignee (the person who will do the implementation)
+and the Reviewer is left unassigned. The Reviewer will stay unassigned until you have finished your implementation.
+The ‘delete source branch’ option should be unticked;
+if we have good naming conventions for our branches there’s no problem in keeping them for posterity.
+The ‘squash commits’ option should also be ticked;
+this means that when the branch is ultimately merged its changes will be squashed into one commit,
+ensuring the readability and interpretability of PsyNet’s version history.</p>
+<figure class="align-center">
+<img alt="../_images/gitlab_edit_merge_request-3.png" src="../_images/gitlab_edit_merge_request-3.png" width="600" />
+</figure>
+<p>We then need to get this branch into our local repository.
+GitLab provides a handy button for this labeled ‘Check out branch’,
+which will display the required commands automatically for us to copy and paste.</p>
+<figure class="align-center">
+<img alt="../_images/gitlab_edit_merge_request-4.png" src="../_images/gitlab_edit_merge_request-4.png" width="400" />
+</figure>
+<p><br /></p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Other version-control systems (e.g., GitHub) do not necessarily provide these helper buttons.
+In such cases we can instead create the branch and the merge request using the following code,
+and create the pull/merge request via the version-control system’s web interface:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">git checkout master</span>
+<span class="go">git pull</span>
+<span class="go">git checkout -b issue-288-network-participant</span>
+<span class="go">git push -u origin issue-288-network-participant</span>
+</pre></div>
+</div>
+</div>
+<p>Once we’ve checked out the code locally, we should make sure that our Python is using this local version of PsyNet.
+If you haven’t set up a development environment yet, follow <a class="reference internal" href="additional_developer_installation.html"><span class="doc">Setting up a development checkout</span></a>.
+Otherwise, activate your virtual environment and run:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">uv pip install -e ".[dev,demos]"  # installs PsyNet in local editable mode</span>
+</pre></div>
+</div>
+<p>Try running <code class="docutils literal notranslate"><span class="pre">which</span> <span class="pre">psynet</span></code> in your terminal; it should return a path inside your PsyNet checkout’s virtual environment.</p>
+</section>
+<section id="step-3-implementing-the-feature">
+<h2>Step 3: Implementing the feature<a class="headerlink" href="#step-3-implementing-the-feature" title="Link to this heading">¶</a></h2>
+<p>Now that we’ve checked out the branch, our task is to implement our proposed feature or bugfix. To make the example more concrete, I’ll share some details about this specific implementation, but the key thing to focus on here is the general approach to Git usage and version control.</p>
+<p>Our task is to add a ‘participant’ attribute to the ‘Network’ class used in PsyNet. The base ‘Network’ class used in PsyNet is called ‘TrialNetwork’, so we’ll be working on that. This class is defined in main.py:</p>
+<figure class="align-center">
+<img alt="../_images/psynet_class_trial_network.png" src="../_images/psynet_class_trial_network.png" width="700" />
+</figure>
+<p><br />
+Currently <code class="docutils literal notranslate"><span class="pre">TrialNetwork</span></code> doesn’t have a participant attribute. This information is instead stored <em>implicitly</em> in the nodes that the network contains. We could look at any of the network’s nodes, but the most natural to look at is the ‘source’ node, which is created when the network is created. We therefore define the following property within the <code class="docutils literal notranslate"><span class="pre">TrialNetwork</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@property</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">participant</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="n">source</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">source</span>
+    <span class="k">assert</span> <span class="n">source</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="n">source</span><span class="o">.</span><span class="n">participant</span>
+</pre></div>
+</div>
+<p>It turns out that <code class="docutils literal notranslate"><span class="pre">TrialNetwork.source</span></code> isn’t defined yet either. Let’s define it:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@property</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">source</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="n">sources</span> <span class="o">=</span> <span class="n">TrialSource</span><span class="o">.</span><span class="n">query</span><span class="o">.</span><span class="n">filter_by</span><span class="p">(</span>
+        <span class="n">network_id</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">failed</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">sources</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">sources</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Network </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2"> has more than one source!"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">sources</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>We commit our changes as usual using git commit.</p>
+<p>Something to note here is that PsyNet contains pre-commit hooks that run various automated processes including <a class="reference external" href="https://docs.astral.sh/ruff/">ruff</a>. These pre-commit hooks run every time we make a commit in Git. They are designed to check the code for certain errors, sort imports, and enforce standardized formatting. If a given commit fails then this is usually due to one of the pre-commit routines. Often simply restaging the files and retrying the commit will work, because the restaging will now include the standardized formatting enforced by <em>ruff format</em>. In other cases (e.g. lint errors) simple retrying will not work. In this case the next step is to run the <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">commit</span></code> command in the terminal (instead of a Git GUI) and study the error message that comes out.</p>
+</section>
+<section id="step-4-adding-documentation">
+<h2>Step 4: Adding documentation<a class="headerlink" href="#step-4-adding-documentation" title="Link to this heading">¶</a></h2>
+<p>So that future people can benefit from these new properties, we’d better add some documentation. It is conventional to document Python code using docstrings, which can be found at the top of class/function/method definitions. These follow standardized formatting conventions; Python follows in particular the <a class="reference external" href="https://numpydoc.readthedocs.io/en/stable/format.html">NumPy Docstring Style</a> convention. The main thing though is simply to be consistent, and follow the formatting style of the neighboring parts of PsyNet.</p>
+<p>In the present case, we need to edit the docstring for the <code class="docutils literal notranslate"><span class="pre">TrialNetwork</span></code> definition. This docstring already contains documentation for lots of other attributes, so we’ll just add our new attribute definitions to the list.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">source : Optional[TrialSource]</span>
+<span class="go">    Returns the network's :class:`~psynet.trial.main.TrialSource`,</span>
+<span class="go">    or ``None`` if none can be found.</span>
+
+<span class="go">participant : Optional[Participant]</span>
+<span class="go">    Returns the network's :class:`~psynet.participant.Participant`,</span>
+<span class="go">    or ``None`` if none can be found.</span>
+<span class="go">    Implementation note:</span>
+<span class="go">    The network's participant corresponds to the participant</span>
+<span class="go">    listed in the network's :class:`~psynet.trial.main.TrialSource`.</span>
+<span class="go">    If the network has no such :class:`~psynet.trial.main.TrialSource`</span>
+<span class="go">    then an error is thrown.</span>
+</pre></div>
+</div>
+<p>More extensive documentation files can be found in the <code class="docutils literal notranslate"><span class="pre">docs</span></code>  directory of PsyNet. This contains lots of <code class="docutils literal notranslate"><span class="pre">rst</span></code> files that are compiled to HTML files when PsyNet generates its documentation website. Here is a <a class="reference external" href="https://learnxinyminutes.com/docs/rst/">brief introduction</a> to RST formatting. For Sphinx-specific syntax, see the <a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/restructuredtext/basics.html">reStructuredText primer</a>.</p>
+</section>
+<section id="step-5-adding-tests">
+<h2>Step 5: Adding tests<a class="headerlink" href="#step-5-adding-tests" title="Link to this heading">¶</a></h2>
+<p>Automated testing is an important part of software development.
+Most mature software packages include a collection of automated tests that are
+run regularly as part of the development process.</p>
+<p>Testing is not just about making sure that the code works <em>now</em>,
+but that it continues to work in the <em>future</em>.
+If you write a particular test now and commit it to the PsyNet codebase,
+then every future developer who wants to make a contribution to PsyNet will be forced to make sure that their changes do not stop your test from working.
+If you can design your tests to capture all the important aspects of your new feature, then you can (mostly) guarantee that the feature is going to keep working indefinitely.
+This is very helpful if you expect to rely on the feature yourself in the future.
+There’s a cost-benefit analysis to be done, though. Complete coverage of a particular feature could require many many tests, and these could be slower to write than the feature itself. Moreover, some features are relatively hard to write tests for, for example those that concern the visual appearance of the user interface, or those that concern the behavior of database objects that cannot exist in isolation (e.g., a <code class="docutils literal notranslate"><span class="pre">Trial</span></code> object cannot exist without corresponding <code class="docutils literal notranslate"><span class="pre">Participant</span></code> and <code class="docutils literal notranslate"><span class="pre">Node</span></code> objects, and a Node object cannot exist without a corresponding <code class="docutils literal notranslate"><span class="pre">Network</span></code> object).</p>
+<p>A couple of observations are useful to bear in mind for this cost-benefit analysis.</p>
+<ol class="arabic simple">
+<li><p><strong>A simple test is better than no test.</strong> We don’t necessarily have to test every aspect of a new feature. It’s surprising how effective very basic ‘sanity checks’ can be for catching problems.</p></li>
+<li><p><strong>Complex tests can be made simpler by reusing testing infrastructure.</strong> Tests involving the database or the user interface are hard to implement from scratch because they involve time-consuming setup procedures (e.g., spinning up a webserver and simulating a participant interacting with the web page, or populating a database with objects representing fictional participants, trials, and networks). However, we don’t need to write this code from scratch each time we implement a new test. Instead, we can try wherever possible to insert our code in PsyNet test files that already provide this functionality.</p></li>
+</ol>
+<p>Bearing all this in mind, we will write a simple test for this new <code class="docutils literal notranslate"><span class="pre">Network.participant</span></code> attribute. We won’t worry about testing <code class="docutils literal notranslate"><span class="pre">Network.source</span></code> because we know that Network.source will have to work in order for <code class="docutils literal notranslate"><span class="pre">Network.participant</span></code> to work anyway.</p>
+<p>PsyNet’s tests live in the <code class="docutils literal notranslate"><span class="pre">tests/</span></code> folder. All test files must begin with the prefix <code class="docutils literal notranslate"><span class="pre">test_</span></code>. The folder also contains a file called <code class="docutils literal notranslate"><span class="pre">conftest.py</span></code>, which provides shared test fixtures; we won’t worry about that here. The parts of <code class="docutils literal notranslate"><span class="pre">tests/</span></code> that matter most for contributors are:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">tests/isolated/</span></code>: the main test suite. CI runs each file here in its own pytest process, so that database state from one experiment cannot leak into the next. Subfolders such as <code class="docutils literal notranslate"><span class="pre">tests/isolated/demos/</span></code> and <code class="docutils literal notranslate"><span class="pre">tests/isolated/experiments/</span></code> hold tests that launch a whole experiment.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tests/experiments/</span></code>: small experiments written only for testing. They are not tests themselves; test files in <code class="docutils literal notranslate"><span class="pre">tests/isolated/experiments/</span></code> launch them.</p></li>
+</ul>
+<p>Tests that launch a whole experiment are particularly good for testing things to do with the user interface and the database. However, they are relatively slow to run, because each test file has to spin up an experiment debugging session. To keep the process efficient, we therefore try to pack several checks into one existing test file rather than creating a new one.</p>
+<p>We’ll add our test to the test for the MCMCP test experiment, <code class="docutils literal notranslate"><span class="pre">tests/isolated/experiments/test_experiment_mcmcp.py</span></code>, which launches the experiment in <code class="docutils literal notranslate"><span class="pre">tests/experiments/mcmcp/</span></code>. This is a good one to choose because each network in the MCMCP experiment is the property of a particular participant, which means that the <code class="docutils literal notranslate"><span class="pre">network.participant</span></code> call should return a meaningful value.</p>
+<p>This test drives a real Chrome browser through the experiment, so you need Chrome and a matching ChromeDriver installed. See <a class="reference internal" href="additional_developer_installation.html"><span class="doc">Setting up a development checkout</span></a> for setup instructions, including how to unblock ChromeDriver on macOS.</p>
+<p>To run this test, we execute the following code from the PsyNet root directory:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">pytest tests/isolated/experiments/test_experiment_mcmcp.py --chrome -s</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">--chrome</span></code> flag is required for any test that uses a browser. If we leave it out, pytest skips those tests. The <code class="docutils literal notranslate"><span class="pre">-s</span></code> flag shows live output from the test as it runs. For tests that don’t use a browser, we can just write <code class="docutils literal notranslate"><span class="pre">pytest</span></code> followed by the path to the test file. <a class="reference internal" href="running_tests.html"><span class="doc">Running tests</span></a> has more tips on running and debugging tests locally.</p>
+<p>These browser-based tests are a little fragile when run on local machines, often getting stuck at the point of opening the browser. This most often happens when running tests repeatedly. This seems to be caused by zombie ChromeDriver processes that aren’t shut down properly when tests finish. The problem seems to be solved by running the following command in between tests:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">killall chromedriver</span>
+</pre></div>
+</div>
+<p>If we run the pytest command described above, we should see PsyNet spin up a browser window and progress through the experiment. Once the experiment is completed, the browser window should be automatically closed, and we should see a collection of green success messages in the computer terminal. To run without a visible browser window, set <code class="docutils literal notranslate"><span class="pre">HEADLESS=TRUE</span></code> before the command.</p>
+<p>So, having replicated the MCMCP test locally, the next step is to incorporate a test of our new <code class="docutils literal notranslate"><span class="pre">network.participant</span></code> feature. To work out exactly what to do here, I inserted a breakpoint into the main part of <code class="docutils literal notranslate"><span class="pre">test_experiment_mcmcp.py</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">parametrize</span><span class="p">(</span>
+    <span class="s2">"experiment_directory"</span><span class="p">,</span> <span class="p">[</span><span class="n">path_to_test_experiment</span><span class="p">(</span><span class="s2">"mcmcp"</span><span class="p">)],</span> <span class="n">indirect</span><span class="o">=</span><span class="kc">True</span>
+<span class="p">)</span>
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">usefixtures</span><span class="p">(</span><span class="s2">"launched_experiment"</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">TestExp</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_exp</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bot_recruits</span><span class="p">,</span> <span class="n">db_session</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">participant_id</span><span class="p">,</span> <span class="n">bot</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">bot_recruits</span><span class="p">):</span>
+            <span class="c1"># Python zero-indexes, SQL one-indexes</span>
+            <span class="n">participant_id</span> <span class="o">+=</span> <span class="mi">1</span>
+
+            <span class="n">driver</span> <span class="o">=</span> <span class="n">bot</span><span class="o">.</span><span class="n">driver</span>
+            <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+
+            <span class="n">driver</span><span class="o">.</span><span class="n">execute_script</span><span class="p">(</span>
+                <span class="s2">"$('html').animate({ scrollTop: $(document).height() }, 0);"</span>
+            <span class="p">)</span>
+            <span class="n">next_page</span><span class="p">(</span><span class="n">driver</span><span class="p">,</span> <span class="s2">"consent"</span><span class="p">)</span>
+
+            <span class="nb">breakpoint</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Rerunning the pytest command, we see PsyNet spin up a browser window and navigate through the consent form. After this point it freezes because it has hit the breakpoint. At this point we can enter custom code into the Python terminal and see what happens when we execute it. On this basis I replaced the breakpoint with the following lines of code, and added the imports <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">psynet.participant</span> <span class="pre">import</span> <span class="pre">Participant</span></code> and <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">psynet.trial.mcmcp</span> <span class="pre">import</span> <span class="pre">MCMCPNetwork</span></code> at the top of the file:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Testing that network.participant works correctly</span>
+<span class="c1"># (we are in a within-participant experiment, so each chain</span>
+<span class="c1"># should be associated with a single participant).</span>
+<span class="n">network</span> <span class="o">=</span> <span class="n">MCMCPNetwork</span><span class="o">.</span><span class="n">query</span><span class="o">.</span><span class="n">all</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+<span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">network</span><span class="o">.</span><span class="n">participant</span><span class="p">,</span> <span class="n">Participant</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">network</span><span class="o">.</span><span class="n">participant</span><span class="o">.</span><span class="n">id</span> <span class="o">==</span> <span class="n">participant_id</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">assert</span></code> keyword is crucial in test construction. When we write <code class="docutils literal notranslate"><span class="pre">assert</span> <span class="pre">[XYZ]</span></code>, Python evaluates <code class="docutils literal notranslate"><span class="pre">[XYZ]</span></code> and checks that it returns <code class="docutils literal notranslate"><span class="pre">True</span></code>. If yes, then pytest logs a success; if no, then pytest logs a failure. Any unexpected errors will also be logged as a failure.</p>
+<p>Here I implemented two assertions. We’re asserting that <code class="docutils literal notranslate"><span class="pre">network.participant</span></code> returns an object of class <code class="docutils literal notranslate"><span class="pre">Participant</span></code>, and we’re asserting that this participant has the same ID as the participant who’s currently taking the experiment. This is very basic stuff; nonetheless, I claim that it’s enough to provide some basic reassurance that the new feature works.</p>
+<p>Once we’ve learned all we want to from this breakpoint, we can quit the test early by typing ‘q’ into the breakpoint terminal. We can now restart the test by running the same pytest command from before. If everything goes well, we should again see PsyNet running through the experiment and delivering lots of green success messages. If not, we can try killing the ChromeDriver process as described above.</p>
+</section>
+<section id="step-6-push-the-draft-code">
+<h2>Step 6: Push the draft code<a class="headerlink" href="#step-6-push-the-draft-code" title="Link to this heading">¶</a></h2>
+<p>We’ve just finalized our draft implementation, including code, documentation, and tests. We should now ensure that your proposed changes are all pushed to the remote repository. First we run <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span></code> to verify that we have no uncommitted file changes and that we’re on the right branch (in our example, the branch was called <code class="docutils literal notranslate"><span class="pre">issue-288-network-participant</span></code>). If we had uncommitted changes we could fix them with <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">commit</span></code>; if we weren’t on the right branch we could fix this using <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">checkout</span></code>. Lastly, we make sure that all our local changes are pushed to the remote repository by running one final <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span></code>.</p>
+</section>
+<section id="step-7-verify-that-the-automated-tests-run-successfully">
+<h2>Step 7: Verify that the automated tests run successfully<a class="headerlink" href="#step-7-verify-that-the-automated-tests-run-successfully" title="Link to this heading">¶</a></h2>
+<p>Pushing your draft code should trigger the remote server to run the full suite of automated tests. You can tell that the tests have started by seeing a notice like this in the merge request’s ‘Overview’ tab.</p>
+<figure class="align-center">
+<img alt="../_images/gitlab_pipeline.png" src="../_images/gitlab_pipeline.png" width="600" />
+</figure>
+<p><br />
+We need to wait for these tests to proceed successfully before continuing to the next step. They can take a while to complete (~ 20 minutes), so it’s best to find something else to do in the meantime. You should receive an email from GitLab when the tests complete notifying you of their success status.</p>
+<p>If the tests ran successfully, congratulations! You can proceed to the next step. If not, you need to work out how to fix the problem. You can see an error log by clicking on the pipeline ID, then on ‘tests’.</p>
+<figure class="align-center">
+<img alt="../_images/gitlab_pipeline_tests.gif" src="../_images/gitlab_pipeline_tests.gif" width="700" />
+</figure>
+<p><br />
+You should have a skim through these error logs to work out what went wrong. Sometimes the solution will be obvious and you can fix it immediately by making and pushing a new commit. Other times the solution will be harder to find. In this cases the next step is typically to rerun the offending test locally (using the pytest command described earlier) to see if you can reproduce it, and thereby debug it more efficiently.</p>
+</section>
+<section id="step-8-adding-a-changelog-fragment-and-filling-in-the-description">
+<h2>Step 8: Adding a changelog fragment and filling in the description<a class="headerlink" href="#step-8-adding-a-changelog-fragment-and-filling-in-the-description" title="Link to this heading">¶</a></h2>
+<p>The next step is to record the change for PsyNet’s changelog. This is very important for helping PsyNet users to keep abreast of new features.
+Don’t edit <code class="docutils literal notranslate"><span class="pre">CHANGELOG.md</span></code> directly. Instead, add a small <em>fragment</em> file to the <code class="docutils literal notranslate"><span class="pre">changelog.d/</span></code> folder; the maintainers combine the fragments into <code class="docutils literal notranslate"><span class="pre">CHANGELOG.md</span></code> when they cut a release. Working this way avoids merge conflicts on <code class="docutils literal notranslate"><span class="pre">CHANGELOG.md</span></code> between merge requests.</p>
+<p>Create a fragment with the helper command:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">psynet dev changelog new added "Added Network.participant and Network.source attributes."</span>
+</pre></div>
+</div>
+<p>The first argument is the category, one of <code class="docutils literal notranslate"><span class="pre">breaking</span></code>, <code class="docutils literal notranslate"><span class="pre">added</span></code>, <code class="docutils literal notranslate"><span class="pre">changed</span></code>, <code class="docutils literal notranslate"><span class="pre">deprecated</span></code>, <code class="docutils literal notranslate"><span class="pre">removed</span></code>, <code class="docutils literal notranslate"><span class="pre">fixed</span></code>, <code class="docutils literal notranslate"><span class="pre">updated</span></code>, or <code class="docutils literal notranslate"><span class="pre">documentation</span></code>.
+The command writes a file named like <code class="docutils literal notranslate"><span class="pre">changelog.d/&lt;YYYYMMDD&gt;-&lt;slug&gt;.&lt;category&gt;.md</span></code> containing your description. Edit it if needed, then commit it with the rest of your branch.
+Each entry should be one or two sentences that summarize the change for PsyNet users, ending with a period.
+To preview how the fragments will render, run <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">dev</span> <span class="pre">changelog</span> <span class="pre">preview</span></code>; it prints the preview without changing <code class="docutils literal notranslate"><span class="pre">CHANGELOG.md</span></code>.</p>
+<p>Then fill in each section of the merge request description: Motivation, Summary of changes, Behavior changes, Testing, and Automatic code review.
+Write for experiment authors, not only for maintainers, and include a short code example if the change affects a public API.</p>
+</section>
+<section id="step-9-dealing-with-merge-conflicts">
+<h2>Step 9: Dealing with merge conflicts<a class="headerlink" href="#step-9-dealing-with-merge-conflicts" title="Link to this heading">¶</a></h2>
+<p>If you spend a long time working on your feature branch, other changes might happen to the PsyNet codebase in the meantime.
+If you are lucky, these changes happen to parts of the code that don’t interact with your own changes, and you don’t have to think about it. If you’re unlucky, the changes do interact, potentially causing a so-called merge conflict. You will have to resolve this merge conflict before releasing your feature. Resolving merge conflicts is covered elsewhere in this documentation.
+Merge conflicts get increasingly painful the more and more changes accumulate to the branch that you branched off.
+The best way to protect yourself from painful merge conflict resolution is to regularly update your feature branch with changes
+that have subsequently happened to the master branch. The way I normally do this is as follows:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">git checkout master</span>
+<span class="go">git pull</span>
+<span class="go">git checkout my-feature-branch</span>
+<span class="go">git merge master</span>
+</pre></div>
+</div>
+<p>The more regularly you do this, the less divergence can occur, and the easier it is to resolve the conflicts.</p>
+</section>
+<section id="step-10-code-review">
+<h2>Step 10: Code review<a class="headerlink" href="#step-10-code-review" title="Link to this heading">¶</a></h2>
+<p>The contribution is now ready for <em>code review</em> <a class="footnote-reference brackets" href="#id3" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>. Code review is a process whereby other members of the PsyNet developer team examine your proposed changes and give you feedback. Sometimes they might detect a bug or unforeseen limitation of your contribution; other times they might instead make suggestions about how to make your code more elegant, readable, or maintainable.</p>
+<p>It’s tempting to assume that code review is only useful when the reviewer has significantly more experience than the code author. This is not the case. An important goal in software design is to write code that looks maximally simple and transparent, and hence understandable by novices. If a novice finds a code segment impossible to understand, this is useful feedback in itself, because it suggests that the code might benefit from refactoring into something more understandable.</p>
+<p>Nonetheless, it is true that code review plays a critical role in protecting the integrity and quality of the codebase. In this sense it is important to ensure that every PsyNet contribution does at some point get reviewed by one of the core PsyNet developers, which currently number just two: Frank Höger and Peter Harrison. An important goal of the coming months is to try and increase this number of core PsyNet developers, either through the appointment of additional employees, or through the training of advanced PsyNet users such as yourself.</p>
+<p>How do we ensure that every contribution passes through the core PsyNet developers without creating adverse load on Frank and Peter? My proposal is that contributions from non-core PsyNet developers should undergo an initial round of code review from another non-core PsyNet developer. The reviewer will provide some suggested revisions, with the idea that these should be enacted directly by the original submitter. Once the reviewer is satisfied with the enacted revisions, the contribution is then allocated to one of the core PsyNet developers for a final review. This review may introduce further required revisions that need to be addressed by the original submitter. Once the final reviewer is satisfied, they give final approval to the contribution, and merge it into PsyNet’s master branch, so that the contribution will be made available in PsyNet’s next official release.</p>
+<p>Let’s now talk about the specifics of the process. If we navigate to the corresponding merge request in GitLab/GitHub, we should see evidence of our recent activity. In particular, if we navigate to the ‘Changes’ tab, we should see a diff representation of the changes that we have introduced. At this point take a few minutes to read through this diff representation line-by-line to verify the correctness of the changes. It’s surprising how many mistakes this process can catch, even if it feels unnecessary.</p>
+<p>If you use Cursor, also run the automatic code review described in <a class="reference internal" href="branch_review.html"><span class="doc">Branch review in Cursor</span></a> before asking for a human review. It merges the latest target branch into yours, reviews the diff, and updates the merge request title and description. Record in the Automatic code review section of the description whether it was run.</p>
+<p>The next task is to pass your merge request to the first reviewer listed in your merge request’s Description. If you yourself are a non-core PsyNet developer, then your first reviewer will generally also be a non-core PsyNet developer.</p>
+<figure class="align-center">
+<img alt="../_images/gitlab_reviewer.gif" src="../_images/gitlab_reviewer.gif" width="300" />
+</figure>
+<p><br />
+This will send an automatic email to the reviewer telling them that the code is ready for review. If you like you can additionally send a personal message via Slack or via the GitLab merge request comments section.</p>
+<p>To review a given merge request, the reviewer will go to the ‘Changes’ panel on the merge request to view a diff representation of the merge request. It will look something like this:</p>
+<figure class="align-center">
+<img alt="../_images/gitlab_merge_request_diff.png" src="../_images/gitlab_merge_request_diff.png" width="700" />
+</figure>
+<p><br />
+The reviewer’s task is to go through this diff line-by-line, file-by-file, thinking about whether each change is correct. This process has two main purposes. The first (and obvious purpose) is to catch unanticipated limitations or errors with the contributed code. The second purpose, often neglected, is to help the reviewer to become familiar with this newly changed part of the codebase. This will help them in the future if they want to interact with this part of the codebase again.</p>
+<p>To query a given change, the reviewer moves the mouse over to the respective line and clicks the ‘Comment’ icon. They then write a text message summarizing their query, which will typically take the form of a question, a suggested change, or both.</p>
+<figure class="align-center">
+<img alt="../_images/gitlab_merge_request_comment.gif" src="../_images/gitlab_merge_request_comment.gif" width="700" />
+</figure>
+<p><br />
+Once the comment is completed, the reviewer clicks the ‘Start review’ button (or ‘Add to review’ for the second comment onwards. If we were to click ‘Add comment now’, this would immediately send an email to the contributor. This is fine if we know that we have just one comment to make, but typically we’ll have multiple, and it’s awkward to send separate emails for each one. We therefore recommend clicking ‘Start a review’ for the first comment, clicking ‘Add to review’ for subsequent comments, and then ‘Submit review’ once all the comments are complete.</p>
+<p>Once we’ve finished examining a given file, we click the ‘Viewed’ checkbox to log the fact that we’ve finished.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Sometimes the reviewer might want to try the code on their own machine, rather than just reading it online. To do this they will need to run some Git commands on their local repository:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">git fetch  # fetches the current state of all branches, including the feature branch</span>
+<span class="go">git checkout my-feature-branch  # replace my-feature-branch with the branch name</span>
+</pre></div>
+</div>
+</div>
+<figure class="align-center">
+<img alt="../_images/gitlab_merge_request_collapse.gif" src="../_images/gitlab_merge_request_collapse.gif" width="700" />
+</figure>
+<p><br />
+This collapses the diff for that file, helping us to focus on files that we haven’t examined yet. If the contributor subsequently edits that file, that diff will be expanded again, making sure that we don’t miss these subsequent changes. Otherwise the diff will stay collapsed.</p>
+<p>It’s important to have a balanced reviewing strategy. One tends to be biased towards one’s own coding styles, and it’s tempting to feel an obligation to make the code resemble exactly how you’d do it. <a class="footnote-reference brackets" href="#id4" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a> This can be time-consuming for the reviewer, frustrating for the contributor, and not necessarily so valuable in the long run. On the other hand, a lax approach to reviewing is dangerous too because it allows the quality of the codebase to be degraded over the long-term. The main principle to remember though is to be nice: both contributors and reviewers are often working out of goodness of will, and we should try our best to preserve that.</p>
+<p>Once the review is completed, the reviewer submits it by pressing the ‘Submit review’ button. This triggers an automatic email to be sent to the contributor; it wouldn’t hurt to send a personal follow-up Slack message or GitHub comment too.</p>
+<p>The contributor’s task is then to go through the reviewer’s comments and address them one-by-one. This will typically involve making various further changes to the current branch, which should be committed and pushed as usual.</p>
+<p>Once the contributor has addressed a given comment, they should write a textual response to the reviewer
+explaining their actions. This could be as simple as writing ‘Fixed’; alternatively it could be the beginning of a longer debate about the right way to go forward.</p>
+<p>If the reviewer is satisfied with the response, they should click the ‘Resolve thread button’. This hides the commit from the diff view.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Contributors should <em>not</em> resolve reviewer comments! This runs the risk of the reviewer missing the response and hence not being able to verify it.</p>
+</div>
+<p>If the reviewer is not satisfied with the response, they are welcome to discuss it further with the contributor to achieve a consensus. If this proves impossible, then they are encouraged to raise the issue to a core PsyNet developer (tagging the developer in that conversation should be sufficient).
+Eventually the conversation between the contributor and the first reviewer will come to an end, usually with all conversations resolved. If there is a second reviewer listed on the reviewer list, this is the point when the merge request should be passed onto that second reviewer. This is achieved similarly to how the first reviewer was selected, but this time we begin by deselecting the first reviewer and only then selecting the second reviewer. This second reviewer will then be sent an email notification and the review process will repeat with this new reviewer.</p>
+</section>
+<section id="step-11-merging">
+<h2>Step 11: Merging<a class="headerlink" href="#step-11-merging" title="Link to this heading">¶</a></h2>
+<p>The final reviewer has the job of signing off on the merge request. If the merge request is still marked as a draft, the contributor first clicks ‘Mark as ready’ to remove the ‘Draft:’ prefix. The final reviewer then clicks ‘Approve’ in the GitLab interface, followed by ‘Merge’, or ‘Set to auto-merge’ if the automated tests are still running.</p>
+<p>Congratulations! Your merge request has been successfully processed. It should become available in PsyNet once the next public release is created by the PsyNet core developers.</p>
+<p class="rubric">Footnotes</p>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="id3" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p>Note: It is also possible to request code review at an earlier stage of the project if you feel you would benefit from it. Simply get in touch with the reviewer and ask if they’d be willing to look at the code early.</p>
+</aside>
+<aside class="footnote brackets" id="id4" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">2</a><span class="fn-bracket">]</span></span>
+<p>This phenomenon is related to the well-documented phenomenon that people prefer the smell of their own farts. For follow-up reading, see <a class="reference external" href="https://en.wikipedia.org/wiki/Code_smell">Code Smells (via Wikipedia)</a>.</p>
+</aside>
+</aside>
+</section>
+<section id="further-considerations">
+<h2>Further considerations<a class="headerlink" href="#further-considerations" title="Link to this heading">¶</a></h2>
+<section id="depending-on-a-custom-branch-of-dallinger">
+<h3>Depending on a custom branch of Dallinger<a class="headerlink" href="#depending-on-a-custom-branch-of-dallinger" title="Link to this heading">¶</a></h3>
+<p>Sometimes you may need to use a custom branch of Dallinger in a feature you are contributing to PsyNet.
+First make sure your Dallinger branch contains any Dallinger commit that the PsyNet target branch already pins (merge that commit in if not; it may be on Dallinger’s <code class="docutils literal notranslate"><span class="pre">master</span></code> or on another unmerged branch), and push it.
+Then update the Dallinger entry in the <code class="docutils literal notranslate"><span class="pre">experiment</span></code> extra of <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> to point to the head commit of your branch, and update the comment above it to say which unreleased Dallinger changes the pin carries.
+You should write something like this:</p>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[project.optional-dependencies]</span>
+<span class="n">experiment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="c1"># ...</span>
+<span class="w">    </span><span class="s2">"dallinger[docker] @ git+https://github.com/Dallinger/Dallinger.git@&lt;commit-hash&gt;"</span><span class="p">,</span>
+<span class="w">    </span><span class="c1"># ...</span>
+<span class="p">]</span>
+</pre></div>
+</div>
+<p>where <code class="docutils literal notranslate"><span class="pre">&lt;commit-hash&gt;</span></code> is the full 40-character hash of that commit.
+You can find it by clicking the “Copy” button next to the commit hash on the GitHub page for your branch.
+PsyNet’s bootstrap and CI tooling accept only a <code class="docutils literal notranslate"><span class="pre">&gt;=X.Y.Z</span></code> lower bound whose <code class="docutils literal notranslate"><span class="pre">vX.Y.Z</span></code> tag exists, or such a hash on <code class="docutils literal notranslate"><span class="pre">github.com/Dallinger/Dallinger</span></code>, not a branch name.
+A commit on a fork can be used through the <code class="docutils literal notranslate"><span class="pre">Dallinger/Dallinger</span></code> URL once its pull request is open.
+Then run <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">dev</span> <span class="pre">ci</span> <span class="pre">update-dallinger-constraints</span></code> from the PsyNet repository root to refresh the vendored CI constraints, and update the pin and refresh the constraints again when you need newer Dallinger commits.</p>
+<p>Return to a lower bound only once a Dallinger release contains every commit PsyNet needs, using that release’s version as the bound, and refresh the constraints again.</p>
+</section>
+</section>
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="additional_developer_installation.html" rel="prev"><span>Previous</span><b>Setting up a development checkout</b></a><a class="next" href="branch_review.html" rel="next"><span>Next</span><b>Branch review in Cursor</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#step-1-creating-an-issue">Step 1: Creating an issue</a></li>
+<li><a class="reference internal" href="#step-2-creating-a-merge-request">Step 2: Creating a merge request</a></li>
+<li><a class="reference internal" href="#step-3-implementing-the-feature">Step 3: Implementing the feature</a></li>
+<li><a class="reference internal" href="#step-4-adding-documentation">Step 4: Adding documentation</a></li>
+<li><a class="reference internal" href="#step-5-adding-tests">Step 5: Adding tests</a></li>
+<li><a class="reference internal" href="#step-6-push-the-draft-code">Step 6: Push the draft code</a></li>
+<li><a class="reference internal" href="#step-7-verify-that-the-automated-tests-run-successfully">Step 7: Verify that the automated tests run successfully</a></li>
+<li><a class="reference internal" href="#step-8-adding-a-changelog-fragment-and-filling-in-the-description">Step 8: Adding a changelog fragment and filling in the description</a></li>
+<li><a class="reference internal" href="#step-9-dealing-with-merge-conflicts">Step 9: Dealing with merge conflicts</a></li>
+<li><a class="reference internal" href="#step-10-code-review">Step 10: Code review</a></li>
+<li><a class="reference internal" href="#step-11-merging">Step 11: Merging</a></li>
+<li><a class="reference internal" href="#further-considerations">Further considerations</a><ul>
+<li><a class="reference internal" href="#depending-on-a-custom-branch-of-dallinger">Depending on a custom branch of Dallinger</a></li>
+</ul>
+</li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/developer/contributing_a_feature_or_bugfix.rst">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../introduction/index.html">About</a>
+    <a href="../introduction/team.html">Team</a>
+    <a href="../introduction/citing.html">Cite</a>
+    <a href="index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

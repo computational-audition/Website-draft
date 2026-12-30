@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Adaptive designs: implementation patterns &#8212; PsyNet documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../../../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/demo_carousel.css?v=9d2f2d60" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=501727f4" />
+  
+  
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=eef4a3d2"></script>
+    <script src="../../../_static/tabs.js?v=3ee01567"></script>
+    <script src="../../../_static/js/demo_carousel.js?v=30ba205a"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'skills/make-experiment-adaptive/references/adaptive-implementation';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../../_static/js/custom.js?v=ca86d9ac"></script>
+    <link rel="icon" href="../../../_static/psynet.ico"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Benchmark an adaptive procedure" href="benchmark-adaptive-procedure.html" />
+    <link rel="prev" title="Adaptive designs: concepts and specification" href="adaptive-design.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">PsyNet documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../basic-data.html">Basic data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../basic-data-group-experiment.html">Process group experiment data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deploy-experiment.html">PsyNet Deployment Ops</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../develop-experiment-back-end.html">Develop experiment back end</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../develop-experiment-front-end.html">Develop experiment front end</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../explore-psynet-repository.html">Explore PsyNet repository</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../filter-participants.html">Implement task-specific pre-screening</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../filter-participants/references/recruitment-platform-notes.html">Recruitment platform notes for pre-screening</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../implement-experiment.html">Implement PsyNet experiments</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../implement-experiment/references/validation.html">Validation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../../make-experiment-adaptive.html">Make an experiment adaptive</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="adaptive-design.html">Adaptive designs: concepts and specification</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Adaptive designs: implementation patterns</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmark-adaptive-procedure.html">Benchmark an adaptive procedure</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../monitor-experiment.html">PsyNet experiment monitoring</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../participant-quality-telemetry.html">PsyNet participant quality telemetry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../participant-response-models.html">Participant response models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../plan-server-resources.html">Plan server resources</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../playwright-testing.html">Playwright testing</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../power-analysis.html">Power analysis</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../power-analysis/references/design-simulation-method.html">Design simulation: the method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../power-analysis/references/design-simulation-setup.html">Design simulation: recommended setup</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../precision-estimation.html">Precision estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../prepare-for-cint.html">Prepare for Cint</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../prepare-for-translation.html">Prepare for translation</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../prepare-for-translation/references/translation-workflow.html">Translation preparation workflow</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../produce-experiment-audit.html">Produce an experiment audit</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../produce-experiment-audit/references/populating-an-audit.html">Populate an experiment audit</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../psychophysics.html">Psychophysics experiments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../public-tunnel.html">Public tunnel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../realtime-synchronous-experiments.html">Implement real-time synchronous PsyNet experiments</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../record-participant-video.html">Record participant visual evidence</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../record-participant-video/references/linux-recording.html">Linux participant recording</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../record-participant-video/references/macos-recording.html">macOS participant recording</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../simulate-participants.html">PsyNet simulated participants</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../synchronous-experiments.html">Implement synchronous PsyNet experiments</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../synchronous-experiments/references/source-notes.html">Source notes for synchronous PsyNet experiments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../synchronous-experiments/references/test-dropouts.html">Testing dropouts: worked example</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tapping-experiments.html">Tapping experiments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../turn-pure-experiment-to-ai-hybrid.html">Turn a pure-human experiment into an AI hybrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../upgrade-to-psynet-14.html">Upgrade to PsyNet 14</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../verify-ai-model-usability.html">Verify AI model usability</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../verify-ai-model-usability/references/ai-call-fallbacks.html">AI-call fallbacks and stability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../verify-ai-model-usability/references/provider-verification.html">Provider verification reference</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Agent Skills</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../../make-experiment-adaptive.html" class="nav-link">Make an experiment adaptive</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Adaptive designs: implementation patterns</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="adaptive-designs-implementation-patterns">
+<h1>Adaptive designs: implementation patterns<a class="headerlink" href="#adaptive-designs-implementation-patterns" title="Link to this heading">#</a></h1>
+<p>This page shows how the ideas in <a class="reference internal" href="adaptive-design.html"><span class="std std-doc">adaptive-design.md</span></a>
+appear in code. Most examples come from <code class="docutils literal notranslate"><span class="pre">demos/features/trial_cue_adaptive</span></code>, a
+1-up/1-down staircase built with <code class="docutils literal notranslate"><span class="pre">Trial.cue</span></code>: the difficulty goes up after a
+correct answer and down after a mistake, and the staircase stops after two
+reversals or eight trials. To run it from a PsyNet source checkout:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">cd demos/features/trial_cue_adaptive</span>
+<span class="go">psynet debug local --no-browsers</span>
+</pre></div>
+</div>
+<p>The PsyNet features used here (<code class="docutils literal notranslate"><span class="pre">Trial.cue</span></code> with <code class="docutils literal notranslate"><span class="pre">on_trial_created</span></code> and
+<code class="docutils literal notranslate"><span class="pre">creation_context</span></code>, page makers, <code class="docutils literal notranslate"><span class="pre">while_loop</span></code>, the trial-maker selection hooks,
+custom tables, async code blocks and scheduled tasks) are documented in the
+PsyNet docs pages listed under “Read first” in the skill. The
+<code class="docutils literal notranslate"><span class="pre">adaptive_logic.py</span></code> module and the snapshot and decision tables are the demo’s
+own code, as examples to adapt.</p>
+<section id="project-layout">
+<h2>Project layout<a class="headerlink" href="#project-layout" title="Link to this heading">#</a></h2>
+<p>Keep the selection and stopping rules in a separate module beside
+<code class="docutils literal notranslate"><span class="pre">experiment.py</span></code>, with no PsyNet or SQLAlchemy imports, so the experiment, unit
+tests, and a standalone simulation all call the same code. A typical layout is:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>experiment.py
+adaptive_logic.py        # selection and stopping rules
+item_bank/
+    items.csv            # pre-calibrated items, if the design uses them
+simulate_procedure.py    # standalone simulation of the whole procedure
+response_model/          # how simulated participants answer
+audit/simulate/design/   # design simulation, run locally
+</pre></div>
+</div>
+<p>The demo has only <code class="docutils literal notranslate"><span class="pre">adaptive_logic.py</span></code>; the other entries are for larger
+designs. From <code class="docutils literal notranslate"><span class="pre">experiment.py</span></code>, import it as a sibling module with
+<code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">.</span> <span class="pre">import</span> <span class="pre">adaptive_logic</span></code>. Standalone scripts run from the experiment
+folder can use <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">adaptive_logic</span></code>. The stock <code class="docutils literal notranslate"><span class="pre">deploy.toml</span></code> leaves out the
+<code class="docutils literal notranslate"><span class="pre">data/</span></code>, <code class="docutils literal notranslate"><span class="pre">audit/</span></code>, and <code class="docutils literal notranslate"><span class="pre">exports/</span></code> folders, so files the running experiment
+reads, such as an item bank, go elsewhere, for example in <code class="docutils literal notranslate"><span class="pre">item_bank/</span></code>.</p>
+<p>In the demo, the whole policy is three small functions in
+<code class="docutils literal notranslate"><span class="pre">demos/features/trial_cue_adaptive/adaptive_logic.py</span></code>: <code class="docutils literal notranslate"><span class="pre">select_difficulty</span></code>,
+<code class="docutils literal notranslate"><span class="pre">n_reversals</span></code> and <code class="docutils literal notranslate"><span class="pre">should_stop</span></code>, with the item range and caps as module
+constants.</p>
+</section>
+<section id="choosing-the-building-block">
+<h2>Choosing the building block<a class="headerlink" href="#choosing-the-building-block" title="Link to this heading">#</a></h2>
+<p><strong>Staircases.</strong> <code class="docutils literal notranslate"><span class="pre">GeometricStaircaseTrialMaker</span></code> runs within-participant
+staircases; see “Built-in paradigms” in <code class="docutils literal notranslate"><span class="pre">code/writing_a_chain_experiment</span></code>.
+<code class="docutils literal notranslate"><span class="pre">demos/experiments/staircase_pitch_discrimination</span></code> subclasses
+<code class="docutils literal notranslate"><span class="pre">GeometricStaircaseNode</span></code> as <code class="docutils literal notranslate"><span class="pre">PitchDiscriminationNode</span></code>.</p>
+<p><strong>Chains.</strong> In a <code class="docutils literal notranslate"><span class="pre">ChainTrialMaker</span></code>, the next node’s definition comes from
+<code class="docutils literal notranslate"><span class="pre">ChainNode.make_next_definition</span></code>; see <code class="docutils literal notranslate"><span class="pre">code/writing_a_chain_experiment</span></code>.</p>
+<p><strong>Custom selection in the timeline.</strong> Wrap a selection function in a
+<code class="docutils literal notranslate"><span class="pre">PageMaker</span></code> that returns <code class="docutils literal notranslate"><span class="pre">Trial.cue</span></code>, and repeat it with <code class="docutils literal notranslate"><span class="pre">while_loop</span></code> (or
+<code class="docutils literal notranslate"><span class="pre">for_loop</span></code> for a fixed length). The function reads the participant’s history,
+asks <code class="docutils literal notranslate"><span class="pre">adaptive_logic</span></code> for the next difficulty, and cues the trial. From the
+demo’s <code class="docutils literal notranslate"><span class="pre">experiment.py</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">select_and_cue</span><span class="p">(</span><span class="n">participant</span><span class="p">,</span> <span class="n">experiment</span><span class="p">):</span>
+    <span class="n">difficulty</span> <span class="o">=</span> <span class="n">adaptive_logic</span><span class="o">.</span><span class="n">select_difficulty</span><span class="p">(</span><span class="n">trial_history</span><span class="p">(</span><span class="n">participant</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">StaircaseTrial</span><span class="o">.</span><span class="n">cue</span><span class="p">(</span>
+        <span class="n">definition</span><span class="o">=</span><span class="p">{</span><span class="s2">"difficulty"</span><span class="p">:</span> <span class="n">difficulty</span><span class="p">},</span>
+        <span class="n">on_trial_created</span><span class="o">=</span><span class="n">record_decision</span><span class="p">,</span>
+        <span class="n">creation_context</span><span class="o">=</span><span class="p">{</span><span class="s2">"selected_candidate_id"</span><span class="p">:</span> <span class="n">difficulty</span><span class="p">},</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+<p>PsyNet calls a page maker’s function again when the participant moves between
+elements inside it and when the page is refreshed (see “When code runs” in
+<code class="docutils literal notranslate"><span class="pre">code/writing_a_timeline</span></code>). Only the first call creates the trial, but later
+calls repeat the selection work, so keep the function free of side effects. If
+selection is expensive, compute it once in a <code class="docutils literal notranslate"><span class="pre">CodeBlock</span></code>, store the result in
+<code class="docutils literal notranslate"><span class="pre">participant.var</span></code>, and have the page maker only read it.</p>
+<p><strong>Custom selection in a trial maker.</strong> Override <code class="docutils literal notranslate"><span class="pre">custom_node_filter</span></code> and
+<code class="docutils literal notranslate"><span class="pre">select_node</span></code> on a <code class="docutils literal notranslate"><span class="pre">StaticTrialMaker</span></code>, or <code class="docutils literal notranslate"><span class="pre">custom_chain_filter</span></code> and
+<code class="docutils literal notranslate"><span class="pre">select_chain</span></code> on a <code class="docutils literal notranslate"><span class="pre">ChainTrialMaker</span></code>. The filter removes candidates the
+participant must not receive; the selector ranks the rest and returns one of
+them, optionally wrapped in <code class="docutils literal notranslate"><span class="pre">Selection(value=...,</span> <span class="pre">context=...)</span></code> so that
+<code class="docutils literal notranslate"><span class="pre">on_trial_created</span></code> receives the context as <code class="docutils literal notranslate"><span class="pre">selection_context</span></code>. The rules and
+an example are in <code class="docutils literal notranslate"><span class="pre">code/writing_a_trial_maker</span></code>. Score candidates with
+<code class="docutils literal notranslate"><span class="pre">adaptive_logic</span></code>, and write the decision record from <code class="docutils literal notranslate"><span class="pre">on_trial_created</span></code>.</p>
+</section>
+<section id="where-the-state-lives">
+<h2>Where the state lives<a class="headerlink" href="#where-the-state-lives" title="Link to this heading">#</a></h2>
+<p>Recompute within-participant state from the participant’s completed trials.
+The demo’s <code class="docutils literal notranslate"><span class="pre">trial_history</span></code> takes the participant’s completed <code class="docutils literal notranslate"><span class="pre">StaircaseTrial</span></code>
+objects in creation order and returns a list of <code class="docutils literal notranslate"><span class="pre">{&quot;difficulty&quot;,</span> <span class="pre">&quot;correct&quot;}</span></code>
+dictionaries for <code class="docutils literal notranslate"><span class="pre">adaptive_logic</span></code>.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">trial.answer</span></code> as the raw response. When the outcome really is correctness
+or performance, define <code class="docutils literal notranslate"><span class="pre">Trial.score_answer</span></code> and use <code class="docutils literal notranslate"><span class="pre">trial.score</span></code>; don’t use it
+just to turn a rating or choice into a number. <code class="docutils literal notranslate"><span class="pre">trial.position</span></code> is the trial’s
+zero-based position among the participant’s trials in the same trial maker or
+module.</p>
+<p>If fitting reads many trials, store the fields it needs as columns instead of
+unpacking <code class="docutils literal notranslate"><span class="pre">definition</span></code> and <code class="docutils literal notranslate"><span class="pre">answer</span></code> in Python. All trial classes share the
+<code class="docutils literal notranslate"><span class="pre">trial</span></code> table, so two trial classes that declare the same column name must
+declare it the same way (see <code class="docutils literal notranslate"><span class="pre">code/project/classes_and_sqlalchemy</span></code>):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sqlalchemy</span><span class="w"> </span><span class="kn">import</span> <span class="n">Column</span><span class="p">,</span> <span class="n">String</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">VocabularyTrial</span><span class="p">(</span><span class="n">Trial</span><span class="p">):</span>
+    <span class="n">item_id</span> <span class="o">=</span> <span class="n">Column</span><span class="p">(</span><span class="n">String</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>For across-participant state, publish each fit as a row in a custom table and
+never change it after it is marked ready:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@register_table</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">StudyModelSnapshot</span><span class="p">(</span><span class="n">SQLBase</span><span class="p">,</span> <span class="n">SQLMixin</span><span class="p">):</span>
+    <span class="n">__tablename__</span> <span class="o">=</span> <span class="s2">"study_model_snapshot"</span>
+
+    <span class="n">status</span> <span class="o">=</span> <span class="n">Column</span><span class="p">(</span><span class="n">String</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>  <span class="c1"># "building", "ready" or "failed"</span>
+    <span class="n">model_version</span> <span class="o">=</span> <span class="n">Column</span><span class="p">(</span><span class="n">String</span><span class="p">)</span>
+    <span class="n">data_version</span> <span class="o">=</span> <span class="n">Column</span><span class="p">(</span><span class="n">Integer</span><span class="p">,</span> <span class="n">unique</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">observation_count</span> <span class="o">=</span> <span class="n">Column</span><span class="p">(</span><span class="n">Integer</span><span class="p">)</span>
+    <span class="n">observation_fingerprint</span> <span class="o">=</span> <span class="n">Column</span><span class="p">(</span><span class="n">String</span><span class="p">)</span>
+    <span class="n">state</span> <span class="o">=</span> <span class="n">deferred</span><span class="p">(</span><span class="n">Column</span><span class="p">(</span><span class="n">PythonObject</span><span class="p">,</span> <span class="n">nullable</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+    <span class="n">error</span> <span class="o">=</span> <span class="n">Column</span><span class="p">(</span><span class="n">String</span><span class="p">,</span> <span class="n">nullable</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">SQLBase</span></code>, <code class="docutils literal notranslate"><span class="pre">SQLMixin</span></code> and <code class="docutils literal notranslate"><span class="pre">register_table</span></code> come from <code class="docutils literal notranslate"><span class="pre">psynet.data</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">PythonObject</span></code> from <code class="docutils literal notranslate"><span class="pre">psynet.field</span></code>. The unique <code class="docutils literal notranslate"><span class="pre">data_version</span></code> means that only
+one refit can claim each update: a second attempt to insert the same version
+fails. Selection reads the newest ready snapshot:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">snapshot</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">StudyModelSnapshot</span><span class="o">.</span><span class="n">query</span><span class="o">.</span><span class="n">filter_by</span><span class="p">(</span><span class="n">status</span><span class="o">=</span><span class="s2">"ready"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">order_by</span><span class="p">(</span><span class="n">StudyModelSnapshot</span><span class="o">.</span><span class="n">data_version</span><span class="o">.</span><span class="n">desc</span><span class="p">())</span>
+    <span class="o">.</span><span class="n">first</span><span class="p">()</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Keep <code class="docutils literal notranslate"><span class="pre">state</span></code> to what selection needs, such as item estimates and their
+uncertainty. Store a larger fit as a <code class="docutils literal notranslate"><span class="pre">FileAsset</span></code> and save its ID on the
+snapshot. Run the refit off the participant’s request, in an <code class="docutils literal notranslate"><span class="pre">AsyncCodeBlock</span></code>
+with <code class="docutils literal notranslate"><span class="pre">wait=False</span></code> and <code class="docutils literal notranslate"><span class="pre">cpu_heavy=True</span></code> (a model fit computes rather than
+waits) or in a <code class="docutils literal notranslate"><span class="pre">scheduled_task</span></code> method on the experiment class, as
+<code class="docutils literal notranslate"><span class="pre">demos/features/bot_2</span></code> does. Async code blocks from different participants can
+run at the same time, which is why the claim goes through the database.</p>
+</section>
+<section id="stopping">
+<h2>Stopping<a class="headerlink" href="#stopping" title="Link to this heading">#</a></h2>
+<p>The demo’s <code class="docutils literal notranslate"><span class="pre">while_loop</span></code> asks <code class="docutils literal notranslate"><span class="pre">adaptive_logic.should_stop</span></code> before each trial.
+The stopping rule includes the maximum, and <code class="docutils literal notranslate"><span class="pre">expected_repetitions</span></code> is set to
+the same maximum:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">staircase</span> <span class="o">=</span> <span class="n">Module</span><span class="p">(</span>
+    <span class="s2">"staircase"</span><span class="p">,</span>
+    <span class="n">while_loop</span><span class="p">(</span>
+        <span class="n">condition</span><span class="o">=</span><span class="k">lambda</span> <span class="n">participant</span><span class="p">:</span> <span class="p">(</span>
+            <span class="ow">not</span> <span class="n">adaptive_logic</span><span class="o">.</span><span class="n">should_stop</span><span class="p">(</span><span class="n">trial_history</span><span class="p">(</span><span class="n">participant</span><span class="p">))</span>
+        <span class="p">),</span>
+        <span class="n">logic</span><span class="o">=</span><span class="n">PageMaker</span><span class="p">(</span>
+            <span class="n">select_and_cue</span><span class="p">,</span>
+            <span class="n">time_estimate</span><span class="o">=</span><span class="n">StaircaseTrial</span><span class="o">.</span><span class="n">time_estimate</span><span class="p">,</span>
+        <span class="p">),</span>
+        <span class="n">expected_repetitions</span><span class="o">=</span><span class="n">adaptive_logic</span><span class="o">.</span><span class="n">MAX_TRIALS</span><span class="p">,</span>
+    <span class="p">),</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">while_loop</span></code> gives every participant time credit for <code class="docutils literal notranslate"><span class="pre">expected_repetitions</span></code>
+trials by default. <code class="docutils literal notranslate"><span class="pre">max_loop_time</span></code> limits the time in the loop; see
+<code class="docutils literal notranslate"><span class="pre">code/writing_a_timeline</span></code>.</p>
+</section>
+<section id="recording-decisions">
+<h2>Recording decisions<a class="headerlink" href="#recording-decisions" title="Link to this heading">#</a></h2>
+<p>The demo records each decision in a custom <code class="docutils literal notranslate"><span class="pre">AdaptiveDecision</span></code> table with
+<code class="docutils literal notranslate"><span class="pre">participant_id</span></code>, a unique <code class="docutils literal notranslate"><span class="pre">trial_id</span></code> and <code class="docutils literal notranslate"><span class="pre">selected_candidate_id</span></code> columns. The
+callback passed to <code class="docutils literal notranslate"><span class="pre">Trial.cue</span></code> writes the row:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">record_decision</span><span class="p">(</span><span class="n">trial</span><span class="p">,</span> <span class="n">creation_context</span><span class="p">):</span>
+    <span class="n">decision</span> <span class="o">=</span> <span class="n">AdaptiveDecision</span><span class="p">(</span>
+        <span class="n">participant_id</span><span class="o">=</span><span class="n">trial</span><span class="o">.</span><span class="n">participant_id</span><span class="p">,</span>
+        <span class="n">selected_candidate_id</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">creation_context</span><span class="p">[</span><span class="s2">"selected_candidate_id"</span><span class="p">]),</span>
+    <span class="p">)</span>
+    <span class="n">decision</span><span class="o">.</span><span class="n">trial</span> <span class="o">=</span> <span class="n">trial</span>
+    <span class="n">db</span><span class="o">.</span><span class="n">session</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">decision</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The callback runs in the same transaction as trial creation, so the trial and
+its decision are saved or rolled back together. Assign the relationship
+(<code class="docutils literal notranslate"><span class="pre">decision.trial</span> <span class="pre">=</span> <span class="pre">trial</span></code>) rather than the ID, because the trial’s ID may not
+exist until the transaction flushes.</p>
+<p>In a real design, add columns for the candidate pool version, the snapshot ID,
+the history count, and the selected utility. <code class="docutils literal notranslate"><span class="pre">SQLMixin</span></code> already provides a
+<code class="docutils literal notranslate"><span class="pre">details</span></code> JSON column for small extra diagnostics.</p>
+</section>
+<section id="testing-and-simulating">
+<h2>Testing and simulating<a class="headerlink" href="#testing-and-simulating" title="Link to this heading">#</a></h2>
+<p>Unit-test <code class="docutils literal notranslate"><span class="pre">adaptive_logic.py</span></code> without starting PsyNet. The demo’s tests are in
+<code class="docutils literal notranslate"><span class="pre">tests/isolated/test_trial_cue_adaptive_logic.py</span></code>; for example,
+<code class="docutils literal notranslate"><span class="pre">test_stops_at_the_trial_cap_or_two_reversals</span></code> checks the stopping rule
+directly.</p>
+<p>A standalone simulation (<code class="docutils literal notranslate"><span class="pre">simulate_procedure.py</span></code> in the layout above) runs the
+complete procedure many times the same way. It keeps its own tables of
+observations, participants, and items, calls <code class="docutils literal notranslate"><span class="pre">adaptive_logic</span></code> for each
+assignment, and draws the response from <code class="docutils literal notranslate"><span class="pre">response_model/</span></code>. The design
+simulation in <code class="docutils literal notranslate"><span class="pre">audit/simulate/design/</span></code> calls it for the adaptive policy and the
+non-adaptive baseline, following
+<a class="reference internal" href="benchmark-adaptive-procedure.html"><span class="std std-doc">benchmark-adaptive-procedure.md</span></a>.</p>
+<p>Then run bots through the real experiment with <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span> <span class="pre">local</span></code>. The demo’s
+<code class="docutils literal notranslate"><span class="pre">Exp.test_check_bot</span></code> checks the sequence of difficulties and that every
+decision points to its trial. For across-participant designs, also run several
+bots at once (see <code class="docutils literal notranslate"><span class="pre">test/backend</span></code>):</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">psynet test local --n-bots 5 --parallel</span>
+</pre></div>
+</div>
+<p>Check in the exported data that each decision refers to a snapshot or history
+that existed when it was made, and that a fixed seed reproduces the same
+selections when the policy is meant to be deterministic.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="adaptive-design.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Adaptive designs: concepts and specification</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="benchmark-adaptive-procedure.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Benchmark an adaptive procedure</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#project-layout">Project layout</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choosing-the-building-block">Choosing the building block</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-the-state-lives">Where the state lives</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stopping">Stopping</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recording-decisions">Recording decisions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#testing-and-simulating">Testing and simulating</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/skills/make-experiment-adaptive/references/adaptive-implementation.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitLab
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

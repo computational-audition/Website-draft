@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Command line | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=c601f6da" />
+<script src="../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../_static/site.js" defer></script>
+<script src="../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../genindex.html">
+<link rel="search" title="Search" href="../search.html">
+<link rel="next" title="API reference" href="api/index.html">
+<link rel="prev" title="Configuration" href="configuration.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../learn.html">Learn</a>
+    <a href="../build.html">Build</a>
+    <a href="../run.html">Run</a>
+    <a href="../demos/index.html">Demos</a>
+    <a href="index.html" aria-current="true">Reference</a>
+    <a href="../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="reference/command_line.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../learn.html">Learn</a><a href="../build.html">Build</a><a href="../run.html">Run</a><a href="../demos/index.html">Demos</a><a href="index.html">Reference</a><a href="../whats_new/index.html">What's new</a></div>
+  <div><a href="../developer/index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Reference<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Reference"><a class="top" href="index.html">Reference</a><ul>
+      <li><a href="configuration.html">Configuration</a></li>
+      <li><a href="#" aria-current="page">Command line</a></li>
+      <li><a href="api/index.html">API reference</a></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="index.html">Reference</a></nav>
+  <article class="doc" role="main">
+  <section id="command-line">
+<span id="id1"></span><h1>Command line<a class="headerlink" href="#command-line" title="Link to this heading">¶</a></h1>
+<p>Run <code class="docutils literal notranslate"><span class="pre">psynet</span></code> commands in the experiment directory, with the experiment’s
+virtual environment active. <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">&lt;command&gt;</span> <span class="pre">--help</span></code> lists every option.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>What it does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">setup</span></code></p></td>
+<td><p>Prepare a standalone experiment: files, <code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code>,
+packages and Git (see <a class="reference internal" href="#set-up-an-experiment-setup">Set up an experiment (setup)</a>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">services</span> <span class="pre">check</span></code> / <code class="docutils literal notranslate"><span class="pre">ensure</span></code> / <code class="docutils literal notranslate"><span class="pre">list</span></code></p></td>
+<td><p>Check, or start in Docker, the local PostgreSQL and Redis, or list
+which local sessions use them
+(see <a class="reference internal" href="#local-postgresql-and-redis-services">Local PostgreSQL and Redis (services)</a>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">scripts</span> <span class="pre">scaffold</span></code> / <code class="docutils literal notranslate"><span class="pre">update</span></code> / <code class="docutils literal notranslate"><span class="pre">prune</span></code></p></td>
+<td><p>Create, refresh or remove boilerplate files
+(see <a class="reference internal" href="#manage-experiment-boilerplate-scripts">Manage experiment boilerplate (scripts)</a>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">generate-constraints</span></code></p></td>
+<td><p>Refresh <code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code> after changing <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">check-constraints</span></code></p></td>
+<td><p>Check that <code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code> is up to date with
+<code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code>; see <a class="reference internal" href="../code/project/dependencies.html"><span class="doc">Managing dependencies</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">prepare</span></code></p></td>
+<td><p>Rebuild the local database that a launch starts from, by running
+the experiment’s pre-deploy steps (for example creating assets). It
+replaces the local database. The debug and deploy commands run it
+themselves; <code class="docutils literal notranslate"><span class="pre">--archive</span></code> starts from a previous export.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code></p></td>
+<td><p>Run the experiment on your computer; see
+<a class="reference internal" href="../code/project/running_and_debugging.html"><span class="doc">Running and debugging locally</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">deploy</span> <span class="pre">local</span></code></p></td>
+<td><p>Run the experiment on your computer for data collection, for
+example in the lab or in the field. Only the generic recruiter is
+supported; see <a class="reference internal" href="../deploy/how_deployment_works.html"><span class="doc">How deployment works</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">ssh</span> <span class="pre">--app</span> <span class="pre">NAME</span></code></p></td>
+<td><p>Run a debug deployment on a server. It uses the configured
+recruiter, so pilot with <code class="docutils literal notranslate"><span class="pre">recruiter</span> <span class="pre">=</span> <span class="pre">generic</span></code>; see
+<a class="reference internal" href="../deploy/running_a_study.html"><span class="doc">Running a study</span></a>. Without <code class="docutils literal notranslate"><span class="pre">--app</span></code>, the app is named
+after the experiment directory.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">deploy</span> <span class="pre">ssh</span> <span class="pre">--app</span> <span class="pre">NAME</span></code></p></td>
+<td><p>Deploy the experiment for data collection; see
+<a class="reference internal" href="../deploy/running_a_study.html"><span class="doc">Running a study</span></a>. Without <code class="docutils literal notranslate"><span class="pre">--app</span></code>, the app is named
+after the experiment directory. <code class="docutils literal notranslate"><span class="pre">--archive</span></code> redeploys from a
+previous export; see <a class="reference internal" href="../deploy/reference/deploy_from_archive.html"><span class="doc">Deploying from archive</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">apps</span> <span class="pre">ssh</span></code></p></td>
+<td><p>List the apps on a server; see <a class="reference internal" href="../deploy/setting_up_a_server.html"><span class="doc">Setting up a server</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">hibernate</span> <span class="pre">ssh</span></code> / <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">awaken</span> <span class="pre">ssh</span></code></p></td>
+<td><p>Put a deployed app to sleep or wake it; see
+<a class="reference internal" href="../deploy/reference/ssh_server.html"><span class="doc">SSH servers</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">destroy</span> <span class="pre">ssh</span></code></p></td>
+<td><p>Remove one or more apps from a server; see
+<a class="reference internal" href="../deploy/running_a_study.html"><span class="doc">Running a study</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">stats</span> <span class="pre">ssh</span></code></p></td>
+<td><p>Show the CPU and memory use of each container on a server
+(<code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">stats</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">heroku</span></code> / <code class="docutils literal notranslate"><span class="pre">deploy</span> <span class="pre">heroku</span></code> / <code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">heroku</span></code> /
+<code class="docutils literal notranslate"><span class="pre">destroy</span> <span class="pre">heroku</span></code></p></td>
+<td><p>The same commands for Heroku apps. They need the Heroku CLI (see
+<a class="reference internal" href="../install.html"><span class="doc">Install</span></a>); app sizes and the region are set with the
+<a class="reference internal" href="configuration.html#configuration-heroku"><span class="std std-ref">Heroku configuration variables</span></a>.
+<code class="docutils literal notranslate"><span class="pre">deploy</span> <span class="pre">heroku</span></code>, <code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">heroku</span></code> and <code class="docutils literal notranslate"><span class="pre">destroy</span> <span class="pre">heroku</span></code> require
+<code class="docutils literal notranslate"><span class="pre">--app</span></code>. <code class="docutils literal notranslate"><span class="pre">debug</span> <span class="pre">heroku</span></code> can omit it.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">export</span> <span class="pre">local</span></code> / <code class="docutils literal notranslate"><span class="pre">ssh</span></code></p></td>
+<td><p>Export the data to <code class="docutils literal notranslate"><span class="pre">exports/latest/</span></code>; see
+<a class="reference internal" href="../data/exporting_data.html"><span class="doc">Exporting data</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">load</span> <span class="pre">PATH</span></code></p></td>
+<td><p>Replace the local database with an export folder, such as
+<code class="docutils literal notranslate"><span class="pre">exports/latest</span></code>, or a zip file. Stop <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span></code> first; see
+<a class="reference internal" href="../data/analyzing_data.html"><span class="doc">Analyzing data</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">db</span></code> / <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">db</span> <span class="pre">heroku</span> <span class="pre">--app</span> <span class="pre">NAME</span></code></p></td>
+<td><p>Print the connection URI of the local database or of a Heroku app’s
+database.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">experiment-variables</span></code></p></td>
+<td><p>Print the experiment variables stored in the local database. With
+<code class="docutils literal notranslate"><span class="pre">heroku</span> <span class="pre">--app</span> <span class="pre">NAME</span></code> or <code class="docutils literal notranslate"><span class="pre">ssh</span> <span class="pre">--app</span> <span class="pre">NAME</span></code>, read them from a
+deployed app.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">assets</span> <span class="pre">cache</span> <span class="pre">info</span></code> / <code class="docutils literal notranslate"><span class="pre">list</span></code> / <code class="docutils literal notranslate"><span class="pre">prune</span></code></p></td>
+<td><p>Inspect or clear the local cache of exported asset files; see
+<a class="reference internal" href="../data/exporting_data.html"><span class="doc">Exporting data</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span> <span class="pre">local</span></code></p></td>
+<td><p>Run the experiment’s automated tests with bots; see
+<a class="reference internal" href="../test/backend.html"><span class="doc">Testing back-end logic</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span> <span class="pre">ssh</span></code></p></td>
+<td><p>Run bots against a debug deployment (experimental); it refuses an app
+deployed with <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">deploy</span> <span class="pre">ssh</span></code> unless given <code class="docutils literal notranslate"><span class="pre">--allow-live</span></code>. See
+<a class="reference internal" href="../test/backend.html"><span class="doc">Testing back-end logic</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">run-bot</span></code></p></td>
+<td><p>Send one bot through an experiment that is already running locally,
+for example under <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code>. Run it again to add more
+bots. By default the bot goes as fast as it can; <code class="docutils literal notranslate"><span class="pre">--time-factor</span> <span class="pre">F</span></code>
+makes it stay on each page for <code class="docutils literal notranslate"><span class="pre">F</span></code> times the page’s
+<code class="docutils literal notranslate"><span class="pre">time_estimate</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">rpdb</span></code></p></td>
+<td><p>Connect to an <code class="docutils literal notranslate"><span class="pre">rpdb</span></code> breakpoint (<code class="docutils literal notranslate"><span class="pre">nc</span> <span class="pre">127.0.0.1</span> <span class="pre">4444</span></code> by
+default); see <a class="reference internal" href="../code/project/running_and_debugging.html"><span class="doc">Running and debugging locally</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">performance-test</span> <span class="pre">local</span></code> / <code class="docutils literal notranslate"><span class="pre">ssh</span></code></p></td>
+<td><p>Measure how the server copes with many participants; see
+<a class="reference internal" href="../test/scalability.html"><span class="doc">Testing scalability</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">audit</span> <span class="pre">...</span></code></p></td>
+<td><p>Create, validate and render the experiment audit; see
+<a class="reference internal" href="../test/audit_reference.html"><span class="doc">Audit reference</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">translate</span></code> / <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">locales</span></code></p></td>
+<td><p>Machine-translate the experiment’s text, or list the locales PsyNet
+supports; see <a class="reference internal" href="../code/participants/internationalization.html"><span class="doc">Internationalization</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">lucid</span> <span class="pre">...</span></code></p></td>
+<td><p>Manage Cint (Lucid) surveys, costs and compensation; see
+<a class="reference internal" href="../deploy/recruiters/cint.html"><span class="doc">CINT (Lucid)</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">estimate</span></code></p></td>
+<td><p>Estimate the completion time and maximum reward
+(see <a class="reference internal" href="#estimate-maximum-reward-and-completion-time-estimate">Estimate maximum reward and completion time (estimate)</a>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">installation</span> <span class="pre">update</span></code></p></td>
+<td><p>Update the installed PsyNet and Dallinger packages
+(see <a class="reference internal" href="#update-the-psynet-dallinger-installation-installation-update">Update the PsyNet/Dallinger installation (installation update)</a>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">generate-config</span> <span class="pre">--KEY</span> <span class="pre">VALUE</span> <span class="pre">...</span></code></p></td>
+<td><p>Write <code class="docutils literal notranslate"><span class="pre">~/.dallingerconfig</span></code> with the given configuration variables,
+replacing the whole file. It asks first if the file exists.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">install</span> <span class="pre">autocomplete</span></code></p></td>
+<td><p>Install shell tab completion (see <a class="reference internal" href="#shell-completion"><span class="std std-ref">Install shell completion (install autocomplete)</span></a>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">docs</span> <span class="pre">show</span> <span class="pre">PAGE</span></code> / <code class="docutils literal notranslate"><span class="pre">path</span></code></p></td>
+<td><p>Print a documentation page for the installed PsyNet version, or the
+folder that holds every page, for searching (for example with
+<code class="docutils literal notranslate"><span class="pre">rg</span> <span class="pre">-n</span> <span class="pre">-i</span> <span class="pre">--no-ignore</span> <span class="pre">&quot;&lt;term&gt;&quot;</span> <span class="pre">&quot;$(psynet</span> <span class="pre">docs</span> <span class="pre">path)&quot;</span></code>). Page names are the
+website paths without <code class="docutils literal notranslate"><span class="pre">.html</span></code>, such as
+<code class="docutils literal notranslate"><span class="pre">code/participants/payment</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">docs</span> <span class="pre">demos</span></code></p></td>
+<td><p>Print the folder that holds the demos’ code for the installed PsyNet
+version (see <a class="reference internal" href="../demos/index.html"><span class="doc">Demos</span></a>). Release installs include the demos’
+code and text files, but not their media.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">dev</span> <span class="pre">...</span></code>, <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">list-experiment-dirs</span></code>,
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">list-isolated-tests</span></code></p></td>
+<td><p>Commands for developing PsyNet itself and for its CI; see
+<a class="reference internal" href="../developer/index.html"><span class="doc">Contributing</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">update</span></code>, <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">update-scripts</span></code></p></td>
+<td><p>Deprecated aliases for <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">installation</span> <span class="pre">update</span></code> and
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">scripts</span> <span class="pre">update</span></code>. <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">sandbox</span></code> only says to use
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">heroku</span></code> instead.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Bundled demos in the PsyNet repository use the repository’s development
+<code class="docutils literal notranslate"><span class="pre">.venv</span></code>; <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span></code> and <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span></code> prepare their boilerplate
+automatically. Standalone experiments have their own <code class="docutils literal notranslate"><span class="pre">.venv</span></code>, prepared with
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">setup</span></code>.</p>
+<section id="estimate-maximum-reward-and-completion-time-estimate">
+<span id="estimate"></span><h2>Estimate maximum reward and completion time (<code class="docutils literal notranslate"><span class="pre">estimate</span></code>)<a class="headerlink" href="#estimate-maximum-reward-and-completion-time-estimate" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">estimate</span></code> examines the timeline and estimates how long a participant
+takes and how much they are paid as a result. It is experimental and can be
+inaccurate for some timelines, so check the estimates by piloting.</p>
+</section>
+<section id="experiment-setup-and-boilerplate">
+<span id="experiment-setup-commands"></span><h2>Experiment setup and boilerplate<a class="headerlink" href="#experiment-setup-and-boilerplate" title="Link to this heading">¶</a></h2>
+<section id="set-up-an-experiment-setup">
+<span id="setup"></span><h3>Set up an experiment (<code class="docutils literal notranslate"><span class="pre">setup</span></code>)<a class="headerlink" href="#set-up-an-experiment-setup" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">setup</span></code> is the main path for a <strong>standalone</strong> experiment. Install the
+thin PsyNet bootstrap package first (<code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">psynet</span></code>), then run
+setup inside the experiment’s dedicated active virtual environment. In order
+it:</p>
+<ol class="arabic simple">
+<li><p>Scaffolds any missing standard experiment files and pins PsyNet. An
+existing bare <code class="docutils literal notranslate"><span class="pre">psynet</span></code> line in <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code> is pinned to
+<code class="docutils literal notranslate"><span class="pre">psynet[experiment]</span></code> at the active PsyNet installation <em>before</em> templates
+are written, so a failed pin never leaves a half-written scaffold; a
+<code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code> created by the scaffold is pinned afterwards. (The
+<code class="docutils literal notranslate"><span class="pre">[experiment]</span></code> extra is the full runtime; a “bare” requirement is just
+the word <code class="docutils literal notranslate"><span class="pre">psynet</span></code> with no version, URL, or extras.)</p></li>
+<li><p>Ensures <code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code> (the locked dependency list): reuses it when it
+is already up to date with <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code> or was written by hand,
+otherwise regenerates it (same freshness rule as
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">check-constraints</span></code>).</p></li>
+<li><p>Installs from <code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code> with <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">pip</span> <span class="pre">sync</span></code> and verifies with
+<code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">pip</span> <span class="pre">check</span></code>.</p></li>
+<li><p>Ensures the experiment has a Git repository for deployment. An experiment
+that already sits inside a repository uses it as-is; one that is not in a
+repository (or that its surrounding repository ignores) gets a dedicated
+repository via <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">init</span></code>. If Git is not installed, setup continues and
+asks you to install Git and run <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">init</span></code> before debugging or deploying.</p></li>
+<li><p>Softly checks local PostgreSQL/Redis (and may offer to start them with
+Docker). Missing services do not fail setup; use
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">services</span> <span class="pre">ensure</span></code> if you want a hard guarantee before debugging.</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"psynet @ git+https://gitlab.com/PsyNetDev/PsyNet@84fca0b46e54406da2e6231e69725a27e78e6df6"</span>
+psynet<span class="w"> </span>setup
+</pre></div>
+</div>
+<p>Useful flags:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--no-install</span></code> — skip step 3: write files, pin PsyNet, ensure
+constraints and the Git repository, but do not install packages. After a
+full <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">setup</span></code>, use <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span> <span class="pre">--docker</span></code> or a Docker
+deploy command when you want Docker.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--force-shared-env</span></code> — allow installing into the PsyNet repository’s
+development <code class="docutils literal notranslate"><span class="pre">.venv</span></code> (rarely what you want; can remove packages other
+PsyNet work depends on).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--force-foreign-env</span></code> — allow installing into a virtual environment that
+is not this experiment’s <code class="docutils literal notranslate"><span class="pre">./.venv</span></code> (for example another project’s
+environment). Prefer creating and activating <code class="docutils literal notranslate"><span class="pre">./.venv</span></code> instead.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--yes</span></code> / <code class="docutils literal notranslate"><span class="pre">-y</span></code> — set up the folder even if it contains files that
+don’t belong to a PsyNet experiment.</p></li>
+</ul>
+<p>If PsyNet is installed editable, setup asks how to record it in
+<code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code>: keep the editable checkout, pin a specific pushed Git
+commit URL, or retain an existing explicit requirement. The same choice can be
+supplied non-interactively with <code class="docutils literal notranslate"><span class="pre">--psynet-source</span> <span class="pre">editable</span></code>, <code class="docutils literal notranslate"><span class="pre">commit</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">existing</span></code>.</p>
+<p>If Dallinger is installed editable, setup keeps it, except with
+<code class="docutils literal notranslate"><span class="pre">--psynet-source</span> <span class="pre">commit</span></code>; see
+<a class="reference internal" href="../code/project/using_local_psynet_and_dallinger.html"><span class="doc">Using a local copy of PsyNet or Dallinger</span></a>.</p>
+<p>If the folder has no <code class="docutils literal notranslate"><span class="pre">experiment.py</span></code> and contains files that don’t belong
+to a PsyNet experiment, setup asks before adding experiment files there.
+Without a terminal to ask in, it stops unless you pass <code class="docutils literal notranslate"><span class="pre">--yes</span></code>.</p>
+<p>If the active virtual environment is the PsyNet repository’s development
+<code class="docutils literal notranslate"><span class="pre">.venv</span></code>, setup refuses to install packages by default. Interactively it
+offers a numeric menu: create a dedicated <code class="docutils literal notranslate"><span class="pre">.venv</span></code> here (recommended),
+cancel, write files only, or install into the repository <code class="docutils literal notranslate"><span class="pre">.venv</span></code> anyway.</p>
+<p>If the active environment is some other foreign virtualenv (not this
+experiment’s <code class="docutils literal notranslate"><span class="pre">./.venv</span></code>), setup still scaffolds, writes constraints and
+ensures the Git repository, but refuses to <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">pip</span> <span class="pre">sync</span></code> into that
+environment unless you confirm interactively or pass <code class="docutils literal notranslate"><span class="pre">--force-foreign-env</span></code>.
+If you decline, setup prints the commands that create and use a dedicated
+<code class="docutils literal notranslate"><span class="pre">./.venv</span></code> instead. Without a terminal to ask, it does the same and exits
+with status 1.</p>
+<p>In a demo inside a PsyNet source checkout, <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">setup</span></code> only adds the
+boilerplate files; it never installs packages or rewrites requirements, so
+<code class="docutils literal notranslate"><span class="pre">--no-install</span></code> isn’t needed. It then checks the local services but doesn’t
+offer to start them in Docker.</p>
+</section>
+<section id="local-postgresql-and-redis-services">
+<span id="services"></span><h3>Local PostgreSQL and Redis (<code class="docutils literal notranslate"><span class="pre">services</span></code>)<a class="headerlink" href="#local-postgresql-and-redis-services" title="Link to this heading">¶</a></h3>
+<p>Virtualenv <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code> expects PostgreSQL and Redis on localhost
+(Dallinger defaults: ports 5432 and 6379).</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>services<span class="w"> </span>check
+psynet<span class="w"> </span>services<span class="w"> </span>ensure
+psynet<span class="w"> </span>services<span class="w"> </span>ensure<span class="w"> </span>--yes
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">check</span></code> only verifies connectivity and exits with an error if either service
+is down. <code class="docutils literal notranslate"><span class="pre">ensure</span></code> does the same check, then offers to start Docker containers
+that publish those host ports (<code class="docutils literal notranslate"><span class="pre">--yes</span></code> skips the prompt). <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span></code>,
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">deploy</span></code>, and <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span> <span class="pre">local</span></code> call <code class="docutils literal notranslate"><span class="pre">ensure</span></code> automatically
+before launch or packaging, including SSH deployments that still prepare the
+experiment against local Postgres/Redis on this machine.</p>
+<p>When several experiments or test runs share a machine, <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">services</span> <span class="pre">list</span></code>
+shows the port, database, Redis server and directory of each of your running
+sessions, read from your PsyNet, Dallinger and pytest processes and the port
+locks they hold, followed by every local Redis server and database and the
+session that uses it. Use it to pick free settings before starting another
+session.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>services<span class="w"> </span>list
+</pre></div>
+</div>
+<p>Isolated test and debug sessions drop their own databases when they end, so
+a <code class="docutils literal notranslate"><span class="pre">&lt;database&gt;_test_&lt;port&gt;</span></code> database (such as <code class="docutils literal notranslate"><span class="pre">dallinger_test_5100</span></code>) with
+no session is left over from a killed session. Drop it with:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">PGPASSWORD</span><span class="o">=</span>dallinger<span class="w"> </span>dropdb<span class="w"> </span>-h<span class="w"> </span>localhost<span class="w"> </span>-U<span class="w"> </span>dallinger<span class="w"> </span>dallinger_test_5100
+</pre></div>
+</div>
+</section>
+<section id="manage-experiment-boilerplate-scripts">
+<span id="scripts"></span><h3>Manage experiment boilerplate (<code class="docutils literal notranslate"><span class="pre">scripts</span></code>)<a class="headerlink" href="#manage-experiment-boilerplate-scripts" title="Link to this heading">¶</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">scripts</span></code> group is for <strong>file-level</strong> control of standard
+boilerplate (Dockerfile, <code class="docutils literal notranslate"><span class="pre">deploy.toml</span></code>, <code class="docutils literal notranslate"><span class="pre">pytest.ini</span></code>,
+<code class="docutils literal notranslate"><span class="pre">test.py</span></code>, and related templates). Prefer <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">setup</span></code> when you also need
+a dedicated constrained environment.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>scripts<span class="w"> </span>--help
+</pre></div>
+</div>
+<section id="scaffold">
+<h4><code class="docutils literal notranslate"><span class="pre">scaffold</span></code><a class="headerlink" href="#scaffold" title="Link to this heading">¶</a></h4>
+<p>Create any missing PsyNet boilerplate files. Existing authored files are left
+alone. For standalone experiments, also pins a bare <code class="docutils literal notranslate"><span class="pre">psynet</span></code> requirement and
+generates <code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code> when needed (unless <code class="docutils literal notranslate"><span class="pre">--skip-constraints</span></code>).</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>scripts<span class="w"> </span>scaffold
+psynet<span class="w"> </span>scripts<span class="w"> </span>scaffold<span class="w"> </span>--skip-constraints
+</pre></div>
+</div>
+<p>After <code class="docutils literal notranslate"><span class="pre">--skip-constraints</span></code>, run <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">generate-constraints</span></code> before
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code> or <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span> <span class="pre">local</span></code>: both stop when a standalone
+experiment has no <code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code>.</p>
+</section>
+<section id="update">
+<h4><code class="docutils literal notranslate"><span class="pre">update</span></code><a class="headerlink" href="#update" title="Link to this heading">¶</a></h4>
+<p>Overwrite scaffold-managed boilerplate with the latest templates from the
+installed PsyNet version. Existing <code class="docutils literal notranslate"><span class="pre">config.txt</span></code>, <code class="docutils literal notranslate"><span class="pre">README.md</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">deploy.toml</span></code> files are preserved. PsyNet-managed Agent Skills under
+<code class="docutils literal notranslate"><span class="pre">.cursor/skills/psynet</span></code> are refreshed; other skill directories under
+<code class="docutils literal notranslate"><span class="pre">.cursor/skills/</span></code> are preserved. Recognized generated <code class="docutils literal notranslate"><span class="pre">docker/</span></code> helper
+scripts (<code class="docutils literal notranslate"><span class="pre">docker/psynet</span></code>, <code class="docutils literal notranslate"><span class="pre">docker/run</span></code>, and related files) are deleted;
+customized helpers and other files under <code class="docutils literal notranslate"><span class="pre">docker/</span></code> are kept. This is <strong>not</strong>
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">installation</span> <span class="pre">update</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>scripts<span class="w"> </span>update
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">update-scripts</span></code> remains as a deprecated alias for this command.</p>
+</section>
+<section id="prune">
+<h4><code class="docutils literal notranslate"><span class="pre">prune</span></code><a class="headerlink" href="#prune" title="Link to this heading">¶</a></h4>
+<p>Remove scaffold-managed boilerplate and generated leftovers (a
+<code class="docutils literal notranslate"><span class="pre">static/assets</span></code> link left by older PsyNet versions, untracked
+<code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code>), leaving authored files such as <code class="docutils literal notranslate"><span class="pre">experiment.py</span></code> and
+<code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code>. A real <code class="docutils literal notranslate"><span class="pre">static/assets</span></code> file or directory is kept,
+but the stock <code class="docutils literal notranslate"><span class="pre">.gitignore</span></code> and <code class="docutils literal notranslate"><span class="pre">deploy.toml</span></code> exclude it, so it is not
+tracked or deployed.</p>
+<p>By default only unmodified, untracked scaffold paths are removed. Git-tracked
+managed paths are kept. <code class="docutils literal notranslate"><span class="pre">--include-modified</span></code> also removes divergent untracked
+scaffold paths. <code class="docutils literal notranslate"><span class="pre">--include-tracked</span></code> also removes git-tracked managed paths.
+If this directory is a git work tree but tracked files cannot be listed, the
+command errors unless <code class="docutils literal notranslate"><span class="pre">--include-tracked</span></code> is passed.
+Recognized generated <code class="docutils literal notranslate"><span class="pre">docker/</span></code> helper scripts are deleted even if they are
+git-tracked. Customized copies are preserved.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>scripts<span class="w"> </span>prune
+psynet<span class="w"> </span>scripts<span class="w"> </span>prune<span class="w"> </span>--include-modified
+psynet<span class="w"> </span>scripts<span class="w"> </span>prune<span class="w"> </span>--include-modified<span class="w"> </span>--include-tracked
+</pre></div>
+</div>
+</section>
+</section>
+<section id="generate-the-constraints-txt-file-generate-constraints">
+<span id="generate-constraints"></span><h3>Generate the constraints.txt file (<code class="docutils literal notranslate"><span class="pre">generate-constraints</span></code>)<a class="headerlink" href="#generate-the-constraints-txt-file-generate-constraints" title="Link to this heading">¶</a></h3>
+<p>Standalone experiments need a <code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code> lockfile so installs and
+deploys are reproducible. Prefer <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">setup</span></code> when bootstrapping an
+experiment; that command creates the lockfile for you.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">generate-constraints</span></code> when you only need to refresh an existing
+lockfile after changing <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code> (for example after bumping the
+PsyNet version pin):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>generate-constraints
+</pre></div>
+</div>
+<p>This runs Dallinger’s standalone constraints script via <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span></code> (the same
+lock policy as <code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">constraints</span> <span class="pre">generate</span></code>). An installed Dallinger,
+such as an editable checkout, supplies its local script; otherwise PsyNet runs
+the canonical script from Dallinger’s GitHub repository. Either way, the
+Dallinger version in <code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code> comes from <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code> or
+PsyNet’s Dallinger pin, not from the installed copy.</p>
+</section>
+</section>
+<section id="install-psynet-components-install">
+<span id="install"></span><h2>Install PsyNet components (<code class="docutils literal notranslate"><span class="pre">install</span></code>)<a class="headerlink" href="#install-psynet-components-install" title="Link to this heading">¶</a></h2>
+<p>Install additional PsyNet components and utilities.</p>
+<section id="install-shell-completion-install-autocomplete">
+<span id="shell-completion"></span><span id="install-autocomplete"></span><h3>Install shell completion (<code class="docutils literal notranslate"><span class="pre">install</span> <span class="pre">autocomplete</span></code>)<a class="headerlink" href="#install-shell-completion-install-autocomplete" title="Link to this heading">¶</a></h3>
+<p>Shell completion lets you press Tab to complete <code class="docutils literal notranslate"><span class="pre">psynet</span></code> commands,
+subcommands and options, for example <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">l&lt;TAB&gt;</span></code> becomes
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code>. This command detects your shell (bash or zsh), writes
+a completion script to <code class="docutils literal notranslate"><span class="pre">~/.local/bin/</span></code>, and adds a line that loads it to
+<code class="docutils literal notranslate"><span class="pre">~/.bashrc</span></code> or <code class="docutils literal notranslate"><span class="pre">~/.zshrc</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>install<span class="w"> </span>autocomplete
+</pre></div>
+</div>
+<p>In an editable PsyNet installation, running
+<code class="docutils literal notranslate"><span class="pre">./psynet/resources/scripts/install-completion.sh</span></code> from the PsyNet
+directory does the same. Restart the terminal, or load the script directly:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>~/.local/bin/.psynet-completion.bash<span class="w">  </span><span class="c1"># for bash</span>
+<span class="nb">source</span><span class="w"> </span>~/.local/bin/.psynet-completion.zsh<span class="w">   </span><span class="c1"># for zsh</span>
+</pre></div>
+</div>
+<p>If completion doesn’t work, check that the script exists
+(<code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">~/.local/bin/.psynet-completion.*</span></code>), that <code class="docutils literal notranslate"><span class="pre">~/.local/bin</span></code> and
+<code class="docutils literal notranslate"><span class="pre">psynet</span></code> are on your <code class="docutils literal notranslate"><span class="pre">PATH</span></code>, and that your shell configuration file
+contains the <code class="docutils literal notranslate"><span class="pre">source</span></code> line above.</p>
+</section>
+</section>
+<section id="update-the-psynet-dallinger-installation-installation-update">
+<span id="id2"></span><h2>Update the PsyNet/Dallinger installation (<code class="docutils literal notranslate"><span class="pre">installation</span> <span class="pre">update</span></code>)<a class="headerlink" href="#update-the-psynet-dallinger-installation-installation-update" title="Link to this heading">¶</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The following command only applies if you have installed PsyNet in a local
+environment, rather than using Docker.</p>
+</div>
+<p>This command updates the local <strong>installations</strong> of PsyNet and Dallinger
+(the packages in your environment). It does <strong>not</strong> refresh experiment
+boilerplate files; use <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">scripts</span> <span class="pre">update</span></code> for that.</p>
+<p>While the default is to update both packages, they can also be set to specific
+versions (e.g. downgraded) using the <code class="docutils literal notranslate"><span class="pre">--psynet-version</span></code> and
+<code class="docutils literal notranslate"><span class="pre">--dallinger-version</span></code> command line options.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>installation<span class="w"> </span>update
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">update</span></code> remains as a deprecated alias for this command.</p>
+<p><strong>Usage</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>installation<span class="w"> </span>update<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+
+Options:
+<span class="w">  </span>--dallinger-version<span class="w"> </span>TEXT<span class="w">  </span>The<span class="w"> </span>git<span class="w"> </span>branch,<span class="w"> </span>commit<span class="w"> </span>or<span class="w"> </span>tag<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>Dallinger
+<span class="w">                            </span>version<span class="w"> </span>to<span class="w"> </span>install.
+<span class="w">  </span>--psynet-version<span class="w"> </span>TEXT<span class="w">     </span>The<span class="w"> </span>git<span class="w"> </span>branch,<span class="w"> </span>commit<span class="w"> </span>or<span class="w"> </span>tag<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>psynet
+<span class="w">                            </span>version<span class="w"> </span>to<span class="w"> </span>install.
+<span class="w">  </span>--verbose<span class="w">                 </span>Verbose<span class="w"> </span>mode
+<span class="w">  </span>--help<span class="w">                    </span>Show<span class="w"> </span>this<span class="w"> </span>message<span class="w"> </span>and<span class="w"> </span>exit.
+</pre></div>
+</div>
+</section>
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="configuration.html" rel="prev"><span>Previous</span><b>Configuration</b></a><a class="next" href="api/index.html" rel="next"><span>Next</span><b>API reference</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#estimate-maximum-reward-and-completion-time-estimate">Estimate maximum reward and completion time (<code class="docutils literal notranslate"><span class="pre">estimate</span></code>)</a></li>
+<li><a class="reference internal" href="#experiment-setup-and-boilerplate">Experiment setup and boilerplate</a><ul>
+<li><a class="reference internal" href="#set-up-an-experiment-setup">Set up an experiment (<code class="docutils literal notranslate"><span class="pre">setup</span></code>)</a></li>
+<li><a class="reference internal" href="#local-postgresql-and-redis-services">Local PostgreSQL and Redis (<code class="docutils literal notranslate"><span class="pre">services</span></code>)</a></li>
+<li><a class="reference internal" href="#manage-experiment-boilerplate-scripts">Manage experiment boilerplate (<code class="docutils literal notranslate"><span class="pre">scripts</span></code>)</a><ul>
+<li><a class="reference internal" href="#scaffold"><code class="docutils literal notranslate"><span class="pre">scaffold</span></code></a></li>
+<li><a class="reference internal" href="#update"><code class="docutils literal notranslate"><span class="pre">update</span></code></a></li>
+<li><a class="reference internal" href="#prune"><code class="docutils literal notranslate"><span class="pre">prune</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#generate-the-constraints-txt-file-generate-constraints">Generate the constraints.txt file (<code class="docutils literal notranslate"><span class="pre">generate-constraints</span></code>)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#install-psynet-components-install">Install PsyNet components (<code class="docutils literal notranslate"><span class="pre">install</span></code>)</a><ul>
+<li><a class="reference internal" href="#install-shell-completion-install-autocomplete">Install shell completion (<code class="docutils literal notranslate"><span class="pre">install</span> <span class="pre">autocomplete</span></code>)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#update-the-psynet-dallinger-installation-installation-update">Update the PsyNet/Dallinger installation (<code class="docutils literal notranslate"><span class="pre">installation</span> <span class="pre">update</span></code>)</a></li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/reference/command_line.rst">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../introduction/index.html">About</a>
+    <a href="../introduction/team.html">Team</a>
+    <a href="../introduction/citing.html">Cite</a>
+    <a href="../developer/index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

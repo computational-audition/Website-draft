@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>ASV performance tests | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=c601f6da" />
+<script src="../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../_static/site.js" defer></script>
+<script src="../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../genindex.html">
+<link rel="search" title="Search" href="../search.html">
+<link rel="next" title="Page rendering and lifecycle" href="page_lifecycle.html">
+<link rel="prev" title="Running tests" href="running_tests.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../learn.html">Learn</a>
+    <a href="../build.html">Build</a>
+    <a href="../run.html">Run</a>
+    <a href="../demos/index.html">Demos</a>
+    <a href="../reference/index.html">Reference</a>
+    <a href="../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="developer/asv_performance_tests.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../learn.html">Learn</a><a href="../build.html">Build</a><a href="../run.html">Run</a><a href="../demos/index.html">Demos</a><a href="../reference/index.html">Reference</a><a href="../whats_new/index.html">What's new</a></div>
+  <div><a href="index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Contributing<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Contributing"><a class="top" href="index.html">Contributing</a><p class="caption">Getting set up</p><ul>
+      <li><a href="additional_developer_installation.html">Setting up a development checkout</a></li></ul><p class="caption">Making changes</p><ul>
+      <li><a href="contributing_a_feature_or_bugfix.html">Contributing a feature/bugfix</a></li>
+      <li><a href="branch_review.html">Branch review in Cursor</a></li>
+      <li><a href="skills/index.html">Maintainer skills</a></li>
+      <li><a href="running_tests.html">Running tests</a></li>
+      <li><a href="#" aria-current="page">ASV performance tests</a></li>
+      <li><a href="https://psynetdev.gitlab.io/PsyNet/benchmarks/">Benchmarks</a></li></ul><p class="caption">How PsyNet works</p><ul>
+      <li><a href="page_lifecycle.html">Page rendering and lifecycle</a></li>
+      <li><a href="failure_semantics.html">Failure semantics</a></li>
+      <li><a href="synchronization_internals.html">Synchronization internals</a></li>
+      <li><a href="timeline_hold_traces.html">Timeline-hold traces and invariants</a></li>
+      <li><a href="sqlalchemy_performance.html">SQLAlchemy performance investigation notes</a></li></ul><p class="caption">Documentation and translation</p><ul>
+      <li><a href="updating_documentation.html">Updating documentation</a></li>
+      <li><a href="page_blocks.html">Page blocks</a></li>
+      <li><a href="translating_psynet.html">Translating PsyNet</a></li>
+      <li><a href="../dashboards/translation.html">Translation dashboard</a></li></ul><p class="caption">Releases</p><ul>
+      <li><a href="making_a_release.html">Making a release</a></li></ul><p class="caption">Extending PsyNet</p><ul>
+      <li><a href="package_static_resources.html">Package-owned static resources</a></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="index.html">Contributing</a></nav>
+  <article class="doc" role="main">
+  <section id="id1">
+<h1>ASV performance tests<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
+<p>PsyNet uses <a class="reference external" href="https://asv.readthedocs.io/">Airspeed Velocity (ASV)</a> to track
+performance over time. The benchmark configuration lives in <code class="docutils literal notranslate"><span class="pre">asv.conf.json</span></code>,
+benchmark code lives in <code class="docutils literal notranslate"><span class="pre">benchmarks/</span></code>, and CI stores generated result files on
+the <code class="docutils literal notranslate"><span class="pre">benchmark-results</span></code> branch.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This page describes how PsyNet benchmarks <em>its own</em> performance across
+commits. If instead you want to load-test <em>your experiment</em> to check how it
+will cope with real participants, see the
+<a class="reference internal" href="../test/scalability.html#performance-testing"><span class="std std-ref">testing experiment performance guide</span></a>. The
+slow ASV tier below drives that same <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">performance-test</span></code> command
+under the hood.</p>
+</div>
+<section id="benchmark-tiers">
+<h2>Benchmark tiers<a class="headerlink" href="#benchmark-tiers" title="Link to this heading">¶</a></h2>
+<p>Benchmarks are split by directory:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">benchmarks/fast/</span></code> contains hot-path microbenchmarks selected for the
+merge-request regression gate.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">benchmarks/slow/</span></code> contains end-to-end benchmarks: experiment performance
+and debug-launch time. These are intentionally excluded from the
+merge-request gate, because wall-clock launches and load tests vary by more
+than its 1.25× threshold between runs, but they do run nightly on <code class="docutils literal notranslate"><span class="pre">master</span></code>. The
+debug-launch benchmark records the fastest of three launches per profile to
+damp that noise. Because the <code class="docutils literal notranslate"><span class="pre">master</span></code> job is allowed to fail (see below),
+slow-tier results are tracked in the published history rather than gating
+merges. The slow ASV history focuses on median request latency, median
+async-job queue delay and the time <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">export</span> <span class="pre">local</span></code> takes after the
+load test; participant failures and incomplete bots are left in the
+performance-test output instead of being tracked as ASV metrics.</p></li>
+</ul>
+</section>
+<section id="merge-request-checks">
+<h2>Merge-request checks<a class="headerlink" href="#merge-request-checks" title="Link to this heading">¶</a></h2>
+<p>Merge requests run the <code class="docutils literal notranslate"><span class="pre">asv_regression</span></code> CI job when the diff includes PsyNet
+package code, benchmark files, or the ASV/CI configuration those jobs use. The job uses
+<code class="docutils literal notranslate"><span class="pre">asv</span> <span class="pre">continuous</span></code> with <code class="docutils literal notranslate"><span class="pre">--bench</span> <span class="pre">&quot;^fast\\.&quot;</span></code> to benchmark the merge-request
+base and head commits back-to-back on the same GitLab runner. The job exits
+non-zero when ASV detects a regression larger than <code class="docutils literal notranslate"><span class="pre">--factor</span> <span class="pre">1.25</span></code>. Docs,
+changelog, and skill-only merge requests skip this job. Merge-train pipelines
+also skip it when the merge request’s last merged-results pipeline passed it
+on identical files, because it would benchmark the same two commits again;
+see <a class="reference internal" href="running_tests.html"><span class="doc">Running tests</span></a>. Merge requests stacked on another feature branch
+(whose target is neither <code class="docutils literal notranslate"><span class="pre">master</span></code> nor a <code class="docutils literal notranslate"><span class="pre">release-</span></code> branch) offer the job
+as a manual action instead of running it.</p>
+<p>Export performance is only tracked in the slow tier, as the export time of
+each experiment-performance benchmark. End-to-end exports depend on mutable
+database fixtures, filesystem caches, and subprocess startup, which do not
+provide a stable enough signal for the merge-request gate’s fixed regression
+threshold. Export correctness remains covered by functional tests.</p>
+</section>
+<section id="default-branch-checks-and-publishing">
+<h2>Default-branch checks and publishing<a class="headerlink" href="#default-branch-checks-and-publishing" title="Link to this heading">¶</a></h2>
+<p>A nightly GitLab pipeline schedule on <code class="docutils literal notranslate"><span class="pre">master</span></code> runs the <code class="docutils literal notranslate"><span class="pre">asv_benchmarks</span></code>
+CI job. The schedule sets the variable <code class="docutils literal notranslate"><span class="pre">NIGHTLY_BENCHMARKS</span></code> to <code class="docutils literal notranslate"><span class="pre">1</span></code>, and its
+pipelines run only this job and <code class="docutils literal notranslate"><span class="pre">pages</span></code>, which republishes the benchmark
+site. The full suite takes about 35 minutes, which is too long to run on every
+merge, so <code class="docutils literal notranslate"><span class="pre">master</span></code> push pipelines only offer the job as a manual action.
+Other schedules run the usual pipeline jobs.</p>
+<p>The job uses <code class="docutils literal notranslate"><span class="pre">asv</span> <span class="pre">continuous</span></code> without a <code class="docutils literal notranslate"><span class="pre">--bench</span></code> filter, so it runs both
+the fast and slow benchmark tiers. It compares <code class="docutils literal notranslate"><span class="pre">master</span></code> as it was 24 hours
+earlier (<code class="docutils literal notranslate"><span class="pre">ASV_BASE_AGE</span></code>) with the current <code class="docutils literal notranslate"><span class="pre">master</span></code> commit on the same
+runner, and exits early if nothing has been merged since then. It writes the
+generated result files, commits those results to the <code class="docutils literal notranslate"><span class="pre">benchmark-results</span></code>
+branch, pushes them, and then propagates the ASV exit status.
+<code class="docutils literal notranslate"><span class="pre">asv</span> <span class="pre">continuous</span></code> exits with status 1 on a regression. If a benchmark errors
+or either commit fails to build, it exits with status 2 without comparing the
+commits; the job log shows the failure, and the results for both commits are
+still published.</p>
+<p>ASV reuses one virtualenv for both commits, so <code class="docutils literal notranslate"><span class="pre">asv.conf.json</span></code> uninstalls
+Dallinger as well as PsyNet whenever ASV switches commits. Each commit then
+gets the Dallinger that its own <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> resolves to, rather than
+keeping the one installed for the other commit. Other dependencies are not
+reinstalled.</p>
+<p>The PsyNet project already has this schedule, “Nightly ASV benchmarks”, which
+runs at 02:00 Europe/London time; see <em>Build &gt; Pipeline schedules</em> in GitLab.
+Don’t add a second one. Scheduled pipelines run as the schedule’s owner, and
+the owner needs the Maintainer role to run pipelines on the protected
+<code class="docutils literal notranslate"><span class="pre">master</span></code> branch. If the owner leaves the project or loses that role, another maintainer
+should use <em>Take ownership</em> to keep it running.</p>
+<p>A fork or new project needs its own setup:</p>
+<ul class="simple">
+<li><p>A pipeline schedule for <code class="docutils literal notranslate"><span class="pre">master</span></code>, for example with the cron expression
+<code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">2</span> <span class="pre">*</span> <span class="pre">*</span> <span class="pre">*</span></code>, with the variable <code class="docutils literal notranslate"><span class="pre">NIGHTLY_BENCHMARKS</span></code> set to <code class="docutils literal notranslate"><span class="pre">1</span></code>.</p></li>
+<li><p>A project access token (<em>Settings &gt; Access tokens</em>) with the Developer role
+and the <code class="docutils literal notranslate"><span class="pre">write_repository</span></code> scope, stored as the masked CI/CD variable
+<code class="docutils literal notranslate"><span class="pre">BENCHMARK_RESULTS_TOKEN</span></code> (<em>Settings &gt; CI/CD &gt; Variables</em>).</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">asv_benchmarks</span></code> uses the token to push the <code class="docutils literal notranslate"><span class="pre">benchmark-results</span></code> branch, and
+<code class="docutils literal notranslate"><span class="pre">pages</span></code> uses it to fetch that branch. When the token expires, the push fails
+and the published benchmarks stop updating, so renew it before then.</p>
+<p>The comparison uses <code class="docutils literal notranslate"><span class="pre">--factor</span> <span class="pre">2</span></code> because the slow
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">performance-test</span></code> medians commonly move by 1.2–1.3× on GitLab
+runners without a code change. <code class="docutils literal notranslate"><span class="pre">asv</span> <span class="pre">continuous</span></code> applies one factor to
+every benchmark it runs, so the default-branch job is also looser on the
+fast suite; merge requests still gate the fast suite at <code class="docutils literal notranslate"><span class="pre">--factor</span> <span class="pre">1.25</span></code>.
+The job is currently allowed to fail while the benchmark suite is being
+tuned.</p>
+</section>
+<section id="asv-command-modes">
+<h2>ASV command modes<a class="headerlink" href="#asv-command-modes" title="Link to this heading">¶</a></h2>
+<p>The helper script <code class="docutils literal notranslate"><span class="pre">ci/asv-sync-results.sh</span></code> supports two ASV command modes:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">asv</span> <span class="pre">run</span></code> benchmarks selected commits and records their results. Use this
+when you only need fresh benchmark data.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">asv</span> <span class="pre">continuous</span> <span class="pre">BASE</span> <span class="pre">HEAD</span></code> benchmarks <code class="docutils literal notranslate"><span class="pre">BASE</span></code> and <code class="docutils literal notranslate"><span class="pre">HEAD</span></code> back-to-back on
+the same runner, compares the results, and exits non-zero if <code class="docutils literal notranslate"><span class="pre">HEAD</span></code>
+regresses. Use this when benchmark results should also act as a regression
+gate.</p></li>
+</ul>
+</section>
+<section id="local-commands">
+<h2>Local commands<a class="headerlink" href="#local-commands" title="Link to this heading">¶</a></h2>
+<p>Run the fast tier locally:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>asv<span class="w"> </span>run<span class="w"> </span>--quick<span class="w"> </span>--show-stderr<span class="w"> </span>--bench<span class="w"> </span><span class="s1">'^fast\.'</span>
+</pre></div>
+</div>
+<p>Run a same-runner comparison locally:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>asv<span class="w"> </span>continuous<span class="w"> </span>--factor<span class="w"> </span><span class="m">1</span>.25<span class="w"> </span>--split<span class="w"> </span>--show-stderr<span class="w"> </span>--bench<span class="w"> </span><span class="s1">'^fast\.'</span><span class="w"> </span>BASE<span class="w"> </span>HEAD
+</pre></div>
+</div>
+<p>Preview published benchmark results locally:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>bash<span class="w"> </span>ci/asv-local.sh
+</pre></div>
+</div>
+<p>The preview command fetches the <code class="docutils literal notranslate"><span class="pre">benchmark-results</span></code> branch, runs
+<code class="docutils literal notranslate"><span class="pre">asv</span> <span class="pre">publish</span></code>, and serves the generated pages at <code class="docutils literal notranslate"><span class="pre">http://127.0.0.1:8080</span></code>.</p>
+</section>
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="running_tests.html" rel="prev"><span>Previous</span><b>Running tests</b></a><a class="next" href="page_lifecycle.html" rel="next"><span>Next</span><b>Page rendering and lifecycle</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#benchmark-tiers">Benchmark tiers</a></li>
+<li><a class="reference internal" href="#merge-request-checks">Merge-request checks</a></li>
+<li><a class="reference internal" href="#default-branch-checks-and-publishing">Default-branch checks and publishing</a></li>
+<li><a class="reference internal" href="#asv-command-modes">ASV command modes</a></li>
+<li><a class="reference internal" href="#local-commands">Local commands</a></li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/developer/asv_performance_tests.rst">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../introduction/index.html">About</a>
+    <a href="../introduction/team.html">Team</a>
+    <a href="../introduction/citing.html">Cite</a>
+    <a href="index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

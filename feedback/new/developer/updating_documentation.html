@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Updating documentation | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=c601f6da" />
+<script src="../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../_static/site.js" defer></script>
+<script src="../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../genindex.html">
+<link rel="search" title="Search" href="../search.html">
+<link rel="next" title="Page blocks" href="page_blocks.html">
+<link rel="prev" title="SQLAlchemy performance investigation notes" href="sqlalchemy_performance.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../learn.html">Learn</a>
+    <a href="../build.html">Build</a>
+    <a href="../run.html">Run</a>
+    <a href="../demos/index.html">Demos</a>
+    <a href="../reference/index.html">Reference</a>
+    <a href="../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="developer/updating_documentation.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../learn.html">Learn</a><a href="../build.html">Build</a><a href="../run.html">Run</a><a href="../demos/index.html">Demos</a><a href="../reference/index.html">Reference</a><a href="../whats_new/index.html">What's new</a></div>
+  <div><a href="index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Contributing<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Contributing"><a class="top" href="index.html">Contributing</a><p class="caption">Getting set up</p><ul>
+      <li><a href="additional_developer_installation.html">Setting up a development checkout</a></li></ul><p class="caption">Making changes</p><ul>
+      <li><a href="contributing_a_feature_or_bugfix.html">Contributing a feature/bugfix</a></li>
+      <li><a href="branch_review.html">Branch review in Cursor</a></li>
+      <li><a href="skills/index.html">Maintainer skills</a></li>
+      <li><a href="running_tests.html">Running tests</a></li>
+      <li><a href="asv_performance_tests.html">ASV performance tests</a></li>
+      <li><a href="https://psynetdev.gitlab.io/PsyNet/benchmarks/">Benchmarks</a></li></ul><p class="caption">How PsyNet works</p><ul>
+      <li><a href="page_lifecycle.html">Page rendering and lifecycle</a></li>
+      <li><a href="failure_semantics.html">Failure semantics</a></li>
+      <li><a href="synchronization_internals.html">Synchronization internals</a></li>
+      <li><a href="timeline_hold_traces.html">Timeline-hold traces and invariants</a></li>
+      <li><a href="sqlalchemy_performance.html">SQLAlchemy performance investigation notes</a></li></ul><p class="caption">Documentation and translation</p><ul>
+      <li><a href="#" aria-current="page">Updating documentation</a></li>
+      <li><a href="page_blocks.html">Page blocks</a></li>
+      <li><a href="translating_psynet.html">Translating PsyNet</a></li>
+      <li><a href="../dashboards/translation.html">Translation dashboard</a></li></ul><p class="caption">Releases</p><ul>
+      <li><a href="making_a_release.html">Making a release</a></li></ul><p class="caption">Extending PsyNet</p><ul>
+      <li><a href="package_static_resources.html">Package-owned static resources</a></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="index.html">Contributing</a></nav>
+  <article class="doc" role="main">
+  <section id="updating-documentation">
+<h1>Updating documentation<a class="headerlink" href="#updating-documentation" title="Link to this heading">¶</a></h1>
+<p>To update PsyNet’s documentation, work from the root of your PsyNet source checkout, e.g.:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">cd ~/PsyNet</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">docs</span></code> directory and its subdirectories contain files in <cite>rst</cite> format which stands for <cite>reStructuredText</cite>. See <a class="reference external" href="https://docutils.sourceforge.io/docs/user/rst/quickstart.html">this primer</a> which introduces the most basic syntax elements of <cite>reStructuredText</cite> documents. For a detailed reference check out the <a class="reference external" href="https://docutils.sourceforge.io/docs/ref/rst/restructuredtext.html">complete technical specification</a>.</p>
+<p>Published page URLs are linked from elsewhere, so when you move, rename, or
+delete a page, add an entry to <code class="docutils literal notranslate"><span class="pre">docs/redirects.json</span></code> mapping the old page
+path to its replacement (both without the <code class="docutils literal notranslate"><span class="pre">.rst</span></code> suffix). The docs build
+warns if a redirect target is missing or an old path still exists.</p>
+<p>Write the PsyNet install step as a line containing only
+<code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">psynet</span></code>. The build replaces each such line with a command
+that installs the PsyNet version the docs were built from:
+<code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;psynet==X.Y.Z&quot;</span></code> when a release tag points at the built
+commit, otherwise an install of that exact commit from GitLab. Other install
+lines, such as ones with extras, are left unchanged. The replacement is
+<code class="docutils literal notranslate"><span class="pre">_pin_install_commands</span></code> in <code class="docutils literal notranslate"><span class="pre">docs/conf.py</span></code>.</p>
+<p>Once you have made changes to one or more <cite>rst</cite> files compile them into <cite>html</cite> files by executing:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">psynet dev docs make</span>
+</pre></div>
+</div>
+<p>This uses a serial Sphinx build by default to keep generated HTML deterministic. To speed up local preview builds, pass <code class="docutils literal notranslate"><span class="pre">--jobs</span> <span class="pre">auto</span></code>.</p>
+<p>For an automatically rebuilding local preview, run:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">psynet dev docs make --live-preview</span>
+</pre></div>
+</div>
+<p>This serves the HTML documentation with <code class="docutils literal notranslate"><span class="pre">sphinx-autobuild</span></code> and opens it in your browser. By default it uses port <code class="docutils literal notranslate"><span class="pre">8000</span></code>; pass <code class="docutils literal notranslate"><span class="pre">--port</span></code> to use a different port.</p>
+<p>Adding or deleting files additionally requires a clean build for the links in the menu to be updated accordingly:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">psynet dev docs make --clean</span>
+</pre></div>
+</div>
+<p>To open the generated documentation in your browser after a successful build, run:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">psynet dev docs make --open</span>
+</pre></div>
+</div>
+<p>CI runs a strict HTML build and then a link check in one job on every merge
+request. Before submitting documentation changes, run the same commands locally.
+Treat Sphinx warnings as errors with:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">psynet dev docs make --strict</span>
+</pre></div>
+</div>
+<p>To check documentation links, run:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">psynet dev docs linkcheck</span>
+</pre></div>
+</div>
+<p>This is a wrapper around Sphinx’s <code class="docutils literal notranslate"><span class="pre">linkcheck</span></code> builder — the same target as
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">dev</span> <span class="pre">docs</span> <span class="pre">make</span> <span class="pre">linkcheck</span></code>.
+Sphinx fetches the URLs in the documentation and reports the ones that fail.
+The PsyNet command shows progress during that run, then reprints the failures
+grouped by category (for example 404s, missing anchors, SSL errors, and
+connection errors).</p>
+<p>Only internal links, missing anchors, and pages not found (404 or 410) make
+the command fail, because those mean the documentation itself needs fixing.
+Other failures, such as 403s, timeouts, and SSL or connection errors, usually
+come from the remote site or the network, so they are reported without
+failing. Pass <code class="docutils literal notranslate"><span class="pre">--strict</span></code> to fail on every broken link.</p>
+<p>Checks against external sites are unreliable in CI. The <code class="docutils literal notranslate"><span class="pre">docs</span></code> job fetches
+every external link in every merge request pipeline, so the same sites
+receive requests from GitLab’s shared runners many times a day. Some sites
+rate-limit or block that traffic and answer with 403s or dropped
+connections, and runners sometimes lose network access to a host for a
+while. A link that works in a browser can therefore fail in CI, and such a
+failure would block a merge request that has nothing to do with the link.</p>
+<p>The strict check still matters, because a link that is blocked or
+unreachable for weeks may have moved or gone for good. It therefore runs
+once a week rather than on every pipeline. Running it rarely keeps the
+request volume low, and a failure that persists across weekly runs is
+worth investigating. Because it runs on a schedule, its failures don’t block
+anyone’s merge request. When the weekly job fails, open the link in a
+browser. If it works there but keeps failing in CI, add it to
+<code class="docutils literal notranslate"><span class="pre">linkcheck_ignore</span></code> in <code class="docutils literal notranslate"><span class="pre">docs/conf.py</span></code>. Otherwise, update or remove it.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">docs_linkcheck_strict</span></code> CI job runs the strict check on <code class="docutils literal notranslate"><span class="pre">master</span></code>. It
+runs only in pipelines from a weekly GitLab pipeline schedule (<em>Build &gt;
+Pipeline schedules</em>) on <code class="docutils literal notranslate"><span class="pre">master</span></code> that sets the variable <code class="docutils literal notranslate"><span class="pre">WEEKLY_LINKCHECK</span></code>
+to <code class="docutils literal notranslate"><span class="pre">1</span></code>, for example with the cron expression <code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">3</span> <span class="pre">*</span> <span class="pre">*</span> <span class="pre">1</span></code>. Those pipelines
+run no other jobs. Don’t also set <code class="docutils literal notranslate"><span class="pre">NIGHTLY_BENCHMARKS</span></code> on that schedule. As
+with the nightly benchmark schedule, the schedule’s owner needs the
+Maintainer role to run pipelines on <code class="docutils literal notranslate"><span class="pre">master</span></code>.</p>
+<p>The command deletes <code class="docutils literal notranslate"><span class="pre">docs/_build</span></code> first by default. For faster local reruns, pass
+<code class="docutils literal notranslate"><span class="pre">--no-clean</span></code>. Extra Sphinx flags can be passed with <code class="docutils literal notranslate"><span class="pre">--sphinx-option</span></code>.</p>
+<p>Link internal pages with Sphinx roles such as <code class="docutils literal notranslate"><span class="pre">:doc:</span></code> or <code class="docutils literal notranslate"><span class="pre">:ref:</span></code>, not raw
+<code class="docutils literal notranslate"><span class="pre">.html</span></code> paths. The published HTML site can resolve a relative path such as
+<code class="docutils literal notranslate"><span class="pre">../tutorials/setting_up_slack.html</span></code>, but linkcheck looks for that <code class="docutils literal notranslate"><span class="pre">.html</span></code>
+file next to the <code class="docutils literal notranslate"><span class="pre">.rst</span></code> source and reports it as broken.</p>
+<section id="writing-pages">
+<h2>Writing pages<a class="headerlink" href="#writing-pages" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>If a page has an introduction, make it a complete sentence. Write “This
+section covers the timeline and trials”, not “The timeline and trials”.</p></li>
+<li><p>Leave out introductions that only describe what the reader can already
+see, such as “Each card below describes…”. Start with the content.</p></li>
+<li><p>Keep contributor instructions off public-facing pages. They belong on
+developer pages such as this one.</p></li>
+<li><p>State facts directly. Describe what something is, what it contains and how
+to use it, without framing sentences (“An experiment can run without
+errors and still…”), rhetorical questions or slogans.</p></li>
+<li><p>Don’t write navigation as prose, such as “See X for this, Y for that, and
+Z to try it yourself”. Order pages so that the sidebar and the <em>Next</em> link
+lead to the natural next page, and link inline only where a reader needs
+that page at that point.</p></li>
+<li><p>Put details that only apply inside a lab with shared accounts, servers or
+conventions in a <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">lab-note::</span></code> box. It renders with the title “In a lab”
+so other readers can skip it.</p></li>
+</ul>
+</section>
+<section id="research-papers">
+<h2>Research papers<a class="headerlink" href="#research-papers" title="Link to this heading">¶</a></h2>
+<p><a class="reference internal" href="../introduction/research.html"><span class="doc">Research using PsyNet</span></a> is generated from
+<code class="docutils literal notranslate"><span class="pre">docs/introduction/research.bib</span></code>. To add a paper, paste its BibTeX entry into
+that file and list the matching techniques in its <code class="docutils literal notranslate"><span class="pre">keywords</span></code> field, for
+example <code class="docutils literal notranslate"><span class="pre">keywords</span> <span class="pre">=</span> <span class="pre">{chains,</span> <span class="pre">recording}</span></code>. The allowed tags are the keys of
+<code class="docutils literal notranslate"><span class="pre">TECHNIQUES</span></code> in <code class="docutils literal notranslate"><span class="pre">docs/_ext/research_list.py</span></code>; the build warns about
+entries with missing or unknown tags. Techniques without papers are left off
+the page. Gallery cards that mention papers use
+<code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">example-publications::</span> <span class="pre">&lt;tag&gt;</span></code>, which lists each paper as an author–year
+link to its URL or DOI.</p>
+</section>
+<section id="theme-and-menu">
+<h2>Theme and menu<a class="headerlink" href="#theme-and-menu" title="Link to this heading">¶</a></h2>
+<p>The docs use PsyNet’s own Sphinx theme, in <code class="docutils literal notranslate"><span class="pre">docs/_theme/psynet</span></code>. Its
+<code class="docutils literal notranslate"><span class="pre">static/site.css</span></code> holds the colors for light and dark mode, the header and the
+footer, which the homepage shares; <code class="docutils literal notranslate"><span class="pre">static/docs.css</span></code> styles ordinary pages. Use
+the color variables from <code class="docutils literal notranslate"><span class="pre">site.css</span></code>, such as <code class="docutils literal notranslate"><span class="pre">var(--ink)</span></code>, in any new CSS, so
+that it works in both modes. <code class="docutils literal notranslate"><span class="pre">docs/_ext/site_theme.py</span></code> works out the navigation.</p>
+<p>The main menu is the table of contents in <code class="docutils literal notranslate"><span class="pre">docs/index.rst</span></code>. Its first six
+entries stand in the header. <code class="docutils literal notranslate"><span class="pre">docs/learn.rst</span></code>, <code class="docutils literal notranslate"><span class="pre">docs/build.rst</span></code> and
+<code class="docutils literal notranslate"><span class="pre">docs/run.rst</span></code> group the pages below them, so add a new page to the table of
+contents of one of those or of a page under them.</p>
+<p><a class="reference internal" href="page_blocks.html"><span class="doc">Page blocks</span></a> shows the elements of the homepage that any page can use, such as
+slides, cards and moving lists.</p>
+</section>
+<section id="drawings-and-clips-in-a-page">
+<h2>Drawings and clips in a page<a class="headerlink" href="#drawings-and-clips-in-a-page" title="Link to this heading">¶</a></h2>
+<p>Give each page that explains something a picture near its top: a drawing of the
+idea, or clips of demos if the page is about something that participants see.</p>
+<p>A drawing is an SVG below <code class="docutils literal notranslate"><span class="pre">docs/_static/images</span></code>, added with
+<code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">illustration::</span></code>. The directive puts it into the page itself, so that it can
+use the theme’s color variables and follow the light and dark mode:</p>
+<div class="highlight-rst notranslate"><div class="highlight"><pre><span></span><span class="p">..</span> <span class="ow">illustration</span><span class="p">::</span> docs/timeline.svg
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">docs/_static/images/docs</span></code> holds the drawings of the documentation. When you add
+one, start from a copy of a similar drawing, so that they look alike:</p>
+<ul class="simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">viewBox</span></code> is 720 wide and the class is <code class="docutils literal notranslate"><span class="pre">wide</span></code>.</p></li>
+<li><p>Text is at least 12 units high, except on a small picture of a page. It says the
+same as the documentation page, in the same words.</p></li>
+<li><p>Cards are <code class="docutils literal notranslate"><span class="pre">var(--raised)</span></code> and lines <code class="docutils literal notranslate"><span class="pre">var(--line)</span></code>. Color is for people and
+stimuli: <code class="docutils literal notranslate"><span class="pre">#009fe3</span></code>, <code class="docutils literal notranslate"><span class="pre">#f9b233</span></code>, <code class="docutils literal notranslate"><span class="pre">#be1622</span></code> and <code class="docutils literal notranslate"><span class="pre">#009640</span></code>.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">aria-label</span></code> describes the drawing for readers who can’t see it, and for
+coding agents, which read the pages as text.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">docs/_ext/illustration.py</span></code> explains how to let the parts of a drawing appear one
+after another.</p>
+<p>Clips of demos go into a page with <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">demo-carousel::</span></code>:</p>
+<div class="highlight-rst notranslate"><div class="highlight"><pre><span></span><span class="p">..</span> <span class="ow">demo-carousel</span><span class="p">::</span>
+
+   experiments/snake_live
+   experiments/shared_canvas_live
+</pre></div>
+</div>
+<p>Each demo in it needs a title in <code class="docutils literal notranslate"><span class="pre">CAPTIONS</span></code> in <code class="docutils literal notranslate"><span class="pre">docs/_ext/demo_carousel.py</span></code>.</p>
+</section>
+<section id="clips-of-the-demos">
+<h2>Clips of the demos<a class="headerlink" href="#clips-of-the-demos" title="Link to this heading">¶</a></h2>
+<p>The demo catalog (<a class="reference internal" href="../demos/index.html"><span class="doc">Demos</span></a>) and the slides on
+<a class="reference internal" href="../introduction/applications.html"><span class="doc">What’s PsyNet for?</span></a> show each demo as a still picture. While the
+pointer is on a card, a clip of a few seconds shows somebody taking part. On a
+touch screen, the clip in the middle of the screen plays.</p>
+<p>A script records both the clip and the picture. It runs the demo with
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span> <span class="pre">--isolated</span></code> and lets a scripted participant take part, so a
+demo that no longer displays well on a phone shows up in its clip. When you add
+a demo or change how one looks, run the script from the repository, with
+Playwright and ffmpeg installed:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">node docs/scripts/demo_clips/record.js experiments/gibbs</span>
+</pre></div>
+</div>
+<p>By itself, the participant answers each page and goes on to the next for a few
+seconds. To start at a certain page or show something else, add the demo to
+<code class="docutils literal notranslate"><span class="pre">docs/scripts/demo_clips/demos.js</span></code>, which explains the options. The files go to
+<code class="docutils literal notranslate"><span class="pre">docs/_static/images/demos/</span></code>. A test checks that every demo in the catalog has
+a clip.</p>
+</section>
+<section id="demos-to-try-in-the-browser">
+<h2>Demos to try in the browser<a class="headerlink" href="#demos-to-try-in-the-browser" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">docs/demos/live.json</span></code> lists the demos that run on a server for anyone to try,
+each with its <em>Participant link</em> from <a class="reference internal" href="../deploy/running_a_study.html"><span class="doc">Running a study</span></a>:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"experiments/gibbs_within"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://gibbs-within.your-server.example.org"</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The homepage, the demo catalog and the slides then show a <em>Try it</em> button for that
+demo. They link to the code of every demo either way. To take a demo offline, remove
+its line. The homepage’s pictures of demos are in <code class="docutils literal notranslate"><span class="pre">docs/_static/home/img/demos</span></code>, 1200
+by 800 pixels each.</p>
+</section>
+<section id="concept-pages-and-code-pages">
+<h2>Concept pages and code pages<a class="headerlink" href="#concept-pages-and-code-pages" title="Link to this heading">¶</a></h2>
+<p>The documentation separates concepts from code. <a class="reference internal" href="../design/index.html"><span class="doc">Designing experiments</span></a>
+explains ideas without Python code, for someone specifying an experiment or
+reviewing an implementation. <a class="reference internal" href="../code/index.html"><span class="doc">Writing code</span></a> shows how those ideas are
+written in <code class="docutils literal notranslate"><span class="pre">experiment.py</span></code>. <a class="reference internal" href="../test/index.html"><span class="doc">Testing experiments</span></a>, <a class="reference internal" href="../deploy/index.html"><span class="doc">Deploying experiments</span></a> and
+<a class="reference internal" href="../data/index.html"><span class="doc">Data</span></a> are task-oriented: they lead with commands and use short
+Python snippets only where the task needs them, such as bot hooks, recruiter
+settings or <code class="docutils literal notranslate"><span class="pre">get_basic_data</span></code>. When a concept page has a code
+counterpart, give both pages the same section headings so readers can move
+between them, and end the concept page with a <code class="docutils literal notranslate"><span class="pre">seealso</span></code> link to its code
+page.</p>
+<p>The documentation describes what PsyNet provides and how it works.
+Recommended workflows and research methodology built on PsyNet, such as
+adaptive designs and design simulation, belong in the Agent Skills under
+<code class="docutils literal notranslate"><span class="pre">.cursor/skills/experiment/</span></code>, which are published in the Agent Skills section of
+this site. Skills are read by people as well as agents, so write them with
+clear steps and checklists and explain what a person needs to know. When a
+skill relies on a PsyNet fact, such as a hook, a command or an audit file,
+document the fact here and link to it from the skill; when a docs page
+mentions a workflow, link to the skill rather than repeating it.</p>
+<p>On concept pages:</p>
+<ul class="simple">
+<li><p>Write so the page reads completely without code. Use at most a tiny
+illustrative snippet.</p></li>
+<li><p>Use bold for key terms, not API links. Links to the API reference belong on
+the code page.</p></li>
+<li><p>Describe what experimenters decide and what PsyNet does for them. Leave out
+automatic behavior the reader never acts on, and describe the usual path
+first. For example, most participants who leave early do so because PsyNet
+fails them after a screening task or performance check, not because the
+experimenter placed an end page.</p></li>
+<li><p>Do not assume participants are paid. Write “if the experiment pays
+participants” or “where relevant”.</p></li>
+<li><p>Where there are checks a reviewer might not think of, end with a “What to
+check when reviewing” list. Leave it out if every item would be obvious.</p></li>
+</ul>
+<p>On code pages:</p>
+<ul class="simple">
+<li><p>Link each class and function to the API reference with <code class="docutils literal notranslate"><span class="pre">:class:</span></code>,
+<code class="docutils literal notranslate"><span class="pre">:func:</span></code>, or <code class="docutils literal notranslate"><span class="pre">:meth:</span></code>.</p></li>
+<li><p>Take worked examples from tested demos with <code class="docutils literal notranslate"><span class="pre">literalinclude</span></code> (preferably
+<code class="docutils literal notranslate"><span class="pre">:pyobject:</span></code>) rather than pasting them, so they cannot drift from the code.</p></li>
+<li><p>Keep other snippets short, and check argument names and signatures against
+the source.</p></li>
+</ul>
+<p>The generated HTML from <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">dev</span> <span class="pre">docs</span> <span class="pre">make</span></code> is written to
+<code class="docutils literal notranslate"><span class="pre">docs/_build/html/index.html</span></code>.</p>
+<p>On completion of updating the documentation commit the corresponding <cite>rst</cite> files only. The compiled <cite>html</cite> files in the <code class="docutils literal notranslate"><span class="pre">_build</span></code> directory should be left ignored by Git.</p>
+<p>Ideas and small follow-ups for later go in
+<a class="reference external" href="https://gitlab.com/PsyNetDev/PsyNet/-/issues">GitLab issues</a>.</p>
+</section>
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="sqlalchemy_performance.html" rel="prev"><span>Previous</span><b>SQLAlchemy performance investigation notes</b></a><a class="next" href="page_blocks.html" rel="next"><span>Next</span><b>Page blocks</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#writing-pages">Writing pages</a></li>
+<li><a class="reference internal" href="#research-papers">Research papers</a></li>
+<li><a class="reference internal" href="#theme-and-menu">Theme and menu</a></li>
+<li><a class="reference internal" href="#drawings-and-clips-in-a-page">Drawings and clips in a page</a></li>
+<li><a class="reference internal" href="#clips-of-the-demos">Clips of the demos</a></li>
+<li><a class="reference internal" href="#demos-to-try-in-the-browser">Demos to try in the browser</a></li>
+<li><a class="reference internal" href="#concept-pages-and-code-pages">Concept pages and code pages</a></li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/developer/updating_documentation.rst">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../introduction/index.html">About</a>
+    <a href="../introduction/team.html">Team</a>
+    <a href="../introduction/citing.html">Cite</a>
+    <a href="index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

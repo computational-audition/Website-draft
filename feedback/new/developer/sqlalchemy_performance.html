@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>SQLAlchemy performance investigation notes | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=c601f6da" />
+<script src="../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../_static/site.js" defer></script>
+<script src="../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../genindex.html">
+<link rel="search" title="Search" href="../search.html">
+<link rel="next" title="Updating documentation" href="updating_documentation.html">
+<link rel="prev" title="Timeline-hold traces and invariants" href="timeline_hold_traces.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../learn.html">Learn</a>
+    <a href="../build.html">Build</a>
+    <a href="../run.html">Run</a>
+    <a href="../demos/index.html">Demos</a>
+    <a href="../reference/index.html">Reference</a>
+    <a href="../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="developer/sqlalchemy_performance.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../learn.html">Learn</a><a href="../build.html">Build</a><a href="../run.html">Run</a><a href="../demos/index.html">Demos</a><a href="../reference/index.html">Reference</a><a href="../whats_new/index.html">What's new</a></div>
+  <div><a href="index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Contributing<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Contributing"><a class="top" href="index.html">Contributing</a><p class="caption">Getting set up</p><ul>
+      <li><a href="additional_developer_installation.html">Setting up a development checkout</a></li></ul><p class="caption">Making changes</p><ul>
+      <li><a href="contributing_a_feature_or_bugfix.html">Contributing a feature/bugfix</a></li>
+      <li><a href="branch_review.html">Branch review in Cursor</a></li>
+      <li><a href="skills/index.html">Maintainer skills</a></li>
+      <li><a href="running_tests.html">Running tests</a></li>
+      <li><a href="asv_performance_tests.html">ASV performance tests</a></li>
+      <li><a href="https://psynetdev.gitlab.io/PsyNet/benchmarks/">Benchmarks</a></li></ul><p class="caption">How PsyNet works</p><ul>
+      <li><a href="page_lifecycle.html">Page rendering and lifecycle</a></li>
+      <li><a href="failure_semantics.html">Failure semantics</a></li>
+      <li><a href="synchronization_internals.html">Synchronization internals</a></li>
+      <li><a href="timeline_hold_traces.html">Timeline-hold traces and invariants</a></li>
+      <li><a href="#" aria-current="page">SQLAlchemy performance investigation notes</a></li></ul><p class="caption">Documentation and translation</p><ul>
+      <li><a href="updating_documentation.html">Updating documentation</a></li>
+      <li><a href="page_blocks.html">Page blocks</a></li>
+      <li><a href="translating_psynet.html">Translating PsyNet</a></li>
+      <li><a href="../dashboards/translation.html">Translation dashboard</a></li></ul><p class="caption">Releases</p><ul>
+      <li><a href="making_a_release.html">Making a release</a></li></ul><p class="caption">Extending PsyNet</p><ul>
+      <li><a href="package_static_resources.html">Package-owned static resources</a></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="index.html">Contributing</a></nav>
+  <article class="doc" role="main">
+  <section id="sqlalchemy-performance-investigation-notes">
+<span id="sqlalchemy-performance-decisions"></span><h1>SQLAlchemy performance investigation notes<a class="headerlink" href="#sqlalchemy-performance-investigation-notes" title="Link to this heading">¶</a></h1>
+<p>This page records lessons from profiling PsyNet’s participant-navigation and
+trial-assignment paths, and from preparing large experiments for deployment
+(<a class="reference internal" href="#deployment-preparation-at-scale"><span class="std std-ref">Deployment preparation at scale</span></a>). It is a decision record rather than a
+list of permanent prohibitions: rejected approaches can be reconsidered when
+new measurements or APIs change their trade-offs.</p>
+<p>The investigation deliberately excluded data export, whose implementation was
+under active development.</p>
+<section id="profiling-method">
+<h2>Profiling method<a class="headerlink" href="#profiling-method" title="Link to this heading">¶</a></h2>
+<p>Start with the <a class="reference internal" href="../test/sqlalchemy_profiling.html#sqlalchemy-profiling"><span class="std std-ref">SQLAlchemy profiler</span></a> and enable
+stack capture:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">psynet test local --sql-profile \</span>
+<span class="go">  --sql-profile-options "min_ms=0,top_n=100,stack=1"</span>
+</pre></div>
+</div>
+<p>Keep these distinctions in mind when interpreting a report:</p>
+<ul class="simple">
+<li><p><strong>Statement count</strong> finds lazy-loading N+1 patterns, but a constant number of
+statements can still become slower as the candidate pool grows.</p></li>
+<li><p><strong>SQL execution time</strong> measures cursor execution, not Python-side ORM object
+construction and result deserialization. Compare request wall time as well.</p></li>
+<li><p><strong>Row count</strong> matters even when query count does not. Loading a large result
+and discarding most of it in Python is still expensive.</p></li>
+<li><p><strong>Commit time</strong> wraps the full commit lifecycle and can therefore overlap
+statement timings recorded for queries emitted by its flush. Do not add the
+two totals together. Moving or removing a commit can also alter durability
+and transaction semantics, so it is not merely a query optimization.</p></li>
+</ul>
+<p>For navigation investigations, separate <code class="docutils literal notranslate"><span class="pre">/timeline</span></code> and <code class="docutils literal notranslate"><span class="pre">/response</span></code> stacks
+from setup, schema inspection, test-only status endpoints, teardown, and
+export. Compare equivalent participant flows and candidate-pool sizes. Treat
+single-run timings cautiously because PostgreSQL caches and machine load can
+easily move small measurements.</p>
+<p>For durable performance gates, use same-runner comparisons as described in
+<a class="reference internal" href="asv_performance_tests.html"><span class="doc">ASV performance tests</span></a>.</p>
+</section>
+<section id="patterns-worth-keeping">
+<h2>Patterns worth keeping<a class="headerlink" href="#patterns-worth-keeping" title="Link to this heading">¶</a></h2>
+<section id="load-relationships-for-the-request-that-needs-them">
+<h3>Load relationships for the request that needs them<a class="headerlink" href="#load-relationships-for-the-request-that-needs-them" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">Participant</span></code> relationships such as module states and active barriers use
+select-in loading because that is efficient for dashboards and other queries
+that load many participants. Participant-facing routes normally load exactly
+one participant, and many pages do not use all these relationships.</p>
+<p>A request-specific query can override those relationships to ordinary lazy
+loading. This avoids unconditional statements while preserving normal
+relationship access later in the request. Keep this override private to the
+request path: public participant getters may be used after their session is
+detached and should retain their established eager-loading behavior.</p>
+<p>Barrier last-arrival checks are the opposite problem: one request locks many
+waiters. See <a class="reference internal" href="#barrier-arrival-sql-budgets"><span class="std std-ref">Barrier last-arrival SQL budgets</span></a>.</p>
+</section>
+<section id="lock-the-participant-row-before-loading-it">
+<span id="sqlalchemy-lock-participant-row-first"></span><h3>Lock the participant row before loading it<a class="headerlink" href="#lock-the-participant-row-before-loading-it" title="Link to this heading">¶</a></h3>
+<p>An ORM load of <code class="docutils literal notranslate"><span class="pre">Participant</span></code> (including a join to it, as in the barrier
+waiter query) joins <code class="docutils literal notranslate"><span class="pre">_current_trial</span></code>, which is <code class="docutils literal notranslate"><span class="pre">lazy=&quot;joined&quot;</span></code>. Under
+READ COMMITTED, a statement that waited for a row lock re-reads only the
+rows it locks, so a single <code class="docutils literal notranslate"><span class="pre">with_for_update(of=Participant)</span></code> load that
+queued behind a barrier release would join the trial as it was before the
+release. Blocking participant loads in PsyNet therefore go through
+<code class="docutils literal notranslate"><span class="pre">psynet.participant._load_participant_for_update</span></code> (or its by-id form
+<code class="docutils literal notranslate"><span class="pre">_lock_and_load_participant</span></code>). The helper first locks the bare row with a
+<code class="docutils literal notranslate"><span class="pre">select(Participant.id)</span></code> statement, which joins nothing, and then runs the
+<code class="docutils literal notranslate"><span class="pre">FOR</span> <span class="pre">UPDATE</span></code> load with <code class="docutils literal notranslate"><span class="pre">populate_existing</span></code>. That costs one extra
+statement per locked load. Loads that use <code class="docutils literal notranslate"><span class="pre">NOWAIT</span></code> never wait, so the
+helper skips the extra lock for them. The public getters
+(<code class="docutils literal notranslate"><span class="pre">get_participant_from_*</span></code> and <code class="docutils literal notranslate"><span class="pre">psynet.participant.get_participant</span></code> with
+<code class="docutils literal notranslate"><span class="pre">for_update=True</span></code>) use it too. The barrier waiter query
+(<code class="docutils literal notranslate"><span class="pre">psynet.sync._get_waiting_participants</span></code>) follows the same pattern when a
+caller passes <code class="docutils literal notranslate"><span class="pre">for_update=True</span></code> to <code class="docutils literal notranslate"><span class="pre">get_waiting_participants</span></code>: it locks
+the link and participant ids in a bare statement, then loads those links
+with <code class="docutils literal notranslate"><span class="pre">NOWAIT</span></code>. Barrier checks already lock waiters with <code class="docutils literal notranslate"><span class="pre">NOWAIT</span></code>, so they
+take no extra statement.</p>
+</section>
+<section id="filter-before-orm-hydration">
+<h3>Filter before ORM hydration<a class="headerlink" href="#filter-before-orm-hydration" title="Link to this heading">¶</a></h3>
+<p>Apply known identifiers in SQL rather than loading a broad result and filtering
+it in Python. For example, a performance check for one trial maker should
+filter by both <code class="docutils literal notranslate"><span class="pre">participant_id</span></code> and <code class="docutils literal notranslate"><span class="pre">trial_maker_id</span></code>.</p>
+<p>This is especially important for checks that run after every trial. Repeatedly
+loading an ever-growing participant history can otherwise produce quadratic
+total ORM work over the experiment.</p>
+</section>
+<section id="use-foreign-keys-when-only-the-identifier-is-needed">
+<h3>Use foreign keys when only the identifier is needed<a class="headerlink" href="#use-foreign-keys-when-only-the-identifier-is-needed" title="Link to this heading">¶</a></h3>
+<p>Code that only logs or compares a related object’s identifier should generally
+read the foreign-key column, for example <code class="docutils literal notranslate"><span class="pre">node.network_id</span></code>, rather than
+accessing <code class="docutils literal notranslate"><span class="pre">node.network.id</span></code> and potentially resolving a relationship.</p>
+</section>
+</section>
+<section id="approaches-considered-but-not-retained">
+<h2>Approaches considered but not retained<a class="headerlink" href="#approaches-considered-but-not-retained" title="Link to this heading">¶</a></h2>
+<section id="deferring-mapped-network-counts-during-discovery">
+<h3>Deferring mapped network counts during discovery<a class="headerlink" href="#deferring-mapped-network-counts-during-discovery" title="Link to this heading">¶</a></h3>
+<p>Trial networks expose mapped aggregate properties such as
+<code class="docutils literal notranslate"><span class="pre">n_completed_trials</span></code>. Omitting their correlated subqueries made the discovery
+statement cheaper, but it changed later property access into a lazy query.
+An author hook that sorted every candidate by such a property could therefore
+issue one query per candidate.</p>
+<p>The measured wall-time improvement did not justify introducing that public
+footgun. Keep the current loading behavior unless a future design provides
+bulk aggregate values to selection hooks.</p>
+</section>
+<section id="injecting-the-loaded-network-into-node-network">
+<h3>Injecting the loaded network into <code class="docutils literal notranslate"><span class="pre">Node.network</span></code><a class="headerlink" href="#injecting-the-loaded-network-into-node-network" title="Link to this heading">¶</a></h3>
+<p>Loading <code class="docutils literal notranslate"><span class="pre">ChainNetwork.head</span></code> does not populate <code class="docutils literal notranslate"><span class="pre">head.network</span></code> automatically:
+the former uses <code class="docutils literal notranslate"><span class="pre">network.head_id</span> <span class="pre">-&gt;</span> <span class="pre">node.id</span></code>, while the latter uses
+<code class="docutils literal notranslate"><span class="pre">node.network_id</span> <span class="pre">-&gt;</span> <span class="pre">network.id</span></code>. They are not <code class="docutils literal notranslate"><span class="pre">back_populates</span></code> counterparts.</p>
+<p>SQLAlchemy’s <code class="docutils literal notranslate"><span class="pre">set_committed_value</span></code> can inject the already-loaded network
+without marking the node dirty. This can save a relationship lookup, but it
+also bypasses normal relationship history and requires careful handling of
+dirty or inconsistent objects. The small measured benefit did not justify this
+specialized state manipulation.</p>
+</section>
+<section id="using-the-growth-poller-as-a-request-path-predicate">
+<h3>Using the growth poller as a request-path predicate<a class="headerlink" href="#using-the-growth-poller-as-a-request-path-predicate" title="Link to this heading">¶</a></h3>
+<p>The scheduled growth poller is designed to find and lock batches of ready
+networks. Reusing it for every finalized trial looked attractive because its
+SQL predicate avoids hydrating all trials at a node.</p>
+<p>In practice this approach had several drawbacks:</p>
+<ul class="simple">
+<li><p>static networks paid a readiness query even though they cannot grow;</p></li>
+<li><p>common chain cases traded a small relationship load for a lock query and a
+wide polymorphic network refresh;</p></li>
+<li><p>the lock and <code class="docutils literal notranslate"><span class="pre">skip_locked</span></code> behavior changed the semantics of a method that
+previously behaved like a predicate;</p></li>
+<li><p>calling a private helper directly bypassed subclasses overriding the public
+readiness method;</p></li>
+<li><p>graph growth could capture a head before the refresh and then grow stale
+state.</p></li>
+</ul>
+<p>Keep request-path readiness and scheduled batch growth separate unless a future
+API explicitly returns a locked, refreshed network and preserves the public
+extension point. Benchmark static, ordinary chain, and graph cases—not only
+nodes with very large trial histories.</p>
+</section>
+<section id="undeferring-experiment-variables-through-query-get">
+<h3>Undeferring experiment variables through <code class="docutils literal notranslate"><span class="pre">Query.get</span></code><a class="headerlink" href="#undeferring-experiment-variables-through-query-get" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">ExperimentConfig.vars</span></code> is deferred because JSON variable stores can be
+large. Adding <code class="docutils literal notranslate"><span class="pre">undefer</span></code> to <code class="docutils literal notranslate"><span class="pre">Query.get</span></code> does not reliably combine row and
+variable loading when SQLAlchemy satisfies <code class="docutils literal notranslate"><span class="pre">get</span></code> from the identity map;
+loader options may not run on that path.</p>
+<p>If this is revisited, choose an approach with explicit identity-map semantics,
+such as changing the singleton’s mapping or issuing an explicit refresh.
+Test fresh, expired, and already-present identity-map states.</p>
+</section>
+<section id="a-generic-n-1-assertion-helper">
+<h3>A generic N+1 assertion helper<a class="headerlink" href="#a-generic-n-1-assertion-helper" title="Link to this heading">¶</a></h3>
+<p>A helper that flags any statement repeated at least once per candidate is only
+a heuristic. It can split identical SQL by captured stack, flag legitimate
+constant repetition for small pools, or become redundant when the enclosing
+test already has a lower total-query budget.</p>
+<p>Prefer focused tests that compare query counts for small and large candidate
+pools, alongside explicit maximum query budgets around author hooks. Such tests
+state the scaling contract directly.</p>
+</section>
+<section id="small-sql-shape-special-cases">
+<h3>Small SQL-shape special cases<a class="headerlink" href="#small-sql-shape-special-cases" title="Link to this heading">¶</a></h3>
+<p>Special-casing an empty <code class="docutils literal notranslate"><span class="pre">IN</span></code>/<code class="docutils literal notranslate"><span class="pre">NOT</span> <span class="pre">IN</span></code> input can make generated SQL look
+cleaner, but SQLAlchemy already emits a correct predicate: empty <code class="docutils literal notranslate"><span class="pre">IN</span></code> is
+always false and empty <code class="docutils literal notranslate"><span class="pre">NOT</span> <span class="pre">IN</span></code> is effectively always true. Do not add a
+branch unless profiling demonstrates a meaningful benefit.</p>
+</section>
+</section>
+<section id="remaining-opportunities">
+<h2>Remaining opportunities<a class="headerlink" href="#remaining-opportunities" title="Link to this heading">¶</a></h2>
+<section id="item-level-selection">
+<h3>Item-level selection<a class="headerlink" href="#item-level-selection" title="Link to this heading">¶</a></h3>
+<p>Static trial makers still hydrate candidate network and node objects. Statement
+count can remain constant while Python work grows linearly with a large item
+bank. A future item-level API could select a lightweight item row in SQL and
+materialize only the chosen trial. Such an API needs explicit decisions about
+capacity, participant exclusions, concurrency, assets, provenance, and
+transactional reservation.</p>
+</section>
+<section id="request-telemetry">
+<h3>Request telemetry<a class="headerlink" href="#request-telemetry" title="Link to this heading">¶</a></h3>
+<p>Request telemetry inserts and commits a row after participant-facing requests.
+Local profiling observed a small per-request cost, but changing this path
+affects metric durability and transaction boundaries. Revisit it only with a
+clear durability policy and concurrent-load evidence.</p>
+</section>
+<section id="handler-level-regression-coverage">
+<h3>Handler-level regression coverage<a class="headerlink" href="#handler-level-regression-coverage" title="Link to this heading">¶</a></h3>
+<p>Focused ORM tests are fast and useful, but they do not guarantee that
+<code class="docutils literal notranslate"><span class="pre">/timeline</span></code> and <code class="docutils literal notranslate"><span class="pre">/response</span></code> continue using the intended query construction.
+<code class="docutils literal notranslate"><span class="pre">tests/isolated/test_navigation_queries.py</span></code> therefore also calls those route
+handlers inside a Flask request context and asserts a query budget. The
+<code class="docutils literal notranslate"><span class="pre">/timeline</span></code> check profiles a page reload so unused module-state and barrier
+relationships stay unloaded. The <code class="docutils literal notranslate"><span class="pre">/response</span></code> check submits consent without
+requesting a timeline fragment, which keeps render noise out of the budget.</p>
+<p>These in-process tests do not capture request telemetry or gunicorn-worker
+SQL from a launched debug server, and they bypass Flask dispatch and
+application hooks. Treat them as a pin on handler query construction, not as a
+substitute for a full-server profile.</p>
+</section>
+</section>
+<section id="evidence-from-the-investigation">
+<h2>Evidence from the investigation<a class="headerlink" href="#evidence-from-the-investigation" title="Link to this heading">¶</a></h2>
+<p>The following results came from exploratory local profiles. The raw profiles
+were not committed, so treat them as motivation rather than reproducible
+benchmarks:</p>
+<ul class="simple">
+<li><p>In one matched timeline flow, request-scoped participant loading reduced the
+participant lookup from about four statements to one. Some of that work
+returns later in requests that genuinely read the relationships, so the
+saving is largest for pages that use none of them. End-to-end request latency
+improved modestly.</p></li>
+<li><p>In a synthetic comparison with ten trial makers and 200 trials per maker,
+filtering by trial maker in SQL hydrated 200 rows instead of 2,000 and
+substantially reduced lookup time.</p></li>
+</ul>
+<p>These observations, together with focused regression tests and in-process
+handler query budgets, support the retained changes. Production impact still
+depends on database size, concurrency, experiment structure, and authored
+callbacks.</p>
+</section>
+<section id="checklist-for-future-investigations">
+<h2>Checklist for future investigations<a class="headerlink" href="#checklist-for-future-investigations" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Reproduce the participant flow before changing code.</p></li>
+<li><p>Capture stacks and retain raw profiler output.</p></li>
+<li><p>Compare statement count, SQL time, rows hydrated, request time, and commits.</p></li>
+<li><p>Sweep the dimension expected to scale, such as candidates or completed
+trials.</p></li>
+<li><p>Test public hooks and detached ORM objects, not only built-in paths.</p></li>
+<li><p>Include static, chain, graph, and synchronized paradigms when changing shared
+trial-maker infrastructure.</p></li>
+<li><p>Prefer a focused SQL filter or loader option over custom ORM state
+manipulation.</p></li>
+<li><p>Record why an attractive approach was rejected and what evidence would
+justify revisiting it.</p></li>
+</ol>
+</section>
+<section id="deployment-preparation-at-scale">
+<span id="id1"></span><h2>Deployment preparation at scale<a class="headerlink" href="#deployment-preparation-at-scale" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">prepare</span></code> builds the database that every launch restores, so large
+static experiments pay for it on every deployment. These local measurements
+used a static trial maker with one network per node and local asset storage:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Before</p></th>
+<th class="head"><p>After</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">prepare</span></code> with 100,000 nodes and no assets</p></td>
+<td><p>77 s</p></td>
+<td><p>unchanged</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">prepare</span></code> with 10,000 nodes, each with a new file asset</p></td>
+<td><p>39 s</p></td>
+<td><p>19 s</p></td>
+</tr>
+<tr class="row-even"><td><p>Launch-time node pass (<code class="docutils literal notranslate"><span class="pre">_nodes_on_deploy</span></code>), 100,000 nodes</p></td>
+<td><p>25 s</p></td>
+<td><p>3 s</p></td>
+</tr>
+</tbody>
+</table>
+<p>The retained changes are small:</p>
+<ul class="simple">
+<li><p>Launch marks nodes without <code class="docutils literal notranslate"><span class="pre">async_on_deploy</span></code> as deployed in one <code class="docutils literal notranslate"><span class="pre">UPDATE</span></code>
+and loads only the nodes that still need work.</p></li>
+<li><p>A synchronous asset deposit skips <code class="docutils literal notranslate"><span class="pre">session.merge</span></code> when the asset is already
+in the session. <code class="docutils literal notranslate"><span class="pre">merge</span></code> autoflushes, which issued two single-row
+<code class="docutils literal notranslate"><span class="pre">UPDATE</span></code> statements per asset; the changes now reach the database in one
+batch at commit.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">deployment_info.read</span></code> decodes <code class="docutils literal notranslate"><span class="pre">.deploy/deployment_info.json</span></code> only when
+the file changes, instead of several times per asset.</p></li>
+</ul>
+<section id="network-creation">
+<h3>Network creation<a class="headerlink" href="#network-creation" title="Link to this heading">¶</a></h3>
+<p>Network creation is the remaining cost. At 100,000 nodes, SQL takes 18 s of
+the 77 s, even though SQLAlchemy already sends each table as one multi-row
+<code class="docutils literal notranslate"><span class="pre">INSERT</span></code>. Most of the rest is ORM work: constructing instrumented objects,
+cascading them into the session, and tracking their changes during the flush.
+The <code class="docutils literal notranslate"><span class="pre">network.head_id</span></code> column also costs 8 s, because the network and its head
+node reference each other, so SQLAlchemy inserts both and then issues one
+<code class="docutils literal notranslate"><span class="pre">UPDATE</span></code> per network.</p>
+<p>A scratch prototype wrote the same rows without the unit of work. It reserved
+identifiers with <code class="docutils literal notranslate"><span class="pre">nextval</span></code>, inserted networks and then nodes, and filled
+<code class="docutils literal notranslate"><span class="pre">head_id</span></code> with a single set-based <code class="docutils literal notranslate"><span class="pre">UPDATE</span></code>:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Approach at 100,000 nodes</p></th>
+<th class="head"><p>Network creation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ORM (current)</p></td>
+<td><p>77 s</p></td>
+</tr>
+<tr class="row-odd"><td><p>Construct <code class="docutils literal notranslate"><span class="pre">StaticNetwork</span></code> objects, write rows with Core</p></td>
+<td><p>27 s</p></td>
+</tr>
+<tr class="row-even"><td><p>Build row dictionaries directly, write rows with Core</p></td>
+<td><p>17 s</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">COPY</span></code> of the node rows alone</p></td>
+<td><p>0.07 s</p></td>
+</tr>
+</tbody>
+</table>
+<p>SQLAlchemy 1.4, which Dallinger pins, processes Core <code class="docutils literal notranslate"><span class="pre">executemany</span></code>
+parameters in Python, so <code class="docutils literal notranslate"><span class="pre">COPY</span></code> is the fast route. PsyNet already uses
+<code class="docutils literal notranslate"><span class="pre">COPY</span></code> for export and for restoring the launch snapshot
+(<a class="reference internal" href="../reference/api/data.html#psynet.data.ingest_to_model" title="psynet.data.ingest_to_model"><code class="xref py py-func docutils literal notranslate"><span class="pre">psynet.data.ingest_to_model()</span></code></a>). A <code class="docutils literal notranslate"><span class="pre">COPY</span></code> path for static networks
+would need to:</p>
+<ul class="simple">
+<li><p>reserve identifiers from the table sequences, not compute them from the
+current maximum;</p></li>
+<li><p>write every column value that the network and node constructors compute,
+including the polymorphic <code class="docutils literal notranslate"><span class="pre">type</span></code> and the defaults that SQLAlchemy would
+otherwise supply;</p></li>
+<li><p>serialize <code class="docutils literal notranslate"><span class="pre">PythonObject</span></code> columns with the column type, and distinguish
+NULL from the empty string as the export code does;</p></li>
+<li><p>fall back to the ORM path whenever an experiment overrides network
+construction hooks such as <code class="docutils literal notranslate"><span class="pre">make_definition</span></code>, <code class="docutils literal notranslate"><span class="pre">validate</span></code>, or <code class="docutils literal notranslate"><span class="pre">add_node</span></code>.
+Static trial makers always use <code class="docutils literal notranslate"><span class="pre">StaticNetwork</span></code>, so they are the natural
+first scope;</p></li>
+<li><p>create asset rows and node-to-asset link rows in bulk. Nodes written with
+<code class="docutils literal notranslate"><span class="pre">COPY</span></code> are not in the session, so <code class="docutils literal notranslate"><span class="pre">ChainNode.stage_assets</span></code> cannot run on
+them as it does today.</p></li>
+</ul>
+<p>A small helper that turns model rows into <code class="docutils literal notranslate"><span class="pre">COPY</span></code> CSV from the table metadata
+would serve that path. It could also serve a more radical alternative in which
+<code class="docutils literal notranslate"><span class="pre">prepare</span></code> writes the static network and node tables straight into the launch
+snapshot instead of inserting and then exporting them.</p>
+</section>
+<section id="other-costs">
+<h3>Other costs<a class="headerlink" href="#other-costs" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Each asset deposit calls <code class="docutils literal notranslate"><span class="pre">import_local_experiment</span></code> twice through
+<code class="docutils literal notranslate"><span class="pre">Asset.registry</span></code>, about 4 s per 10,000 assets under the profiler. Caching
+it needs care because tests reload experiments and change directory.</p></li>
+<li><p>Constructing 100,000 <code class="docutils literal notranslate"><span class="pre">StaticNode</span></code> objects at import takes about 5 s and
+0.5 GB in every process. Passing a callable as <code class="docutils literal notranslate"><span class="pre">nodes</span></code> already avoids this
+at runtime; avoiding it during <code class="docutils literal notranslate"><span class="pre">prepare</span></code> would need an API that accepts
+plain node descriptions.</p></li>
+<li><p>Remote asset storage such as S3 is limited by upload time, which none of the
+database changes affect.</p></li>
+</ul>
+</section>
+</section>
+<section id="barrier-last-arrival-sql-budgets">
+<span id="barrier-arrival-sql-budgets"></span><h2>Barrier last-arrival SQL budgets<a class="headerlink" href="#barrier-last-arrival-sql-budgets" title="Link to this heading">¶</a></h2>
+<p>Isolated tests in <code class="docutils literal notranslate"><span class="pre">tests/isolated/test_barrier_arrival_queries.py</span></code> pin
+statement counts for the post-commit coordination path
+(<code class="docutils literal notranslate"><span class="pre">_run_pending_barrier_checks</span></code>, <code class="docutils literal notranslate"><span class="pre">Experiment._run_queued_barrier_checks</span></code>,
+and <code class="docutils literal notranslate"><span class="pre">Experiment._finalize_barrier_arrivals</span></code>). The
+numbers are a snapshot of the current ORM path, not a ceiling to preserve.
+Fewer statements, fewer commits, or fewer per-waiter lazy loads are
+improvements: update the expected numbers in that test and in this section.</p>
+<p>Use the profiler as a statement-count gate, not a duration gate. Do not put
+these absolute budgets on Playwright or the full <code class="docutils literal notranslate"><span class="pre">/timeline</span></code> /
+<code class="docutils literal notranslate"><span class="pre">/response</span></code> stack; the relative budget in <a class="reference internal" href="#grouped-request-budgets">Grouped request budgets</a> is
+the exception. See <a class="reference internal" href="../test/sqlalchemy_profiling.html#sqlalchemy-profiling"><span class="std std-ref">SQLAlchemy profiling</span></a>.</p>
+<p>Profile with a cold session, as a real request has: expunge the session so it
+holds none of the waiters before the profiled window. A test that keeps every
+participant loaded hides per-waiter lazy loads, because SQLAlchemy resolves
+them from the identity map. That identity map is also weak: a helper that
+drops its query results can lose eager-loaded state before the caller uses
+it, so keep loaded rows referenced until they are attached to something.</p>
+<p>The counts below were predicted from the code and then checked against a
+profiler dump. Locks, advisory claims, spec reconstruction, and waiter-join
+<code class="docutils literal notranslate"><span class="pre">NOWAIT</span></code> <em>kinds</em> must stay constant as group size <em>N</em> grows. Last-arrival
+does not skip partner cursors after the check, so there is no per-waiter
+skip-after-commit term. Per-row writes still scale with <em>N</em>,
+but SQLAlchemy flushes them as one <code class="docutils literal notranslate"><span class="pre">executemany</span></code> statement per table. A new
+<em>kind</em> of statement that grows with <em>N</em> should fail the tests.</p>
+<p>Do not add extra <code class="docutils literal notranslate"><span class="pre">joinedload</span></code> options to the waiter <code class="docutils literal notranslate"><span class="pre">FOR</span> <span class="pre">UPDATE</span></code> query.
+PostgreSQL cannot lock the nullable side of an outer join, and joining
+collections causes a cartesian product. Use <code class="docutils literal notranslate"><span class="pre">selectinload</span></code> follow-up
+<code class="docutils literal notranslate"><span class="pre">IN</span></code> queries so extra rows are not locked. Do not load
+<code class="docutils literal notranslate"><span class="pre">Participant.active_barriers</span></code> through a nested loader either: the waiter
+links are members of that collection, and under <code class="docutils literal notranslate"><span class="pre">populate_existing</span></code> the
+nested load resets their eager-loaded <code class="docutils literal notranslate"><span class="pre">timeline_hold</span></code>.
+<code class="docutils literal notranslate"><span class="pre">_populate_active_barriers</span></code> fills the collection with one explicit <code class="docutils literal notranslate"><span class="pre">IN</span></code>
+query instead.</p>
+<p>Group walks (<code class="docutils literal notranslate"><span class="pre">SyncGroup.participants</span></code>) batch-load the members they have
+not loaded yet, and arrival notices batch-load waiters’ hold records, so no
+statement kind repeats per member.</p>
+<section id="check-window-one-groupbarrier-group-already-formed">
+<h3>Check window (one GroupBarrier, group already formed)<a class="headerlink" href="#check-window-one-groupbarrier-group-already-formed" title="Link to this heading">¶</a></h3>
+<p>16 statements for the filled visit, plus the ORM <code class="docutils literal notranslate"><span class="pre">lock_timeout</span></code> SET, so
+<code class="docutils literal notranslate"><span class="pre">17</span></code> total (no per-waiter skip-after-commit):</p>
+<ul class="simple">
+<li><p>extra-connection <code class="docutils literal notranslate"><span class="pre">pg_try_advisory_xact_lock</span></code> (the ORM session does not
+take that same key; a try-lock never waits, so this connection sets no
+<code class="docutils literal notranslate"><span class="pre">lock_timeout</span></code>; last-arrival only issues a <code class="docutils literal notranslate"><span class="pre">lock_timeout</span></code> and a
+blocking <code class="docutils literal notranslate"><span class="pre">pg_advisory_xact_lock</span></code> when the try misses);</p></li>
+<li><p>ORM <code class="docutils literal notranslate"><span class="pre">lock_timeout</span></code> for the check/commit on <code class="docutils literal notranslate"><span class="pre">db.session</span></code>;</p></li>
+<li><p>instance PK with its <code class="docutils literal notranslate"><span class="pre">spec</span></code> undeferred, SAVEPOINT, one waiter
+<code class="docutils literal notranslate"><span class="pre">FOR</span> <span class="pre">UPDATE</span> <span class="pre">NOWAIT</span></code> join (this already inner-joins
+<code class="docutils literal notranslate"><span class="pre">participant</span></code>). The visit-claim peek drops its reconstructed barrier
+after rolling back, so this check still reconstructs it from <code class="docutils literal notranslate"><span class="pre">spec</span></code>
+instead of reusing in-memory peek state;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">timeline_hold</span></code> select-in and <code class="docutils literal notranslate"><span class="pre">module_state</span></code> select-in;</p></li>
+<li><p>one explicit <code class="docutils literal notranslate"><span class="pre">active_barriers</span></code> <code class="docutils literal notranslate"><span class="pre">IN</span></code> query and one explicit
+<code class="docutils literal notranslate"><span class="pre">sync_group_links</span></code> <code class="docutils literal notranslate"><span class="pre">IN</span></code> query (both populated with
+<code class="docutils literal notranslate"><span class="pre">set_committed_value</span></code>; loader options on those relationships either reset
+the waiter links or make later arrival-notice walks lazy-load per member);</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sync_group</span></code> PK (it includes the <a class="reference internal" href="../reference/api/sync.html#psynet.sync.SimpleSyncGroup" title="psynet.sync.SimpleSyncGroup"><code class="xref py py-class docutils literal notranslate"><span class="pre">SimpleSyncGroup</span></code></a>
+columns, such as the group sizes), group-membership load;</p></li>
+<li><p>three <code class="docutils literal notranslate"><span class="pre">executemany</span></code> UPDATEs (link release, hold <code class="docutils literal notranslate"><span class="pre">released_at</span></code>,
+participant wait credit), group UPDATE, instance UPDATE, RELEASE SAVEPOINT.</p></li>
+</ul>
+<p>The wake path is given the already-loaded hold, so it does not look the row
+up again. Nested <code class="docutils literal notranslate"><span class="pre">begin_nested()</span></code> records one profiler commit (the
+savepoint release that flushes the updates). The extra-connection transaction
+records a second commit on the check callsite. Last-arrival drains released
+waiter ids without a per-waiter skip commit.</p>
+</section>
+<section id="finalize-window-same-check-then-relock-the-last-arriver">
+<h3>Finalize window (same check, then relock the last arriver)<a class="headerlink" href="#finalize-window-same-check-then-relock-the-last-arriver" title="Link to this heading">¶</a></h3>
+<p>The check, plus two <code class="docutils literal notranslate"><span class="pre">lock_timeout</span></code> SETs and the relock: a participant
+<code class="docutils literal notranslate"><span class="pre">FOR</span> <span class="pre">UPDATE</span></code> without <code class="docutils literal notranslate"><span class="pre">NOWAIT</span></code> on the bare row, then the participant load
+with its joined <code class="docutils literal notranslate"><span class="pre">_current_trial</span></code> (its lazy collections load only if the next
+page reads them). The lock comes first, in a statement of its own (see
+<a class="reference internal" href="#lock-the-participant-row-before-loading-it">Lock the participant row before loading it</a>). Grand total: <code class="docutils literal notranslate"><span class="pre">21</span></code>. Profiler commits: <code class="docutils literal notranslate"><span class="pre">4</span></code> (check +
+extra connection + queued + relock).
+The check commit is on <code class="docutils literal notranslate"><span class="pre">_evaluate_held_instance</span></code>; the
+relock commit is on <code class="docutils literal notranslate"><span class="pre">Experiment._relock_arriver_after_barrier_check</span></code>.
+The budget’s <code class="docutils literal notranslate"><span class="pre">finalize_commits</span></code> count includes
+<code class="docutils literal notranslate"><span class="pre">_attempt_queued_barrier_checks</span></code> (the queued-check commit) and
+<code class="docutils literal notranslate"><span class="pre">_relock_arriver_after_barrier_check</span></code>.
+Waiter-join <code class="docutils literal notranslate"><span class="pre">NOWAIT</span></code> stays 1. Relock <code class="docutils literal notranslate"><span class="pre">FOR</span> <span class="pre">UPDATE</span></code> is now 2 (it was 1
+before the bare-row lock).</p>
+</section>
+<section id="arrival-notice-recipient-already-loaded-n-1-waiters">
+<h3>Arrival notice (recipient already loaded, <em>N</em> - 1 waiters)<a class="headerlink" href="#arrival-notice-recipient-already-loaded-n-1-waiters" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">8</span></code> statements, independent of <em>N</em>: the group’s members load in one batch
+with their select-in collections. Spec SELECT stays 1 because reconstructs
+are cached for that call.</p>
+</section>
+<section id="stacked-last-arrival-finalize-grouper-two-groupbarriers">
+<h3>Stacked last-arrival finalize (grouper + two GroupBarriers)<a class="headerlink" href="#stacked-last-arrival-finalize-grouper-two-groupbarriers" title="Link to this heading">¶</a></h3>
+<p>Last-arrival releases the filled visit and self-skips holds that are
+already released or ready. It may land on a later silent catch-up hold
+while partners remain on their overlay. It does not skip partner cursors
+after the check; partners leave on overlay wake. The visit claim stays
+on a second connection until the check finishes. Check/relock <em>kinds</em>
+for the filled visit stay independent of group size <em>N</em>. Each check
+tries <code class="docutils literal notranslate"><span class="pre">pg_try_advisory_xact_lock</span></code> on that extra connection and only
+waits with <code class="docutils literal notranslate"><span class="pre">pg_advisory_xact_lock</span></code> when the try misses (the poller
+never waits). Creating the next instance adds a blocking
+<code class="docutils literal notranslate"><span class="pre">pg_advisory_xact_lock</span></code> (O(stack), not O(<em>N</em>)). The total query count
+is the same for groups of two and four.</p>
+<p><code class="docutils literal notranslate"><span class="pre">test_barrier_arrival_get_sql_does_not_grow_with_group_size</span></code> pins the whole
+<code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/timeline</span></code> for an arrival and for the last arrival: both issue the
+same number of statements for groups of three and seven. The test sets
+<code class="docutils literal notranslate"><span class="pre">CATCH_UP_SPINNER_SECONDS</span></code> to zero: a hold page that shows its waiting
+message loads the partner who has not arrived (seven more statements), so
+otherwise the count would depend on how long the request took.</p>
+<p><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/timeline</span></code> Server-Timing splits that work from HTML render. In one
+local Playwright last-arrival run, a trio skip was about 180 ms
+<code class="docutils literal notranslate"><span class="pre">barriers</span></code> plus 300 ms <code class="docutils literal notranslate"><span class="pre">render</span></code> (total ~500 ms). A quartet skip was
+about 370 ms <code class="docutils literal notranslate"><span class="pre">barriers</span></code> plus 200 ms <code class="docutils literal notranslate"><span class="pre">render</span></code> (total ~580 ms).
+<code class="docutils literal notranslate"><span class="pre">lock</span></code> and <code class="docutils literal notranslate"><span class="pre">page</span></code> stayed under 40 ms. CI ~1 s last-arrival GETs are
+these two phases under load, not participant-row lock wait. Waiter
+hold-resume <code class="docutils literal notranslate"><span class="pre">queue~</span></code> behind that GET is worker-pool saturation on gunicorn
+(both Playwright job modes). Hold tests set workers to the session count plus
+two spares so concurrent last-arrival requests can overlap every waiter POST
+without starving a waiter Redis subscribe. Remaining <code class="docutils literal notranslate"><span class="pre">queue~</span></code>
+on those POSTs is occupancy to diagnose (HTML <code class="docutils literal notranslate"><span class="pre">render</span></code> used to rebuild the
+full document shell on every inplace fragment); do not subtract it from
+overlay linger.</p>
+<p>Leftover inactive visits are outside this budget. Last-arrival keeps
+<code class="docutils literal notranslate"><span class="pre">instance.active</span></code>, so <code class="docutils literal notranslate"><span class="pre">Barrier._other_active_pool</span></code> does not look up a
+second pool on that path. Migrating waiters onto the live visit is extra SQL
+only when the instance is already inactive. See
+<a class="reference internal" href="page_lifecycle.html#timeline-hold-resume-protocol"><span class="std std-ref">Resume protocol</span></a>.</p>
+</section>
+<section id="grouped-request-budgets">
+<h3>Grouped request budgets<a class="headerlink" href="#grouped-request-budgets" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">tests/isolated/test_group_request_queries.py</span></code> forms groups through real
+<code class="docutils literal notranslate"><span class="pre">/timeline</span></code> and <code class="docutils literal notranslate"><span class="pre">/response</span></code> requests from a cold session and pins what
+happens around the barrier check:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">test_barrier_requests_do_not_grow_with_group_size</span></code> covers an arrival
+<code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/response</span></code> from a page, the hold poll while waiting, the last
+arrival and the poll after release, and requires each to issue the same
+number of statements for groups of three and seven, give or take two. The
+test disables hold timeouts and checks that the last arrival releases the
+whole group, so a slow run cannot measure failed participants instead of
+the hold.</p></li>
+<li><p>A member leaving a group above quorum costs the same for groups of four
+and eight (<code class="docutils literal notranslate"><span class="pre">16</span></code> statements when the leader leaves, including choosing a
+new leader). Removal compares link ids before identity, so it does not
+load every member.</p></li>
+<li><p>Dissolving a group fails each remaining member separately: their refresh,
+<code class="docutils literal notranslate"><span class="pre">fail()</span></code>, trial lock, hold lookup and flushes cost about 10–12
+statements per member. The test sets a ceiling of 14 per member.</p></li>
+<li><p>An idle <code class="docutils literal notranslate"><span class="pre">check_barriers</span></code> sweep fully re-checks every waiting visit (15
+statements each), even when nothing changed. <code class="docutils literal notranslate"><span class="pre">check_sync_groups</span></code> counts
+every active group’s members in one statement, and locks and recounts only
+the groups whose stored counts are stale or that may close, so idle groups
+cost it nothing. Neither depends on group size. A <code class="docutils literal notranslate"><span class="pre">check_barriers</span></code> sweep that found waiting visits then looks for
+diverged groups in one more statement (<code class="docutils literal notranslate"><span class="pre">_divergence_candidates</span></code>), and
+runs the full check (<code class="docutils literal notranslate"><span class="pre">_divergence_message</span></code>) only for a group whose members all wait at two or more of its
+barriers and that has no divergence record for those barriers yet.</p></li>
+</ul>
+<p>The size comparisons allow two statements of tolerance for internal commits:
+one can drop a row such as the sync group from the weak identity map, and
+loading it again moves a count by a statement or two between runs. A
+statement per member adds at least four. The dissolve and poller numbers are
+snapshots of work that could be batched or skipped; lower them when it is.</p>
+<p>An arrival rebuilds every waiting member’s hold overlay.
+<code class="docutils literal notranslate"><span class="pre">GroupBarrier._notify_arrivals</span></code> counts the group once and passes the counts
+to each overlay, because recounting per member lazy-loads each member’s
+<code class="docutils literal notranslate"><span class="pre">sync_group_links</span></code>. Do not batch-load those links instead:
+<code class="docutils literal notranslate"><span class="pre">_populate_sync_group_links</span></code> can drop links that are not flushed yet.</p>
+</section>
+</section>
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="timeline_hold_traces.html" rel="prev"><span>Previous</span><b>Timeline-hold traces and invariants</b></a><a class="next" href="updating_documentation.html" rel="next"><span>Next</span><b>Updating documentation</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#profiling-method">Profiling method</a></li>
+<li><a class="reference internal" href="#patterns-worth-keeping">Patterns worth keeping</a><ul>
+<li><a class="reference internal" href="#load-relationships-for-the-request-that-needs-them">Load relationships for the request that needs them</a></li>
+<li><a class="reference internal" href="#lock-the-participant-row-before-loading-it">Lock the participant row before loading it</a></li>
+<li><a class="reference internal" href="#filter-before-orm-hydration">Filter before ORM hydration</a></li>
+<li><a class="reference internal" href="#use-foreign-keys-when-only-the-identifier-is-needed">Use foreign keys when only the identifier is needed</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#approaches-considered-but-not-retained">Approaches considered but not retained</a><ul>
+<li><a class="reference internal" href="#deferring-mapped-network-counts-during-discovery">Deferring mapped network counts during discovery</a></li>
+<li><a class="reference internal" href="#injecting-the-loaded-network-into-node-network">Injecting the loaded network into <code class="docutils literal notranslate"><span class="pre">Node.network</span></code></a></li>
+<li><a class="reference internal" href="#using-the-growth-poller-as-a-request-path-predicate">Using the growth poller as a request-path predicate</a></li>
+<li><a class="reference internal" href="#undeferring-experiment-variables-through-query-get">Undeferring experiment variables through <code class="docutils literal notranslate"><span class="pre">Query.get</span></code></a></li>
+<li><a class="reference internal" href="#a-generic-n-1-assertion-helper">A generic N+1 assertion helper</a></li>
+<li><a class="reference internal" href="#small-sql-shape-special-cases">Small SQL-shape special cases</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#remaining-opportunities">Remaining opportunities</a><ul>
+<li><a class="reference internal" href="#item-level-selection">Item-level selection</a></li>
+<li><a class="reference internal" href="#request-telemetry">Request telemetry</a></li>
+<li><a class="reference internal" href="#handler-level-regression-coverage">Handler-level regression coverage</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#evidence-from-the-investigation">Evidence from the investigation</a></li>
+<li><a class="reference internal" href="#checklist-for-future-investigations">Checklist for future investigations</a></li>
+<li><a class="reference internal" href="#deployment-preparation-at-scale">Deployment preparation at scale</a><ul>
+<li><a class="reference internal" href="#network-creation">Network creation</a></li>
+<li><a class="reference internal" href="#other-costs">Other costs</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#barrier-last-arrival-sql-budgets">Barrier last-arrival SQL budgets</a><ul>
+<li><a class="reference internal" href="#check-window-one-groupbarrier-group-already-formed">Check window (one GroupBarrier, group already formed)</a></li>
+<li><a class="reference internal" href="#finalize-window-same-check-then-relock-the-last-arriver">Finalize window (same check, then relock the last arriver)</a></li>
+<li><a class="reference internal" href="#arrival-notice-recipient-already-loaded-n-1-waiters">Arrival notice (recipient already loaded, <em>N</em> - 1 waiters)</a></li>
+<li><a class="reference internal" href="#stacked-last-arrival-finalize-grouper-two-groupbarriers">Stacked last-arrival finalize (grouper + two GroupBarriers)</a></li>
+<li><a class="reference internal" href="#grouped-request-budgets">Grouped request budgets</a></li>
+</ul>
+</li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/developer/sqlalchemy_performance.rst">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../introduction/index.html">About</a>
+    <a href="../introduction/team.html">Team</a>
+    <a href="../introduction/citing.html">Cite</a>
+    <a href="index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

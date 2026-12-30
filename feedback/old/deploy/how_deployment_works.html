@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>How deployment works &#8212; PsyNet documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/demo_carousel.css?v=9d2f2d60" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=501727f4" />
+  
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=eef4a3d2"></script>
+    <script src="../_static/tabs.js?v=3ee01567"></script>
+    <script src="../_static/js/demo_carousel.js?v=30ba205a"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'deploy/how_deployment_works';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/js/custom.js?v=ca86d9ac"></script>
+    <link rel="icon" href="../_static/psynet.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Setting up a server" href="setting_up_a_server.html" />
+    <link rel="prev" title="Deploying experiments" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">PsyNet documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">How deployment works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="setting_up_a_server.html">Setting up a server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="running_a_study.html">Running a study</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="recruiters/index.html">Choosing a recruiter</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="recruiters/prolific.html">Prolific</a></li>
+<li class="toctree-l2"><a class="reference internal" href="recruiters/cint.html">CINT (Lucid)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="recruiters/lab_recruiter.html">Lab Recruiter</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="reference/index.html">Deployment reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference/ssh_server.html">SSH servers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/aws_automatic_provisioning.html">AWS automatic provisioning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/manual_server_setup.html">Manual server setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/deploy_tokens.html">Deploy tokens</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/deploy_from_archive.html">Deploying from archive</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/ad_page.html">The ad page</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/deployment_monitor.html">Deployment monitor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/errors.html">Error logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/setting_up_slack.html">Setting up Slack notifications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/troubleshooting.html">Troubleshooting deployments</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Deploying experiments</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">How deployment works</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="how-deployment-works">
+<h1>How deployment works<a class="headerlink" href="#how-deployment-works" title="Link to this heading">#</a></h1>
+<p>A deployed experiment runs on a web server so that participants can take part
+over the internet. You run every deployment command on your own computer, from
+the experiment directory; PsyNet and Dallinger connect to the server over SSH.</p>
+<section id="what-gets-deployed">
+<span id="deployment-build-context"></span><h2>What gets deployed<a class="headerlink" href="#what-gets-deployed" title="Link to this heading">#</a></h2>
+<p>PsyNet packages the experiment directory, leaving out the files that
+<code class="docutils literal notranslate"><span class="pre">deploy.toml</span></code> excludes. Docker on the server builds this package into an
+image that contains the experiment code and its Python dependencies. The image
+is built on the server itself, so no Docker registry is involved. Running
+<code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">build</span></code> by hand in the experiment directory ignores <code class="docutils literal notranslate"><span class="pre">deploy.toml</span></code>
+and can send files such as <code class="docutils literal notranslate"><span class="pre">.env</span></code> and <code class="docutils literal notranslate"><span class="pre">.venv</span></code> to Docker; use
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span> <span class="pre">--docker</span></code> or a deploy command instead.</p>
+<p>The same list of files, the <strong>deployment plan</strong>, is used for local debug
+staging and for every deployment. Only <code class="docutils literal notranslate"><span class="pre">deploy.toml</span></code> decides what is in it;
+<code class="docutils literal notranslate"><span class="pre">.gitignore</span></code> doesn’t, so Git-ignored files under <code class="docutils literal notranslate"><span class="pre">static/</span></code> are still
+deployed. To see the plan, run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dallinger<span class="w"> </span>deployment-files<span class="w"> </span>list
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">deploy.toml</span></code> has an <code class="docutils literal notranslate"><span class="pre">[exclude]</span></code> table with three lists: <code class="docutils literal notranslate"><span class="pre">paths</span></code> are
+prefixes relative to the experiment directory, <code class="docutils literal notranslate"><span class="pre">names</span></code> are file or
+directory names excluded wherever they appear, and <code class="docutils literal notranslate"><span class="pre">suffixes</span></code> are literal
+filename endings such as <code class="docutils literal notranslate"><span class="pre">.db</span></code>. The stock file excludes, among others,
+<code class="docutils literal notranslate"><span class="pre">data</span></code>, <code class="docutils literal notranslate"><span class="pre">audit</span></code>, <code class="docutils literal notranslate"><span class="pre">exports</span></code>, <code class="docutils literal notranslate"><span class="pre">.cursor/skills/psynet</span></code>, <code class="docutils literal notranslate"><span class="pre">.venv</span></code> and
+<code class="docutils literal notranslate"><span class="pre">.env</span></code>. Dallinger’s
+<a class="reference external" href="https://github.com/Dallinger/Dallinger/blob/master/docs/source/deploy_toml.rst">deploy.toml guide</a>
+describes the full format. PsyNet creates the file when it is missing and
+never overwrites it. When PsyNet creates it for an existing experiment whose
+<code class="docutils literal notranslate"><span class="pre">.gitignore</span></code> ignores files that <code class="docutils literal notranslate"><span class="pre">deploy.toml</span></code> does not exclude, the next
+debug, test or deploy command stops once and lists those files, because they
+would now be deployed. Add any that should not be deployed to <code class="docutils literal notranslate"><span class="pre">[exclude]</span></code>
+and rerun. Experiments that still have a
+<code class="docutils literal notranslate"><span class="pre">.dockerignore</span></code> or <code class="docutils literal notranslate"><span class="pre">docker/</span></code> helper scripts need migrating first; see
+<a class="reference internal" href="../whats_new/upgrading_deployment_file_selection.html"><span class="doc">Migrating deployment file selection</span></a>.</p>
+<p>By default, the plan may be at most 1024 MB. Before raising the limit with the
+<code class="docutils literal notranslate"><span class="pre">EXP_MAX_SIZE_MB</span></code> environment variable, check the plan for exports, virtual
+environments and private data.</p>
+<p>Remote deployments need a Git repository with at least one commit. PsyNet
+records the deployed commit and whether any file in the deployment plan had
+uncommitted changes, including untracked or Git-ignored files. Changes to
+files outside the plan, or elsewhere in a parent repository, don’t count.
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">export</span></code> compares this record with your local checkout and, if they
+differ, lists the differences and asks you to confirm before exporting
+(without a terminal it refuses unless you pass <code class="docutils literal notranslate"><span class="pre">--allow-project-mismatch</span></code>;
+see <a class="reference internal" href="../data/exporting_data.html"><span class="doc">Exporting data</span></a>). Commit your changes before a live deployment so that the
+recorded commit matches what was deployed.</p>
+</section>
+<section id="the-server">
+<h2>The server<a class="headerlink" href="#the-server" title="Link to this heading">#</a></h2>
+<p>The server is a Linux machine that you can reach over SSH, such as an AWS EC2
+instance that Dallinger provisions for you, a virtual machine from another
+cloud provider, or a machine run by you or your institution. You register it
+with Dallinger once; after that, deployment, export and destroy commands
+select it with <code class="docutils literal notranslate"><span class="pre">--server</span></code>. Registration installs Docker if needed. With
+classic ingress, the server also runs services that all experiments on it
+share: a PostgreSQL database server, a Caddy web server that routes each
+experiment’s address to it and obtains HTTPS certificates, and a Dozzle log
+viewer. <code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">docker-ssh</span> <span class="pre">servers</span> <span class="pre">add</span></code> and <code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">ec2</span> <span class="pre">provision</span></code>
+start them when they set up a new server. Deployments only add their own
+address to Caddy, so they don’t interrupt the other experiments (see
+<a class="reference internal" href="reference/ssh_server.html#ssh-server-shared-services"><span class="std std-ref">Setting up and upgrading the shared services</span></a>).
+With Cloudflare ingress, each experiment instead has its own
+database and tunnel, and there is no Dozzle (see <a class="reference internal" href="reference/ssh_server.html#ssh-server-cloudflare"><span class="std std-ref">Cloudflare tunnels (optional)</span></a>).
+One server can host several experiments at once.</p>
+<p>To collect data on a single computer, for example in the lab or in the field,
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">deploy</span> <span class="pre">local</span></code> runs the experiment on your own computer instead. It
+supports only the generic recruiter.</p>
+</section>
+<section id="apps">
+<h2>Apps<a class="headerlink" href="#apps" title="Link to this heading">#</a></h2>
+<p>Each deployed experiment is an <strong>app</strong>, named with <code class="docutils literal notranslate"><span class="pre">--app</span></code>. An app has its
+own Docker containers, its own database on the server’s PostgreSQL instance,
+and its own address, <code class="docutils literal notranslate"><span class="pre">https://&lt;app&gt;.&lt;domain&gt;</span></code>, where <code class="docutils literal notranslate"><span class="pre">&lt;domain&gt;</span></code> is the
+server’s DNS name. Participants see the app name in the address. PsyNet
+refuses to deploy a new app whose name is already in use on the server. To
+ship a fix to a running app, update it in place with <code class="docutils literal notranslate"><span class="pre">--update</span></code> (see
+<a class="reference internal" href="reference/ssh_server.html#ssh-server-updating"><span class="std std-ref">Updating a running app</span></a>); otherwise use a new name or destroy the old app
+first.</p>
+</section>
+<section id="security-headers">
+<span id="deployment-security-headers"></span><h2>Security headers<a class="headerlink" href="#security-headers" title="Link to this heading">#</a></h2>
+<p>Every response from the experiment server, including error pages, sends:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Referrer-Policy:</span> <span class="pre">strict-origin-when-cross-origin</span></code>, so other sites see
+only the experiment’s address, never a participant URL with its
+<code class="docutils literal notranslate"><span class="pre">unique_id</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">X-Content-Type-Options:</span> <span class="pre">nosniff</span></code>, so browsers refuse a script or
+stylesheet served with the wrong content type; give such files standard
+extensions such as <code class="docutils literal notranslate"><span class="pre">.js</span></code> and <code class="docutils literal notranslate"><span class="pre">.css</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">X-Frame-Options:</span> <span class="pre">SAMEORIGIN</span></code>, so other sites cannot show the experiment
+in a frame.</p></li>
+</ul>
+<p>An experiment that must be framed by another site can remove the header in
+its own <code class="docutils literal notranslate"><span class="pre">after_request</span></code>. Dallinger calls this method on the experiment
+class, so define it as a class method:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Exp</span><span class="p">(</span><span class="n">psynet</span><span class="o">.</span><span class="n">experiment</span><span class="o">.</span><span class="n">Experiment</span><span class="p">):</span>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">after_request</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">request</span><span class="p">,</span> <span class="n">response</span><span class="p">):</span>
+        <span class="n">response</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">after_request</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">response</span><span class="p">)</span>
+        <span class="n">response</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"X-Frame-Options"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">response</span>
+</pre></div>
+</div>
+</section>
+<section id="recruiters">
+<h2>Recruiters<a class="headerlink" href="#recruiters" title="Link to this heading">#</a></h2>
+<p>The <strong>recruiter</strong>, set with <code class="docutils literal notranslate"><span class="pre">recruiter</span></code> in the experiment’s configuration,
+decides how participants reach the experiment and how they are paid:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">generic</span></code> prints a single recruitment link when the deployment finishes.
+Anyone with the link can take part. It suits pilots with colleagues and
+studies that recruit through your own channels.</p></li>
+<li><p><a class="reference internal" href="recruiters/prolific.html#lab-deployment-prolific"><span class="std std-ref">Prolific</span></a> creates a study on Prolific and
+pays participants there.</p></li>
+<li><p><a class="reference internal" href="recruiters/cint.html#lab-deployment-cint"><span class="std std-ref">CINT</span></a> creates a survey on CINT (formerly
+Lucid).</p></li>
+<li><p><a class="reference internal" href="recruiters/lab_recruiter.html#lab-deployment-lab-recruiter"><span class="std std-ref">Lab Recruiter</span></a> recruits from
+participant groups that you manage on the Lab Recruiter platform.</p></li>
+</ul>
+</section>
+<section id="the-dashboard">
+<h2>The dashboard<a class="headerlink" href="#the-dashboard" title="Link to this heading">#</a></h2>
+<p>Each app has a <strong>dashboard</strong> at <code class="docutils literal notranslate"><span class="pre">https://&lt;app&gt;.&lt;domain&gt;/dashboard</span></code> for
+following participants’ progress, reading logs, browsing the database and
+exporting data (see <a class="reference internal" href="reference/deployment_monitor.html#experiment-dashboard"><span class="std std-ref">The experiment dashboard</span></a>). It uses the
+<code class="docutils literal notranslate"><span class="pre">dashboard_user</span></code> and <code class="docutils literal notranslate"><span class="pre">dashboard_password</span></code> from your configuration; if no
+password is set, a random one is generated for each deployment. <code class="docutils literal notranslate"><span class="pre">psynet</span>
+<span class="pre">deploy</span> <span class="pre">ssh</span></code> prints the dashboard address and user, and saves them with the
+password under <code class="docutils literal notranslate"><span class="pre">~/psynet-data/launch-data</span></code> (see <a class="reference internal" href="reference/ssh_server.html#ssh-server-launch-info"><span class="std std-ref">Launch information</span></a>).</p>
+</section>
+<section id="debug-and-live-deployments">
+<h2>Debug and live deployments<a class="headerlink" href="#debug-and-live-deployments" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">ssh</span></code> makes a pilot deployment and <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">deploy</span> <span class="pre">ssh</span></code> makes
+a live one for real data collection. Both build and serve the experiment in
+the same way, at the same kind of address, with the same dashboard. PsyNet
+records the mode, <code class="docutils literal notranslate"><span class="pre">sandbox</span></code> or <code class="docutils literal notranslate"><span class="pre">live</span></code>, in the deployment ID, and in live
+mode:</p>
+<ul class="simple">
+<li><p>Slack notifications are sent, if they are configured.</p></li>
+<li><p>A missing translation shows the English text and reports an error, instead
+of failing the page.</p></li>
+<li><p>A CINT survey can be published as soon as it is created.</p></li>
+</ul>
+<p>Both modes use the recruiter set in the configuration. A pilot with
+<code class="docutils literal notranslate"><span class="pre">recruiter</span> <span class="pre">=</span> <span class="pre">prolific</span></code> therefore creates a real Prolific study, so pilot with
+<code class="docutils literal notranslate"><span class="pre">recruiter</span> <span class="pre">=</span> <span class="pre">generic</span></code> unless you are testing the recruiter itself.</p>
+</section>
+<section id="what-happens-to-the-data">
+<h2>What happens to the data<a class="headerlink" href="#what-happens-to-the-data" title="Link to this heading">#</a></h2>
+<p>Participants’ responses are stored in the app’s database on the server, and
+any files they create are stored in the experiment’s asset storage.
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">export</span> <span class="pre">ssh</span></code> downloads the data to your computer (see
+<a class="reference internal" href="../data/exporting_data.html"><span class="doc">Exporting data</span></a>); export regularly while the study runs. <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">destroy</span>
+<span class="pre">ssh</span></code> stops the app and removes its folder from the server, after which
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">export</span></code> no longer works, and tearing down an EC2 server deletes the
+machine with every database on it. Export before either step, and treat data
+you haven’t exported as lost.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Deploying experiments</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="setting_up_a_server.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Setting up a server</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-gets-deployed">What gets deployed</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-server">The server</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#apps">Apps</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#security-headers">Security headers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recruiters">Recruiters</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-dashboard">The dashboard</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#debug-and-live-deployments">Debug and live deployments</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-happens-to-the-data">What happens to the data</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/deploy/how_deployment_works.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitLab
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

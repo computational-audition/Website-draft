@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Chatroom &#8212; PsyNet documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/demo_carousel.css?v=9d2f2d60" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=501727f4" />
+  
+  
+  <script defer src="../../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=eef4a3d2"></script>
+    <script src="../../_static/tabs.js?v=3ee01567"></script>
+    <script src="../../_static/js/demo_carousel.js?v=30ba205a"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/api/chatroom';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/js/custom.js?v=ca86d9ac"></script>
+    <link rel="icon" href="../../_static/psynet.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Pseudonyms" href="pseudonym.html" />
+    <link rel="prev" title="Live games" href="live_game.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">PsyNet documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../configuration.html">Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../command_line.html">Command line</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">API reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="experiment.html">Experiment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="command_line.html">Command-line implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils.html">Utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="error.html">Error</a></li>
+<li class="toctree-l2"><a class="reference internal" href="version.html">Version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="artifact.html">Artifact storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="timeline.html">Timeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="end.html">End logic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="consent.html">Consent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="page.html">Page</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modular_page.html">ModularPage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="graphics.html">Graphics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="js_synth.html">JSSynth</a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio_mixer.html">AudioMixer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="static_resources.html">Static resources</a></li>
+<li class="toctree-l2"><a class="reference internal" href="equipment.html">Equipment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="server_api.html">Server API</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="trial/index.html">Trial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="trial/audio.html">Audio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/chain.html">Chain</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/create_and_rate.html">Create and rate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/dense.html">Dense</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/generic.html">Generic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/gibbs.html">Gibbs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/audio_gibbs.html">AudioGibbs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/graph.html">Graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/imitation_chain.html">ImitationChain</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/main.html">Main</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/media_gibbs.html">MediaGibbs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/mcmcp.html">MCMCP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/record.html">Record</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/staircase.html">Staircase paradigms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/static.html">Static</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/video.html">Video</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="asset.html">Asset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="media.html">Media</a></li>
+<li class="toctree-l2"><a class="reference internal" href="participant.html">Participant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="exit.html">Participant exit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="prescreen.html">Prescreen</a></li>
+<li class="toctree-l2"><a class="reference internal" href="demography.html">Demography</a></li>
+<li class="toctree-l2"><a class="reference internal" href="recruiters.html">Recruiters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lucid.html">Cint/Lucid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="capacity.html">Capacity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sync.html">Sync</a></li>
+<li class="toctree-l2"><a class="reference internal" href="live_game.html">Live games</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Chatroom</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pseudonym.html">Pseudonyms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group_prompt.html">Group prompt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="data.html">Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="field.html">Field</a></li>
+<li class="toctree-l2"><a class="reference internal" href="serialize.html">Serialize</a></li>
+<li class="toctree-l2"><a class="reference internal" href="redis.html">Redis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="async_job.html">Async jobs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bot.html">Bot</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">API reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Chatroom</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-psynet.chatroom">
+<span id="chatroom"></span><h1>Chatroom<a class="headerlink" href="#module-psynet.chatroom" title="Link to this heading">#</a></h1>
+<p>Modular-page chat rooms on a checked WebSocket connection.</p>
+<p>This module exists so <a class="reference internal" href="modular_page.html#psynet.modular_page.ModularPage" title="psynet.modular_page.ModularPage"><code class="xref py py-class docutils literal notranslate"><span class="pre">ModularPage</span></code></a> can embed a
+chat UI without each experiment reimplementing occupancy, persistence, and
+catch-up. The widget opens <code class="docutils literal notranslate"><span class="pre">/experiment-socket</span></code> with the participant’s
+<a class="reference internal" href="participant.html#psynet.participant.Participant.websocket_scope" title="psynet.participant.Participant.websocket_scope"><code class="xref py py-attr docutils literal notranslate"><span class="pre">websocket_scope</span></code></a>, so
+<a class="reference internal" href="experiment.html#psynet.experiment.Experiment.accept_websocket_connection" title="psynet.experiment.Experiment.accept_websocket_connection"><code class="xref py py-meth docutils literal notranslate"><span class="pre">accept_websocket_connection()</span></code></a> has checked
+who sends each frame. <a class="reference internal" href="#psynet.chatroom.EnableChatrooms" title="psynet.chatroom.EnableChatrooms"><code class="xref py py-class docutils literal notranslate"><span class="pre">EnableChatrooms</span></code></a> persists <code class="docutils literal notranslate"><span class="pre">message</span></code> frames and
+sends each one, and every occupancy update, as a directed message to the
+room’s active members only. Nothing is broadcast on the channel, which any
+connection could subscribe to.</p>
+<p>When <code class="docutils literal notranslate"><span class="pre">show_history</span></code> is true, the widget asks for the room log after
+joining and waits for it before enabling Send or painting live lines.
+Frames that arrive during that wait are appended after the snapshot,
+consuming snapshot matches as a multiset so two identical lines are not
+collapsed to one. An empty snapshot still completes the load.</p>
+<p>In an anonymous room (<code class="docutils literal notranslate"><span class="pre">ChatRoom(names=&quot;anonymous&quot;)</span></code>), members are not sent
+each other’s pseudonyms or participant IDs: each anonymous member gets their
+own copy of every frame, in which the others appear under per-room aliases
+(<code class="docutils literal notranslate"><span class="pre">member-1</span></code>, <code class="docutils literal notranslate"><span class="pre">member-2</span></code>, … by order of first joining the room), so the
+page never holds another member’s participant ID. Each membership records whether its page is anonymous. The widget then labels the others
+as <a class="reference internal" href="group_prompt.html#psynet.group_prompt.GroupPrompt" title="psynet.group_prompt.GroupPrompt"><code class="xref py py-class docutils literal notranslate"><span class="pre">GroupPrompt</span></code></a> does with
+<code class="docutils literal notranslate"><span class="pre">names=&quot;anonymous&quot;</span></code>: “Your partner” while the viewer has met only one
+other member of the room, and “Another player” once there are more.</p>
+<p>Maintainers should treat the JSON <code class="docutils literal notranslate"><span class="pre">type</span></code> values (<code class="docutils literal notranslate"><span class="pre">join_room</span></code>,
+<code class="docutils literal notranslate"><span class="pre">leave_room</span></code>, <code class="docutils literal notranslate"><span class="pre">request_state</span></code>, <code class="docutils literal notranslate"><span class="pre">message</span></code>, <code class="docutils literal notranslate"><span class="pre">occupancy_update</span></code>,
+<code class="docutils literal notranslate"><span class="pre">history</span></code>) as the public protocol between <a class="reference internal" href="#psynet.chatroom.ChatRoom" title="psynet.chatroom.ChatRoom"><code class="xref py py-class docutils literal notranslate"><span class="pre">ChatRoom</span></code></a> and
+<a class="reference internal" href="#psynet.chatroom.EnableChatrooms" title="psynet.chatroom.EnableChatrooms"><code class="xref py py-class docutils literal notranslate"><span class="pre">EnableChatrooms</span></code></a>.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.chatroom.ChatMessage">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.chatroom.</span></span><span class="sig-name descname"><span class="pre">ChatMessage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/chatroom.html#ChatMessage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.chatroom.ChatMessage" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Base</span></code>, <a class="reference internal" href="data.html#psynet.data.SQLMixin" title="psynet.data.SQLMixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">SQLMixin</span></code></a></p>
+<p>Stores a single chat message sent during a <code class="xref py py-class docutils literal notranslate"><span class="pre">ModularPage</span></code> chatroom.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.chatroom.ChatMessage.creation_time">
+<span class="sig-name descname"><span class="pre">creation_time</span></span><a class="headerlink" href="#psynet.chatroom.ChatMessage.creation_time" title="Link to this definition">#</a></dt>
+<dd><p>the time at which the Network was created.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.chatroom.ChatMessage.details">
+<span class="sig-name descname"><span class="pre">details</span></span><a class="headerlink" href="#psynet.chatroom.ChatMessage.details" title="Link to this definition">#</a></dt>
+<dd><p>a generic column for storing structured JSON data</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.chatroom.ChatMessage.failed">
+<span class="sig-name descname"><span class="pre">failed</span></span><a class="headerlink" href="#psynet.chatroom.ChatMessage.failed" title="Link to this definition">#</a></dt>
+<dd><p>boolean indicating whether the Network has failed which
+prompts Dallinger to ignore it unless specified otherwise. Objects are
+usually failed to indicate something has gone wrong.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.chatroom.ChatMessage.failed_reason">
+<span class="sig-name descname"><span class="pre">failed_reason</span></span><a class="headerlink" href="#psynet.chatroom.ChatMessage.failed_reason" title="Link to this definition">#</a></dt>
+<dd><p>an optional reason the object was failed. If the object is failed as
+part of a cascading failure triggered from another object, the chain
+of objects will be captured in this field.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.chatroom.ChatMessage.id">
+<span class="sig-name descname"><span class="pre">id</span></span><a class="headerlink" href="#psynet.chatroom.ChatMessage.id" title="Link to this definition">#</a></dt>
+<dd><p>a unique number for every entry. 1, 2, 3 and so on…</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.chatroom.ChatMessage.property1">
+<span class="sig-name descname"><span class="pre">property1</span></span><a class="headerlink" href="#psynet.chatroom.ChatMessage.property1" title="Link to this definition">#</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.chatroom.ChatMessage.property2">
+<span class="sig-name descname"><span class="pre">property2</span></span><a class="headerlink" href="#psynet.chatroom.ChatMessage.property2" title="Link to this definition">#</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.chatroom.ChatMessage.property3">
+<span class="sig-name descname"><span class="pre">property3</span></span><a class="headerlink" href="#psynet.chatroom.ChatMessage.property3" title="Link to this definition">#</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.chatroom.ChatMessage.property4">
+<span class="sig-name descname"><span class="pre">property4</span></span><a class="headerlink" href="#psynet.chatroom.ChatMessage.property4" title="Link to this definition">#</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.chatroom.ChatMessage.property5">
+<span class="sig-name descname"><span class="pre">property5</span></span><a class="headerlink" href="#psynet.chatroom.ChatMessage.property5" title="Link to this definition">#</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.chatroom.ChatMessage.time_of_death">
+<span class="sig-name descname"><span class="pre">time_of_death</span></span><a class="headerlink" href="#psynet.chatroom.ChatMessage.time_of_death" title="Link to this definition">#</a></dt>
+<dd><p>the time at which failing occurred</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.chatroom.ChatMessage.type">
+<span class="sig-name descname"><span class="pre">type</span></span><a class="headerlink" href="#psynet.chatroom.ChatMessage.type" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.chatroom.ChatMessage.vars">
+<span class="sig-name descname"><span class="pre">vars</span></span><a class="headerlink" href="#psynet.chatroom.ChatMessage.vars" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.chatroom.ChatRoom">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.chatroom.</span></span><span class="sig-name descname"><span class="pre">ChatRoom</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">room_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_participants</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_history</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">names</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'shown'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/chatroom.html#ChatRoom"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.chatroom.ChatRoom" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">JavaScriptContributor</span></code></p>
+<p>A chatroom component for use with <a class="reference internal" href="modular_page.html#psynet.modular_page.ModularPage" title="psynet.modular_page.ModularPage"><code class="xref py py-class docutils literal notranslate"><span class="pre">ModularPage</span></code></a>.</p>
+<p>Configures the chatroom UI for a specific room. The server-side WebSocket
+handling is provided by <a class="reference internal" href="#psynet.chatroom.EnableChatrooms" title="psynet.chatroom.EnableChatrooms"><code class="xref py py-class docutils literal notranslate"><span class="pre">EnableChatrooms</span></code></a>, which must be present
+in the experiment timeline.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>room_id</strong> – The unique identifier for this chatroom instance. Can be a dynamic
+value computed per trial (e.g. a group ID). A participant can only
+join the room that their current page shows.</p></li>
+<li><p><strong>show_participants</strong> – Whether to display a sidebar listing the participants currently in
+the room, by pseudonym (see <a class="reference internal" href="pseudonym.html#psynet.pseudonym.PseudonymScheme" title="psynet.pseudonym.PseudonymScheme"><code class="xref py py-class docutils literal notranslate"><span class="pre">PseudonymScheme</span></code></a>).</p></li>
+<li><p><strong>show_history</strong> – Whether to wait for the persisted room log before enabling the
+chatroom. Live messages that arrive during that wait are shown
+after the snapshot.</p></li>
+<li><p><strong>names</strong> – <p>How the others in the room, besides the viewer (“You”), are named:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;shown&quot;</span></code> (default): by pseudonym;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;anonymous&quot;</span></code>: all with the same neutral figure, labelled as by a
+<a class="reference internal" href="group_prompt.html#psynet.group_prompt.GroupPrompt" title="psynet.group_prompt.GroupPrompt"><code class="xref py py-class docutils literal notranslate"><span class="pre">GroupPrompt</span></code></a> with
+<code class="docutils literal notranslate"><span class="pre">names=&quot;anonymous&quot;</span></code>: “Your partner” while the viewer has met only
+one other member of the room, and “Another player” once they have
+met more, even if some have left since. The page is then not sent
+the others’ pseudonyms or participant IDs, which appear under
+per-room aliases instead.</p></li>
+</ul>
+<p>A chat writes a name next to every message, so GroupPrompt’s
+<code class="docutils literal notranslate"><span class="pre">&quot;on_hover&quot;</span></code> is not available.</p>
+</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.chatroom.ChatRoom.check_enabled">
+<span class="sig-name descname"><span class="pre">check_enabled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">experiment</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/chatroom.html#ChatRoom.check_enabled"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.chatroom.ChatRoom.check_enabled" title="Link to this definition">#</a></dt>
+<dd><p>Raise unless the timeline has the <a class="reference internal" href="#psynet.chatroom.EnableChatrooms" title="psynet.chatroom.EnableChatrooms"><code class="xref py py-class docutils literal notranslate"><span class="pre">EnableChatrooms</span></code></a> element this room needs.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.chatroom.ChatRoom.get_css">
+<span class="sig-name descname"><span class="pre">get_css</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/chatroom.html#ChatRoom.get_css"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.chatroom.ChatRoom.get_css" title="Link to this definition">#</a></dt>
+<dd><p>Page-local CSS contributed to the hosting <code class="xref py py-class docutils literal notranslate"><span class="pre">ModularPage</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.chatroom.ChatRoom.get_js_page_modules">
+<span class="sig-name descname"><span class="pre">get_js_page_modules</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/chatroom.html#ChatRoom.get_js_page_modules"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.chatroom.ChatRoom.get_js_page_modules" title="Link to this definition">#</a></dt>
+<dd><p>Lifecycle-managed JavaScript activated for the hosting page.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.chatroom.ChatRoom.get_js_vars">
+<span class="sig-name descname"><span class="pre">get_js_vars</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psynet.chatroom.ChatRoom.get_js_vars" title="Link to this definition">#</a></dt>
+<dd><p>Page-local configuration contributed to the hosting page.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.chatroom.ChatRoom.get_page_config">
+<span class="sig-name descname"><span class="pre">get_page_config</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/chatroom.html#ChatRoom.get_page_config"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.chatroom.ChatRoom.get_page_config" title="Link to this definition">#</a></dt>
+<dd><p>Page-local configuration contributed to the hosting page.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.chatroom.ChatRoomMember">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.chatroom.</span></span><span class="sig-name descname"><span class="pre">ChatRoomMember</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/chatroom.html#ChatRoomMember"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.chatroom.ChatRoomMember" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Base</span></code>, <a class="reference internal" href="data.html#psynet.data.SQLMixin" title="psynet.data.SQLMixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">SQLMixin</span></code></a></p>
+<p>Tracks room membership sessions for participants.</p>
+<p>A new record is created each time a participant joins a room, so there may
+be multiple records per (participant_id, room_id) pair.  <code class="docutils literal notranslate"><span class="pre">active=True</span></code>
+indicates the participant is currently in the room; <code class="docutils literal notranslate"><span class="pre">leave_time</span></code> is set
+when they leave. A membership counts only while the participant is still
+on the page they joined from (<code class="docutils literal notranslate"><span class="pre">page_uuid</span></code>), so moving on leaves the room
+even if the page never sent <code class="docutils literal notranslate"><span class="pre">leave_room</span></code>.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.chatroom.ChatRoomMember.creation_time">
+<span class="sig-name descname"><span class="pre">creation_time</span></span><a class="headerlink" href="#psynet.chatroom.ChatRoomMember.creation_time" title="Link to this definition">#</a></dt>
+<dd><p>the time at which the Network was created.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.chatroom.ChatRoomMember.details">
+<span class="sig-name descname"><span class="pre">details</span></span><a class="headerlink" href="#psynet.chatroom.ChatRoomMember.details" title="Link to this definition">#</a></dt>
+<dd><p>a generic column for storing structured JSON data</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.chatroom.ChatRoomMember.failed">
+<span class="sig-name descname"><span class="pre">failed</span></span><a class="headerlink" href="#psynet.chatroom.ChatRoomMember.failed" title="Link to this definition">#</a></dt>
+<dd><p>boolean indicating whether the Network has failed which
+prompts Dallinger to ignore it unless specified otherwise. Objects are
+usually failed to indicate something has gone wrong.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.chatroom.ChatRoomMember.failed_reason">
+<span class="sig-name descname"><span class="pre">failed_reason</span></span><a class="headerlink" href="#psynet.chatroom.ChatRoomMember.failed_reason" title="Link to this definition">#</a></dt>
+<dd><p>an optional reason the object was failed. If the object is failed as
+part of a cascading failure triggered from another object, the chain
+of objects will be captured in this field.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.chatroom.ChatRoomMember.id">
+<span class="sig-name descname"><span class="pre">id</span></span><a class="headerlink" href="#psynet.chatroom.ChatRoomMember.id" title="Link to this definition">#</a></dt>
+<dd><p>a unique number for every entry. 1, 2, 3 and so on…</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.chatroom.ChatRoomMember.property1">
+<span class="sig-name descname"><span class="pre">property1</span></span><a class="headerlink" href="#psynet.chatroom.ChatRoomMember.property1" title="Link to this definition">#</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.chatroom.ChatRoomMember.property2">
+<span class="sig-name descname"><span class="pre">property2</span></span><a class="headerlink" href="#psynet.chatroom.ChatRoomMember.property2" title="Link to this definition">#</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.chatroom.ChatRoomMember.property3">
+<span class="sig-name descname"><span class="pre">property3</span></span><a class="headerlink" href="#psynet.chatroom.ChatRoomMember.property3" title="Link to this definition">#</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.chatroom.ChatRoomMember.property4">
+<span class="sig-name descname"><span class="pre">property4</span></span><a class="headerlink" href="#psynet.chatroom.ChatRoomMember.property4" title="Link to this definition">#</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.chatroom.ChatRoomMember.property5">
+<span class="sig-name descname"><span class="pre">property5</span></span><a class="headerlink" href="#psynet.chatroom.ChatRoomMember.property5" title="Link to this definition">#</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.chatroom.ChatRoomMember.time_of_death">
+<span class="sig-name descname"><span class="pre">time_of_death</span></span><a class="headerlink" href="#psynet.chatroom.ChatRoomMember.time_of_death" title="Link to this definition">#</a></dt>
+<dd><p>the time at which failing occurred</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.chatroom.ChatRoomMember.type">
+<span class="sig-name descname"><span class="pre">type</span></span><a class="headerlink" href="#psynet.chatroom.ChatRoomMember.type" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.chatroom.ChatRoomMember.vars">
+<span class="sig-name descname"><span class="pre">vars</span></span><a class="headerlink" href="#psynet.chatroom.ChatRoomMember.vars" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.chatroom.EnableChatrooms">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.chatroom.</span></span><span class="sig-name descname"><span class="pre">EnableChatrooms</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/chatroom.html#EnableChatrooms"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.chatroom.EnableChatrooms" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="timeline.html#psynet.timeline.NullElt" title="psynet.timeline.NullElt"><code class="xref py py-class docutils literal notranslate"><span class="pre">NullElt</span></code></a>, <a class="reference internal" href="timeline.html#psynet.timeline.WebSocketElt" title="psynet.timeline.WebSocketElt"><code class="xref py py-class docutils literal notranslate"><span class="pre">WebSocketElt</span></code></a></p>
+<p>Timeline element that activates the chatroom WebSocket channel.</p>
+<p>Place this directly in the experiment timeline whenever any
+<a class="reference internal" href="modular_page.html#psynet.modular_page.ModularPage" title="psynet.modular_page.ModularPage"><code class="xref py py-class docutils literal notranslate"><span class="pre">ModularPage</span></code></a> in the experiment may use a
+<a class="reference internal" href="#psynet.chatroom.ChatRoom" title="psynet.chatroom.ChatRoom"><code class="xref py py-class docutils literal notranslate"><span class="pre">ChatRoom</span></code></a> component:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">MyExperiment</span><span class="p">(</span><span class="n">Experiment</span><span class="p">):</span>
+    <span class="n">timeline</span> <span class="o">=</span> <span class="n">Timeline</span><span class="p">(</span>
+        <span class="n">EnableChatrooms</span><span class="p">(),</span>
+        <span class="n">TrialMaker</span><span class="p">(</span><span class="n">id_</span><span class="o">=</span><span class="s2">"trials"</span><span class="p">,</span> <span class="n">trial_class</span><span class="o">=</span><span class="n">MyTrial</span><span class="p">,</span> <span class="o">...</span><span class="p">),</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+<p>This is a NullElt, invisible to participants.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.chatroom.EnableChatrooms.handle_message">
+<span class="sig-name descname"><span class="pre">handle_message</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">channel_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">participant</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">receive_time</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">experiment</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/chatroom.html#EnableChatrooms.handle_message"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.chatroom.EnableChatrooms.handle_message" title="Link to this definition">#</a></dt>
+<dd><p>Called when a WebSocket message arrives on this element’s channel.</p>
+<p>Subclasses must override this method.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>message</strong> (<em>str</em>) – The raw message string (typically JSON).</p></li>
+<li><p><strong>channel_name</strong> (<em>str</em>) – The name of the channel the message was received on.</p></li>
+<li><p><strong>participant</strong> (<a class="reference internal" href="participant.html#psynet.participant.Participant" title="psynet.participant.Participant"><em>Participant</em></a><em> or </em><em>None</em>) – The participant associated with the message, if any.</p></li>
+<li><p><strong>node</strong> (<a class="reference internal" href="trial/generic.html#psynet.trial.Node" title="psynet.trial.Node"><em>Node</em></a><em> or </em><em>None</em>) – The node associated with the message, if any.</p></li>
+<li><p><strong>receive_time</strong> (<em>datetime.datetime</em><em> or </em><em>None</em>) – The server time the message was received.</p></li>
+<li><p><strong>experiment</strong> (<a class="reference internal" href="experiment.html#psynet.experiment.Experiment" title="psynet.experiment.Experiment"><em>Experiment</em></a>) – The running experiment instance.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="live_game.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Live games</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="pseudonym.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Pseudonyms</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.chatroom.ChatMessage"><code class="docutils literal notranslate"><span class="pre">ChatMessage</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.chatroom.ChatMessage.creation_time"><code class="docutils literal notranslate"><span class="pre">ChatMessage.creation_time</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.chatroom.ChatMessage.details"><code class="docutils literal notranslate"><span class="pre">ChatMessage.details</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.chatroom.ChatMessage.failed"><code class="docutils literal notranslate"><span class="pre">ChatMessage.failed</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.chatroom.ChatMessage.failed_reason"><code class="docutils literal notranslate"><span class="pre">ChatMessage.failed_reason</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.chatroom.ChatMessage.id"><code class="docutils literal notranslate"><span class="pre">ChatMessage.id</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.chatroom.ChatMessage.property1"><code class="docutils literal notranslate"><span class="pre">ChatMessage.property1</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.chatroom.ChatMessage.property2"><code class="docutils literal notranslate"><span class="pre">ChatMessage.property2</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.chatroom.ChatMessage.property3"><code class="docutils literal notranslate"><span class="pre">ChatMessage.property3</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.chatroom.ChatMessage.property4"><code class="docutils literal notranslate"><span class="pre">ChatMessage.property4</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.chatroom.ChatMessage.property5"><code class="docutils literal notranslate"><span class="pre">ChatMessage.property5</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.chatroom.ChatMessage.time_of_death"><code class="docutils literal notranslate"><span class="pre">ChatMessage.time_of_death</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.chatroom.ChatMessage.type"><code class="docutils literal notranslate"><span class="pre">ChatMessage.type</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.chatroom.ChatMessage.vars"><code class="docutils literal notranslate"><span class="pre">ChatMessage.vars</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.chatroom.ChatRoom"><code class="docutils literal notranslate"><span class="pre">ChatRoom</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.chatroom.ChatRoom.check_enabled"><code class="docutils literal notranslate"><span class="pre">ChatRoom.check_enabled()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.chatroom.ChatRoom.get_css"><code class="docutils literal notranslate"><span class="pre">ChatRoom.get_css()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.chatroom.ChatRoom.get_js_page_modules"><code class="docutils literal notranslate"><span class="pre">ChatRoom.get_js_page_modules()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.chatroom.ChatRoom.get_js_vars"><code class="docutils literal notranslate"><span class="pre">ChatRoom.get_js_vars()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.chatroom.ChatRoom.get_page_config"><code class="docutils literal notranslate"><span class="pre">ChatRoom.get_page_config()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.chatroom.ChatRoomMember"><code class="docutils literal notranslate"><span class="pre">ChatRoomMember</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.chatroom.ChatRoomMember.creation_time"><code class="docutils literal notranslate"><span class="pre">ChatRoomMember.creation_time</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.chatroom.ChatRoomMember.details"><code class="docutils literal notranslate"><span class="pre">ChatRoomMember.details</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.chatroom.ChatRoomMember.failed"><code class="docutils literal notranslate"><span class="pre">ChatRoomMember.failed</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.chatroom.ChatRoomMember.failed_reason"><code class="docutils literal notranslate"><span class="pre">ChatRoomMember.failed_reason</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.chatroom.ChatRoomMember.id"><code class="docutils literal notranslate"><span class="pre">ChatRoomMember.id</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.chatroom.ChatRoomMember.property1"><code class="docutils literal notranslate"><span class="pre">ChatRoomMember.property1</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.chatroom.ChatRoomMember.property2"><code class="docutils literal notranslate"><span class="pre">ChatRoomMember.property2</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.chatroom.ChatRoomMember.property3"><code class="docutils literal notranslate"><span class="pre">ChatRoomMember.property3</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.chatroom.ChatRoomMember.property4"><code class="docutils literal notranslate"><span class="pre">ChatRoomMember.property4</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.chatroom.ChatRoomMember.property5"><code class="docutils literal notranslate"><span class="pre">ChatRoomMember.property5</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.chatroom.ChatRoomMember.time_of_death"><code class="docutils literal notranslate"><span class="pre">ChatRoomMember.time_of_death</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.chatroom.ChatRoomMember.type"><code class="docutils literal notranslate"><span class="pre">ChatRoomMember.type</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.chatroom.ChatRoomMember.vars"><code class="docutils literal notranslate"><span class="pre">ChatRoomMember.vars</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.chatroom.EnableChatrooms"><code class="docutils literal notranslate"><span class="pre">EnableChatrooms</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.chatroom.EnableChatrooms.handle_message"><code class="docutils literal notranslate"><span class="pre">EnableChatrooms.handle_message()</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/reference/api/chatroom.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitLab
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

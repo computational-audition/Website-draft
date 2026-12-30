@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Data &#8212; PsyNet documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/demo_carousel.css?v=9d2f2d60" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=501727f4" />
+  
+  
+  <script defer src="../../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=eef4a3d2"></script>
+    <script src="../../_static/tabs.js?v=3ee01567"></script>
+    <script src="../../_static/js/demo_carousel.js?v=30ba205a"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/api/data';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/js/custom.js?v=ca86d9ac"></script>
+    <link rel="icon" href="../../_static/psynet.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Field" href="field.html" />
+    <link rel="prev" title="Group prompt" href="group_prompt.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">PsyNet documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../configuration.html">Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../command_line.html">Command line</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">API reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="experiment.html">Experiment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="command_line.html">Command-line implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils.html">Utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="error.html">Error</a></li>
+<li class="toctree-l2"><a class="reference internal" href="version.html">Version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="artifact.html">Artifact storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="timeline.html">Timeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="end.html">End logic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="consent.html">Consent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="page.html">Page</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modular_page.html">ModularPage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="graphics.html">Graphics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="js_synth.html">JSSynth</a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio_mixer.html">AudioMixer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="static_resources.html">Static resources</a></li>
+<li class="toctree-l2"><a class="reference internal" href="equipment.html">Equipment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="server_api.html">Server API</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="trial/index.html">Trial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="trial/audio.html">Audio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/chain.html">Chain</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/create_and_rate.html">Create and rate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/dense.html">Dense</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/generic.html">Generic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/gibbs.html">Gibbs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/audio_gibbs.html">AudioGibbs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/graph.html">Graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/imitation_chain.html">ImitationChain</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/main.html">Main</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/media_gibbs.html">MediaGibbs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/mcmcp.html">MCMCP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/record.html">Record</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/staircase.html">Staircase paradigms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/static.html">Static</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/video.html">Video</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="asset.html">Asset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="media.html">Media</a></li>
+<li class="toctree-l2"><a class="reference internal" href="participant.html">Participant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="exit.html">Participant exit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="prescreen.html">Prescreen</a></li>
+<li class="toctree-l2"><a class="reference internal" href="demography.html">Demography</a></li>
+<li class="toctree-l2"><a class="reference internal" href="recruiters.html">Recruiters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lucid.html">Cint/Lucid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="capacity.html">Capacity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sync.html">Sync</a></li>
+<li class="toctree-l2"><a class="reference internal" href="live_game.html">Live games</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chatroom.html">Chatroom</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pseudonym.html">Pseudonyms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group_prompt.html">Group prompt</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="field.html">Field</a></li>
+<li class="toctree-l2"><a class="reference internal" href="serialize.html">Serialize</a></li>
+<li class="toctree-l2"><a class="reference internal" href="redis.html">Redis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="async_job.html">Async jobs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bot.html">Bot</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">API reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Data</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-psynet.data">
+<span id="data"></span><h1>Data<a class="headerlink" href="#module-psynet.data" title="Link to this heading">#</a></h1>
+<dl class="py exception">
+<dt class="sig sig-object py" id="psynet.data.DatabaseInUseError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.data.</span></span><span class="sig-name descname"><span class="pre">DatabaseInUseError</span></span><a class="reference internal" href="../../_modules/psynet/data.html#DatabaseInUseError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.data.DatabaseInUseError" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">RuntimeError</span></code></p>
+<p>Raised when replacing the local database while another client is connected.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="psynet.data.InvalidDefinitionError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.data.</span></span><span class="sig-name descname"><span class="pre">InvalidDefinitionError</span></span><a class="reference internal" href="../../_modules/psynet/data.html#InvalidDefinitionError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.data.InvalidDefinitionError" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ValueError</span></code></p>
+<p>InvalidDefinitionError class</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.data.SQLMixin">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.data.</span></span><span class="sig-name descname"><span class="pre">SQLMixin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/data.html#SQLMixin"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.data.SQLMixin" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#psynet.data.SQLMixinDallinger" title="psynet.data.SQLMixinDallinger"><code class="xref py py-class docutils literal notranslate"><span class="pre">SQLMixinDallinger</span></code></a></p>
+<p>We apply this mixin when creating our own SQL-backed classes from scratch.
+For example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">psynet.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">SQLBase</span><span class="p">,</span> <span class="n">SQLMixin</span><span class="p">,</span> <span class="n">register_table</span>
+
+<span class="nd">@register_table</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Bird</span><span class="p">(</span><span class="n">SQLBase</span><span class="p">,</span> <span class="n">SQLMixin</span><span class="p">):</span>
+    <span class="n">__tablename__</span> <span class="o">=</span> <span class="s2">"bird"</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Sparrow</span><span class="p">(</span><span class="n">Bird</span><span class="p">):</span>
+    <span class="k">pass</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.data.SQLMixinDallinger">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.data.</span></span><span class="sig-name descname"><span class="pre">SQLMixinDallinger</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/data.html#SQLMixinDallinger"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.data.SQLMixinDallinger" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">SharedMixin</span></code></p>
+<p>We apply this Mixin class when subclassing Dallinger classes,
+for example <code class="docutils literal notranslate"><span class="pre">Network</span></code> and <code class="docutils literal notranslate"><span class="pre">Info</span></code>.
+It adds a few useful exporting features,
+but most importantly it adds automatic mapping logic,
+so that polymorphic identities are constructed automatically from
+class names instead of having to be specified manually.
+For example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">dallinger.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Info</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">CustomInfo</span><span class="p">(</span><span class="n">Info</span><span class="p">)</span>
+    <span class="k">pass</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.data.SQLMixinDallinger.to_dict">
+<span class="sig-name descname"><span class="pre">to_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/data.html#SQLMixinDallinger.to_dict"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.data.SQLMixinDallinger.to_dict" title="Link to this definition">#</a></dt>
+<dd><p>Determines the information that is shown for this object in the dashboard.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.data.assert_database_idle_for_replace">
+<span class="sig-prename descclassname"><span class="pre">psynet.data.</span></span><span class="sig-name descname"><span class="pre">assert_database_idle_for_replace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">wait_sec</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/data.html#assert_database_idle_for_replace"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.data.assert_database_idle_for_replace" title="Link to this definition">#</a></dt>
+<dd><p>Refuse to drop tables while another same-role client is connected.</p>
+<p>Closes this process’s ORM sessions and connection pool first so idle
+pooled connections here are not counted. When <code class="docutils literal notranslate"><span class="pre">wait_sec</span></code> is positive,
+leftover backends that disappear after a just-killed debug server are
+allowed to drain before refusing. The pool is released once; later polls
+only list other backends.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.data.drop_all_db_tables">
+<span class="sig-prename descclassname"><span class="pre">psynet.data.</span></span><span class="sig-name descname"><span class="pre">drop_all_db_tables</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bind</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">db.engine</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_attempts</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wait_sec</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.05</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/data.html#drop_all_db_tables"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.data.drop_all_db_tables" title="Link to this definition">#</a></dt>
+<dd><p>Drop every table, retrying leftover lock errors.</p>
+<p>SQLAlchemy’s <code class="docutils literal notranslate"><span class="pre">drop_all</span></code> has no CASCADE option, which used to break
+Dallinger’s <code class="docutils literal notranslate"><span class="pre">init_db</span></code> reset
+(<a class="github reference external" href="https://github.com/pallets-eco/flask-sqlalchemy/issues/722">pallets-eco/flask-sqlalchemy#722</a>).
+<code class="docutils literal notranslate"><span class="pre">DROP</span> <span class="pre">TABLE</span></code> needs <code class="docutils literal notranslate"><span class="pre">ACCESS</span> <span class="pre">EXCLUSIVE</span></code> and can still deadlock with a
+leftover backend after the experiment server should have stopped. Retry
+the whole drop; a partial drop rolls back with the aborted transaction.
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">load</span></code> refuses that path while another client with this database
+role is still connected, including before each leftover-lock retry.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.data.export_asset">
+<span class="sig-prename descclassname"><span class="pre">psynet.data.</span></span><span class="sig-name descname"><span class="pre">export_asset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">asset_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">assets_root</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">server</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">local</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/data.html#export_asset"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.data.export_asset" title="Link to this definition">#</a></dt>
+<dd><p>Export one asset’s bytes into the semantic export tree.</p>
+<p>For managed assets with a known SHA-256 digest the local cache at
+<code class="docutils literal notranslate"><span class="pre">~/psynet-data/cache/assets</span></code> is consulted first; only objects absent
+from the cache are fetched from storage. Cached objects are linked into
+the export directory at the asset’s <code class="docutils literal notranslate"><span class="pre">export_path</span></code> (hardlink when
+possible, copy otherwise).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">sha256_contents</span></code> / <code class="docutils literal notranslate"><span class="pre">export_path</span></code> / <code class="docutils literal notranslate"><span class="pre">object_path</span></code> for the
+manifest when bytes were exported. Does not mutate Asset database rows.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict or None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.data.export_assets">
+<span class="sig-prename descclassname"><span class="pre">psynet.data.</span></span><span class="sig-name descname"><span class="pre">export_assets</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">server</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">local</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">manifest_only</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/data.html#export_assets"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.data.export_assets" title="Link to this definition">#</a></dt>
+<dd><p>Export collected assets into <code class="docutils literal notranslate"><span class="pre">path</span></code> using semantic <code class="docutils literal notranslate"><span class="pre">export_path</span></code> trees.</p>
+<p>Callers typically pass <code class="docutils literal notranslate"><span class="pre">&lt;export_dir&gt;/assets</span></code>. Layout:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>&lt;path&gt;/
+├── manifest.csv
+└── &lt;module&gt;/.../&lt;semantic export_path&gt;
+</pre></div>
+</div>
+<p>Bytes are still fetched via the content-addressed local cache; the export
+tree itself uses human-readable paths from <code class="xref py py-attr docutils literal notranslate"><span class="pre">Asset.export_path</span></code>.
+SSH command-line exports prefetch missing LocalStorage objects with one
+<code class="docutils literal notranslate"><span class="pre">rsync</span> <span class="pre">--files-from</span></code> into that cache. There is no per-asset SFTP fallback:
+if rsync cannot supply the bytes, the caller stops or switches to a complete
+server-built archive.</p>
+<p><code class="docutils literal notranslate"><span class="pre">manifest_only</span></code> writes <code class="docutils literal notranslate"><span class="pre">manifest.csv</span></code> without copying any bytes. The
+incremental SSH transport uses this so the server can describe the asset
+selection cheaply while the client fetches the bytes over rsync.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.data.get_db_tables">
+<span class="sig-prename descclassname"><span class="pre">psynet.data.</span></span><span class="sig-name descname"><span class="pre">get_db_tables</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/data.html#get_db_tables"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.data.get_db_tables" title="Link to this definition">#</a></dt>
+<dd><p>Lists the tables in the database.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li></li>
+<li><p><em>A dictionary where the keys identify the tables and the values are the table objects themselves.</em></p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.data.get_primary_key_values">
+<span class="sig-prename descclassname"><span class="pre">psynet.data.</span></span><span class="sig-name descname"><span class="pre">get_primary_key_values</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">instance</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/data.html#get_primary_key_values"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.data.get_primary_key_values" title="Link to this definition">#</a></dt>
+<dd><p>Return primary key values for an ORM instance.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.data.get_sql_base_class">
+<span class="sig-prename descclassname"><span class="pre">psynet.data.</span></span><span class="sig-name descname"><span class="pre">get_sql_base_class</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/data.html#get_sql_base_class"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.data.get_sql_base_class" title="Link to this definition">#</a></dt>
+<dd><p>Return the SQLAlchemy base class of an object x, returning None if no such base class is found.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.data.ingest_to_model">
+<span class="sig-prename descclassname"><span class="pre">psynet.data.</span></span><span class="sig-name descname"><span class="pre">ingest_to_model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">engine</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clear_columns</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">replace_columns</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">drop_foreign_keys</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/data.html#ingest_to_model"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.data.ingest_to_model" title="Link to this definition">#</a></dt>
+<dd><p>Imports a CSV file to the database.
+The implementation is similar to <code class="docutils literal notranslate"><span class="pre">dallinger.data.ingest_to_model</span></code>,
+but incorporates a few extra parameters (<code class="docutils literal notranslate"><span class="pre">clear_columns</span></code>, <code class="docutils literal notranslate"><span class="pre">replace_columns</span></code>)
+and does not fail for tables without an <code class="docutils literal notranslate"><span class="pre">id</span></code> column.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>file</strong> – CSV file to import (specified as a file handler, created for example by open())</p></li>
+<li><p><strong>model</strong> – SQLAlchemy class corresponding to the objects that should be created.</p></li>
+<li><p><strong>clear_columns</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">List</span></code>]</span>) – Optional list of columns to clear when importing the CSV file.
+This is useful in the case of foreign-key constraints (e.g. participant IDs).</p></li>
+<li><p><strong>replace_columns</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code>]</span>) – Optional dictionary of values to set for particular columns.</p></li>
+<li><p><strong>drop_foreign_keys</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></span>) – Whether to drop every foreign-key constraint before importing.
+Callers importing many tables should drop them once and pass <code class="docutils literal notranslate"><span class="pre">False</span></code>,
+because finding the constraints reflects every table in the database.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.data.ingest_zip">
+<span class="sig-prename descclassname"><span class="pre">psynet.data.</span></span><span class="sig-name descname"><span class="pre">ingest_zip</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">engine</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/data.html#ingest_zip"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.data.ingest_zip" title="Link to this definition">#</a></dt>
+<dd><p>Recreate the database from an export archive.</p>
+<p><code class="docutils literal notranslate"><span class="pre">path</span></code> may be:</p>
+<ul class="simple">
+<li><p>an <code class="docutils literal notranslate"><span class="pre">export.zip</span></code> (reads <code class="docutils literal notranslate"><span class="pre">database/&lt;table&gt;.csv</span></code> members; also accepts
+legacy <code class="docutils literal notranslate"><span class="pre">data/&lt;table&gt;.csv</span></code> members);</p></li>
+<li><p>a <code class="docutils literal notranslate"><span class="pre">database/</span></code> directory of table CSVs;</p></li>
+<li><p>an extracted export directory containing <code class="docutils literal notranslate"><span class="pre">database/</span></code>.</p></li>
+</ul>
+<p>Nested lookalikes and mixed <code class="docutils literal notranslate"><span class="pre">database/</span></code> plus <code class="docutils literal notranslate"><span class="pre">data/</span></code> layouts are
+rejected. This patches Dallinger’s <code class="docutils literal notranslate"><span class="pre">ingest_zip</span></code> with support for custom
+PsyNet tables and the flat <code class="docutils literal notranslate"><span class="pre">database/</span></code> export layout.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.data.populate_db_from_zip_file">
+<span class="sig-prename descclassname"><span class="pre">psynet.data.</span></span><span class="sig-name descname"><span class="pre">populate_db_from_zip_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">zip_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/data.html#populate_db_from_zip_file"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.data.populate_db_from_zip_file" title="Link to this definition">#</a></dt>
+<dd><p>Replace the contents of the local database with an exported archive.</p>
+<p>This drops every table first, so it must only be used where losing the
+current local database is the point (<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">load</span></code>). Stop any local
+experiment server first; a connected <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span></code> process is refused
+rather than dropped out from under, because <code class="docutils literal notranslate"><span class="pre">drop_all</span></code> deadlocks if
+the clock still holds locks.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.data.register_table">
+<span class="sig-prename descclassname"><span class="pre">psynet.data.</span></span><span class="sig-name descname"><span class="pre">register_table</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cls</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/data.html#register_table"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.data.register_table" title="Link to this definition">#</a></dt>
+<dd><p>This decorator should be applied whenever defining a new
+SQLAlchemy table. For example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="nd">@register_table</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Bird</span><span class="p">(</span><span class="n">SQLBase</span><span class="p">,</span> <span class="n">SQLMixin</span><span class="p">):</span>
+    <span class="n">__tablename__</span> <span class="o">=</span> <span class="s2">"bird"</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.data.sql_base_classes">
+<span class="sig-prename descclassname"><span class="pre">psynet.data.</span></span><span class="sig-name descname"><span class="pre">sql_base_classes</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/data.html#sql_base_classes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.data.sql_base_classes" title="Link to this definition">#</a></dt>
+<dd><p>Lists the base classes underpinning the different SQL tables used by PsyNet,
+including both base classes defined in Dallinger (e.g. <code class="docutils literal notranslate"><span class="pre">Node</span></code>, <code class="docutils literal notranslate"><span class="pre">Info</span></code>)
+and additional classes defined in custom PsyNet tables.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li></li>
+<li><p>A dictionary of base classes (e.g. <code class="docutils literal notranslate"><span class="pre">Node</span></code>), keyed by the corresponding</p></li>
+<li><p>table names for those base classes (e.g. <cite>node</cite>).</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.data.update_dashboard_models">
+<span class="sig-prename descclassname"><span class="pre">psynet.data.</span></span><span class="sig-name descname"><span class="pre">update_dashboard_models</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/data.html#update_dashboard_models"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.data.update_dashboard_models" title="Link to this definition">#</a></dt>
+<dd><p>Determines the list of objects in the dashboard database browser.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.data.SQLBase">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.data.</span></span><span class="sig-name descname"><span class="pre">SQLBase</span></span><a class="headerlink" href="#psynet.data.SQLBase" title="Link to this definition">#</a></dt>
+<dd><p>SQLAlchemy declarative base for experiment tables, re-exported from
+<code class="docutils literal notranslate"><span class="pre">dallinger.db.Base</span></code>. Combine it with <a class="reference internal" href="#psynet.data.SQLMixin" title="psynet.data.SQLMixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">SQLMixin</span></code></a> and
+<a class="reference internal" href="#psynet.data.register_table" title="psynet.data.register_table"><code class="xref py py-func docutils literal notranslate"><span class="pre">register_table()</span></code></a> to define a custom table:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="nd">@register_table</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Coin</span><span class="p">(</span><span class="n">SQLBase</span><span class="p">,</span> <span class="n">SQLMixin</span><span class="p">):</span>
+    <span class="n">__tablename__</span> <span class="o">=</span> <span class="s2">"coin"</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.db.blocking_psycopg">
+<span class="sig-prename descclassname"><span class="pre">psynet.db.</span></span><span class="sig-name descname"><span class="pre">blocking_psycopg</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/db.html#blocking_psycopg"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.db.blocking_psycopg" title="Link to this definition">#</a></dt>
+<dd><p>Suspend the psycopg2 wait callback, e.g. around <code class="docutils literal notranslate"><span class="pre">copy_expert</span></code>.</p>
+<p>Experiment code must wrap any PostgreSQL <code class="docutils literal notranslate"><span class="pre">COPY</span></code> in this context manager,
+because psycopg2 rejects <code class="docutils literal notranslate"><span class="pre">COPY</span></code> while the callback is installed. The
+callback is process-wide, so overlapping suspensions from different
+greenlets or threads are counted and the callback returns only when the
+last one exits. Keep the block short: while it is active, every query in
+the process, from any greenlet, blocks the whole process until it returns.</p>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="group_prompt.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Group prompt</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="field.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Field</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.data.DatabaseInUseError"><code class="docutils literal notranslate"><span class="pre">DatabaseInUseError</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.data.InvalidDefinitionError"><code class="docutils literal notranslate"><span class="pre">InvalidDefinitionError</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.data.SQLMixin"><code class="docutils literal notranslate"><span class="pre">SQLMixin</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.data.SQLMixinDallinger"><code class="docutils literal notranslate"><span class="pre">SQLMixinDallinger</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.data.SQLMixinDallinger.to_dict"><code class="docutils literal notranslate"><span class="pre">SQLMixinDallinger.to_dict()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.data.assert_database_idle_for_replace"><code class="docutils literal notranslate"><span class="pre">assert_database_idle_for_replace()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.data.drop_all_db_tables"><code class="docutils literal notranslate"><span class="pre">drop_all_db_tables()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.data.export_asset"><code class="docutils literal notranslate"><span class="pre">export_asset()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.data.export_assets"><code class="docutils literal notranslate"><span class="pre">export_assets()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.data.get_db_tables"><code class="docutils literal notranslate"><span class="pre">get_db_tables()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.data.get_primary_key_values"><code class="docutils literal notranslate"><span class="pre">get_primary_key_values()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.data.get_sql_base_class"><code class="docutils literal notranslate"><span class="pre">get_sql_base_class()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.data.ingest_to_model"><code class="docutils literal notranslate"><span class="pre">ingest_to_model()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.data.ingest_zip"><code class="docutils literal notranslate"><span class="pre">ingest_zip()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.data.populate_db_from_zip_file"><code class="docutils literal notranslate"><span class="pre">populate_db_from_zip_file()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.data.register_table"><code class="docutils literal notranslate"><span class="pre">register_table()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.data.sql_base_classes"><code class="docutils literal notranslate"><span class="pre">sql_base_classes()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.data.update_dashboard_models"><code class="docutils literal notranslate"><span class="pre">update_dashboard_models()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.data.SQLBase"><code class="docutils literal notranslate"><span class="pre">SQLBase</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.db.blocking_psycopg"><code class="docutils literal notranslate"><span class="pre">blocking_psycopg()</span></code></a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/reference/api/data.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitLab
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

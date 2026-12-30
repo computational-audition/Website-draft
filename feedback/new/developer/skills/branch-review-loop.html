@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Branch review loop | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=c601f6da" />
+<script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../../_static/site.js" defer></script>
+<script src="../../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../../genindex.html">
+<link rel="search" title="Search" href="../../search.html">
+<link rel="next" title="Create a skill" href="create-skill.html">
+<link rel="prev" title="Branch Review" href="branch-review.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../../learn.html">Learn</a>
+    <a href="../../build.html">Build</a>
+    <a href="../../run.html">Run</a>
+    <a href="../../demos/index.html">Demos</a>
+    <a href="../../reference/index.html">Reference</a>
+    <a href="../../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="developer/skills/branch-review-loop.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../../learn.html">Learn</a><a href="../../build.html">Build</a><a href="../../run.html">Run</a><a href="../../demos/index.html">Demos</a><a href="../../reference/index.html">Reference</a><a href="../../whats_new/index.html">What's new</a></div>
+  <div><a href="../index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Contributing<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Contributing"><a class="top" href="../index.html">Contributing</a><p class="caption">Getting set up</p><ul>
+      <li><a href="../additional_developer_installation.html">Setting up a development checkout</a></li></ul><p class="caption">Making changes</p><ul>
+      <li><a href="../contributing_a_feature_or_bugfix.html">Contributing a feature/bugfix</a></li>
+      <li><a href="../branch_review.html">Branch review in Cursor</a></li>
+      <li class="open"><a href="index.html">Maintainer skills</a><ul>
+      <li><a href="announce-release.html">Announce a release</a></li>
+      <li><a href="branch-review.html">Branch Review</a></li>
+      <li><a href="#" aria-current="page">Branch review loop</a></li>
+      <li><a href="create-skill.html">Create a skill</a></li>
+      <li><a href="deployment-test.html">Deployment test</a></li>
+      <li><a href="refactor.html">Refactor</a></li>
+      <li><a href="release.html">PsyNet release process</a></li>
+      <li><a href="update-onto-target.html">Update Onto Target</a></li></ul></li>
+      <li><a href="../running_tests.html">Running tests</a></li>
+      <li><a href="../asv_performance_tests.html">ASV performance tests</a></li>
+      <li><a href="https://psynetdev.gitlab.io/PsyNet/benchmarks/">Benchmarks</a></li></ul><p class="caption">How PsyNet works</p><ul>
+      <li><a href="../page_lifecycle.html">Page rendering and lifecycle</a></li>
+      <li><a href="../failure_semantics.html">Failure semantics</a></li>
+      <li><a href="../synchronization_internals.html">Synchronization internals</a></li>
+      <li><a href="../timeline_hold_traces.html">Timeline-hold traces and invariants</a></li>
+      <li><a href="../sqlalchemy_performance.html">SQLAlchemy performance investigation notes</a></li></ul><p class="caption">Documentation and translation</p><ul>
+      <li><a href="../updating_documentation.html">Updating documentation</a></li>
+      <li><a href="../page_blocks.html">Page blocks</a></li>
+      <li><a href="../translating_psynet.html">Translating PsyNet</a></li>
+      <li><a href="../../dashboards/translation.html">Translation dashboard</a></li></ul><p class="caption">Releases</p><ul>
+      <li><a href="../making_a_release.html">Making a release</a></li></ul><p class="caption">Extending PsyNet</p><ul>
+      <li><a href="../package_static_resources.html">Package-owned static resources</a></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../index.html">Contributing</a><span aria-hidden="true">/</span><a href="index.html">Maintainer skills</a></nav>
+  <article class="doc" role="main">
+  <section id="branch-review-loop">
+<h1>Branch review loop<a class="headerlink" href="#branch-review-loop" title="Link to this heading">¶</a></h1>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is an Agent Skill for PsyNet maintainers, written mainly for coding
+agents working on the PsyNet repository. In Cursor, run <code class="docutils literal notranslate"><span class="pre">/branch-review-loop</span></code>. Edit it
+at <code class="docutils literal notranslate"><span class="pre">.cursor/skills/branch-review-loop/</span></code>.</p>
+</div>
+<p>Use this skill when the user has approved a review loop on your own feature
+merge request, or asked you to review your branch until no high or medium
+issues remain. It repeats the single-pass review in
+<code class="docutils literal notranslate"><span class="pre">.cursor/skills/branch-review/SKILL.md</span></code>, with fixes in between. Release MRs
+(<code class="docutils literal notranslate"><span class="pre">.cursor/skills/release/SKILL.md</span></code>) are excluded. Run this on your own
+branch; push fixes before the final step-7 update.</p>
+<p>Reviews cost time and money, and they add up. Aim for an MR a human can
+review quickly, not for a reviewer that finds nothing.</p>
+<section id="before-starting">
+<h2>Before starting<a class="headerlink" href="#before-starting" title="Link to this heading">¶</a></h2>
+<p>Unless the user’s rules already settle it, propose the reviewer models
+(see the rotation below) and an estimate of the number of reviews, and wait
+for the user’s approval. They may prefer fewer reviews or other models.</p>
+</section>
+<section id="the-loop">
+<h2>The loop<a class="headerlink" href="#the-loop" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Merge the MR target yourself first, as in the <code class="docutils literal notranslate"><span class="pre">branch-review</span></code>
+Prerequisites, then run each review as a separate agent that doesn’t edit
+code. Give it the target branch, and tell it not to merge, push or edit
+the MR (despite the opening of <code class="docutils literal notranslate"><span class="pre">branch-review</span></code>): it reviews
+<code class="docutils literal notranslate"><span class="pre">origin/&lt;target&gt;...HEAD</span></code> following steps 1-6, and checks the MR title and
+description against the diff without updating them.</p></li>
+<li><p>Prefer a different model family (provider, such as Claude, GPT, Grok or
+Gemini) from the previous review, and one that didn’t write the changes;
+if the MR description doesn’t say which did, ask. One reviewer settles
+into what it knows to look for; another family catches different things.
+Use the latest strong model in each family, but not the most expensive
+tier unless the user asks. Alternating between two families is enough. If
+the user approved only one family, or only one is available, run each
+review as a fresh agent of that family, even if it wrote the changes, and
+say so in the MR description. If an approved family becomes unavailable,
+ask the user.</p></li>
+<li><p>The first review covers the whole diff. Later ones can focus on the new
+commits, but only reviews of the whole diff count towards convergence.</p></li>
+<li><p>Between reviews, fix high and medium issues, and lows that are clearly
+worth it (cheap test gaps, small local fixes).
+Note lows that need a design decision as known limitations in the final
+MR description.</p></li>
+<li><p>The loop has converged when two reviews in a row, each by a fresh agent
+and from different families if two were approved, review the whole diff
+at the current head and find no high or medium issues. Their lows don’t
+need a third review.</p></li>
+<li><p>Any commit after the first of those two restarts the count, except one
+that only rewords comments or <code class="docutils literal notranslate"><span class="pre">changelog.d/</span></code> fragments, or only adds or
+changes tests; record such commits in the MR description. A commit that
+only adds or changes tests after the second of those reviews gets one
+more review, of that commit only.</p></li>
+<li><p>Reviews read the diff; they don’t replace running the change end to end
+(<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span> <span class="pre">local</span></code> in a relevant demo; see “Testing” in <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code>).
+Use the change the way a user would early, not only after the reviews
+converge.</p></li>
+<li><p>Push fixes with <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span> <span class="pre">-o</span> <span class="pre">ci.skip</span></code> (see “CI status checks” in
+<code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code>): reviewers read the local worktree, so these pushes only
+keep the MR up to date. Run the affected test files locally before each
+review, and CI once at the converged head, before asking for approval,
+by starting a merge request pipeline.
+A fix for a CI failure restarts the count only if it changes behaviour.</p></li>
+</ul>
+</section>
+<section id="when-to-step-back">
+<h2>When to step back<a class="headerlink" href="#when-to-step-back" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>If a finding calls for new functionality, don’t add it silently or leave
+it as a limitation. Propose it to the user as a follow-up MR or as part of
+this one, and let them decide.</p></li>
+<li><p>If acting on a finding would undo an earlier fix, or the loop hasn’t
+converged after five reviews of the whole diff, the MR may be too big or
+its design unsettled. Stop and suggest splitting it, or ask the user. If
+the fifth review is the first clean one, still run its confirming review,
+then stop either way.</p></li>
+</ul>
+</section>
+<section id="finishing">
+<h2>Finishing<a class="headerlink" href="#finishing" title="Link to this heading">¶</a></h2>
+<p>When the loop ends, whether it converged or you stopped it, update the MR
+title and description as in <code class="docutils literal notranslate"><span class="pre">branch-review</span></code> step 7. If it stopped without
+converging, say so and list the open findings. In <strong>Automatic code
+review</strong>, record the reviewer models, the number of reviews, the last
+reviewed commit, what later commits change, and the commit CI ran on.</p>
+</section>
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="branch-review.html" rel="prev"><span>Previous</span><b>Branch Review</b></a><a class="next" href="create-skill.html" rel="next"><span>Next</span><b>Create a skill</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#before-starting">Before starting</a></li>
+<li><a class="reference internal" href="#the-loop">The loop</a></li>
+<li><a class="reference internal" href="#when-to-step-back">When to step back</a></li>
+<li><a class="reference internal" href="#finishing">Finishing</a></li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/developer/skills/branch-review-loop.md">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../../introduction/index.html">About</a>
+    <a href="../../introduction/team.html">Team</a>
+    <a href="../../introduction/citing.html">Cite</a>
+    <a href="../index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

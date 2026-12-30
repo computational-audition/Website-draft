@@ -1,0 +1,1872 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Upgrading to PsyNet 14 &#8212; PsyNet documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/demo_carousel.css?v=9d2f2d60" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=501727f4" />
+  
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=eef4a3d2"></script>
+    <script src="../_static/tabs.js?v=3ee01567"></script>
+    <script src="../_static/js/demo_carousel.js?v=30ba205a"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'whats_new/upgrading_to_psynet_14';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/js/custom.js?v=ca86d9ac"></script>
+    <link rel="icon" href="../_static/psynet.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Migrating deployment file selection" href="upgrading_deployment_file_selection.html" />
+    <link rel="prev" title="PsyNet 14" href="psynet_14.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">PsyNet documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">PsyNet 15</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="psynet_15.html">PsyNet 15</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">PsyNet 14</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="psynet_14.html">PsyNet 14</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Upgrading to PsyNet 14</a></li>
+<li class="toctree-l1"><a class="reference internal" href="upgrading_deployment_file_selection.html">Migrating deployment file selection</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Earlier versions</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="psynet_10.html">Upgrading to PsyNet 10</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">What’s new</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Upgrading to PsyNet 14</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="upgrading-to-psynet-14">
+<h1>Upgrading to PsyNet 14<a class="headerlink" href="#upgrading-to-psynet-14" title="Link to this heading">#</a></h1>
+<p>This checklist migrates an existing experiment onto PsyNet 14: in-place
+timeline transitions, recruiter and leave APIs, changed defaults, setup and
+deployment files, participant failure, groups, assets, async jobs and exports. Work
+through the steps in order; each lists what to search for. Frontend patterns
+and full examples are in <a class="reference internal" href="../code/pages/custom_front_ends.html"><span class="doc">Custom front ends</span></a>.</p>
+<p>The Cursor skill <code class="docutils literal notranslate"><span class="pre">/upgrade-to-psynet-14</span></code> is a thin wrapper that points agents
+here. Agents read this page with
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">docs</span> <span class="pre">show</span> <span class="pre">whats_new/upgrading_to_psynet_14</span></code>, which works without a
+PsyNet source checkout.</p>
+<p>Also see: <a class="reference internal" href="psynet_14.html"><span class="doc">PsyNet 14</span></a>,
+<a class="reference internal" href="../reference/configuration.html"><span class="doc">Configuration</span></a>.</p>
+<section id="orient">
+<h2>0. Orient<a class="headerlink" href="#orient" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>Run under the default <code class="docutils literal notranslate"><span class="pre">inplace_timeline_transitions</span> <span class="pre">=</span> <span class="pre">true</span></code>.</p></li>
+<li><p>If one page is temporarily blocked, pass
+<code class="docutils literal notranslate"><span class="pre">requires_full_page_reload=True</span></code> to that page’s constructor.</p></li>
+<li><p>If many pages are blocked, set <code class="docutils literal notranslate"><span class="pre">inplace_timeline_transitions</span> <span class="pre">=</span> <span class="pre">false</span></code>
+only as a short-term experiment-wide opt-out, then keep migrating so you
+can remove it.</p></li>
+<li><p>Work page by page.</p></li>
+<li><p>Even with no custom frontend, continue through steps 9–21
+(trial selection, recruiters, Leave and error pages, changed defaults,
+setup, deployment files, participant failure, responses, groups, assets,
+async jobs, exports, and validation).</p></li>
+</ol>
+<p>To find pages that can’t load in place, run <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code> /
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span> <span class="pre">local</span></code> and read the traceback. Incompatible pages raise one
+short message that lists <strong>error codes</strong> in parentheses; use the glossary
+below to map each code to a checklist step.</p>
+</section>
+<section id="find-and-migrate-custom-page-templates">
+<h2>1. Find and migrate custom page templates<a class="headerlink" href="#find-and-migrate-custom-page-templates" title="Link to this heading">#</a></h2>
+<p>Search for <code class="docutils literal notranslate"><span class="pre">template_path=</span></code>, <code class="docutils literal notranslate"><span class="pre">template_str=</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">{%</span> <span class="pre">extends</span> <span class="pre">&quot;timeline-page.html&quot;</span> <span class="pre">%}</span></code>.</p>
+<p>A complete template extends <code class="docutils literal notranslate"><span class="pre">timeline-page.html</span></code> and overrides blocks such
+as <code class="docutils literal notranslate"><span class="pre">main_body</span></code>:</p>
+<div class="highlight-html notranslate"><div class="highlight"><pre><span></span>{% extends "timeline-page.html" %}
+
+{% block main_body %}
+    <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Custom page content<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+{% endblock %}
+</pre></div>
+</div>
+<p>This style works only with the legacy full-page reload path, where
+<code class="docutils literal notranslate"><span class="pre">inplace_timeline_transitions</span> <span class="pre">=</span> <span class="pre">false</span></code> is set explicitly.</p>
+<p>Convert complete templates to fragments
+(<code class="docutils literal notranslate"><span class="pre">template_fragment_path</span></code> / <code class="docutils literal notranslate"><span class="pre">template_fragment_str</span></code>) and supply assets via
+page arguments. See <a class="reference internal" href="../code/pages/custom_front_ends.html"><span class="doc">Custom front ends</span></a>
+(Custom page templates).</p>
+</section>
+<section id="migrate-css">
+<h2>2. Migrate CSS<a class="headerlink" href="#migrate-css" title="Link to this heading">#</a></h2>
+<p>Search author-owned templates for <code class="docutils literal notranslate"><span class="pre">&lt;style&gt;</span></code> and
+<code class="docutils literal notranslate"><span class="pre">&lt;link</span> <span class="pre">rel=&quot;stylesheet&quot;&gt;</span></code>.</p>
+<ul class="simple">
+<li><p>Stylesheet links → <code class="docutils literal notranslate"><span class="pre">css_links</span></code> / <code class="docutils literal notranslate"><span class="pre">get_css_links()</span></code></p></li>
+<li><p>Authored reusable styles → <code class="docutils literal notranslate"><span class="pre">static/*.css</span></code> + <code class="docutils literal notranslate"><span class="pre">css_links</span></code></p></li>
+<li><p>Tiny generated snippets → <code class="docutils literal notranslate"><span class="pre">css</span></code> / <code class="docutils literal notranslate"><span class="pre">get_css()</span></code></p></li>
+</ul>
+<p>See the same tutorial section for details.</p>
+</section>
+<section id="find-deprecated-page-javascript-apis">
+<h2>3. Find deprecated page JavaScript APIs<a class="headerlink" href="#find-deprecated-page-javascript-apis" title="Link to this heading">#</a></h2>
+<p>Search for <code class="docutils literal notranslate"><span class="pre">js_links=</span></code>, <code class="docutils literal notranslate"><span class="pre">scripts=</span></code>, and <code class="docutils literal notranslate"><span class="pre">&lt;script&gt;</span></code> tags in author-owned
+templates or component <code class="docutils literal notranslate"><span class="pre">external_template</span></code> files. Classify each script
+before moving it (load-once library vs per-page behavior vs short inline).</p>
+<p>Converting the HTML template alone is not enough: leftover <code class="docutils literal notranslate"><span class="pre">scripts=</span></code> /
+<code class="docutils literal notranslate"><span class="pre">js_links=</span></code> still force a full-page reload and raise <code class="docutils literal notranslate"><span class="pre">legacy_scripts</span></code> /
+<code class="docutils literal notranslate"><span class="pre">legacy_js_links</span></code> unless you also pass <code class="docutils literal notranslate"><span class="pre">requires_full_page_reload=True</span></code>.
+These deprecated arguments keep classic linked and inline script semantics,
+which is why they cannot use in-place transitions.</p>
+<p>Framework macros may still embed classic <code class="docutils literal notranslate"><span class="pre">&lt;script&gt;</span></code> tags, which PsyNet
+replays across in-place transitions (see <a class="reference internal" href="../developer/page_lifecycle.html"><span class="doc">Page rendering and lifecycle</span></a>).
+Author-owned external templates should contain only markup. Embedded
+<code class="docutils literal notranslate"><span class="pre">&lt;script</span> <span class="pre">type=&quot;module&quot;&gt;</span></code> tags are not supported.</p>
+<p>PsyNet now serves jQuery 4.0.0 and no longer bundles jQuery UI: a template
+that loaded <code class="docutils literal notranslate"><span class="pre">/static/scripts/jquery-ui.min.js</span></code> or
+<code class="docutils literal notranslate"><span class="pre">/static/css/jquery-ui.css</span></code> must ship its own copy in the experiment’s
+<code class="docutils literal notranslate"><span class="pre">static/</span></code> directory. Search your JavaScript
+for jQuery utilities that jQuery 4 removed, such as <code class="docutils literal notranslate"><span class="pre">$.trim</span></code>,
+<code class="docutils literal notranslate"><span class="pre">$.isArray</span></code>, <code class="docutils literal notranslate"><span class="pre">$.isFunction</span></code>, <code class="docutils literal notranslate"><span class="pre">$.parseJSON</span></code>, <code class="docutils literal notranslate"><span class="pre">$.type</span></code>,
+<code class="docutils literal notranslate"><span class="pre">$.isNumeric</span></code> and <code class="docutils literal notranslate"><span class="pre">$.now</span></code>. Replace them with native JavaScript, for
+example <code class="docutils literal notranslate"><span class="pre">text.trim()</span></code>, <code class="docutils literal notranslate"><span class="pre">Array.isArray(value)</span></code> and <code class="docutils literal notranslate"><span class="pre">JSON.parse(text)</span></code>.
+<code class="docutils literal notranslate"><span class="pre">.css()</span></code> also no longer adds <code class="docutils literal notranslate"><span class="pre">px</span></code> to bare numbers for most properties
+(sizes, margins, padding, border widths and positions still get it), so pass
+other values with units, for example <code class="docutils literal notranslate"><span class="pre">&quot;16px&quot;</span></code>. Replace links to
+<code class="docutils literal notranslate"><span class="pre">/static/scripts/jquery-3.7.1.min.js</span></code> with <code class="docutils literal notranslate"><span class="pre">jquery-4.0.0.min.js</span></code>; timeline
+pages already load jQuery, so they don’t need their own link. Upgrade bundled
+jQuery plugins to versions that support jQuery 4. See the
+<a class="reference external" href="https://jquery.com/upgrade-guide/4.0/">jQuery 4.0 upgrade guide</a>.</p>
+</section>
+<section id="migrate-load-once-libraries">
+<h2>4. Migrate load-once libraries<a class="headerlink" href="#migrate-load-once-libraries" title="Link to this heading">#</a></h2>
+<p>Move load-once classic libraries to <code class="docutils literal notranslate"><span class="pre">js_dependencies</span></code> /
+<code class="docutils literal notranslate"><span class="pre">get_js_dependencies()</span></code>. Do not put per-page initialization there. See
+<a class="reference internal" href="../code/pages/custom_front_ends.html"><span class="doc">Custom front ends</span></a> (Managing JavaScript lifecycles).</p>
+<p>Timeline pages load SurveyJS only when they contain a <code class="docutils literal notranslate"><span class="pre">SurveyJSControl</span></code>.
+Pages that use <code class="docutils literal notranslate"><span class="pre">SurveyJSControl</span></code>, <code class="docutils literal notranslate"><span class="pre">MultiRatingControl</span></code> or
+<code class="docutils literal notranslate"><span class="pre">RatingControl</span></code> need no change. If a custom page builds a survey with
+<code class="docutils literal notranslate"><span class="pre">new</span> <span class="pre">Survey.Model(...)</span></code> instead, add
+<code class="docutils literal notranslate"><span class="pre">/static/scripts/survey-jquery/survey.jquery.min.js</span></code> to its
+<code class="docutils literal notranslate"><span class="pre">js_dependencies</span></code>.</p>
+</section>
+<section id="migrate-per-page-behavior">
+<h2>5. Migrate per-page behavior<a class="headerlink" href="#migrate-per-page-behavior" title="Link to this heading">#</a></h2>
+<p>Rewrite classic top-level scripts as ES modules that export <code class="docutils literal notranslate"><span class="pre">activate</span></code>,
+wired with <code class="docutils literal notranslate"><span class="pre">js_page_modules</span></code> / <code class="docutils literal notranslate"><span class="pre">get_js_page_modules()</span></code>. Short snippets may
+use <code class="docutils literal notranslate"><span class="pre">js_page_code</span></code> / <code class="docutils literal notranslate"><span class="pre">get_js_page_code()</span></code> instead.</p>
+<p>See <a class="reference internal" href="../code/pages/custom_front_ends.html"><span class="doc">Custom front ends</span></a> for <code class="docutils literal notranslate"><span class="pre">activate(context)</span></code>
+examples and cleanup guidance.</p>
+<p>Page code that talks to the server also needs to identify the participant
+in new ways. Search your JavaScript for <code class="docutils literal notranslate"><span class="pre">WebSocket(</span></code>, <code class="docutils literal notranslate"><span class="pre">/chat?</span></code>,
+<code class="docutils literal notranslate"><span class="pre">/worker_complete</span></code>, <code class="docutils literal notranslate"><span class="pre">/worker_failed</span></code>, <code class="docutils literal notranslate"><span class="pre">participantId</span></code>,
+<code class="docutils literal notranslate"><span class="pre">disableButton</span></code>, <code class="docutils literal notranslate"><span class="pre">enableButton</span></code>, <code class="docutils literal notranslate"><span class="pre">onNextButton</span></code>,
+<code class="docutils literal notranslate"><span class="pre">next-button-spinner</span></code> and <code class="docutils literal notranslate"><span class="pre">next-button-text</span></code>:</p>
+<ul>
+<li><p>A websocket that names a participant must send their scope token, or
+PsyNet refuses the connection. For a socket that the page opens by hand,
+add it to the URL:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s2">"/chat?channel="</span> <span class="o">+</span> <span class="n">channel</span>
+    <span class="o">+</span> <span class="s2">"&amp;participant_id="</span> <span class="o">+</span> <span class="n">dallinger</span><span class="o">.</span><span class="n">identity</span><span class="o">.</span><span class="n">participantId</span>
+    <span class="o">+</span> <span class="s2">"&amp;scope="</span> <span class="o">+</span> <span class="n">encodeURIComponent</span><span class="p">(</span><span class="n">psynetTemplateData</span><span class="o">.</span><span class="n">websocketScope</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Dallinger’s helpers take it as an option:
+<code class="docutils literal notranslate"><span class="pre">dallinger.openExperimentSocket({scope:</span> <span class="pre">psynetTemplateData.websocketScope})</span></code>,
+and likewise <code class="docutils literal notranslate"><span class="pre">openChatSocket</span></code>, <code class="docutils literal notranslate"><span class="pre">joinRealtimeSession</span></code> and
+<code class="docutils literal notranslate"><span class="pre">waitForRealtimeSession</span></code>. See
+<a class="reference internal" href="../code/multiplayer/realtime_interaction.html"><span class="doc">Real-time interaction</span></a>.</p>
+</li>
+<li><p>Requests to <code class="docutils literal notranslate"><span class="pre">/worker_complete</span></code> and <code class="docutils literal notranslate"><span class="pre">/worker_failed</span></code> must send
+<code class="docutils literal notranslate"><span class="pre">unique_id</span></code> (<code class="docutils literal notranslate"><span class="pre">dallinger.identity.uniqueId</span></code>) as well as
+<code class="docutils literal notranslate"><span class="pre">participant_id</span></code>; without it they get a 403.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/timeline/progress_and_reward</span></code> reads <code class="docutils literal notranslate"><span class="pre">uniqueId</span></code> instead of
+<code class="docutils literal notranslate"><span class="pre">participantId</span></code>.</p></li>
+<li><p>The global functions <code class="docutils literal notranslate"><span class="pre">disableButton()</span></code>, <code class="docutils literal notranslate"><span class="pre">enableButton()</span></code> and
+<code class="docutils literal notranslate"><span class="pre">onNextButton()</span></code> are gone. Use
+<code class="docutils literal notranslate"><span class="pre">psynet.page.control.nextButton.disable()</span></code>, <code class="docutils literal notranslate"><span class="pre">.enable()</span></code> and
+<code class="docutils literal notranslate"><span class="pre">.handleClick()</span></code>, which exist on a <code class="docutils literal notranslate"><span class="pre">ModularPage</span></code> that shows PsyNet’s
+Next button (<code class="docutils literal notranslate"><span class="pre">show_next_button</span></code>). The
+<code class="docutils literal notranslate"><span class="pre">#next-button-spinner</span></code> and <code class="docutils literal notranslate"><span class="pre">#next-button-text</span></code> elements are gone too;
+target <code class="docutils literal notranslate"><span class="pre">#next-button</span></code> instead. Disabling the button no longer shows a
+spinner.</p></li>
+<li><p>A function exposed with <code class="docutils literal notranslate"><span class="pre">expose_to_api</span></code> that returns a string now sends
+it as plain text, so HTML in it is no longer rendered. Return a Flask
+<code class="docutils literal notranslate"><span class="pre">Response</span></code> for another content type.</p></li>
+<li><p>Browsers refuse scripts and stylesheets served with the wrong content
+type, so give your files standard extensions such as <code class="docutils literal notranslate"><span class="pre">.js</span></code> and
+<code class="docutils literal notranslate"><span class="pre">.css</span></code>.</p></li>
+</ul>
+</section>
+<section id="migrate-page-variables-to-psynet-var">
+<h2>6. Migrate page variables to <code class="docutils literal notranslate"><span class="pre">psynet.var</span></code><a class="headerlink" href="#migrate-page-variables-to-psynet-var" title="Link to this heading">#</a></h2>
+<p>Replace legacy <code class="docutils literal notranslate"><span class="pre">window</span></code> reads of <code class="docutils literal notranslate"><span class="pre">js_vars</span></code> keys with <code class="docutils literal notranslate"><span class="pre">psynet.var</span></code>.
+Optionally set <code class="docutils literal notranslate"><span class="pre">legacy_js_var_globals</span> <span class="pre">=</span> <span class="pre">error</span></code> while testing.</p>
+<p>Earlier versions copied each <code class="docutils literal notranslate"><span class="pre">js_vars</span></code> key onto <code class="docutils literal notranslate"><span class="pre">window</span></code>. This global
+access is deprecated because in-place timeline transitions reuse the same
+browser window across pages. <code class="docutils literal notranslate"><span class="pre">legacy_js_var_globals</span></code> controls the
+compatibility behavior:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">warn</span></code> (default) keeps legacy access working and warns once for each key.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">error</span></code> throws a <code class="docutils literal notranslate"><span class="pre">ReferenceError</span></code> that identifies the key and recommends
+the corresponding <code class="docutils literal notranslate"><span class="pre">psynet.var</span></code> expression.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">off</span></code> does not install legacy global properties.</p></li>
+</ul>
+<p>In <code class="docutils literal notranslate"><span class="pre">error</span></code> mode the compatibility property remains present so that reads and
+writes can produce the informative error. Consequently, <code class="docutils literal notranslate"><span class="pre">typeof</span> <span class="pre">legacy_name</span></code>
+also throws and <code class="docutils literal notranslate"><span class="pre">&quot;legacy_name&quot;</span> <span class="pre">in</span> <span class="pre">window</span></code> remains true. Test availability
+with <code class="docutils literal notranslate"><span class="pre">&quot;name&quot;</span> <span class="pre">in</span> <span class="pre">psynet.var</span></code> instead. In <code class="docutils literal notranslate"><span class="pre">warn</span></code> mode, assigning the legacy
+global changes only the mirrored value; it does not update <code class="docutils literal notranslate"><span class="pre">psynet.var</span></code>.</p>
+<p>The compatibility accessors are installed only for keys on the active page,
+and PsyNet removes them on the next page. If another script replaces and locks
+a compatibility accessor, PsyNet leaves that property alone and continues the
+page transition.</p>
+<p>PsyNet does <strong>not</strong> install a legacy <code class="docutils literal notranslate"><span class="pre">window.&lt;key&gt;</span></code> accessor when that
+name already exists on <code class="docutils literal notranslate"><span class="pre">window</span></code>. In the default <code class="docutils literal notranslate"><span class="pre">warn</span></code> mode a colliding
+key (for example <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">status</span></code>, <code class="docutils literal notranslate"><span class="pre">event</span></code>, <code class="docutils literal notranslate"><span class="pre">history</span></code>) silently
+keeps the browser’s value; the page data is still available on
+<code class="docutils literal notranslate"><span class="pre">psynet.var</span></code>. Page construction warns for these common collisions so they
+show up in <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span> <span class="pre">local</span></code> / <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code>. See
+<a class="reference internal" href="../code/pages/custom_front_ends.html"><span class="doc">Custom front ends</span></a> and
+<a class="reference internal" href="../reference/configuration.html"><span class="doc">Configuration</span></a>.</p>
+</section>
+<section id="migrate-jspsych-timelines">
+<h2>7. Migrate JsPsych timelines<a class="headerlink" href="#migrate-jspsych-timelines" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">JsPsychPage</span></code> takes a JavaScript module URL exporting
+<code class="docutils literal notranslate"><span class="pre">buildTimeline(context)</span></code>, not an HTML/Jinja template. See
+<code class="docutils literal notranslate"><span class="pre">demos/experiments/jspsych</span></code>.</p>
+</section>
+<section id="fix-timing-that-assumed-document-load">
+<h2>8. Fix timing that assumed document load<a class="headerlink" href="#fix-timing-that-assumed-document-load" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Page setup → <code class="docutils literal notranslate"><span class="pre">activate()</span></code> / <code class="docutils literal notranslate"><span class="pre">js_page_code</span></code> (not <code class="docutils literal notranslate"><span class="pre">DOMContentLoaded</span></code>)</p></li>
+<li><p>Timing gates → <code class="docutils literal notranslate"><span class="pre">pageReady</span></code> / <code class="docutils literal notranslate"><span class="pre">trialConstruct</span></code></p></li>
+</ul>
+<p>Details: <a class="reference internal" href="../code/pages/custom_front_ends.html"><span class="doc">Custom front ends</span></a>.</p>
+</section>
+<section id="migrate-trial-selection-hooks">
+<h2>9. Migrate trial-selection hooks<a class="headerlink" href="#migrate-trial-selection-hooks" title="Link to this heading">#</a></h2>
+<p>Search custom trial makers for <code class="docutils literal notranslate"><span class="pre">find_networks</span></code>, <code class="docutils literal notranslate"><span class="pre">find_node</span></code>,
+<code class="docutils literal notranslate"><span class="pre">prioritize_networks</span></code>, <code class="docutils literal notranslate"><span class="pre">custom_network_filter</span></code>, <code class="docutils literal notranslate"><span class="pre">balance_across_nodes</span></code>,
+<code class="docutils literal notranslate"><span class="pre">balance_across_chains</span></code>, <code class="docutils literal notranslate"><span class="pre">choose_block_order</span></code>, <code class="docutils literal notranslate"><span class="pre">should_finish_block</span></code>,
+<code class="docutils literal notranslate"><span class="pre">set_block_state</span></code> and <code class="docutils literal notranslate"><span class="pre">module_state.block</span></code>.</p>
+<ul>
+<li><p><a class="reference internal" href="../reference/api/trial/chain.html#psynet.trial.chain.ChainTrialMaker" title="psynet.trial.chain.ChainTrialMaker"><code class="xref py py-class docutils literal notranslate"><span class="pre">ChainTrialMaker</span></code></a> subclasses now discover,
+filter, and select chains with <code class="docutils literal notranslate"><span class="pre">find_chains</span></code>, <code class="docutils literal notranslate"><span class="pre">custom_chain_filter</span></code>,
+and <code class="docutils literal notranslate"><span class="pre">select_chain</span></code>. PsyNet resolves the selected chain to <code class="docutils literal notranslate"><span class="pre">chain.head</span></code>.</p></li>
+<li><p><a class="reference internal" href="../reference/api/trial/static.html#psynet.trial.static.StaticTrialMaker" title="psynet.trial.static.StaticTrialMaker"><code class="xref py py-class docutils literal notranslate"><span class="pre">StaticTrialMaker</span></code></a> subclasses use the
+node-specific <code class="docutils literal notranslate"><span class="pre">find_nodes</span></code>, <code class="docutils literal notranslate"><span class="pre">custom_node_filter</span></code>, and <code class="docutils literal notranslate"><span class="pre">select_node</span></code>
+hooks instead.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">custom_network_filter</span></code> is still honoured, but construction emits a
+<code class="docutils literal notranslate"><span class="pre">DeprecationWarning</span></code>. Replace it with <code class="docutils literal notranslate"><span class="pre">custom_chain_filter</span></code> on chain
+trial makers or <code class="docutils literal notranslate"><span class="pre">custom_node_filter</span></code> on static trial makers.</p></li>
+<li><p>Selection hooks may return their selected value directly or wrap it in
+<a class="reference internal" href="../reference/api/trial/main.html#psynet.trial.main.Selection" title="psynet.trial.main.Selection"><code class="xref py py-class docutils literal notranslate"><span class="pre">Selection</span></code></a> to pass request-local context to
+<code class="docutils literal notranslate"><span class="pre">on_trial_created</span></code>. Returning <code class="docutils literal notranslate"><span class="pre">None</span></code> from <code class="docutils literal notranslate"><span class="pre">select_chain</span></code> or
+<code class="docutils literal notranslate"><span class="pre">select_node</span></code> raises <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>. Return the selected object from the
+supplied <code class="docutils literal notranslate"><span class="pre">chains</span></code> or <code class="docutils literal notranslate"><span class="pre">nodes</span></code> list; a newly queried copy with the same
+id raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>. <code class="docutils literal notranslate"><span class="pre">find_chains</span></code> and <code class="docutils literal notranslate"><span class="pre">find_nodes</span></code> must return a
+list, <code class="docutils literal notranslate"><span class="pre">&quot;wait&quot;</span></code>, or <code class="docutils literal notranslate"><span class="pre">&quot;exit&quot;</span></code>; <code class="docutils literal notranslate"><span class="pre">None</span></code> raises <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">select_chain</span></code> and <code class="docutils literal notranslate"><span class="pre">select_node</span></code> replace ranking in
+<code class="docutils literal notranslate"><span class="pre">prioritize_networks</span></code>. They receive a nonempty eligible list and cannot
+return <code class="docutils literal notranslate"><span class="pre">None</span></code>, <code class="docutils literal notranslate"><span class="pre">[]</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;wait&quot;</span></code>, or <code class="docutils literal notranslate"><span class="pre">&quot;exit&quot;</span></code>. Logic that emptied the
+candidate set or chose to wait belongs in <code class="docutils literal notranslate"><span class="pre">find_chains</span></code> or
+<code class="docutils literal notranslate"><span class="pre">find_nodes</span></code>: call <code class="docutils literal notranslate"><span class="pre">super()</span></code>, then filter or return <code class="docutils literal notranslate"><span class="pre">&quot;wait&quot;</span></code> /
+<code class="docutils literal notranslate"><span class="pre">&quot;exit&quot;</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">get_trial_class</span></code> must return a concrete trial class. Remove unavailable
+chains or nodes in the corresponding custom filter instead of returning
+<code class="docutils literal notranslate"><span class="pre">None</span></code>. Synchronized follower trials reuse the leader’s concrete trial
+class without calling <code class="docutils literal notranslate"><span class="pre">get_trial_class</span></code> again.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CreateAndRateTrialMakerMixin.get_non_failed_creations</span></code> has been removed.
+Classify nodes with
+<a class="reference internal" href="../reference/api/trial/create_and_rate.html#psynet.trial.create_and_rate.CreateAndRateTrialMakerMixin.get_creation_phases" title="psynet.trial.create_and_rate.CreateAndRateTrialMakerMixin.get_creation_phases"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_creation_phases()</span></code></a>
+and load finalized creations with
+<a class="reference internal" href="../reference/api/trial/create_and_rate.html#psynet.trial.create_and_rate.CreateAndRateTrialMakerMixin.get_finished_creations" title="psynet.trial.create_and_rate.CreateAndRateTrialMakerMixin.get_finished_creations"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_finished_creations()</span></code></a>.</p></li>
+<li><p>Create-and-rate experiments with fixed creator and rater groups should
+override
+<a class="reference internal" href="../reference/api/trial/create_and_rate.html#psynet.trial.create_and_rate.CreateAndRateTrialMakerMixin.get_participant_role" title="psynet.trial.create_and_rate.CreateAndRateTrialMakerMixin.get_participant_role"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_participant_role()</span></code></a>.
+The mixin then uses that role for both chain eligibility and the final phase
+check. Do not override <code class="docutils literal notranslate"><span class="pre">get_trial_class</span></code> from participant role alone.
+Creators only receive heads that still need creators. Raters receive heads
+that are ready for raters, and they wait or finish the block on heads whose
+creator slots are filled but not yet finalized. Heads that still need creators are
+not rater-eligible. A selected head that later becomes incompatible waits
+or exits instead of assigning the opposite role’s trial class.</p></li>
+<li><p><a class="reference internal" href="../reference/api/trial/main.html#psynet.trial.main.Trial.position" title="psynet.trial.main.Trial.position"><code class="xref py py-attr docutils literal notranslate"><span class="pre">position</span></code></a> is now stored when the trial is
+created and counts across all concrete trial classes in a participant’s trial
+maker. Previously it was calculated within each concrete trial class. Trials
+constructed outside a trial-maker state may have <code class="docutils literal notranslate"><span class="pre">position=None</span></code>; code that
+performs arithmetic with <code class="docutils literal notranslate"><span class="pre">position</span></code> should handle that case explicitly.</p></li>
+<li><p>Blocks are now strict: a participant only receives nodes or chains from
+their current block, and stays in it until <code class="docutils literal notranslate"><span class="pre">max_trials_per_block</span></code> or
+<code class="docutils literal notranslate"><span class="pre">should_finish_block</span></code> ends it, or until it has nothing more to give them.
+Previously a participant whose block was busy could receive a trial from a
+later block. When every candidate in the block is busy,
+<code class="docutils literal notranslate"><span class="pre">wait_for_networks=True</span></code> waits; <code class="docutils literal notranslate"><span class="pre">False</span></code> finishes the block early. An
+empty list from <code class="docutils literal notranslate"><span class="pre">find_chains</span></code> or <code class="docutils literal notranslate"><span class="pre">find_nodes</span></code> now finishes the block;
+<code class="docutils literal notranslate"><span class="pre">&quot;exit&quot;</span></code> still leaves the trial maker.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">balance_across_nodes</span></code> and <code class="docutils literal notranslate"><span class="pre">balance_across_chains</span></code> have been removed.
+Replace <code class="docutils literal notranslate"><span class="pre">True</span></code> with <code class="docutils literal notranslate"><span class="pre">node_order=&quot;balanced&quot;</span></code> / <code class="docutils literal notranslate"><span class="pre">chain_order=&quot;balanced&quot;</span></code>
+and <code class="docutils literal notranslate"><span class="pre">False</span></code> with <code class="docutils literal notranslate"><span class="pre">&quot;random&quot;</span></code>. <code class="docutils literal notranslate"><span class="pre">node_order</span></code> already defaults to
+<code class="docutils literal notranslate"><span class="pre">&quot;balanced&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">chain_order</span></code> to <code class="docutils literal notranslate"><span class="pre">&quot;random&quot;</span></code>, as before. See
+<a class="reference internal" href="../code/writing_a_trial_maker.html#trial-order"><span class="std std-ref">Trial order</span></a> for planned orders such as <code class="docutils literal notranslate"><span class="pre">&quot;listed&quot;</span></code> and functions,
+which replace hacks like a <code class="docutils literal notranslate"><span class="pre">select_node</span></code> that walks a fixed list.</p></li>
+<li><p>Replace a <code class="docutils literal notranslate"><span class="pre">choose_block_order</span></code> override with the <code class="docutils literal notranslate"><span class="pre">block_order</span></code>
+argument: a list, <code class="docutils literal notranslate"><span class="pre">&quot;listed&quot;</span></code>, or a function of <code class="docutils literal notranslate"><span class="pre">participant</span></code>,
+<code class="docutils literal notranslate"><span class="pre">experiment</span></code> and <code class="docutils literal notranslate"><span class="pre">blocks</span></code>. Passing <code class="docutils literal notranslate"><span class="pre">block_order</span></code> while also
+overriding <code class="docutils literal notranslate"><span class="pre">choose_block_order</span></code> raises <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">should_finish_block</span></code> now takes <code class="docutils literal notranslate"><span class="pre">(participant,</span> <span class="pre">block)</span></code>. Read trial counts
+from <code class="docutils literal notranslate"><span class="pre">participant.module_state.n_participant_trials_in_block</span></code> and
+<code class="docutils literal notranslate"><span class="pre">participant.module_state.n_participant_trials_in_trial_maker</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">module_state.block</span></code> is now derived from <code class="docutils literal notranslate"><span class="pre">block_order</span></code> and
+<code class="docutils literal notranslate"><span class="pre">block_position</span></code> and cannot be set; <code class="docutils literal notranslate"><span class="pre">set_block_state</span></code> has been removed.
+<code class="docutils literal notranslate"><span class="pre">ChainTrialMakerState.remaining_blocks</span></code> and <code class="docutils literal notranslate"><span class="pre">go_to_next_block</span></code> have also
+been removed: read <code class="docutils literal notranslate"><span class="pre">block_order[block_position:]</span></code> for the remaining
+blocks, and end a block with <code class="docutils literal notranslate"><span class="pre">should_finish_block</span></code> instead of advancing
+it yourself.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ChainTrialMaker.check_participant_groups</span></code> now receives the participant
+group names of the start nodes instead of a list of networks.</p></li>
+<li><p>To keep a participant on one chain until it is finished, pass
+<code class="docutils literal notranslate"><span class="pre">interleave_chains=False</span></code> instead of giving each chain its own block.
+<a class="reference internal" href="../reference/api/trial/staircase.html#psynet.trial.staircase.GeometricStaircaseTrialMaker" title="psynet.trial.staircase.GeometricStaircaseTrialMaker"><code class="xref py py-class docutils literal notranslate"><span class="pre">GeometricStaircaseTrialMaker</span></code></a> now does this
+by default.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">target_trials_per_node</span></code> (and the dense trial maker’s
+<code class="docutils literal notranslate"><span class="pre">target_trials_per_condition</span></code>) only drives <code class="docutils literal notranslate"><span class="pre">recruit_mode=&quot;n_trials&quot;</span></code>.
+Static nodes no longer stop being selected once they reach it, so a node
+can end up with a few more trials than its target. <code class="docutils literal notranslate"><span class="pre">node_order=&quot;balanced&quot;</span></code>
+still spreads trials evenly and, unless node selection runs in Python or
+<code class="docutils literal notranslate"><span class="pre">node_priority</span></code> is defined, gives participants who ask at the same moment different nodes where
+possible. To stop offering nodes once they have enough
+trials, filter them by trial count in <code class="docutils literal notranslate"><span class="pre">filter_nodes_query</span></code>; simultaneous
+requests can still go slightly over. Chain
+<code class="docutils literal notranslate"><span class="pre">trials_per_node</span></code> is still a hard limit.</p></li>
+<li><p>Pass <code class="docutils literal notranslate"><span class="pre">recruit_mode</span></code> explicitly whenever you set a recruitment target.
+<code class="docutils literal notranslate"><span class="pre">target_n_participants</span></code> needs <code class="docutils literal notranslate"><span class="pre">recruit_mode=&quot;n_participants&quot;</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">target_trials_per_node</span></code> / <code class="docutils literal notranslate"><span class="pre">target_trials_per_condition</span></code> need
+<code class="docutils literal notranslate"><span class="pre">recruit_mode=&quot;n_trials&quot;</span></code>. A target with <code class="docutils literal notranslate"><span class="pre">None</span></code> or the other built-in
+mode raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>, as does a misspelt mode. Chain-based trial
+makers, including staircase and graph trial makers, used to default to
+<code class="docutils literal notranslate"><span class="pre">&quot;n_participants&quot;</span></code> and now default to <code class="docutils literal notranslate"><span class="pre">None</span></code> like static trial makers.
+<code class="docutils literal notranslate"><span class="pre">n_participants_completion=&quot;trial_maker&quot;</span></code> likewise needs
+<code class="docutils literal notranslate"><span class="pre">recruit_mode=&quot;n_participants&quot;</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">StaticTrialMaker</span><span class="p">(</span>
+    <span class="o">...</span><span class="p">,</span>
+    <span class="n">recruit_mode</span><span class="o">=</span><span class="s2">"n_participants"</span><span class="p">,</span>
+    <span class="n">target_n_participants</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</li>
+</ul>
+<p>PsyNet raises an actionable <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> when a removed or wrong-paradigm
+hook is still overridden.</p>
+<p>Also search for <code class="docutils literal notranslate"><span class="pre">n_all_trials</span></code>, <code class="docutils literal notranslate"><span class="pre">n_alive_trials</span></code>, <code class="docutils literal notranslate"><span class="pre">n_failed_trials</span></code>,
+<code class="docutils literal notranslate"><span class="pre">n_completed_trials</span></code>, <code class="docutils literal notranslate"><span class="pre">n_all_nodes</span></code>, <code class="docutils literal notranslate"><span class="pre">Info.query</span></code> and <code class="docutils literal notranslate"><span class="pre">.infos(</span></code>:</p>
+<ul class="simple">
+<li><p>Networks no longer have the trial and node count attributes
+<code class="docutils literal notranslate"><span class="pre">n_all_trials</span></code>, <code class="docutils literal notranslate"><span class="pre">n_alive_trials</span></code>, <code class="docutils literal notranslate"><span class="pre">n_failed_trials</span></code>,
+<code class="docutils literal notranslate"><span class="pre">n_completed_trials</span></code> and <code class="docutils literal notranslate"><span class="pre">n_all_nodes</span></code>. Count with
+<code class="docutils literal notranslate"><span class="pre">psynet.trial.chain.count_completed_trials_for_network(network.id)</span></code> or
+<code class="docutils literal notranslate"><span class="pre">count_viable_trials_for_node(node.id)</span></code>, or query <code class="docutils literal notranslate"><span class="pre">Trial</span></code> directly.
+<code class="docutils literal notranslate"><span class="pre">participant.module_state.n_completed_trials</span></code> is unchanged.</p></li>
+<li><p>Trials are no longer Dallinger <code class="docutils literal notranslate"><span class="pre">Info</span></code> objects, so <code class="docutils literal notranslate"><span class="pre">Info.query</span></code> and
+<code class="docutils literal notranslate"><span class="pre">node.infos()</span></code> don’t return them. Query <code class="docutils literal notranslate"><span class="pre">Trial</span></code> instead, and store
+extra values in <code class="docutils literal notranslate"><span class="pre">trial.var</span></code> rather than <code class="docutils literal notranslate"><span class="pre">property1</span></code> to <code class="docutils literal notranslate"><span class="pre">property5</span></code>
+or <code class="docutils literal notranslate"><span class="pre">details</span></code>.</p></li>
+</ul>
+</section>
+<section id="recruiter-configuration">
+<h2>10. Recruiter configuration<a class="headerlink" href="#recruiter-configuration" title="Link to this heading">#</a></h2>
+<p>Search <code class="docutils literal notranslate"><span class="pre">config.txt</span></code> (and experiment <code class="docutils literal notranslate"><span class="pre">config</span></code> dicts) for
+<code class="docutils literal notranslate"><span class="pre">recruiter</span> <span class="pre">=</span> <span class="pre">mturk</span></code>, <code class="docutils literal notranslate"><span class="pre">recruiter</span> <span class="pre">=</span> <span class="pre">bots</span></code>, <code class="docutils literal notranslate"><span class="pre">recruiter</span> <span class="pre">=</span> <span class="pre">multi</span></code>, and
+Dallinger <code class="docutils literal notranslate"><span class="pre">recruiters</span> <span class="pre">=</span></code>. PsyNet rejects those nicknames, including
+subclasses. Deploy with <code class="docutils literal notranslate"><span class="pre">prolific</span></code>, <code class="docutils literal notranslate"><span class="pre">generic</span></code>, <code class="docutils literal notranslate"><span class="pre">hotair</span></code>,
+<code class="docutils literal notranslate"><span class="pre">lucid-recruiter</span></code>, or a lab recruiter instead. PsyNet’s own bot-based
+test commands still work; they are not a <code class="docutils literal notranslate"><span class="pre">recruiter</span> <span class="pre">=</span> <span class="pre">bots</span></code> deployment.</p>
+<p>Amazon closed MTurk on September 30, 2026, so a study configured for MTurk
+needs another platform. See <a class="reference internal" href="psynet_14.html"><span class="doc">PsyNet 14</span></a>.</p>
+<p>For Prolific, search for <code class="docutils literal notranslate"><span class="pre">prolific_enable_screen_out</span></code> and
+<code class="docutils literal notranslate"><span class="pre">prolific_screen_out_slots</span></code>:</p>
+<ul class="simple">
+<li><p>Prolific now pays participants who fail or hit an error a fixed amount
+(<code class="docutils literal notranslate"><span class="pre">prolific_unsuccessful_base_payment</span></code>, default 0.25) plus a bonus up to
+their accumulated reward. This is on by default
+(<code class="docutils literal notranslate"><span class="pre">prolific_pay_unsuccessful</span> <span class="pre">=</span> <span class="pre">true</span></code>).</p></li>
+<li><p>While it is on, set <code class="docutils literal notranslate"><span class="pre">prolific_screen_out_slots</span></code>, which caps how many
+participants can be paid this way; deployment fails without it. See
+<a class="reference internal" href="../deploy/recruiters/prolific.html"><span class="doc">Prolific</span></a>.</p></li>
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">prolific_pay_unsuccessful</span> <span class="pre">=</span> <span class="pre">false</span></code> to keep the old return-for-bonus
+behaviour, for example if the Prolific workspace rejects the screen-out
+completion code.</p></li>
+<li><p>Remove <code class="docutils literal notranslate"><span class="pre">prolific_enable_screen_out</span></code>; it is no longer a valid key.</p></li>
+</ul>
+<p>Deploying with the Lab Recruiter now requires <code class="docutils literal notranslate"><span class="pre">lab_recruiter_auth_token</span></code>
+in <code class="docutils literal notranslate"><span class="pre">~/.dallingerconfig</span></code>; see <a class="reference internal" href="../deploy/recruiters/lab_recruiter.html#lab-deployment-lab-recruiter"><span class="std std-ref">Lab Recruiter</span></a>.</p>
+<p>A custom subclass of the Lucid recruiter must follow two signature
+changes: <code class="docutils literal notranslate"><span class="pre">get_participant</span></code> takes an <code class="docutils literal notranslate"><span class="pre">assignment_id</span></code> (the Lucid RID)
+instead of the request, and PsyNet calls <code class="docutils literal notranslate"><span class="pre">terminate_participant</span></code> with a
+new keyword-only argument, <code class="docutils literal notranslate"><span class="pre">raise_on_error</span></code>, so an override must accept
+it and pass it on to <code class="docutils literal notranslate"><span class="pre">super().terminate_participant</span></code>.</p>
+</section>
+<section id="leave-ads-and-error-recovery">
+<h2>11. Leave, ads, and error recovery<a class="headerlink" href="#leave-ads-and-error-recovery" title="Link to this heading">#</a></h2>
+<p>Search for <code class="docutils literal notranslate"><span class="pre">show_abort_button</span></code>, <code class="docutils literal notranslate"><span class="pre">show_termination_button</span></code>,
+<code class="docutils literal notranslate"><span class="pre">min_accumulated_reward_for_abort</span></code>, <code class="docutils literal notranslate"><span class="pre">ad_requirements</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ad_payment_information</span></code>, <code class="docutils literal notranslate"><span class="pre">error_page_content</span></code>,
+<code class="docutils literal notranslate"><span class="pre">error_page_content__prolific</span></code>, <code class="docutils literal notranslate"><span class="pre">approve_assignment</span></code>,
+<code class="docutils literal notranslate"><span class="pre">reject_assignment</span></code>, <code class="docutils literal notranslate"><span class="pre">check_unique_id</span></code>, <code class="docutils literal notranslate"><span class="pre">error_page(</span></code> and
+<code class="docutils literal notranslate"><span class="pre">ExecuteFrontEndJS(</span></code>.</p>
+<ul>
+<li><p>Config and page flags: <code class="docutils literal notranslate"><span class="pre">show_early_exit_button</span></code> and
+<code class="docutils literal notranslate"><span class="pre">min_reward_for_paid_early_exit</span></code>. The old page arguments still work
+with a <code class="docutils literal notranslate"><span class="pre">FutureWarning</span></code>, but the old config keys <code class="docutils literal notranslate"><span class="pre">show_abort_button</span></code>
+and <code class="docutils literal notranslate"><span class="pre">min_accumulated_reward_for_abort</span></code> stop the experiment from
+starting; rename them in <code class="docutils literal notranslate"><span class="pre">config.txt</span></code>, and in <code class="docutils literal notranslate"><span class="pre">Experiment.config</span></code> if
+you set them there.</p></li>
+<li><p>DOM and routes: <code class="docutils literal notranslate"><span class="pre">#early-exit-button</span></code>, <code class="docutils literal notranslate"><span class="pre">/execute_early_exit_plan/</span></code>.</p></li>
+<li><p>Participant field: <code class="docutils literal notranslate"><span class="pre">Participant.early_exited</span></code>.</p></li>
+<li><p>Remove <code class="docutils literal notranslate"><span class="pre">Experiment.ad_requirements</span></code> and
+<code class="docutils literal notranslate"><span class="pre">Experiment.ad_payment_information</span></code>. Customize <code class="docutils literal notranslate"><span class="pre">templates/ad.html</span></code>
+instead; see <a class="reference internal" href="../deploy/reference/ad_page.html"><span class="doc">The ad page</span></a>.</p></li>
+<li><p>Replace <code class="docutils literal notranslate"><span class="pre">error_page_content</span></code> with recruiter
+<code class="docutils literal notranslate"><span class="pre">error_page_presentation</span></code>. A custom recruiter that shows recovery UI
+must also override <code class="docutils literal notranslate"><span class="pre">shows_error_recovery_page</span></code>; a button in the
+presentation is not enough. Handoff controls are armed only while the
+recovery plan is still prepared:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">psynet.exit</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExitContext</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">shows_error_recovery_page</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">plan</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">plan</span><span class="o">.</span><span class="n">context</span> <span class="ow">is</span> <span class="n">ExitContext</span><span class="o">.</span><span class="n">ERROR_RECOVERY</span>
+</pre></div>
+</div>
+<p>See <a class="reference internal" href="../reference/configuration.html"><span class="doc">Configuration</span></a>.</p>
+</li>
+<li><p>Rename <code class="docutils literal notranslate"><span class="pre">approve_assignment</span></code> to <code class="docutils literal notranslate"><span class="pre">submit_assignment</span></code> and Prolific
+<code class="docutils literal notranslate"><span class="pre">reject_assignment</span></code> to <code class="docutils literal notranslate"><span class="pre">request_return_for_bonus</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ExecuteFrontEndJS</span></code> no longer takes <code class="docutils literal notranslate"><span class="pre">message</span></code>. It shows a spinner:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ExecuteFrontEndJS</span><span class="p">(</span><span class="s2">"psynet.finishAndGoToExit()"</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Experiment.check_unique_id</span></code> and <code class="docutils literal notranslate"><span class="pre">Experiment.UniqueIdError</span></code> are
+removed; look the participant up with
+<code class="docutils literal notranslate"><span class="pre">Experiment.get_participant_from_unique_id</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Experiment.error_page</span></code> no longer takes <code class="docutils literal notranslate"><span class="pre">compensate</span></code>, <code class="docutils literal notranslate"><span class="pre">error_type</span></code>
+or <code class="docutils literal notranslate"><span class="pre">request_data</span></code>; omit them.</p></li>
+</ul>
+<p>Stale overrides of the removed hooks fail a pre-deployment check or fail
+when used, with migration instructions in the error. Calls to removed
+methods or with removed arguments raise an ordinary <code class="docutils literal notranslate"><span class="pre">AttributeError</span></code> or
+<code class="docutils literal notranslate"><span class="pre">TypeError</span></code>.</p>
+</section>
+<section id="changed-defaults-and-option-markup">
+<h2>12. Changed defaults and option markup<a class="headerlink" href="#changed-defaults-and-option-markup" title="Link to this heading">#</a></h2>
+<p>Two changes affect code in almost any experiment, so check them first.
+Search for <code class="docutils literal notranslate"><span class="pre">var.get(</span></code> and <code class="docutils literal notranslate"><span class="pre">conditional(</span></code>.</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">participant.var.get(name)</span></code> (and <code class="docutils literal notranslate"><span class="pre">var.get</span></code> on <code class="docutils literal notranslate"><span class="pre">experiment.var</span></code>,
+nodes, networks and trials) returns <code class="docutils literal notranslate"><span class="pre">None</span></code> for a missing variable, like
+<code class="docutils literal notranslate"><span class="pre">dict.get</span></code>, instead of raising <code class="docutils literal notranslate"><span class="pre">KeyError</span></code>. Where the error was wanted,
+for example inside <code class="docutils literal notranslate"><span class="pre">try</span></code> / <code class="docutils literal notranslate"><span class="pre">except</span> <span class="pre">KeyError</span></code>, read
+<code class="docutils literal notranslate"><span class="pre">participant.var.name</span></code> instead, or check <code class="docutils literal notranslate"><span class="pre">participant.var.has(name)</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Before: relied on the KeyError</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">score</span> <span class="o">=</span> <span class="n">participant</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"score"</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
+    <span class="n">score</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="c1"># After</span>
+<span class="n">score</span> <span class="o">=</span> <span class="n">participant</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">score</span> <span class="k">if</span> <span class="n">participant</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">has</span><span class="p">(</span><span class="s2">"score"</span><span class="p">)</span> <span class="k">else</span> <span class="mi">0</span>
+</pre></div>
+</div>
+</li>
+<li><p><a class="reference internal" href="../reference/api/timeline.html#psynet.timeline.conditional" title="psynet.timeline.conditional"><code class="xref py py-func docutils literal notranslate"><span class="pre">conditional()</span></code></a> now converts its condition’s result
+with <code class="docutils literal notranslate"><span class="pre">bool()</span></code>, so a condition may return any value. Before, a value
+other than <code class="docutils literal notranslate"><span class="pre">True</span></code>, <code class="docutils literal notranslate"><span class="pre">False</span></code>, <code class="docutils literal notranslate"><span class="pre">1</span></code> or <code class="docutils literal notranslate"><span class="pre">0</span></code>, such as <code class="docutils literal notranslate"><span class="pre">None</span></code>, <code class="docutils literal notranslate"><span class="pre">2</span></code> or
+a list, raised an error; now <code class="docutils literal notranslate"><span class="pre">None</span></code> and an empty list choose
+<code class="docutils literal notranslate"><span class="pre">logic_if_false</span></code>, and other values <code class="docutils literal notranslate"><span class="pre">logic_if_true</span></code>. A condition that
+relied on the error to catch a bug should return a <code class="docutils literal notranslate"><span class="pre">bool</span></code> explicitly.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Before, this raised an error, because the condition returns a list;</span>
+<span class="c1"># now a non-empty list chooses the first branch</span>
+<span class="n">conditional</span><span class="p">(</span><span class="s2">"has_answers"</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">participant</span><span class="p">:</span> <span class="n">participant</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">answers</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+<li><p>Phones and tablets are allowed by default. Set
+<code class="docutils literal notranslate"><span class="pre">allow_mobile_devices</span> <span class="pre">=</span> <span class="pre">false</span></code> to keep a study desktop-only.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">force_google_chrome</span></code> now defaults to <code class="docutils literal notranslate"><span class="pre">false</span></code> and is deprecated, so
+Chrome, Edge, Firefox and Safari are admitted. Every experiment rejects
+browsers without CSS <code class="docutils literal notranslate"><span class="pre">:has()</span></code> support (Chrome &lt; 105, Firefox &lt; 121,
+Safari &lt; 15.4), and <code class="docutils literal notranslate"><span class="pre">min_browser_version</span></code> has been removed: delete it
+from <code class="docutils literal notranslate"><span class="pre">config.txt</span></code> and <code class="docutils literal notranslate"><span class="pre">~/.dallingerconfig</span></code>, because PsyNet refuses to
+start with unknown config keys. Declare
+required features such as <code class="docutils literal notranslate"><span class="pre">{&quot;microphone&quot;}</span></code> in
+<code class="docutils literal notranslate"><span class="pre">Experiment.browser_capabilities</span></code> instead; see
+<a class="reference internal" href="../reference/configuration.html"><span class="doc">Configuration</span></a>.</p></li>
+<li><p>Leaving <code class="docutils literal notranslate"><span class="pre">show_reward</span></code> unset means the recruiter decides: Prolific and
+lab show it, generic/local do not, Lucid hides it. Set
+<code class="docutils literal notranslate"><span class="pre">show_reward</span> <span class="pre">=</span> <span class="pre">true</span></code> to show it anyway where the recruiter allows.</p></li>
+<li><p>Radio and checkbox options are full-width <code class="docutils literal notranslate"><span class="pre">label.psynet-option</span></code> rows.
+Restyle <code class="docutils literal notranslate"><span class="pre">.psynet-option</span></code> / <code class="docutils literal notranslate"><span class="pre">.psynet-option-label</span></code> instead of bare
+<code class="docutils literal notranslate"><span class="pre">label</span></code> / <code class="docutils literal notranslate"><span class="pre">input</span></code> elements; see <a class="reference internal" href="../code/pages/theming.html"><span class="doc">Theming</span></a>.</p></li>
+<li><p>The Next and Reset buttons sit in <code class="docutils literal notranslate"><span class="pre">.psynet-actions</span></code>. Rules that selected
+them as direct children of <code class="docutils literal notranslate"><span class="pre">#trial-stage</span></code> should target
+<code class="docutils literal notranslate"><span class="pre">.psynet-actions</span></code> instead.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">translate</span></code> uses ChatGPT only. Remove
+<code class="docutils literal notranslate"><span class="pre">default_translator</span> <span class="pre">=</span> <span class="pre">google_translate</span></code>, which raises an error;
+<code class="docutils literal notranslate"><span class="pre">google_translate_json_path</span></code> and <code class="docutils literal notranslate"><span class="pre">google_translate_project_id</span></code> are
+ignored. See <a class="reference internal" href="../code/participants/internationalization.html"><span class="doc">Internationalization</span></a>.</p></li>
+<li><p>The default translation model is <code class="docutils literal notranslate"><span class="pre">gpt-6-luna</span></code> instead of <code class="docutils literal notranslate"><span class="pre">gpt-4o</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">openai_default_temperature</span></code> is no longer set. <code class="docutils literal notranslate"><span class="pre">gpt-6-luna</span></code> ignores
+<code class="docutils literal notranslate"><span class="pre">openai_default_temperature</span></code>; set it only together with a model that
+accepts it, for example <code class="docutils literal notranslate"><span class="pre">openai_default_model</span> <span class="pre">=</span> <span class="pre">gpt-4o</span></code>.</p></li>
+<li><p>Participant pages escape HTML in plain strings. Search for <code class="docutils literal notranslate"><span class="pre">labels=</span></code>,
+<code class="docutils literal notranslate"><span class="pre">choices=</span></code>, <code class="docutils literal notranslate"><span class="pre">Button(</span></code>, <code class="docutils literal notranslate"><span class="pre">WaitPage(</span></code>, <code class="docutils literal notranslate"><span class="pre">KeyboardPage(</span></code> and
+<code class="docutils literal notranslate"><span class="pre">template_arg=</span></code> with HTML tags in the text, and wrap HTML that you wrote
+in <code class="docutils literal notranslate"><span class="pre">markupsafe.Markup</span></code>, for example
+<code class="docutils literal notranslate"><span class="pre">labels=[Markup(&quot;Yes</span> <span class="pre">&lt;kbd&gt;Y&lt;/kbd&gt;&quot;)]</span></code>. Never wrap participant-provided
+text in <code class="docutils literal notranslate"><span class="pre">Markup</span></code>; to mix it into HTML, write
+<code class="docutils literal notranslate"><span class="pre">Markup(&quot;&lt;b&gt;{}&lt;/b&gt;&quot;).format(answer)</span></code>, which escapes <code class="docutils literal notranslate"><span class="pre">answer</span></code>. In custom
+templates, write values inside <code class="docutils literal notranslate"><span class="pre">&lt;script&gt;</span></code> with <code class="docutils literal notranslate"><span class="pre">{{</span> <span class="pre">value</span> <span class="pre">|</span> <span class="pre">tojson</span> <span class="pre">}}</span></code>.
+See <a class="reference internal" href="../code/writing_pages.html"><span class="doc">Writing pages</span></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">AudioPrompt</span></code> <code class="docutils literal notranslate"><span class="pre">controls</span></code> labels are escaped too, so wrap HTML labels in
+<code class="docutils literal notranslate"><span class="pre">Markup</span></code>.</p></li>
+<li><p>Custom dashboard tabs that render <code class="docutils literal notranslate"><span class="pre">dashboard_custom.html</span></code> or the card
+macros in <code class="docutils literal notranslate"><span class="pre">macros/dashboard.html</span></code>, and pages that render
+<code class="docutils literal notranslate"><span class="pre">custom_html.html</span></code>, escape plain strings. Pass <code class="docutils literal notranslate"><span class="pre">html</span></code>, card bodies and
+list items as <code class="docutils literal notranslate"><span class="pre">Markup</span></code>; for a <code class="docutils literal notranslate"><span class="pre">dominate</span></code> tag, <code class="docutils literal notranslate"><span class="pre">Markup(tag.render())</span></code>.</p></li>
+<li><p>PsyNet now requires dominate 3.1, which renders <code class="docutils literal notranslate"><span class="pre">a</span></code>, <code class="docutils literal notranslate"><span class="pre">span</span></code> and <code class="docutils literal notranslate"><span class="pre">sup</span></code>
+inline: it no longer starts a new line before them, so the space that used
+to appear before each of these tags is gone. This affects a tag that
+follows text as well as tags placed side by side. Search for dominate
+<code class="docutils literal notranslate"><span class="pre">span</span></code>, <code class="docutils literal notranslate"><span class="pre">a</span></code> and <code class="docutils literal notranslate"><span class="pre">sup</span></code> tags, and add the space where you want one:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">tags</span><span class="o">.</span><span class="n">p</span><span class="p">(</span><span class="s2">"Click"</span><span class="p">,</span> <span class="n">tags</span><span class="o">.</span><span class="n">a</span><span class="p">(</span><span class="s2">"here"</span><span class="p">,</span> <span class="n">href</span><span class="o">=</span><span class="n">url</span><span class="p">))</span>  <span class="c1"># now shows "Clickhere"</span>
+<span class="n">tags</span><span class="o">.</span><span class="n">p</span><span class="p">(</span><span class="s2">"Click "</span><span class="p">,</span> <span class="n">tags</span><span class="o">.</span><span class="n">a</span><span class="p">(</span><span class="s2">"here"</span><span class="p">,</span> <span class="n">href</span><span class="o">=</span><span class="n">url</span><span class="p">))</span>  <span class="c1"># shows "Click here"</span>
+<span class="n">tags</span><span class="o">.</span><span class="n">div</span><span class="p">(</span><span class="n">tags</span><span class="o">.</span><span class="n">span</span><span class="p">(</span><span class="s2">"A"</span><span class="p">),</span> <span class="n">tags</span><span class="o">.</span><span class="n">span</span><span class="p">(</span><span class="s2">"B"</span><span class="p">))</span>  <span class="c1"># now shows "AB"</span>
+<span class="n">tags</span><span class="o">.</span><span class="n">div</span><span class="p">(</span><span class="n">tags</span><span class="o">.</span><span class="n">span</span><span class="p">(</span><span class="s2">"A"</span><span class="p">),</span> <span class="s2">" "</span><span class="p">,</span> <span class="n">tags</span><span class="o">.</span><span class="n">span</span><span class="p">(</span><span class="s2">"B"</span><span class="p">))</span>  <span class="c1"># shows "A B"</span>
+</pre></div>
+</div>
+<p>Attributes set to <code class="docutils literal notranslate"><span class="pre">0</span></code>, such as <code class="docutils literal notranslate"><span class="pre">value=0</span></code>, are now rendered instead of
+dropped.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KeyboardPage</span></code> now requires <code class="docutils literal notranslate"><span class="pre">prompt</span></code>.</p></li>
+<li><p>A <code class="docutils literal notranslate"><span class="pre">REPPVolumeCalibration</span></code> subclass whose <code class="docutils literal notranslate"><span class="pre">what_are_we_playing</span></code> returns
+HTML must return <code class="docutils literal notranslate"><span class="pre">Markup</span></code>.</p></li>
+<li><p>Custom templates that call <code class="docutils literal notranslate"><span class="pre">AudioMeterControl.to_json</span></code> must write
+<code class="docutils literal notranslate"><span class="pre">{{</span> <span class="pre">params.to_json()</span> <span class="pre">|</span> <span class="pre">tojson</span> <span class="pre">}}</span></code>.</p></li>
+</ul>
+</section>
+<section id="set-up-the-experiment-environment">
+<h2>13. Set up the experiment environment<a class="headerlink" href="#set-up-the-experiment-environment" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">psynet</span></code> now installs only a small command-line tool. In the
+experiment directory, create and activate a virtual environment, install
+PsyNet into it, and run <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">setup</span></code>:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">uv venv --python 3.14</span>
+<span class="go">source .venv/bin/activate</span>
+<span class="go">uv pip install "psynet @ git+https://gitlab.com/PsyNetDev/PsyNet@1872a7144760753c09a43111ed78de6a9ccfce73"</span>
+<span class="go">psynet setup</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">setup</span></code> installs the full PsyNet runtime from <code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code>,
+adds the boilerplate files, and starts a Git repository if the experiment
+lacks its own. PsyNet needs Python 3.11 or later and recommends 3.14.</p>
+<p>Before running <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">setup</span></code>, update the PsyNet pin in
+<code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code>. Setup fills in only a bare <code class="docutils literal notranslate"><span class="pre">psynet</span></code> line, so a pin
+such as <code class="docutils literal notranslate"><span class="pre">psynet==13.3.0</span></code> stays in force. Pin PsyNet 14 with the
+<code class="docutils literal notranslate"><span class="pre">[experiment]</span></code> extra, which deploying requires, for example
+<code class="docutils literal notranslate"><span class="pre">psynet[experiment]==14.0.0</span></code>; see <a class="reference internal" href="../code/project/dependencies.html#dependencies-updating-psynet"><span class="std std-ref">Update PsyNet</span></a>.
+Remote deployments stop while <code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code> is out of date with
+<code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code>, so rerun <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">setup</span></code> after changing either.</p>
+<ul class="simple">
+<li><p>The experiment directory is no longer added to <code class="docutils literal notranslate"><span class="pre">sys.path</span></code>. Import
+sibling modules with <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">.</span> <span class="pre">import</span> <span class="pre">my_module</span></code>, as in <code class="docutils literal notranslate"><span class="pre">experiment.py</span></code>;
+a bare <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">my_module</span></code> fails. See
+<a class="reference internal" href="../code/project/experiment_directory.html#experiment-python-modules"><span class="std std-ref">Importing other Python files</span></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">setup</span> <span class="pre">--docker</span></code> is removed; run <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">setup</span></code>, then
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span> <span class="pre">--docker</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">services</span> <span class="pre">ensure</span></code> starts PostgreSQL and Redis in Docker. It runs
+PostgreSQL 18, which can’t open the data of the PostgreSQL 12
+<code class="docutils literal notranslate"><span class="pre">dallinger_postgres</span></code> container that earlier versions started. It, and
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code> and <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span> <span class="pre">local</span></code>, offer to replace that
+container (<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">services</span> <span class="pre">ensure</span> <span class="pre">--yes</span></code> replaces it without asking), and
+your local database then starts empty. The old data stays in the
+<code class="docutils literal notranslate"><span class="pre">dallinger_postgres</span></code> volume.</p></li>
+<li><p>The PsyNet runtime no longer installs <code class="docutils literal notranslate"><span class="pre">pytest-mock</span></code>, <code class="docutils literal notranslate"><span class="pre">pytest-timeout</span></code>,
+<code class="docutils literal notranslate"><span class="pre">pytest-dependency</span></code>, <code class="docutils literal notranslate"><span class="pre">progress</span></code> or <code class="docutils literal notranslate"><span class="pre">python-gettext</span></code>. If the
+experiment’s tests use <code class="docutils literal notranslate"><span class="pre">mocker</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;pytest.mark.timeout</span></code> or
+<code class="docutils literal notranslate"><span class="pre">&#64;pytest.mark.dependency</span></code>, or its code imports <code class="docutils literal notranslate"><span class="pre">progress</span></code> or
+<code class="docutils literal notranslate"><span class="pre">pythongettext</span></code>, add that package to <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code>.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">psynet[slack]</span></code> extra is removed, because the runtime already
+includes <code class="docutils literal notranslate"><span class="pre">slack-sdk</span></code>. Drop <code class="docutils literal notranslate"><span class="pre">slack</span></code> from <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code> and from
+install commands.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Notifier.python_dependencies</span></code> and
+<code class="docutils literal notranslate"><span class="pre">Experiment.check_python_dependencies()</span></code> are removed. If a custom
+notifier listed packages in <code class="docutils literal notranslate"><span class="pre">python_dependencies</span></code>, add them to
+<code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code> instead; deploys no longer check for them.</p></li>
+</ul>
+<p>See <a class="reference internal" href="../install.html"><span class="doc">Install</span></a> and <a class="reference internal" href="../code/project/creating_an_experiment.html"><span class="doc">Starting from a demo or an existing experiment</span></a>.</p>
+</section>
+<section id="deployment-files">
+<h2>14. Deployment files<a class="headerlink" href="#deployment-files" title="Link to this heading">#</a></h2>
+<p>Look for <code class="docutils literal notranslate"><span class="pre">.dockerignore</span></code> and a <code class="docutils literal notranslate"><span class="pre">docker/</span></code> folder of helper scripts in the
+experiment directory.</p>
+<p><code class="docutils literal notranslate"><span class="pre">deploy.toml</span></code> now decides which files are deployed; <code class="docutils literal notranslate"><span class="pre">.gitignore</span></code> and
+<code class="docutils literal notranslate"><span class="pre">.dockerignore</span></code> no longer do, so Git-ignored files under <code class="docutils literal notranslate"><span class="pre">static/</span></code> are
+deployed. PsyNet creates <code class="docutils literal notranslate"><span class="pre">deploy.toml</span></code> when it is missing. If your
+<code class="docutils literal notranslate"><span class="pre">.gitignore</span></code> ignores files that <code class="docutils literal notranslate"><span class="pre">deploy.toml</span></code> does not exclude, the next
+debug, test or deploy command stops once and lists them.</p>
+<ul class="simple">
+<li><p>Move any custom <code class="docutils literal notranslate"><span class="pre">.dockerignore</span></code> entries into <code class="docutils literal notranslate"><span class="pre">deploy.toml</span></code>’s
+<code class="docutils literal notranslate"><span class="pre">[exclude]</span></code> table, then delete <code class="docutils literal notranslate"><span class="pre">.dockerignore</span></code>. PsyNet removes
+generated copies itself.</p></li>
+<li><p>Review the list with <code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">deployment-files</span> <span class="pre">list</span></code>.</p></li>
+<li><p>Commit your changes before a remote deployment; PsyNet records the commit
+instead of packaging the source code.</p></li>
+<li><p>On SSH deployments, the experiment runs as the SSH account instead of
+root, and the files deployed with it stay owned by root. Experiment code
+can still create new files, but it can’t edit deployed files in place, for
+example to overwrite a file in <code class="docutils literal notranslate"><span class="pre">static/</span></code>. Write files that change while
+the experiment runs to a temporary directory (Python’s <code class="docutils literal notranslate"><span class="pre">tempfile</span></code>) or
+store them as assets.</p></li>
+<li><p>Responses send <code class="docutils literal notranslate"><span class="pre">X-Frame-Options:</span> <span class="pre">SAMEORIGIN</span></code>, so other sites can’t show
+the experiment in a frame. An experiment that must be framed can remove
+the header; see <a class="reference internal" href="../deploy/how_deployment_works.html#deployment-security-headers"><span class="std std-ref">Security headers</span></a>.</p></li>
+<li><p>The experiment Dockerfile template is based on Debian 13 instead of
+Debian 12. Run <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">scripts</span> <span class="pre">update</span></code> to rewrite it, and check that the
+Debian packages <code class="docutils literal notranslate"><span class="pre">prepare_docker_image.sh</span></code> installs still exist.</p></li>
+</ul>
+<p>See <a class="reference internal" href="upgrading_deployment_file_selection.html"><span class="doc">Migrating deployment file selection</span></a>.</p>
+<p>A docker-ssh server set up by Dallinger 13.0 or earlier keeps PostgreSQL 12
+until <code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">docker-ssh</span> <span class="pre">servers</span> <span class="pre">upgrade</span></code> moves it to PostgreSQL 18. That
+upgrade stops every classic app on the server while it copies the databases,
+and afterwards no one may deploy to the server with PsyNet 13 or earlier or
+with PsyNet 14.0.0rc1 to rc3.
+A Cloudflare-ingress app deployed with Dallinger 13.0 or earlier keeps
+PostgreSQL 12 when you update it with <code class="docutils literal notranslate"><span class="pre">--update</span></code>. Read
+<a class="reference internal" href="../deploy/setting_up_a_server.html#upgrading-to-postgresql-18"><span class="std std-ref">Moving to PostgreSQL 18</span></a> before you
+upgrade a server.</p>
+</section>
+<section id="failing-participants-and-trial-maker-arguments">
+<h2>15. Failing participants and trial maker arguments<a class="headerlink" href="#failing-participants-and-trial-maker-arguments" title="Link to this heading">#</a></h2>
+<p>Search for <code class="docutils literal notranslate"><span class="pre">def</span> <span class="pre">fail_participant</span></code>, <code class="docutils literal notranslate"><span class="pre">def</span> <span class="pre">data_check</span></code>,
+<code class="docutils literal notranslate"><span class="pre">def</span> <span class="pre">attention_check</span></code>, <code class="docutils literal notranslate"><span class="pre">data_check_failed</span></code>, <code class="docutils literal notranslate"><span class="pre">attention_check_failed</span></code>,
+<code class="docutils literal notranslate"><span class="pre">def</span> <span class="pre">bonus</span></code>, <code class="docutils literal notranslate"><span class="pre">def</span> <span class="pre">check_bonus</span></code> and positional arguments to
+<code class="docutils literal notranslate"><span class="pre">TrialMaker(</span></code> or <code class="docutils literal notranslate"><span class="pre">NetworkTrialMaker(</span></code>.</p>
+<ul class="simple">
+<li><p>Overriding <code class="docutils literal notranslate"><span class="pre">Experiment.fail_participant</span></code> raises an error. Call
+<code class="docutils literal notranslate"><span class="pre">participant.fail()</span></code>, or register a <code class="docutils literal notranslate"><span class="pre">ParticipantFailRoutine</span></code> for code
+that must run when a participant fails.</p></li>
+<li><p>Overriding Dallinger’s <code class="docutils literal notranslate"><span class="pre">data_check</span></code>, <code class="docutils literal notranslate"><span class="pre">attention_check</span></code>,
+<code class="docutils literal notranslate"><span class="pre">data_check_failed</span></code> or <code class="docutils literal notranslate"><span class="pre">attention_check_failed</span></code> stops the experiment
+from launching, because PsyNet doesn’t use them. Fail participants during
+the timeline instead, with <code class="docutils literal notranslate"><span class="pre">participant.fail()</span></code> or an
+<code class="docutils literal notranslate"><span class="pre">UnsuccessfulEndPage</span></code>. Calls to <code class="docutils literal notranslate"><span class="pre">data_check_failed</span></code> and
+<code class="docutils literal notranslate"><span class="pre">attention_check_failed</span></code> only log a warning.</p></li>
+<li><p>Overriding <code class="docutils literal notranslate"><span class="pre">Experiment.bonus</span></code> or <code class="docutils literal notranslate"><span class="pre">Experiment.check_bonus</span></code> also stops
+the launch. The recruiter decides payments: customize
+<code class="docutils literal notranslate"><span class="pre">decide_payment</span></code>, <code class="docutils literal notranslate"><span class="pre">platform_base_for</span></code> or <code class="docutils literal notranslate"><span class="pre">total_owed</span></code> on a recruiter
+subclass; see <a class="reference internal" href="../code/participants/payment.html"><span class="doc">Payment</span></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">TrialMaker</span></code> and <code class="docutils literal notranslate"><span class="pre">NetworkTrialMaker</span></code> take keyword arguments only, like
+the other trial makers.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">fail_trials_on_premature_exit</span></code> argument is ignored: when a
+participant leaves or fails, their unfinished trials always fail and their
+submitted trials are kept.</p></li>
+</ul>
+<p>See <a class="reference internal" href="../code/trials/participant_and_trial_failure.html"><span class="doc">Handling failed participants and trials</span></a>.</p>
+</section>
+<section id="response-processing-and-rendering">
+<h2>16. Response processing and rendering<a class="headerlink" href="#response-processing-and-rendering" title="Link to this heading">#</a></h2>
+<p>Search for <code class="docutils literal notranslate"><span class="pre">def</span> <span class="pre">process_response</span></code>, <code class="docutils literal notranslate"><span class="pre">response_approved</span></code>,
+<code class="docutils literal notranslate"><span class="pre">session.commit(</span></code>, <code class="docutils literal notranslate"><span class="pre">session.rollback(</span></code>, <code class="docutils literal notranslate"><span class="pre">reward_bonus</span></code>,
+<code class="docutils literal notranslate"><span class="pre">terminate_participant</span></code>, <code class="docutils literal notranslate"><span class="pre">complete_participant</span></code>, <code class="docutils literal notranslate"><span class="pre">accumulate_answers</span></code>,
+and code in <code class="docutils literal notranslate"><span class="pre">render()</span></code> or templates that changes the database.</p>
+<ul>
+<li><p>With <code class="docutils literal notranslate"><span class="pre">accumulate_answers=True</span></code>, <code class="docutils literal notranslate"><span class="pre">participant.answer</span></code> is now a dict from
+the start of the page maker or trial, and each page adds its answer when it
+is submitted. Code that reads <code class="docutils literal notranslate"><span class="pre">participant.answer</span></code> during such a trial
+now gets the current trial’s answers so far, not the previous trial’s
+answer. Answers from nested accumulating page makers now go into the same
+dict instead of being lost.</p></li>
+<li><p>Experiment code that runs while a participant moves through the timeline
+must not call <code class="docutils literal notranslate"><span class="pre">db.session.commit()</span></code> or <code class="docutils literal notranslate"><span class="pre">db.session.rollback()</span></code>; PsyNet
+now raises <code class="docutils literal notranslate"><span class="pre">RuntimeError</span></code> if it does. This covers code blocks, page
+makers, page methods (<code class="docutils literal notranslate"><span class="pre">format_answer</span></code>, <code class="docutils literal notranslate"><span class="pre">validate</span></code>, <code class="docutils literal notranslate"><span class="pre">on_complete</span></code>,
+<code class="docutils literal notranslate"><span class="pre">pre_render</span></code>), trial methods and trial maker hooks. Delete these calls:
+PsyNet commits for you. Use <code class="docutils literal notranslate"><span class="pre">db.session.flush()</span></code> where you need a new
+object’s <code class="docutils literal notranslate"><span class="pre">id</span></code>. Custom POST routes still commit themselves. See
+<a class="reference internal" href="../code/project/classes_and_sqlalchemy.html#saving-changes"><span class="std std-ref">Saving changes</span></a>.</p></li>
+<li><p>For the same reason, payment and recruitment-platform calls such as
+<code class="docutils literal notranslate"><span class="pre">experiment.pay_decided_bonus</span></code>, <code class="docutils literal notranslate"><span class="pre">recruiter.reward_bonus</span></code> and the
+Lucid recruiter’s <code class="docutils literal notranslate"><span class="pre">terminate_participant</span></code> and <code class="docutils literal notranslate"><span class="pre">complete_participant</span></code>
+raise <code class="docutils literal notranslate"><span class="pre">RuntimeError</span></code> in that code. Make them from an
+<code class="docutils literal notranslate"><span class="pre">AsyncCodeBlock</span></code>, which runs after the participant’s changes are
+saved. The Lab and Lucid recruiters’ <code class="docutils literal notranslate"><span class="pre">reward_bonus</span></code> always raises.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">participant.answer</span></code>, <code class="docutils literal notranslate"><span class="pre">save_answer</span></code> variables and <code class="docutils literal notranslate"><span class="pre">on_complete</span></code> are
+now updated only after <code class="docutils literal notranslate"><span class="pre">validate</span></code> accepts the response. A custom
+<code class="docutils literal notranslate"><span class="pre">format_answer</span></code>, <code class="docutils literal notranslate"><span class="pre">validate</span></code> or <code class="docutils literal notranslate"><span class="pre">process_response</span></code> that reads
+<code class="docutils literal notranslate"><span class="pre">participant.answer</span></code> now sees the previous answer; use the <code class="docutils literal notranslate"><span class="pre">answer</span></code>
+argument instead.</p></li>
+<li><p>Pages now render in a read-only transaction. Move database writes from
+<code class="docutils literal notranslate"><span class="pre">render()</span></code> or templates to <code class="docutils literal notranslate"><span class="pre">pre_render()</span></code>.</p></li>
+<li><p>An override of <code class="docutils literal notranslate"><span class="pre">Experiment.process_response</span></code> must return a
+<code class="docutils literal notranslate"><span class="pre">ResponseResult</span></code> (<code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">psynet.experiment</span> <span class="pre">import</span> <span class="pre">ResponseResult</span></code>) and
+accept <code class="docutils literal notranslate"><span class="pre">**kwargs</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Experiment.response_approved</span></code> is removed; customize approved responses
+through <code class="docutils literal notranslate"><span class="pre">process_response</span></code> or the page-rendering hooks.</p></li>
+<li><p>Push buttons, dropdowns, radio buttons and checkboxes now save the picked
+element of <code class="docutils literal notranslate"><span class="pre">choices</span></code> with its original type, not the browser’s text.
+Search for these controls with numeric <code class="docutils literal notranslate"><span class="pre">choices</span></code>, for example
+<code class="docutils literal notranslate"><span class="pre">PushButtonControl([1,</span> <span class="pre">2,</span> <span class="pre">3])</span></code>, and compare their answers to numbers:
+<code class="docutils literal notranslate"><span class="pre">answer</span> <span class="pre">==</span> <span class="pre">3</span></code>, not <code class="docutils literal notranslate"><span class="pre">answer</span> <span class="pre">==</span> <span class="pre">&quot;3&quot;</span></code>. <code class="docutils literal notranslate"><span class="pre">int(answer)</span></code> keeps working.
+Choices with the same text, such as <code class="docutils literal notranslate"><span class="pre">1</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;1&quot;</span></code>, raise
+<code class="docutils literal notranslate"><span class="pre">ValueError</span></code>.
+Fixed bot answers, from <code class="docutils literal notranslate"><span class="pre">bot_response</span></code> or a <code class="docutils literal notranslate"><span class="pre">get_bot_response</span></code> method
+that returns a plain value, are not converted, and an answer that is not
+one of the choices is rejected (see the next item), so give them as numbers
+too: <code class="docutils literal notranslate"><span class="pre">bot_response=3</span></code>, not <code class="docutils literal notranslate"><span class="pre">bot_response=&quot;3&quot;</span></code>.</p></li>
+<li><p>These controls now reject an answer that is not one of their <code class="docutils literal notranslate"><span class="pre">choices</span></code>.
+Search for <code class="docutils literal notranslate"><span class="pre">def</span> <span class="pre">format_answer</span></code> on these controls and on pages that use
+them; if it saves something other than a choice, such as a dictionary with a
+reaction time, set <code class="docutils literal notranslate"><span class="pre">restrict_to_choices</span> <span class="pre">=</span> <span class="pre">False</span></code> on the control class or
+pass <code class="docutils literal notranslate"><span class="pre">restrict_to_choices=False</span></code> to the control. Also search for <code class="docutils literal notranslate"><span class="pre">random.</span></code> in
+<code class="docutils literal notranslate"><span class="pre">PageMaker</span></code> functions and <code class="docutils literal notranslate"><span class="pre">show_trial</span></code>: the page is built again when the
+response arrives, so random choices must be picked once (for example in
+<code class="docutils literal notranslate"><span class="pre">finalize_definition</span></code> or <code class="docutils literal notranslate"><span class="pre">participant.var</span></code>). See
+<a class="reference internal" href="../reference/api/modular_page.html#psynet.modular_page.OptionControl" title="psynet.modular_page.OptionControl"><code class="xref py py-class docutils literal notranslate"><span class="pre">OptionControl</span></code></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NumberControl</span></code> now saves a number (<code class="docutils literal notranslate"><span class="pre">78.5</span></code> or <code class="docutils literal notranslate"><span class="pre">100</span></code>), not the
+browser’s text. Search for <code class="docutils literal notranslate"><span class="pre">NumberControl</span></code> and compare its answers to
+numbers: <code class="docutils literal notranslate"><span class="pre">answer</span> <span class="pre">==</span> <span class="pre">100</span></code>, not <code class="docutils literal notranslate"><span class="pre">answer</span> <span class="pre">==</span> <span class="pre">&quot;100&quot;</span></code>. <code class="docutils literal notranslate"><span class="pre">float(answer)</span></code>
+keeps working. Default bots save numbers too. A fixed bot answer, from
+<code class="docutils literal notranslate"><span class="pre">bot_response</span></code> or a <code class="docutils literal notranslate"><span class="pre">get_bot_response</span></code> method that returns a plain
+value, is saved as given, so give it as a number: <code class="docutils literal notranslate"><span class="pre">bot_response=25</span></code>,
+not <code class="docutils literal notranslate"><span class="pre">bot_response=&quot;25&quot;</span></code>, which now fails validation. The typed text is
+lost (<code class="docutils literal notranslate"><span class="pre">02139</span></code> is saved as <code class="docutils literal notranslate"><span class="pre">2139</span></code>), so use <code class="docutils literal notranslate"><span class="pre">TextControl</span></code> for codes such
+as postcodes or IDs where the exact text matters. Text with <code class="docutils literal notranslate"><span class="pre">_</span></code>, such as
+<code class="docutils literal notranslate"><span class="pre">1_000</span></code>, fails validation. A <code class="docutils literal notranslate"><span class="pre">NumberControl</span></code> page that overrides
+<code class="docutils literal notranslate"><span class="pre">format_answer</span></code> must now return a number: call
+<code class="docutils literal notranslate"><span class="pre">super().format_answer(raw_answer,</span> <span class="pre">**kwargs)</span></code> or convert the text
+yourself, since returned text fails validation.</p></li>
+<li><p>Default bot answers now go through the page’s or control’s
+<code class="docutils literal notranslate"><span class="pre">format_answer</span></code>, as participants’ answers do. Search for
+<code class="docutils literal notranslate"><span class="pre">def</span> <span class="pre">format_answer</span></code> on pages that bots answer without <code class="docutils literal notranslate"><span class="pre">bot_response</span></code>
+and on subclasses of the controls listed in the next item, and check that
+it accepts what the browser sends. For example, a <code class="docutils literal notranslate"><span class="pre">TextControl</span></code> page whose
+<code class="docutils literal notranslate"><span class="pre">format_answer</span></code> returns <code class="docutils literal notranslate"><span class="pre">int(raw_answer)</span></code> used to be skipped for bots,
+but now fails on the default answer <code class="docutils literal notranslate"><span class="pre">&quot;Hello,</span> <span class="pre">I</span> <span class="pre">am</span> <span class="pre">a</span> <span class="pre">bot!&quot;</span></code>: pass
+<code class="docutils literal notranslate"><span class="pre">bot_response=</span></code> with a suitable answer, or let <code class="docutils literal notranslate"><span class="pre">format_answer</span></code> accept
+the default. Whole-number floats in any <code class="docutils literal notranslate"><span class="pre">BotResponse(raw_answer=...)</span></code>,
+including your own, are now submitted as ints, as the browser’s JSON
+does: a rating scale given as <code class="docutils literal notranslate"><span class="pre">{&quot;low&quot;:</span> <span class="pre">0.0,</span> <span class="pre">&quot;high&quot;:</span> <span class="pre">1.0}</span></code> saves <code class="docutils literal notranslate"><span class="pre">1</span></code>,
+not <code class="docutils literal notranslate"><span class="pre">1.0</span></code>.</p></li>
+<li><p>The built-in <code class="docutils literal notranslate"><span class="pre">get_bot_response</span></code> methods of <code class="docutils literal notranslate"><span class="pre">NumberControl</span></code>,
+<code class="docutils literal notranslate"><span class="pre">TextControl</span></code>, <code class="docutils literal notranslate"><span class="pre">MonitorControl</span></code>, <code class="docutils literal notranslate"><span class="pre">SliderControl</span></code>,
+<code class="docutils literal notranslate"><span class="pre">FrameSliderControl</span></code>, <code class="docutils literal notranslate"><span class="pre">MultiRatingControl</span></code> (and so <code class="docutils literal notranslate"><span class="pre">RatingControl</span></code>)
+and <code class="docutils literal notranslate"><span class="pre">GraphicControl</span></code> now return a <code class="docutils literal notranslate"><span class="pre">BotResponse</span></code> holding the browser’s
+raw answer, rather than a plain value. Search for <code class="docutils literal notranslate"><span class="pre">get_bot_response</span></code> in
+subclasses of these controls: code that calls <code class="docutils literal notranslate"><span class="pre">super().get_bot_response(...)</span></code>
+should read <code class="docutils literal notranslate"><span class="pre">.raw_answer</span></code> from the result. This is the browser’s text for
+<code class="docutils literal notranslate"><span class="pre">NumberControl</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;57&quot;</span></code>) and SurveyJS JSON text for <code class="docutils literal notranslate"><span class="pre">MultiRatingControl</span></code>
+and <code class="docutils literal notranslate"><span class="pre">RatingControl</span></code> (<code class="docutils literal notranslate"><span class="pre">json.loads(raw_answer)</span></code> gives
+<code class="docutils literal notranslate"><span class="pre">{&quot;rating&quot;:</span> <span class="pre">3}</span></code>). Return <code class="docutils literal notranslate"><span class="pre">BotResponse(raw_answer=...)</span></code> in the same form,
+so that the answer still goes through <code class="docutils literal notranslate"><span class="pre">format_answer</span></code>; a plain return
+value is saved as given. For example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">OneMoreNumberControl</span><span class="p">(</span><span class="n">NumberControl</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_bot_response</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">experiment</span><span class="p">,</span> <span class="n">bot</span><span class="p">,</span> <span class="n">page</span><span class="p">,</span> <span class="n">prompt</span><span class="p">):</span>
+        <span class="n">response</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">get_bot_response</span><span class="p">(</span><span class="n">experiment</span><span class="p">,</span> <span class="n">bot</span><span class="p">,</span> <span class="n">page</span><span class="p">,</span> <span class="n">prompt</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">BotResponse</span><span class="p">(</span><span class="n">raw_answer</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">raw_answer</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+</pre></div>
+</div>
+</li>
+<li><p>Dictionaries stored in the database, such as <code class="docutils literal notranslate"><span class="pre">participant.var</span></code>,
+<code class="docutils literal notranslate"><span class="pre">trial.var</span></code>, <code class="docutils literal notranslate"><span class="pre">node.var</span></code>, answers and definitions, now keep the type of
+their keys: <code class="docutils literal notranslate"><span class="pre">{12:</span> <span class="pre">&quot;rock&quot;}</span></code> reads back as <code class="docutils literal notranslate"><span class="pre">{12:</span> <span class="pre">&quot;rock&quot;}</span></code>, not
+<code class="docutils literal notranslate"><span class="pre">{&quot;12&quot;:</span> <span class="pre">&quot;rock&quot;}</span></code>.</p>
+<ul>
+<li><p>Look up keys with the type you stored them with. If your code stores
+integer keys, such as <code class="docutils literal notranslate"><span class="pre">{participant.id:</span> <span class="pre">choice}</span></code>, but reads them with
+string-converted keys, such as <code class="docutils literal notranslate"><span class="pre">choices[str(participant.id)]</span></code>, use the
+original key: <code class="docutils literal notranslate"><span class="pre">choices[participant.id]</span></code>.</p></li>
+<li><p>If it stores string keys, such as <code class="docutils literal notranslate"><span class="pre">{str(participant.id):</span> <span class="pre">choice}</span></code>, keep
+reading <code class="docutils literal notranslate"><span class="pre">str(participant.id)</span></code>, or change the write and the read
+together. <code class="docutils literal notranslate"><span class="pre">int(key)</span></code> while iterating works for both. <code class="docutils literal notranslate"><span class="pre">GroupPrompt</span></code>’s
+<code class="docutils literal notranslate"><span class="pre">answers</span></code> and <code class="docutils literal notranslate"><span class="pre">highlight</span></code> take only integer participant IDs, so store
+a dictionary you pass to them with integer keys, such as
+<code class="docutils literal notranslate"><span class="pre">{t.participant_id:</span> <span class="pre">t.answer</span> <span class="pre">for</span> <span class="pre">t</span> <span class="pre">in</span> <span class="pre">trials}</span></code>.</p></li>
+<li><p>A dictionary with both string and non-string keys keeps its key types
+but not its key order: string keys come first.</p></li>
+<li><p>JSON turns integer, float, boolean and <code class="docutils literal notranslate"><span class="pre">None</span></code> keys into strings, so
+pages, routes and bot responses receive <code class="docutils literal notranslate"><span class="pre">{&quot;12&quot;:</span> <span class="pre">&quot;rock&quot;}</span></code>. Flask’s JSON
+responses and Jinja’s <code class="docutils literal notranslate"><span class="pre">tojson</span></code> no longer sort keys, so mixed key types
+work there. Tuple keys make any conversion to JSON raise <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>,
+and so do keys that cannot be compared, such as an integer and a string
+or an integer and <code class="docutils literal notranslate"><span class="pre">None</span></code>, when your own code sorts keys, for example
+with <code class="docutils literal notranslate"><span class="pre">json.dumps(value,</span> <span class="pre">sort_keys=True)</span></code>. Convert the keys first:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">choices</span> <span class="o">=</span> <span class="p">{</span><span class="nb">str</span><span class="p">(</span><span class="n">k</span><span class="p">):</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">participant</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">choice_by_player</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LanguageVocabularyTrial</span></code> answers are now screen positions (<code class="docutils literal notranslate"><span class="pre">&quot;1&quot;</span></code> to
+<code class="docutils literal notranslate"><span class="pre">&quot;4&quot;</span></code>) rather than <code class="docutils literal notranslate"><span class="pre">&quot;correct&quot;</span></code>. A custom subclass that compares an
+answer with <code class="docutils literal notranslate"><span class="pre">&quot;correct&quot;</span></code> should compare it with
+<code class="docutils literal notranslate"><span class="pre">definition[&quot;correct_answer&quot;]</span></code> instead. A subclass that overrides
+<code class="docutils literal notranslate"><span class="pre">finalize_definition</span></code> must call <code class="docutils literal notranslate"><span class="pre">super()</span></code> or set
+<code class="docutils literal notranslate"><span class="pre">definition[&quot;correct_answer&quot;]</span></code> (the 1-based position) itself.</p></li>
+</ul>
+</section>
+<section id="groups-and-barriers">
+<h2>17. Groups and barriers<a class="headerlink" href="#groups-and-barriers" title="Link to this heading">#</a></h2>
+<p>Search for code that changes <code class="docutils literal notranslate"><span class="pre">SyncGroup.participants</span></code>, custom <code class="docutils literal notranslate"><span class="pre">Barrier</span></code>
+subclasses, <code class="docutils literal notranslate"><span class="pre">get_waiting_participants(</span></code>, <code class="docutils literal notranslate"><span class="pre">SimpleGrouper(</span></code>,
+<code class="docutils literal notranslate"><span class="pre">waiting_logic=</span></code>, <code class="docutils literal notranslate"><span class="pre">.sync_group</span></code> on trials and <code class="docutils literal notranslate"><span class="pre">ParticipantFailRoutine</span></code>.</p>
+<ul>
+<li><p>Change group membership with <code class="docutils literal notranslate"><span class="pre">SyncGroup.add_participant()</span></code> and
+<code class="docutils literal notranslate"><span class="pre">SyncGroup.remove_participant(participant,</span> <span class="pre">reason=...)</span></code>, which needs a
+reason such as <code class="docutils literal notranslate"><span class="pre">&quot;removed_by_experimenter&quot;</span></code>. <code class="docutils literal notranslate"><span class="pre">SyncGroup.participants</span></code>
+is read-only and lists only active members.</p></li>
+<li><p>Custom barriers implement <code class="docutils literal notranslate"><span class="pre">check_waiting_participants()</span></code> and
+<code class="docutils literal notranslate"><span class="pre">choose_who_to_release()</span></code> instead of overriding <code class="docutils literal notranslate"><span class="pre">check()</span></code>. Barrier
+state is saved as data, so custom release state must be JSON-compatible
+values, importable classes or functions, or database objects.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Barrier.get_waiting_participants()</span></code> takes the participant as its first
+argument; pass <code class="docutils literal notranslate"><span class="pre">for_update</span></code> as a keyword.
+<code class="docutils literal notranslate"><span class="pre">get_waiting_participants_from_barrier_id</span></code> is removed.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SimpleGrouper</span></code> IDs now include the group size. Pass the same <code class="docutils literal notranslate"><span class="pre">id_</span></code>
+to two groupers that should share a waiting pool.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SimpleGrouper(min_group_size=...)</span></code> is now <code class="docutils literal notranslate"><span class="pre">quorum=...</span></code>: how many
+active members a group needs to keep going. The old name still works with
+a <code class="docutils literal notranslate"><span class="pre">FutureWarning</span></code>. A grouper for groups of three or more without
+<code class="docutils literal notranslate"><span class="pre">quorum</span></code> warns: pass <code class="docutils literal notranslate"><span class="pre">quorum=initial_group_size</span></code> to keep failing a group
+as soon as one member leaves, or a smaller number if your code handles
+smaller groups. A <code class="docutils literal notranslate"><span class="pre">quorum</span></code> below <code class="docutils literal notranslate"><span class="pre">initial_group_size</span></code> also needs
+<code class="docutils literal notranslate"><span class="pre">below_quorum=&quot;fail&quot;</span></code> (the old behavior) or
+<code class="docutils literal notranslate"><span class="pre">below_quorum=&quot;continue_without_group&quot;</span></code>.
+Participants failed because their group fell below its quorum now get the
+failure tag <code class="docutils literal notranslate"><span class="pre">sync</span> <span class="pre">group</span> <span class="pre">below</span> <span class="pre">quorum</span></code> instead of
+<code class="docutils literal notranslate"><span class="pre">sync</span> <span class="pre">group</span> <span class="pre">below</span> <span class="pre">minimum</span> <span class="pre">size</span></code>; update analysis code that filters on it.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SimpleGrouper(join_existing_groups=True)</span></code> now warns unless you say when
+newcomers start taking part: pass <code class="docutils literal notranslate"><span class="pre">use_admission_points=False</span></code> to keep
+the old behavior, or <code class="docutils literal notranslate"><span class="pre">use_admission_points=True</span></code> to admit
+them only at admission points (see <a class="reference internal" href="../code/multiplayer/synchronization.html#sync-admission-points"><span class="std std-ref">Admission points</span></a>).</p></li>
+<li><p>A <code class="docutils literal notranslate"><span class="pre">quorum</span></code> (or <code class="docutils literal notranslate"><span class="pre">min_group_size</span></code>) larger than <code class="docutils literal notranslate"><span class="pre">max_group_size</span></code> now
+raises a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>, because such a group could never reach it. Lower
+the quorum, or raise <code class="docutils literal notranslate"><span class="pre">max_group_size</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Before: accepted, but a group of at most 3 can never have 4 members</span>
+<span class="n">SimpleGrouper</span><span class="p">(</span><span class="s2">"team"</span><span class="p">,</span> <span class="n">initial_group_size</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">max_group_size</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+              <span class="n">min_group_size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">join_existing_groups</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="c1"># After</span>
+<span class="n">SimpleGrouper</span><span class="p">(</span><span class="s2">"team"</span><span class="p">,</span> <span class="n">initial_group_size</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">max_group_size</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+              <span class="n">quorum</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">join_existing_groups</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+              <span class="n">use_admission_points</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+<li><p>Pages shown from a barrier’s <code class="docutils literal notranslate"><span class="pre">waiting_logic</span></code>, such as filler trials,
+now end when the barrier releases the participant, <code class="docutils literal notranslate"><span class="pre">release_grace</span></code>
+seconds (3 by default) after the browser notices, instead of running to
+their end. The page saves an empty response with <code class="docutils literal notranslate"><span class="pre">&quot;interrupted&quot;:</span> <span class="pre">True</span></code>
+in its metadata, and its trial, any trial that the rest of that pass of
+<code class="docutils literal notranslate"><span class="pre">waiting_logic</span></code> reaches, and one the trial maker prepared for its next
+pass are failed with <code class="docutils literal notranslate"><span class="pre">failed_reason=&quot;interrupted_by_release&quot;</span></code>. These
+failed trials still count towards <code class="docutils literal notranslate"><span class="pre">n_created_trials</span></code> (so later trials’
+<code class="docutils literal notranslate"><span class="pre">position</span></code> skips them) and <code class="docutils literal notranslate"><span class="pre">max_trials_per_block</span></code>, but not towards
+completed-trial targets, so count played filler trials with
+<code class="docutils literal notranslate"><span class="pre">n_completed_trials</span></code> or <code class="docutils literal notranslate"><span class="pre">complete</span></code>. The interrupted page calls
+<code class="docutils literal notranslate"><span class="pre">Experiment.process_response</span></code> with <code class="docutils literal notranslate"><span class="pre">interrupted=True</span></code>, which is why an
+override must accept <code class="docutils literal notranslate"><span class="pre">**kwargs</span></code> (see step 16). Pass
+<code class="docutils literal notranslate"><span class="pre">release_grace=None</span></code> to keep letting each waiting page run to its end:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Before: the filler page always ran to its end</span>
+<span class="n">GroupBarrier</span><span class="p">(</span><span class="n">id_</span><span class="o">=</span><span class="s2">"ready"</span><span class="p">,</span> <span class="n">group_type</span><span class="o">=</span><span class="s2">"team"</span><span class="p">,</span> <span class="n">waiting_logic</span><span class="o">=</span><span class="n">filler</span><span class="p">)</span>
+<span class="c1"># After, to keep that behavior</span>
+<span class="n">GroupBarrier</span><span class="p">(</span><span class="n">id_</span><span class="o">=</span><span class="s2">"ready"</span><span class="p">,</span> <span class="n">group_type</span><span class="o">=</span><span class="s2">"team"</span><span class="p">,</span> <span class="n">waiting_logic</span><span class="o">=</span><span class="n">filler</span><span class="p">,</span>
+             <span class="n">release_grace</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Trial.sync_group</span></code> now returns the group the trial was played in
+(<code class="docutils literal notranslate"><span class="pre">trial.sync_group_id</span></code>), also after the participant has left it,
+instead of the participant’s current group of the trial maker’s type. Code
+that wants the current group should look it up on the participant:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Before: the participant's current group, or None once they left</span>
+<span class="n">group</span> <span class="o">=</span> <span class="n">trial</span><span class="o">.</span><span class="n">sync_group</span>
+<span class="c1"># After, for a trial maker with sync_group_type="team"</span>
+<span class="n">group</span> <span class="o">=</span> <span class="n">participant</span><span class="o">.</span><span class="n">active_sync_groups</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"team"</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+<li><p>A member failed by a <a class="reference internal" href="../reference/api/sync.html#psynet.sync.GroupBarrier" title="psynet.sync.GroupBarrier"><code class="xref py py-class docutils literal notranslate"><span class="pre">GroupBarrier</span></code></a> for being late
+(<code class="docutils literal notranslate"><span class="pre">late_action=&quot;fail&quot;</span></code>) or for waiting too long
+(<code class="docutils literal notranslate"><span class="pre">max_wait_action=&quot;fail&quot;</span></code>, the default), including at a synchronized
+trial maker’s barriers, now leaves all their groups before being failed,
+and a member failed because their group dissolved
+(<code class="docutils literal notranslate"><span class="pre">below_quorum=&quot;fail&quot;</span></code>) first leaves that group. So a
+<code class="docutils literal notranslate"><span class="pre">ParticipantFailRoutine</span></code> no longer finds those groups in
+<code class="docutils literal notranslate"><span class="pre">participant.active_sync_groups</span></code>. Other failures, such as returning the
+study, still run the routines while the participant is in their groups.
+Read the group they left with <code class="docutils literal notranslate"><span class="pre">participant.latest_sync_group()</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Before</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">record_team</span><span class="p">(</span><span class="n">participant</span><span class="p">):</span>
+    <span class="n">participant</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">team_id</span> <span class="o">=</span> <span class="n">participant</span><span class="o">.</span><span class="n">active_sync_groups</span><span class="p">[</span><span class="s2">"team"</span><span class="p">]</span><span class="o">.</span><span class="n">id</span>
+<span class="c1"># After</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">record_team</span><span class="p">(</span><span class="n">participant</span><span class="p">):</span>
+    <span class="n">team</span> <span class="o">=</span> <span class="n">participant</span><span class="o">.</span><span class="n">latest_sync_group</span><span class="p">(</span><span class="s2">"team"</span><span class="p">)</span>
+    <span class="n">participant</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">team_id</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">team</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">team</span><span class="o">.</span><span class="n">id</span>
+
+<span class="n">ParticipantFailRoutine</span><span class="p">(</span><span class="s2">"record_team"</span><span class="p">,</span> <span class="n">record_team</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+<li><p>Synchronized trial makers no longer wait at an <code class="docutils literal notranslate"><span class="pre">init_participant</span></code>
+barrier before their first trial, and their <code class="docutils literal notranslate"><span class="pre">prepare_trial</span></code> barrier is
+now <code class="docutils literal notranslate"><span class="pre">{id}__prepare_trial</span></code>, where <code class="docutils literal notranslate"><span class="pre">{id}</span></code> is the trial maker’s ID.
+Update tests or dashboards that look for these barriers.</p></li>
+<li><p>A trial maker’s <code class="docutils literal notranslate"><span class="pre">sync_group_max_wait_time</span></code> without <code class="docutils literal notranslate"><span class="pre">sync_group_type</span></code>
+has no effect and now warns; remove it or set <code class="docutils literal notranslate"><span class="pre">sync_group_type</span></code>.</p></li>
+<li><p>In bot tests, <code class="docutils literal notranslate"><span class="pre">advance_past_wait_pages(bots,</span> <span class="pre">max_iterations=...)</span></code> is
+deprecated; pass <code class="docutils literal notranslate"><span class="pre">timeout=</span></code> (seconds) instead.</p></li>
+</ul>
+<p>If you used a PsyNet 14.0 release candidate, also make these changes. The
+old options of barriers, groupers and trial makers raise an error naming
+the replacement:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">GroupBarrier(notify_arrivals=False)</span></code> becomes
+<code class="docutils literal notranslate"><span class="pre">GroupBarrier(on_arrival_message=None)</span></code>. Drop <code class="docutils literal notranslate"><span class="pre">notify_arrivals=True</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">GroupBarrier</span></code>’s <code class="docutils literal notranslate"><span class="pre">timeout_between_barriers_time</span></code> and
+<code class="docutils literal notranslate"><span class="pre">timeout_between_barriers_action</span></code> were renamed <code class="docutils literal notranslate"><span class="pre">late_after</span></code> and
+<code class="docutils literal notranslate"><span class="pre">late_action</span></code>; on trial makers, <code class="docutils literal notranslate"><span class="pre">sync_group_timeout_between_barriers_time</span></code>
+and <code class="docutils literal notranslate"><span class="pre">sync_group_timeout_between_barriers_action</span></code> were renamed
+<code class="docutils literal notranslate"><span class="pre">sync_group_late_after</span></code> and <code class="docutils literal notranslate"><span class="pre">sync_group_late_action</span></code>. <code class="docutils literal notranslate"><span class="pre">late_action</span></code> no
+longer defaults to <code class="docutils literal notranslate"><span class="pre">&quot;fail&quot;</span></code>, so pass it whenever you pass <code class="docutils literal notranslate"><span class="pre">late_after</span></code>,
+and write <code class="docutils literal notranslate"><span class="pre">&quot;leave_group&quot;</span></code> for <code class="docutils literal notranslate"><span class="pre">&quot;kick&quot;</span></code>. Remove <code class="docutils literal notranslate"><span class="pre">max_wait_time</span></code> (or
+<code class="docutils literal notranslate"><span class="pre">sync_group_max_wait_time</span></code>) where you pass <code class="docutils literal notranslate"><span class="pre">late_after</span></code>: it now
+defaults to no limit there, and a limit raises an error.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">content=</span></code> on <code class="docutils literal notranslate"><span class="pre">wait_while</span></code>, <code class="docutils literal notranslate"><span class="pre">AsyncCodeBlock</span></code>, barriers and groupers
+becomes <code class="docutils literal notranslate"><span class="pre">waiting_message=</span></code>, and trial makers’ <code class="docutils literal notranslate"><span class="pre">sync_group_wait_content</span></code>
+becomes <code class="docutils literal notranslate"><span class="pre">sync_group_waiting_message</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fail_participants_below_min_size=False</span></code> becomes
+<code class="docutils literal notranslate"><span class="pre">below_quorum=&quot;continue_without_group&quot;</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">fail_participants_below_min_size=True</span></code> becomes <code class="docutils literal notranslate"><span class="pre">below_quorum=&quot;fail&quot;</span></code>.
+<code class="docutils literal notranslate"><span class="pre">SimpleSyncGroup.dissolve_if_below_min_size()</span></code> was renamed
+<code class="docutils literal notranslate"><span class="pre">dissolve_if_below_quorum()</span></code>.</p></li>
+<li><p>Synchronized trial makers no longer have an <code class="docutils literal notranslate"><span class="pre">{id}__init_participant</span></code>
+barrier; look for <code class="docutils literal notranslate"><span class="pre">{id}__prepare_trial</span></code> instead.</p></li>
+</ul>
+<p>See <a class="reference internal" href="../code/multiplayer/synchronization.html"><span class="doc">Groups and barriers in detail</span></a>.</p>
+</section>
+<section id="assets-and-stimuli">
+<h2>18. Assets and stimuli<a class="headerlink" href="#assets-and-stimuli" title="Link to this heading">#</a></h2>
+<p>Search for <code class="docutils literal notranslate"><span class="pre">ExperimentAsset</span></code>, <code class="docutils literal notranslate"><span class="pre">CachedAsset</span></code>, <code class="docutils literal notranslate"><span class="pre">CachedFunctionAsset</span></code>,
+<code class="docutils literal notranslate"><span class="pre">personal=</span></code>, <code class="docutils literal notranslate"><span class="pre">cache=</span></code>, <code class="docutils literal notranslate"><span class="pre">compile_nodes_from_directory</span></code>,
+<code class="docutils literal notranslate"><span class="pre">on-demand-asset</span></code> and <code class="docutils literal notranslate"><span class="pre">.deposited</span></code>.</p>
+<ul>
+<li><p>Rename <code class="docutils literal notranslate"><span class="pre">ExperimentAsset</span></code> and <code class="docutils literal notranslate"><span class="pre">CachedAsset</span></code> to <code class="docutils literal notranslate"><span class="pre">FileAsset</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">CachedFunctionAsset</span></code> to <code class="docutils literal notranslate"><span class="pre">GeneratedAsset</span></code>. The old names still work
+but warn, and <code class="docutils literal notranslate"><span class="pre">asset(...,</span> <span class="pre">cache=...)</span></code> no longer has an effect.</p></li>
+<li><p>Remove <code class="docutils literal notranslate"><span class="pre">personal=</span></code>; it now raises an error. Treat exported media as
+potentially identifying.</p></li>
+<li><p>Remove <code class="docutils literal notranslate"><span class="pre">obfuscate=</span></code> too; it raises <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>. The URLs of locally
+stored assets (<code class="docutils literal notranslate"><span class="pre">/asset/&lt;access_token&gt;</span></code>) are already unguessable.</p></li>
+<li><p>HTML, SVG, XML and JavaScript assets at <code class="docutils literal notranslate"><span class="pre">/asset/&lt;access_token&gt;</span></code> are sent
+as downloads rather than opened in the browser. Serve such files that a
+page must display from <code class="docutils literal notranslate"><span class="pre">static/</span></code> instead.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">compile_nodes_from_directory</span></code> reads media from <code class="docutils literal notranslate"><span class="pre">static/</span></code>: move the
+files there from <code class="docutils literal notranslate"><span class="pre">data/</span></code>, replace <code class="docutils literal notranslate"><span class="pre">asset_label</span></code> with <code class="docutils literal notranslate"><span class="pre">url_key</span></code>, and
+pass <code class="docutils literal notranslate"><span class="pre">self.definition[&quot;url&quot;]</span></code> to prompts.</p></li>
+<li><p>Ready-made stimuli can live in <code class="docutils literal notranslate"><span class="pre">static/</span></code> and be referenced with
+<code class="docutils literal notranslate"><span class="pre">psynet.media.static_url_for</span></code>; see <a class="reference internal" href="../code/using_stimuli.html"><span class="doc">Using stimuli and media</span></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/on-demand-asset?id=…</span></code> URLs no longer work. Use the asset’s <code class="docutils literal notranslate"><span class="pre">url</span></code>
+attribute instead, which has the form <code class="docutils literal notranslate"><span class="pre">/asset/&lt;access_token&gt;</span></code>.</p></li>
+<li><p>With the default local asset storage and in-place navigation, audio and
+video recordings now upload after the page is submitted. A later
+page that plays back or processes a recording must wait for it and handle a
+missing one. Replace a <code class="docutils literal notranslate"><span class="pre">wait_while</span></code> on <code class="docutils literal notranslate"><span class="pre">.deposited</span></code> followed by
+playback with:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">psynet.page</span><span class="w"> </span><span class="kn">import</span> <span class="n">InfoPage</span><span class="p">,</span> <span class="n">wait_for_recording</span>
+
+<span class="n">wait_for_recording</span><span class="p">(</span><span class="k">lambda</span> <span class="n">participant</span><span class="p">:</span> <span class="n">participant</span><span class="o">.</span><span class="n">assets</span><span class="p">[</span><span class="s2">"recording"</span><span class="p">]),</span>
+<span class="n">PageMaker</span><span class="p">(</span>
+    <span class="k">lambda</span> <span class="n">participant</span><span class="p">:</span> <span class="n">playback</span><span class="p">(</span><span class="n">participant</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">participant</span><span class="o">.</span><span class="n">assets</span><span class="p">[</span><span class="s2">"recording"</span><span class="p">]</span><span class="o">.</span><span class="n">deposited</span>
+    <span class="k">else</span> <span class="n">InfoPage</span><span class="p">(</span><span class="s2">"Recording unavailable. Please continue."</span><span class="p">,</span> <span class="n">time_estimate</span><span class="o">=</span><span class="mi">5</span><span class="p">),</span>
+    <span class="n">time_estimate</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+<span class="p">),</span>
+</pre></div>
+</div>
+<p>Trial analysis such as <code class="docutils literal notranslate"><span class="pre">analyze_recording</span></code> and trial feedback already
+wait.</p>
+</li>
+<li><p>With local asset storage and in-place timeline transitions (the
+defaults), uploaded recordings have a size limit, and a larger one fails
+its trial. An audio recording may be as large as an uncompressed WAV lasting one and
+a half times the control’s <code class="docutils literal notranslate"><span class="pre">duration</span></code> plus 5 seconds, up to 128 MiB,
+so a page that stops recording on its own event should set <code class="docutils literal notranslate"><span class="pre">duration</span></code>
+to the longest expected recording. Other recordings, such as video, may
+be up to 128 MiB.</p></li>
+<li><p>With the same defaults, a bot’s <code class="docutils literal notranslate"><span class="pre">bot_response_media</span></code> must be a WAV
+file for audio and a WebM file for video.</p></li>
+</ul>
+</section>
+<section id="async-jobs">
+<h2>19. Async jobs<a class="headerlink" href="#async-jobs" title="Link to this heading">#</a></h2>
+<p>Search for <code class="docutils literal notranslate"><span class="pre">psynet.process</span></code>, <code class="docutils literal notranslate"><span class="pre">AsyncProcess</span></code>, <code class="docutils literal notranslate"><span class="pre">WorkerAsyncProcess</span></code>,
+<code class="docutils literal notranslate"><span class="pre">LocalAsyncProcess</span></code>, <code class="docutils literal notranslate"><span class="pre">async_processes</span></code> and <code class="docutils literal notranslate"><span class="pre">process_id</span></code>.</p>
+<ul>
+<li><p>Async processes are now called async jobs, and live in
+<code class="docutils literal notranslate"><span class="pre">psynet.async_job</span></code>: <code class="docutils literal notranslate"><span class="pre">AsyncJob</span></code>, <code class="docutils literal notranslate"><span class="pre">WorkerAsyncJob</span></code> and
+<code class="docutils literal notranslate"><span class="pre">LocalAsyncJob</span></code>.</p></li>
+<li><p>Creating a job no longer runs it. Call <code class="docutils literal notranslate"><span class="pre">.enqueue()</span></code>, which launches the
+job once the transaction commits:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">psynet.async_job</span><span class="w"> </span><span class="kn">import</span> <span class="n">WorkerAsyncJob</span>
+
+<span class="n">WorkerAsyncJob</span><span class="p">(</span><span class="n">function</span><span class="o">=</span><span class="n">analyse</span><span class="p">,</span> <span class="n">arguments</span><span class="o">=</span><span class="p">{</span><span class="s2">"trial"</span><span class="p">:</span> <span class="n">trial</span><span class="p">})</span><span class="o">.</span><span class="n">enqueue</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>PsyNet logs a warning when a job is created but never enqueued.</p>
+</li>
+<li><p>The old names still work but warn. <code class="docutils literal notranslate"><span class="pre">WorkerAsyncProcess(...)</span></code> and
+<code class="docutils literal notranslate"><span class="pre">LocalAsyncProcess(...)</span></code> create and enqueue the job, and
+<code class="docutils literal notranslate"><span class="pre">AsyncJob.get_process</span></code> calls <code class="docutils literal notranslate"><span class="pre">get_async_job</span></code>. A subclass of
+<code class="docutils literal notranslate"><span class="pre">WorkerAsyncProcess</span></code> or <code class="docutils literal notranslate"><span class="pre">LocalAsyncProcess</span></code> becomes a subclass of the
+new class, so call <code class="docutils literal notranslate"><span class="pre">.enqueue()</span></code> on its jobs.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">async_processes</span></code> on participants, trials, nodes, networks, responses
+and assets is now <code class="docutils literal notranslate"><span class="pre">async_jobs</span></code>.</p></li>
+<li><p>An override of <code class="docutils literal notranslate"><span class="pre">Experiment.handle_error</span></code> that reads <code class="docutils literal notranslate"><span class="pre">process=</span></code> should
+read <code class="docutils literal notranslate"><span class="pre">async_job=</span></code>; <code class="docutils literal notranslate"><span class="pre">ErrorRecord.process_id</span></code> is now <code class="docutils literal notranslate"><span class="pre">async_job_id</span></code>.</p></li>
+<li><p>In exports, <code class="docutils literal notranslate"><span class="pre">database/process.csv</span></code> is now <code class="docutils literal notranslate"><span class="pre">database/async_job.csv</span></code>,
+and its <code class="docutils literal notranslate"><span class="pre">type</span></code> column holds names such as
+<code class="docutils literal notranslate"><span class="pre">psynet.async_job.WorkerAsyncJob</span></code>. <code class="docutils literal notranslate"><span class="pre">error.csv</span></code> has <code class="docutils literal notranslate"><span class="pre">async_job_id</span></code>
+instead of <code class="docutils literal notranslate"><span class="pre">process_id</span></code>, and <code class="docutils literal notranslate"><span class="pre">participant.csv</span></code> has
+<code class="docutils literal notranslate"><span class="pre">awaited_async_code_block_job_id</span></code>.</p></li>
+</ul>
+<p>See <a class="reference internal" href="../reference/api/async_job.html"><span class="doc">Async jobs</span></a>.</p>
+</section>
+<section id="exports-and-analysis-scripts">
+<h2>20. Exports and analysis scripts<a class="headerlink" href="#exports-and-analysis-scripts" title="Link to this heading">#</a></h2>
+<p>Search scripts and notes for <code class="docutils literal notranslate"><span class="pre">--assets</span> <span class="pre">all</span></code>, <code class="docutils literal notranslate"><span class="pre">--legacy</span></code>,
+<code class="docutils literal notranslate"><span class="pre">--anonymize</span></code>, <code class="docutils literal notranslate"><span class="pre">psynet.zip</span></code>, <code class="docutils literal notranslate"><span class="pre">database.zip</span></code>, <code class="docutils literal notranslate"><span class="pre">extra_var</span></code>,
+<code class="docutils literal notranslate"><span class="pre">claim_var</span></code>, <code class="docutils literal notranslate"><span class="pre">export_classes_to_skip</span></code> and <code class="docutils literal notranslate"><span class="pre">min_group_size</span></code>.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">export</span></code> writes one archive to <code class="docutils literal notranslate"><span class="pre">exports/latest/</span></code> and keeps
+earlier exports under <code class="docutils literal notranslate"><span class="pre">exports/history/</span></code>. Table CSVs are in a flat
+<code class="docutils literal notranslate"><span class="pre">database/</span></code> folder, with pseudonymous participant IDs; recruiter IDs are
+in <code class="docutils literal notranslate"><span class="pre">participant_identifiers.csv</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--assets</span></code> takes <code class="docutils literal notranslate"><span class="pre">collected</span></code> (the default: files created during the
+study) or <code class="docutils literal notranslate"><span class="pre">none</span></code>. <code class="docutils literal notranslate"><span class="pre">--assets</span> <span class="pre">all</span></code>, <code class="docutils literal notranslate"><span class="pre">--legacy</span></code> and <code class="docutils literal notranslate"><span class="pre">--anonymize</span></code> are
+removed, and stimuli declared in the timeline are not exported.</p></li>
+<li><p>Empty tables have no CSV; check <code class="docutils literal notranslate"><span class="pre">table_row_counts</span></code> in
+<code class="docutils literal notranslate"><span class="pre">manifest.json</span></code> before reading one.</p></li>
+<li><p>Yes/no columns contain <code class="docutils literal notranslate"><span class="pre">True</span></code> and <code class="docutils literal notranslate"><span class="pre">False</span></code> rather than <code class="docutils literal notranslate"><span class="pre">t</span></code> and
+<code class="docutils literal notranslate"><span class="pre">f</span></code>, and the <code class="docutils literal notranslate"><span class="pre">type</span></code> column of <code class="docutils literal notranslate"><span class="pre">assets/manifest.csv</span></code> uses the new
+asset class names.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">extra_var</span></code> is removed; read variables from the <code class="docutils literal notranslate"><span class="pre">vars</span></code> column with
+<code class="docutils literal notranslate"><span class="pre">psynet.export.unpack_json_column</span></code>. Delete <code class="docutils literal notranslate"><span class="pre">&#64;extra_var</span></code> and
+<code class="docutils literal notranslate"><span class="pre">register_extra_var</span></code>, and write <code class="docutils literal notranslate"><span class="pre">claim_var(name)</span></code> without the
+<code class="docutils literal notranslate"><span class="pre">__extra_vars__</span></code> dict, which now raises <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">export_classes_to_skip</span></code> no longer has an effect; delete it.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">sync_group</span></code> table’s <code class="docutils literal notranslate"><span class="pre">min_group_size</span></code> column is now <code class="docutils literal notranslate"><span class="pre">quorum</span></code>.</p></li>
+<li><p>JSON columns write non-string dictionary keys with a <code class="docutils literal notranslate"><span class="pre">json://</span></code> tag, for
+example <code class="docutils literal notranslate"><span class="pre">{&quot;json://12&quot;:</span> <span class="pre">&quot;rock&quot;}</span></code> for <code class="docutils literal notranslate"><span class="pre">{12:</span> <span class="pre">&quot;rock&quot;}</span></code>.
+<code class="docutils literal notranslate"><span class="pre">unpack_json_column</span></code> removes the tag, so this becomes a column named
+<code class="docutils literal notranslate"><span class="pre">12</span></code>, unless the same dictionary also has the string key <code class="docutils literal notranslate"><span class="pre">&quot;12&quot;</span></code>; then
+the integer key keeps the column <code class="docutils literal notranslate"><span class="pre">json://12</span></code>. Scripts that parse these
+columns themselves, for example with <code class="docutils literal notranslate"><span class="pre">json.loads</span></code>, must remove the tag
+too.</p></li>
+<li><p>Search experiment code for <code class="docutils literal notranslate"><span class="pre">copy_expert</span></code>, <code class="docutils literal notranslate"><span class="pre">copy_from</span></code>, <code class="docutils literal notranslate"><span class="pre">copy_to</span></code> and
+<code class="docutils literal notranslate"><span class="pre">COPY</span></code>. In a web request or background job, PostgreSQL <code class="docutils literal notranslate"><span class="pre">COPY</span></code> must run
+inside <a class="reference internal" href="../reference/api/data.html#psynet.db.blocking_psycopg" title="psynet.db.blocking_psycopg"><code class="xref py py-func docutils literal notranslate"><span class="pre">psynet.db.blocking_psycopg()</span></code></a>, or psycopg2 raises
+<code class="docutils literal notranslate"><span class="pre">ProgrammingError</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LanguageVocabularyTest</span></code> answers are now screen positions (<code class="docutils literal notranslate"><span class="pre">&quot;1&quot;</span></code> to
+<code class="docutils literal notranslate"><span class="pre">&quot;4&quot;</span></code>) rather than image names. Find the asset key of the chosen image
+with <code class="docutils literal notranslate"><span class="pre">LanguageVocabularyTrial.image_keys[definition[&quot;order&quot;][int(answer)</span> <span class="pre">-</span> <span class="pre">1]]</span></code>;
+the correct image is <code class="docutils literal notranslate"><span class="pre">&quot;image_correct&quot;</span></code>.</p></li>
+<li><p>An unfinished trial, abandoned or still running at export time, can now
+have an <code class="docutils literal notranslate"><span class="pre">answer</span></code>: the answer so far, copied from its pages before
+<code class="docutils literal notranslate"><span class="pre">format_answer</span></code> runs. Filter on <code class="docutils literal notranslate"><span class="pre">complete</span></code> as well as <code class="docutils literal notranslate"><span class="pre">failed</span></code> when
+analysing answers.</p></li>
+</ul>
+<p>See <a class="reference internal" href="../data/what_an_export_contains.html"><span class="doc">What an export contains</span></a>.</p>
+</section>
+<section id="validate">
+<h2>21. Validate<a class="headerlink" href="#validate" title="Link to this heading">#</a></h2>
+<p>From a complete experiment directory. At minimum you typically need:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">experiment.py</span></code>, <code class="docutils literal notranslate"><span class="pre">test.py</span></code>, <code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">config.txt</span></code>, <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.gitignore</span></code>, <code class="docutils literal notranslate"><span class="pre">deploy.toml</span></code>, and <code class="docutils literal notranslate"><span class="pre">.python-version</span></code></p></li>
+</ul>
+<p>If you are scaffolding from scratch, see
+<a class="reference internal" href="../code/project/creating_an_experiment.html"><span class="doc">Starting from a demo or an existing experiment</span></a> or run <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">scripts</span> <span class="pre">update</span></code>
+to generate the standard support files.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">psynet test local</span>
+</pre></div>
+</div>
+<p>Before the bots run, <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span> <span class="pre">local</span></code> checks static timeline pages
+against the in-place page requirements, so migration errors appear directly
+in the test failure. Pages created by a <code class="docutils literal notranslate"><span class="pre">PageMaker</span></code> are checked when they
+are first rendered.</p>
+<p>Bots in parallel tests (<code class="docutils literal notranslate"><span class="pre">--parallel</span></code> or <code class="docutils literal notranslate"><span class="pre">test_mode</span> <span class="pre">=</span> <span class="pre">&quot;parallel&quot;</span></code>) and in
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">performance-test</span></code> now run as threads that share one experiment
+instance, instead of a process each. Large performance tests spread the
+bots over several such processes (see
+<a class="reference internal" href="../test/scalability.html#performance-testing-bot-processes"><span class="std std-ref">Processes running the bots</span></a>). Bot code that keeps state at
+module level or on <code class="docutils literal notranslate"><span class="pre">self</span></code>, such as a global counter or <code class="docutils literal notranslate"><span class="pre">random.seed()</span></code>,
+now affects every bot in the same process: store per-bot traits on
+<code class="docutils literal notranslate"><span class="pre">bot.var</span></code> in <code class="docutils literal notranslate"><span class="pre">initialize_bot</span></code>, and use a <code class="docutils literal notranslate"><span class="pre">random.Random()</span></code> instance.
+See <a class="reference internal" href="../test/backend.html#parallel-bot-tests"><span class="std std-ref">Several bots at once</span></a>.</p>
+<p>Other test commands changed too:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">simulate</span></code> is removed. Use <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">audit</span> <span class="pre">simulate</span></code>, which needs
+an audit packet and writes its export to
+<code class="docutils literal notranslate"><span class="pre">audit/simulate/analysis/simulated_export/</span></code>; see
+<a class="reference internal" href="../test/audit_reference.html"><span class="doc">Audit reference</span></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">performance-test</span> <span class="pre">ssh</span></code> runs only on apps it deployed itself, so
+you no longer run <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">ssh</span></code> first. In Python,
+<code class="docutils literal notranslate"><span class="pre">PerformanceTester.run</span></code> is replaced by
+<code class="docutils literal notranslate"><span class="pre">PerformanceSuite(tester).run(bot_counts)</span></code> and
+<code class="docutils literal notranslate"><span class="pre">PerformanceSuite(tester).find_capacity()</span></code>; see
+<a class="reference internal" href="../test/scalability.html"><span class="doc">Testing scalability</span></a>.</p></li>
+</ul>
+<p>Confirm the default in-place mode works (opt-out removed if possible), page
+modules activate without console errors, cleanup runs for persistent
+listeners, and <code class="docutils literal notranslate"><span class="pre">config.txt</span></code> no longer uses <code class="docutils literal notranslate"><span class="pre">mturk</span></code>, <code class="docutils literal notranslate"><span class="pre">bots</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">multi</span></code>.</p>
+</section>
+<section id="error-codes">
+<h2>Error codes<a class="headerlink" href="#error-codes" title="Link to this heading">#</a></h2>
+<p>With the default <code class="docutils literal notranslate"><span class="pre">inplace_timeline_transitions</span> <span class="pre">=</span> <span class="pre">true</span></code>, PsyNet raises an
+error if a custom page uses a complete template or if author-provided template
+content includes patterns that are incompatible with the in-place lifecycle.
+With <code class="docutils literal notranslate"><span class="pre">inplace_timeline_transitions</span> <span class="pre">=</span> <span class="pre">false</span></code>, PsyNet keeps legacy templates
+working but may warn about patterns that should be migrated. The check covers
+only author-provided template content, not PsyNet’s own timeline shell or
+assets supplied through supported page arguments. A page that fails it may
+still work in legacy reload mode.</p>
+<p>The error message for a page that can’t load in place lists codes such as
+<code class="docutils literal notranslate"><span class="pre">(error</span> <span class="pre">codes:</span> <span class="pre">complete_template,</span> <span class="pre">style_tag)</span></code>. Use them to jump to the
+relevant step:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">complete_template</span></code> → step 1</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">style_tag</span></code>, <code class="docutils literal notranslate"><span class="pre">stylesheet_link</span></code> → step 2</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">embedded_script</span></code> → steps 3–5</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">legacy_js_links</span></code>, <code class="docutils literal notranslate"><span class="pre">legacy_scripts</span></code> → steps 3–5 (also force a reload;
+pass <code class="docutils literal notranslate"><span class="pre">requires_full_page_reload=True</span></code> to silence while migrating)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">embedded_module</span></code> → step 5 (use <code class="docutils literal notranslate"><span class="pre">js_page_modules</span></code>, not
+<code class="docutils literal notranslate"><span class="pre">&lt;script</span> <span class="pre">type=&quot;module&quot;&gt;</span></code> in HTML)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dom_content_loaded</span></code>, <code class="docutils literal notranslate"><span class="pre">window_listener_no_cleanup</span></code> → steps 5 and 8.
+For <code class="docutils literal notranslate"><span class="pre">window_listener_no_cleanup</span></code>, PsyNet only recognizes cleanup as
+<code class="docutils literal notranslate"><span class="pre">return</span> <span class="pre">()</span> <span class="pre">=&gt;</span> <span class="pre">{</span> <span class="pre">...</span> <span class="pre">}</span></code>, <code class="docutils literal notranslate"><span class="pre">return</span> <span class="pre">function</span> <span class="pre">cleanup()</span> <span class="pre">{</span> <span class="pre">...</span> <span class="pre">}</span></code>,
+<code class="docutils literal notranslate"><span class="pre">psynet.addPageCleanupCallback(...)</span></code>, or <code class="docutils literal notranslate"><span class="pre">psynet.addPageEventListener(...)</span></code>.
+Returning another function reference (for example <code class="docutils literal notranslate"><span class="pre">return</span> <span class="pre">teardown</span></code>) is not
+detected.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">jspsych_html_timeline</span></code> → step 7</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="psynet_14.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">PsyNet 14</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="upgrading_deployment_file_selection.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Migrating deployment file selection</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#orient">0. Orient</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#find-and-migrate-custom-page-templates">1. Find and migrate custom page templates</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#migrate-css">2. Migrate CSS</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#find-deprecated-page-javascript-apis">3. Find deprecated page JavaScript APIs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#migrate-load-once-libraries">4. Migrate load-once libraries</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#migrate-per-page-behavior">5. Migrate per-page behavior</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#migrate-page-variables-to-psynet-var">6. Migrate page variables to <code class="docutils literal notranslate"><span class="pre">psynet.var</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#migrate-jspsych-timelines">7. Migrate JsPsych timelines</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fix-timing-that-assumed-document-load">8. Fix timing that assumed document load</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#migrate-trial-selection-hooks">9. Migrate trial-selection hooks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recruiter-configuration">10. Recruiter configuration</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#leave-ads-and-error-recovery">11. Leave, ads, and error recovery</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#changed-defaults-and-option-markup">12. Changed defaults and option markup</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#set-up-the-experiment-environment">13. Set up the experiment environment</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deployment-files">14. Deployment files</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#failing-participants-and-trial-maker-arguments">15. Failing participants and trial maker arguments</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#response-processing-and-rendering">16. Response processing and rendering</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#groups-and-barriers">17. Groups and barriers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#assets-and-stimuli">18. Assets and stimuli</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#async-jobs">19. Async jobs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exports-and-analysis-scripts">20. Exports and analysis scripts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#validate">21. Validate</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#error-codes">Error codes</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/whats_new/upgrading_to_psynet_14.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitLab
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

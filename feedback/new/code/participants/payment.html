@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Payment | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=c601f6da" />
+<script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../../_static/site.js" defer></script>
+<script src="../../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../../genindex.html">
+<link rel="search" title="Search" href="../../search.html">
+<link rel="next" title="Internationalization" href="internationalization.html">
+<link rel="prev" title="Creating pre-screening tasks" href="creating_prescreening_tasks.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../../learn.html">Learn</a>
+    <a href="../../build.html" aria-current="true">Build</a>
+    <a href="../../run.html">Run</a>
+    <a href="../../demos/index.html">Demos</a>
+    <a href="../../reference/index.html">Reference</a>
+    <a href="../../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="code/participants/payment.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../../learn.html">Learn</a><a href="../../build.html">Build</a><a href="../../run.html">Run</a><a href="../../demos/index.html">Demos</a><a href="../../reference/index.html">Reference</a><a href="../../whats_new/index.html">What's new</a></div>
+  <div><a href="../../developer/index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Build<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Build"><a class="top" href="../../build.html">Build</a><ul>
+      <li><a href="../../design/index.html">Design</a></li>
+      <li class="open"><a href="../index.html">Code</a><p class="caption">Starting a project</p><ul>
+      <li><a href="../project/agentic_programming.html">Working with a coding agent</a></li>
+      <li><a href="../project/creating_an_experiment.html">Starting from a demo or an existing experiment</a></li>
+      <li><a href="../project/experiment_directory.html">Experiment directory</a></li>
+      <li><a href="../project/dependencies.html">Managing dependencies</a></li>
+      <li><a href="../project/running_and_debugging.html">Running and debugging locally</a></li>
+      <li><a href="../project/version_control_with_git.html">Using Git with an experiment</a></li>
+      <li><a href="../project/using_local_psynet_and_dallinger.html">Using a local copy of PsyNet or Dallinger</a></li></ul><p class="caption">Timeline</p><ul>
+      <li><a href="../writing_a_timeline.html">Writing a timeline</a></li></ul><p class="caption">Pages</p><ul>
+      <li><a href="../writing_pages.html">Writing pages</a></li>
+      <li><a href="../pages/control_gallery.html">Control gallery</a></li>
+      <li><a href="../pages/recording.html">Recording video and audio, and handling uploads</a></li>
+      <li><a href="../pages/event_management.html">Event management</a></li>
+      <li><a href="../pages/theming.html">Theming</a></li>
+      <li><a href="../pages/graphics.html">Graphics</a></li>
+      <li><a href="../pages/custom_front_ends.html">Custom front ends</a></li>
+      <li><a href="../pages/custom_routes.html">Exchanging data with the server</a></li>
+      <li><a href="../pages/unity_integration.html">Unity integration</a></li></ul><p class="caption">Trials</p><ul>
+      <li><a href="../writing_a_trial_maker.html">Writing a static trial maker</a></li>
+      <li><a href="../trials/keeping_a_task_on_one_page.html">Keeping a task on one page</a></li>
+      <li><a href="../writing_a_chain_experiment.html">Writing a chain experiment</a></li>
+      <li><a href="../trials/create_and_rate.html">Create and rate</a></li>
+      <li><a href="../trials/participant_and_trial_failure.html">Handling failed participants and trials</a></li></ul><p class="caption">Stimuli and media</p><ul>
+      <li><a href="../using_stimuli.html">Using stimuli and media</a></li>
+      <li><a href="../stimuli_on_s3.html">Hosting stimuli on S3</a></li>
+      <li><a href="../trials/assets.html">Managing assets</a></li></ul><p class="caption">Participants</p><ul>
+      <li><a href="consent.html">Consent</a></li>
+      <li><a href="prescreening_and_questionnaires.html">Pre-screening and questionnaires</a></li>
+      <li><a href="creating_prescreening_tasks.html">Creating pre-screening tasks</a></li>
+      <li><a href="#" aria-current="page">Payment</a></li>
+      <li><a href="internationalization.html">Internationalization</a></li></ul><p class="caption">Groups</p><ul>
+      <li><a href="../multiplayer/writing_a_round_based_experiment.html">Writing a round-based experiment</a></li>
+      <li><a href="../multiplayer/chatroom.html">Chatrooms</a></li>
+      <li><a href="../multiplayer/pseudonyms.html">Pseudonyms</a></li>
+      <li><a href="../multiplayer/synchronization.html">Groups and barriers in detail</a></li>
+      <li><a href="../multiplayer/late_slow_and_leaving_players.html">Late, slow and leaving players: case studies</a></li>
+      <li><a href="../multiplayer/live_game_tutorial.html">Building a live game</a></li>
+      <li><a href="../multiplayer/live_games.html">Live games: reference</a></li>
+      <li><a href="../multiplayer/realtime_interaction.html">Real-time interaction</a></li></ul><p class="caption">Database</p><ul>
+      <li><a href="../project/classes_and_sqlalchemy.html">Querying and storing database objects</a></li></ul><p class="caption">Exercises</p><ul>
+      <li><a href="../exercises/timeline.html">Timeline exercise</a></li>
+      <li><a href="../exercises/graphics.html">Graphics exercise</a></li>
+      <li><a href="../exercises/js_synth.html">JSSynth exercises</a></li>
+      <li><a href="../exercises/donation_game.html">Donation game exercise</a></li></ul></li>
+      <li><a href="../../test/index.html">Test</a></li>
+      <li><a href="../../skills/index.html">Agent Skills</a></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../../build.html">Build</a><span aria-hidden="true">/</span><a href="../index.html">Writing code</a></nav>
+  <article class="doc" role="main">
+  <section id="payment">
+<h1>Payment<a class="headerlink" href="#payment" title="Link to this heading">¶</a></h1>
+<p>A participant’s reward is the sum of a time reward and an optional
+performance reward.
+<a class="reference internal" href="../../reference/api/participant.html#psynet.participant.Participant.calculate_reward" title="psynet.participant.Participant.calculate_reward"><code class="xref py py-meth docutils literal notranslate"><span class="pre">calculate_reward()</span></code></a> returns the reward
+accumulated so far, in the currency set by the <code class="docutils literal notranslate"><span class="pre">currency</span></code> configuration key
+(default <code class="docutils literal notranslate"><span class="pre">$</span></code>).</p>
+<div class="illustration"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 226" class="wide" role="img" aria-label="The reward is a time reward plus a performance reward. It is paid as the base payment plus a bonus, which add up to the same amount" font-family="Inter, system-ui, sans-serif">
+  <text x="24" y="48" font-size="15" font-weight="600" fill="var(--ink, #1b1b1d)">Reward</text>
+  <text x="24" y="68" font-size="13.5" fill="var(--soft, #626266)">what they earn</text>
+  <text x="24" y="132" font-size="15" font-weight="600" fill="var(--ink, #1b1b1d)">Payment</text>
+  <text x="24" y="152" font-size="13.5" fill="var(--soft, #626266)">how they get it</text>
+  <g class="in" style="--i:0">
+    <rect x="170" y="26" width="372" height="48" rx="12" fill="#009fe3"/>
+    <text x="190" y="56" font-size="15" font-weight="600" fill="#fff">Time reward</text>
+    <text x="524" y="56" font-size="15" font-weight="600" text-anchor="end" fill="#fff">£3.00</text>
+  </g>
+  <g class="in" style="--i:1">
+    <rect x="548" y="26" width="148" height="48" rx="12" fill="#f9b233"/>
+    <text x="622" y="48" font-size="13.5" font-weight="600" text-anchor="middle" fill="#1b1b1d">Performance</text>
+    <text x="622" y="65.5" font-size="13.5" font-weight="600" text-anchor="middle" fill="#1b1b1d">£1.20</text>
+  </g>
+  <g class="in" style="--i:2">
+    <rect x="170" y="110" width="248" height="48" rx="12" fill="var(--ink, #1b1b1d)"/>
+    <text x="190" y="140" font-size="15" font-weight="600" fill="var(--on-ink, #fff)">Base payment</text>
+    <text x="400" y="140" font-size="15" font-weight="600" text-anchor="end" fill="var(--on-ink, #fff)">£2.00</text>
+  </g>
+  <g class="in" style="--i:3">
+    <rect x="424" y="110" width="272" height="48" rx="12" fill="#009640"/>
+    <text x="444" y="140" font-size="15" font-weight="600" fill="#fff">Bonus from PsyNet</text>
+    <text x="678" y="140" font-size="15" font-weight="600" text-anchor="end" fill="#fff">£2.20</text>
+  </g>
+  <path d="M170 84v14M696 84v14" fill="none" stroke="var(--line, #c9c9cd)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="294" y="184" font-size="13.5" text-anchor="middle" fill="var(--soft, #626266)">through the platform, set when you advertise</text>
+  <text x="578" y="184" font-size="13.5" text-anchor="middle" fill="var(--soft, #626266)">the rest, at the end</text>
+</svg>
+</div><section id="time-reward">
+<h2>Time reward<a class="headerlink" href="#time-reward" title="Link to this heading">¶</a></h2>
+<p>Every page and trial has a <code class="docutils literal notranslate"><span class="pre">time_estimate</span></code> in seconds. When a participant
+completes part of the timeline, PsyNet adds its time estimate to their time
+credit, and pays that credit at <code class="docutils literal notranslate"><span class="pre">wage_per_hour</span></code> (default <code class="docutils literal notranslate"><span class="pre">9.0</span></code>). New
+experiments set it in <code class="docutils literal notranslate"><span class="pre">config.txt</span></code>:</p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="na">currency</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">£</span>
+<span class="na">wage_per_hour</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">12.0</span>
+</pre></div>
+</div>
+<p>A key can be set in <code class="docutils literal notranslate"><span class="pre">config.txt</span></code> or in the experiment class’s <code class="docutils literal notranslate"><span class="pre">config</span></code>
+dictionary, but not both.</p>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">estimate</span></code> reports the maximum time reward and the duration of the
+longest route through the timeline:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">psynet estimate</span>
+</pre></div>
+</div>
+</section>
+<section id="performance-reward">
+<h2>Performance reward<a class="headerlink" href="#performance-reward" title="Link to this heading">¶</a></h2>
+<p>A performance reward can be allocated after each trial, at the end of a trial
+maker, or both; the two add up.</p>
+<p><a class="reference internal" href="../../reference/api/trial/main.html#psynet.trial.main.Trial.compute_performance_reward" title="psynet.trial.main.Trial.compute_performance_reward"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Trial.compute_performance_reward</span></code></a>
+runs after each trial. It receives the <code class="docutils literal notranslate"><span class="pre">score</span></code> returned by
+<a class="reference internal" href="../../reference/api/trial/main.html#psynet.trial.main.Trial.score_answer" title="psynet.trial.main.Trial.score_answer"><code class="xref py py-meth docutils literal notranslate"><span class="pre">score_answer()</span></code></a>. The <code class="docutils literal notranslate"><span class="pre">static</span></code> demo pays one
+cent per point:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="k">def</span><span class="w"> </span><span class="nf">compute_performance_reward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">score</span><span class="p">):</span>
+        <span class="c1"># Here we give the participant 1 cent per point immediately after each trial.</span>
+        <span class="k">return</span> <span class="mf">0.01</span> <span class="o">*</span> <span class="n">score</span>
+</pre></div>
+</div>
+<p>The trial maker’s
+<a class="reference internal" href="../../reference/api/trial/main.html#psynet.trial.main.NetworkTrialMaker.compute_performance_reward" title="psynet.trial.main.NetworkTrialMaker.compute_performance_reward"><code class="xref py py-meth docutils literal notranslate"><span class="pre">compute_performance_reward</span></code></a>
+runs once at the end of the trial maker, after the final performance check.
+It receives the check’s <code class="docutils literal notranslate"><span class="pre">score</span></code> and <code class="docutils literal notranslate"><span class="pre">passed</span></code> values, and runs only if the
+trial maker has <code class="docutils literal notranslate"><span class="pre">check_performance_at_end=True</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="k">def</span><span class="w"> </span><span class="nf">compute_performance_reward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">score</span><span class="p">,</span> <span class="n">passed</span><span class="p">):</span>
+        <span class="c1"># At the end of the trial maker, we give the participant 1 dollar for each point.</span>
+        <span class="c1"># This is combined with their trial-level performance reward to give their overall performance reward.</span>
+        <span class="k">return</span> <span class="mf">1.0</span> <span class="o">*</span> <span class="n">score</span>
+</pre></div>
+</div>
+<p>Both methods return <code class="docutils literal notranslate"><span class="pre">0.0</span></code> by default. Code outside a trial maker can add to
+the performance reward with
+<code class="docutils literal notranslate"><span class="pre">participant.inc_performance_reward(amount)</span></code>.</p>
+</section>
+<section id="base-payment-and-bonus">
+<h2>Base payment and bonus<a class="headerlink" href="#base-payment-and-bonus" title="Link to this heading">¶</a></h2>
+<p>The recruitment platform pays a fixed <code class="docutils literal notranslate"><span class="pre">base_payment</span></code> (default <code class="docutils literal notranslate"><span class="pre">0.10</span></code>),
+which you set in the configuration and which is advertised with the study.
+When the participant finishes, the recruiter decides the payment and PsyNet
+pays the rest as a bonus:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>bonus = max(0, reward - base_payment)
+</pre></div>
+</div>
+<p>A participant whose reward is at least the base payment receives exactly
+their reward in total. A participant whose reward is below the base payment
+still receives the full base payment and no bonus. Set <code class="docutils literal notranslate"><span class="pre">base_payment</span></code> at or
+below the smallest reward you expect from a successful participant; for a
+timeline without optional parts, that is the reward from
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">estimate</span></code>.</p>
+<p>Prolific requires <code class="docutils literal notranslate"><span class="pre">base_payment</span></code> alone to meet its minimum hourly rate
+(£6 or $8), measured over participants’ median completion time; bonuses
+don’t count. When the recruiter is Prolific, <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">estimate</span></code> warns if
+<code class="docutils literal notranslate"><span class="pre">prolific_estimated_completion_minutes</span></code> is shorter than its estimate, or if
+<code class="docutils literal notranslate"><span class="pre">base_payment</span></code> over the longer of the two durations falls below Prolific’s
+minimum.</p>
+<p>To change how a recruiter computes the payment, subclass it and override
+<a class="reference internal" href="../../reference/api/recruiters.html#psynet.recruiters.PsyNetRecruiterMixin.decide_payment" title="psynet.recruiters.PsyNetRecruiterMixin.decide_payment"><code class="xref py py-meth docutils literal notranslate"><span class="pre">decide_payment()</span></code></a>,
+<a class="reference internal" href="../../reference/api/recruiters.html#psynet.recruiters.PsyNetRecruiterMixin.platform_base_for" title="psynet.recruiters.PsyNetRecruiterMixin.platform_base_for"><code class="xref py py-meth docutils literal notranslate"><span class="pre">platform_base_for()</span></code></a> or
+<a class="reference internal" href="../../reference/api/recruiters.html#psynet.recruiters.PsyNetRecruiterMixin.total_owed" title="psynet.recruiters.PsyNetRecruiterMixin.total_owed"><code class="xref py py-meth docutils literal notranslate"><span class="pre">total_owed()</span></code></a>.</p>
+</section>
+<section id="leaving-early">
+<span id="payment-leaving-early"></span><h2>Leaving early<a class="headerlink" href="#leaving-early" title="Link to this heading">¶</a></h2>
+<p>Participants who fail a check, leave with the footer <strong>Leave</strong> button
+(<code class="docutils literal notranslate"><span class="pre">show_early_exit_button</span></code>), or hit an error are paid for the parts they
+completed. Paid Leave is offered only once their reward reaches
+<code class="docutils literal notranslate"><span class="pre">min_reward_for_paid_early_exit</span></code> (default <code class="docutils literal notranslate"><span class="pre">0.20</span></code>). How the payment is
+split depends on the recruiter:</p>
+<ul class="simple">
+<li><p><strong>Prolific</strong> pays a fixed screen-out amount
+(<code class="docutils literal notranslate"><span class="pre">prolific_unsuccessful_base_payment</span></code>, default <code class="docutils literal notranslate"><span class="pre">0.25</span></code>), and PsyNet tops
+the participant up to their reward with a bonus. With
+<code class="docutils literal notranslate"><span class="pre">prolific_unsuccessful_topup</span> <span class="pre">=</span> <span class="pre">false</span></code>, the time reward is forfeited and
+the participant receives only the screen-out amount plus any performance
+reward. With <code class="docutils literal notranslate"><span class="pre">prolific_pay_unsuccessful</span> <span class="pre">=</span> <span class="pre">false</span></code>, the participant is
+asked to return the submission instead, and their whole reward is paid as
+a bonus. See <a class="reference internal" href="../../deploy/recruiters/prolific.html"><span class="doc">Prolific</span></a>.</p></li>
+<li><p><strong>CINT</strong> (Lucid) pays participants through the panel; PsyNet pays no base
+payment or bonus. See <a class="reference internal" href="../../deploy/recruiters/cint.html"><span class="doc">CINT (Lucid)</span></a>.</p></li>
+<li><p><strong>Lab Recruiter</strong> receives the outcome from PsyNet, and payment follows the
+lab’s payment process. See <a class="reference internal" href="../../deploy/recruiters/lab_recruiter.html"><span class="doc">Lab Recruiter</span></a>.</p></li>
+</ul>
+</section>
+<section id="payment-limits">
+<h2>Payment limits<a class="headerlink" href="#payment-limits" title="Link to this heading">¶</a></h2>
+<p>Three limits protect the budget. They are experiment variables, not
+configuration keys:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">max_participant_payment</span></code> (default <code class="docutils literal notranslate"><span class="pre">25.0</span></code>)</dt><dd><p>The most one participant can receive, base payment included. A bonus that
+would exceed it is reduced to the remaining amount.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">soft_max_experiment_payment</span></code> (default <code class="docutils literal notranslate"><span class="pre">1000.0</span></code>)</dt><dd><p>Recruitment stops once
+<a class="reference internal" href="../../reference/api/experiment.html#psynet.experiment.Experiment.amount_spent" title="psynet.experiment.Experiment.amount_spent"><code class="xref py py-meth docutils literal notranslate"><span class="pre">amount_spent()</span></code></a> reaches this value.
+Participants already in the experiment can still finish and be paid, so
+the total can go past this limit.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">hard_max_experiment_payment</span></code> (default <code class="docutils literal notranslate"><span class="pre">1100.0</span></code>)</dt><dd><p>No bonus is paid beyond this total. A bonus that would exceed it is
+reduced to the remaining amount, or not paid if less than 0.01 remains,
+and the participant’s bonus status is recorded as <code class="docutils literal notranslate"><span class="pre">capped</span></code>. The
+participant’s <code class="docutils literal notranslate"><span class="pre">planned_bonus</span></code> keeps the amount decided before the cap,
+and <code class="docutils literal notranslate"><span class="pre">bonus</span></code> records what was paid.</p>
+</dd>
+</dl>
+<p><a class="reference internal" href="../../reference/api/experiment.html#psynet.experiment.Experiment.amount_spent" title="psynet.experiment.Experiment.amount_spent"><code class="xref py py-meth docutils literal notranslate"><span class="pre">amount_spent()</span></code></a> adds up the base payments
+and bonuses of all participants, including the base payment reserved for
+participants who have started but not finished. When a limit is reached,
+PsyNet emails the experimenter.</p>
+<p>Set the initial values in the <code class="docutils literal notranslate"><span class="pre">variables</span></code> dictionary of the experiment
+class:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Exp</span><span class="p">(</span><span class="n">psynet</span><span class="o">.</span><span class="n">experiment</span><span class="o">.</span><span class="n">Experiment</span><span class="p">):</span>
+    <span class="n">variables</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"max_participant_payment"</span><span class="p">:</span> <span class="mf">10.0</span><span class="p">,</span>
+        <span class="s2">"soft_max_experiment_payment"</span><span class="p">:</span> <span class="mf">500.0</span><span class="p">,</span>
+        <span class="s2">"hard_max_experiment_payment"</span><span class="p">:</span> <span class="mf">550.0</span><span class="p">,</span>
+    <span class="p">}</span>
+</pre></div>
+</div>
+<p>While the experiment runs, the soft and hard experiment limits can be changed
+on the dashboard’s <strong>Monitor &gt; Timeline</strong> page.</p>
+</section>
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="creating_prescreening_tasks.html" rel="prev"><span>Previous</span><b>Creating pre-screening tasks</b></a><a class="next" href="internationalization.html" rel="next"><span>Next</span><b>Internationalization</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#time-reward">Time reward</a></li>
+<li><a class="reference internal" href="#performance-reward">Performance reward</a></li>
+<li><a class="reference internal" href="#base-payment-and-bonus">Base payment and bonus</a></li>
+<li><a class="reference internal" href="#leaving-early">Leaving early</a></li>
+<li><a class="reference internal" href="#payment-limits">Payment limits</a></li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/code/participants/payment.rst">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../../introduction/index.html">About</a>
+    <a href="../../introduction/team.html">Team</a>
+    <a href="../../introduction/citing.html">Cite</a>
+    <a href="../../developer/index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

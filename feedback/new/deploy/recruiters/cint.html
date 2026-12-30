@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>CINT (Lucid) | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=c601f6da" />
+<script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../../_static/site.js" defer></script>
+<script src="../../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../../genindex.html">
+<link rel="search" title="Search" href="../../search.html">
+<link rel="next" title="Lab Recruiter" href="lab_recruiter.html">
+<link rel="prev" title="Prolific" href="prolific.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../../learn.html">Learn</a>
+    <a href="../../build.html">Build</a>
+    <a href="../../run.html" aria-current="true">Run</a>
+    <a href="../../demos/index.html">Demos</a>
+    <a href="../../reference/index.html">Reference</a>
+    <a href="../../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="deploy/recruiters/cint.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../../learn.html">Learn</a><a href="../../build.html">Build</a><a href="../../run.html">Run</a><a href="../../demos/index.html">Demos</a><a href="../../reference/index.html">Reference</a><a href="../../whats_new/index.html">What's new</a></div>
+  <div><a href="../../developer/index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Run<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Run"><a class="top" href="../../run.html">Run</a><ul>
+      <li class="open"><a href="../index.html">Deploy</a><ul>
+      <li><a href="../how_deployment_works.html">How deployment works</a></li>
+      <li><a href="../setting_up_a_server.html">Setting up a server</a></li>
+      <li><a href="../running_a_study.html">Running a study</a></li>
+      <li class="open"><a href="index.html">Choosing a recruiter</a><ul>
+      <li><a href="prolific.html">Prolific</a></li>
+      <li><a href="#" aria-current="page">CINT (Lucid)</a></li>
+      <li><a href="lab_recruiter.html">Lab Recruiter</a></li></ul></li>
+      <li><a href="../reference/index.html">Deployment reference</a></li></ul></li>
+      <li><a href="../../data/index.html">Data</a></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../../run.html">Run</a><span aria-hidden="true">/</span><a href="../index.html">Deploying experiments</a><span aria-hidden="true">/</span><a href="index.html">Choosing a recruiter</a></nav>
+  <article class="doc" role="main">
+  <section id="cint-lucid">
+<span id="lab-deployment-cint"></span><h1>CINT (Lucid)<a class="headerlink" href="#cint-lucid" title="Link to this heading">¶</a></h1>
+<p><a class="reference external" href="https://www.cint.com/">CINT</a> (formerly Lucid) is a survey marketplace
+with participants in many countries and languages. PsyNet still calls it
+Lucid in code, commands and configuration keys. The CINT account
+credentials, <code class="docutils literal notranslate"><span class="pre">lucid_api_key</span></code> and <code class="docutils literal notranslate"><span class="pre">lucid_sha1_hashing_key</span></code>, go in
+<code class="docutils literal notranslate"><span class="pre">~/.dallingerconfig</span></code>.</p>
+<div class="lab-note admonition">
+<p class="admonition-title">In a lab</p>
+<p>CINT accounts are usually held by the lab. Ask your lab administrator
+for the API credentials and the marketplace login.</p>
+</div>
+<section id="experiment-configuration">
+<h2>Experiment configuration<a class="headerlink" href="#experiment-configuration" title="Link to this heading">¶</a></h2>
+<p>Set <code class="docutils literal notranslate"><span class="pre">wage_per_hour</span></code> to the minimum wage in the target country (one
+source is
+<a class="reference external" href="https://docs.google.com/spreadsheets/d/1Yl-eEsLTxFAVyZECZfRQnDlYM8ykY9xlJpnsTpi5oKQ/edit">this spreadsheet</a>).
+Put the duration in the title, plus Chrome, headphones or a microphone if
+needed, but not the payment.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Exp</span><span class="p">(</span><span class="n">psynet</span><span class="o">.</span><span class="n">experiment</span><span class="o">.</span><span class="n">Experiment</span><span class="p">):</span>
+    <span class="n">config</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="o">**</span><span class="n">recruiter_settings</span><span class="p">,</span>
+        <span class="s2">"initial_recruitment_size"</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span>
+        <span class="s2">"locale"</span><span class="p">:</span> <span class="n">LOCALE</span><span class="p">,</span>  <span class="c1"># ISO 639-1 code of the experiment language, e.g. "tr"</span>
+        <span class="s2">"auto_recruit"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="s2">"wage_per_hour"</span><span class="p">:</span> <span class="mf">6.5</span><span class="p">,</span>  <span class="c1"># minimum wage of the target country</span>
+        <span class="s2">"publish_experiment"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="s2">"title"</span><span class="p">:</span> <span class="s2">"Put your experiment title here (Chrome browser, ~XX mins)"</span><span class="p">,</span>
+        <span class="s2">"contact_email_on_error"</span><span class="p">:</span> <span class="s2">"you@example.org"</span><span class="p">,</span>
+    <span class="p">}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">recruiter_settings</span></code> comes from
+<a class="reference internal" href="../../reference/api/recruiters.html#psynet.recruiters.get_lucid_settings" title="psynet.recruiters.get_lucid_settings"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_lucid_settings()</span></code></a>, which sets the recruiter
+and loads the qualification file. It also sets <code class="docutils literal notranslate"><span class="pre">currency</span></code> to <code class="docutils literal notranslate"><span class="pre">&quot;EUR&quot;</span></code>
+and <code class="docutils literal notranslate"><span class="pre">show_reward</span></code> to <code class="docutils literal notranslate"><span class="pre">False</span></code>; CINT recruitment fails with
+<code class="docutils literal notranslate"><span class="pre">show_reward</span> <span class="pre">=</span> <span class="pre">True</span></code>. Its parameters:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">lucid_recruitment_config_path</span></code>: path to the qualification JSON
+file (see <a class="reference internal" href="#lab-deployment-cint-qualifications"><span class="std std-ref">Qualifications</span></a>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">termination_time_in_s</span></code>: the maximum time a participant can spend
+on the experiment.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">initial_response_within_s</span></code>: participants who do not reach the
+consent page within this time are terminated (default 180).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bid_incidence</span></code>: the expected percentage of participants who pass
+the qualifications (default 66). Set it to a realistic value, but as
+high as possible, and adjust it from the CINT reports.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">inactivity_timeout_in_s</span></code>: participants who do not click, type, or
+move the mouse for this long are terminated (default 120).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">no_focus_timeout_in_s</span></code>: participants who move the mouse outside the
+window or open another tab for this long are terminated (default 60).
+<strong>This applies on all pages</strong>, so choose a realistic value.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">aggressive_no_focus_timeout_in_s</span></code>: the same, but used on the
+qualification verification pages (default 3). Verify the
+qualifications on the first page to remove careless participants
+early.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">collects_pii</span></code>: whether the survey collects personally identifiable
+information (default <code class="docutils literal notranslate"><span class="pre">False</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">debug_recruiter</span></code>: set to <code class="docutils literal notranslate"><span class="pre">True</span></code> only for local testing. <code class="docutils literal notranslate"><span class="pre">psynet</span>
+<span class="pre">debug</span> <span class="pre">local</span></code> then uses <code class="docutils literal notranslate"><span class="pre">dev-lucid-recruiter</span></code>, which runs the CINT
+recruitment code but simulates the server’s requests to CINT instead of
+sending them, so no survey is created. At the end, the participant’s
+browser is still sent to CINT, which shows an error page. Remote debug
+deployments such as <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">ssh</span></code> still use the real recruiter
+and create a survey on CINT.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">psynet.recruiters</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_lucid_settings</span>
+
+<span class="n">recruiter_settings</span> <span class="o">=</span> <span class="n">get_lucid_settings</span><span class="p">(</span>
+    <span class="n">lucid_recruitment_config_path</span><span class="o">=</span><span class="n">LUCID_CONFIG_PATH</span><span class="p">,</span>
+    <span class="n">termination_time_in_s</span><span class="o">=</span><span class="mi">120</span> <span class="o">*</span> <span class="mi">60</span><span class="p">,</span>
+    <span class="n">debug_recruiter</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">initial_response_within_s</span><span class="o">=</span><span class="mi">180</span><span class="p">,</span>
+    <span class="n">bid_incidence</span><span class="o">=</span><span class="mi">66</span><span class="p">,</span>
+    <span class="n">inactivity_timeout_in_s</span><span class="o">=</span><span class="mi">120</span><span class="p">,</span>
+    <span class="n">no_focus_timeout_in_s</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span>
+    <span class="n">aggressive_no_focus_timeout_in_s</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">get_lucid_settings</span></code> reads the qualification file when <code class="docutils literal notranslate"><span class="pre">experiment.py</span></code>
+is imported, so the file must exist before any local run or test.</p>
+<p>Set <code class="docutils literal notranslate"><span class="pre">publish_experiment</span></code> in the config as well, because CINT deployment
+stops with an error when it is missing. With <code class="docutils literal notranslate"><span class="pre">True</span></code>, a live deployment sets
+the survey live immediately. With <code class="docutils literal notranslate"><span class="pre">False</span></code>, the survey is created without
+going live, so you can check it in the marketplace first.</p>
+<section id="consent">
+<h3>Consent<a class="headerlink" href="#consent" title="Link to this heading">¶</a></h3>
+<p>CINT recruitment requires <code class="docutils literal notranslate"><span class="pre">LucidConsent</span></code> as the first consent page,
+optionally followed by <code class="docutils literal notranslate"><span class="pre">AudiovisualConsent</span></code> or <code class="docutils literal notranslate"><span class="pre">OpenScienceConsent</span></code>.
+Deployment fails with any other combination.</p>
+</section>
+</section>
+<section id="qualifications">
+<span id="lab-deployment-cint-qualifications"></span><h2>Qualifications<a class="headerlink" href="#qualifications" title="Link to this heading">¶</a></h2>
+<p>Qualifications decide which panel members can take the survey. CINT has a
+standard qualification library, and each CINT account can add its own
+custom qualifications.</p>
+<div class="lab-note admonition">
+<p class="admonition-title">In a lab</p>
+<p>Check your lab’s internal deployment documentation for custom
+qualifications available on the lab’s CINT account.</p>
+</div>
+<section id="standard-cint-qualifications">
+<h3>Standard CINT qualifications<a class="headerlink" href="#standard-cint-qualifications" title="Link to this heading">¶</a></h3>
+<p>Every account has the standard qualifications, for example <strong>HAS_AUDIO</strong>,
+which checks that the participant can play audio.</p>
+</section>
+<section id="languages-and-countries">
+<h3>Languages and countries<a class="headerlink" href="#languages-and-countries" title="Link to this heading">¶</a></h3>
+<p>CINT identifies languages with three capital letters and countries with two.
+These are CINT’s own codes, not always ISO codes. To list them, run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>lucid<span class="w"> </span>locale
+</pre></div>
+</div>
+</section>
+<section id="creating-qualification-files">
+<h3>Creating qualification files<a class="headerlink" href="#creating-qualification-files" title="Link to this heading">¶</a></h3>
+<p>Each language and country needs a qualification JSON file, which PsyNet
+uses at deployment to set up the survey’s qualifications. Generate the files
+with <a class="reference internal" href="../../reference/api/lucid.html#psynet.lucid.qualifications.create_lucid_recruitment_config" title="psynet.lucid.qualifications.create_lucid_recruitment_config"><code class="xref py py-func docutils literal notranslate"><span class="pre">create_lucid_recruitment_config()</span></code></a>,
+for example in a script that you adapt:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">tqdm</span><span class="w"> </span><span class="kn">import</span> <span class="n">tqdm</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">psynet.lucid.qualifications</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_lucid_recruitment_config</span>
+
+<span class="n">country_language_tags</span> <span class="o">=</span> <span class="p">((</span><span class="s2">"DUT"</span><span class="p">,</span> <span class="s2">"NL"</span><span class="p">),)</span>
+
+<span class="k">for</span> <span class="n">language_tag</span><span class="p">,</span> <span class="n">country_tag</span> <span class="ow">in</span> <span class="n">tqdm</span><span class="p">(</span><span class="n">country_language_tags</span><span class="p">):</span>
+    <span class="n">config_path</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"qualifications/lucid/lucid-</span><span class="si">{</span><span class="n">language_tag</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">country_tag</span><span class="si">}</span><span class="s2">.json"</span>
+
+    <span class="n">create_lucid_recruitment_config</span><span class="p">(</span>
+        <span class="n">language_tag</span><span class="o">=</span><span class="n">language_tag</span><span class="p">,</span>
+        <span class="n">country_tag</span><span class="o">=</span><span class="n">country_tag</span><span class="p">,</span>
+        <span class="n">question_answer_dict</span><span class="o">=</span><span class="p">{</span>
+            <span class="s2">"HAS_AUDIO"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Yes"</span><span class="p">],</span>
+        <span class="p">},</span>
+        <span class="n">config_path</span><span class="o">=</span><span class="n">config_path</span><span class="p">,</span>
+        <span class="n">debug</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+<p>Generating the file needs the CINT API credentials. The keys of
+<code class="docutils literal notranslate"><span class="pre">question_answer_dict</span></code> must be qualification names on your CINT account;
+otherwise <code class="docutils literal notranslate"><span class="pre">create_lucid_recruitment_config</span></code> raises <code class="docutils literal notranslate"><span class="pre">Unknown</span> <span class="pre">question</span></code>.
+The function also adds some qualifications itself: <code class="docutils literal notranslate"><span class="pre">TIMEOUT</span> <span class="pre">v1</span></code> with the
+answer <code class="docutils literal notranslate"><span class="pre">Agree</span></code>; mobile and tablet exclusions unless
+<code class="docutils literal notranslate"><span class="pre">allow_mobile_devices</span></code> is set; and a Chrome requirement when
+<code class="docutils literal notranslate"><span class="pre">force_google_chrome</span></code> is set. <code class="docutils literal notranslate"><span class="pre">debug=True</span></code> prints the English and
+translated text of each qualification.</p>
+<p>In <code class="docutils literal notranslate"><span class="pre">experiment.py</span></code>, point <code class="docutils literal notranslate"><span class="pre">get_lucid_settings</span></code> at the file for the
+language and country you are recruiting:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">LANGUAGE</span> <span class="o">=</span> <span class="s2">"DUT"</span>  <span class="c1"># CINT language code, not the ISO code</span>
+<span class="n">COUNTRY</span> <span class="o">=</span> <span class="s2">"NL"</span>  <span class="c1"># CINT country code, not always the ISO code</span>
+<span class="n">LOCALE</span> <span class="o">=</span> <span class="s2">"nl"</span>  <span class="c1"># ISO 639-1 code of the experiment language</span>
+<span class="n">LUCID_CONFIG_PATH</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"qualifications/lucid/lucid-</span><span class="si">{</span><span class="n">LANGUAGE</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">COUNTRY</span><span class="si">}</span><span class="s2">.json"</span>
+</pre></div>
+</div>
+</section>
+<section id="confirming-qualifications-in-the-experiment">
+<h3>Confirming qualifications in the experiment<a class="headerlink" href="#confirming-qualifications-in-the-experiment" title="Link to this heading">¶</a></h3>
+<p>Ask the key qualification questions again at the start of the experiment.
+Participants who meet the criteria continue, and those who don’t are
+terminated before they spend time on the study, which improves data quality.
+<a class="reference internal" href="../../reference/api/lucid.html#psynet.lucid.qualifications.verify_lucid_qualifications" title="psynet.lucid.qualifications.verify_lucid_qualifications"><code class="xref py py-func docutils literal notranslate"><span class="pre">verify_lucid_qualifications()</span></code></a> asks the
+qualification questions from the file and ends the experiment for answers the
+qualification doesn’t allow:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">psynet.experiment</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">psynet.consent</span><span class="w"> </span><span class="kn">import</span> <span class="n">LucidConsent</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">psynet.timeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">Timeline</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">psynet.page</span><span class="w"> </span><span class="kn">import</span> <span class="n">SuccessfulEndPage</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">psynet.lucid.qualifications</span><span class="w"> </span><span class="kn">import</span> <span class="n">verify_lucid_qualifications</span>
+
+<span class="n">LANGUAGE</span> <span class="o">=</span> <span class="s2">"DUT"</span>
+<span class="n">COUNTRY</span> <span class="o">=</span> <span class="s2">"NL"</span>
+<span class="n">LUCID_CONFIG_PATH</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"qualifications/lucid/lucid-</span><span class="si">{</span><span class="n">LANGUAGE</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">COUNTRY</span><span class="si">}</span><span class="s2">.json"</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Exp</span><span class="p">(</span><span class="n">psynet</span><span class="o">.</span><span class="n">experiment</span><span class="o">.</span><span class="n">Experiment</span><span class="p">):</span>
+    <span class="n">timeline</span> <span class="o">=</span> <span class="n">Timeline</span><span class="p">(</span>
+        <span class="n">verify_lucid_qualifications</span><span class="p">(</span><span class="n">LUCID_CONFIG_PATH</span><span class="p">),</span>
+        <span class="n">LucidConsent</span><span class="p">(),</span>
+        <span class="n">SuccessfulEndPage</span><span class="p">(),</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+<p>To ask only some of the questions, pass <code class="docutils literal notranslate"><span class="pre">question_names</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">verify_lucid_qualifications</span><span class="p">(</span>
+    <span class="n">LUCID_CONFIG_PATH</span><span class="p">,</span>
+    <span class="n">question_names</span><span class="o">=</span><span class="p">[</span><span class="s2">"HAS_AUDIO"</span><span class="p">],</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="after-deploying">
+<h2>After deploying<a class="headerlink" href="#after-deploying" title="Link to this heading">¶</a></h2>
+<p>After you deploy, log in to the CINT marketplace. Then open the dashboard
+link printed in the terminal and open <strong>Recruiter &gt; Lucid</strong>, which links to
+the marketplace pages for the survey and shows its reports.</p>
+<img alt="../../_images/dashboard-lucid-tab.png" src="../../_images/dashboard-lucid-tab.png" style="width: 8.5in;" />
+<ol class="arabic">
+<li><p><strong>Check the qualifications.</strong> Click <strong>Qualifications</strong> to open the
+survey’s qualifications on the marketplace and check that they are set
+correctly.</p>
+<img alt="../../_images/dashboard-qualifications-button.png" src="../../_images/dashboard-qualifications-button.png" style="width: 8.5in;" />
+<img alt="../../_images/survey-qualifications.png" src="../../_images/survey-qualifications.png" style="width: 8.5in;" />
+</li>
+<li><p><strong>Set the quota.</strong> Click <strong>Quota</strong> to open the survey’s quota settings on
+the marketplace.</p>
+<img alt="../../_images/dashboard-quota-button.png" src="../../_images/dashboard-quota-button.png" style="width: 8.5in;" />
+<p>CINT counts a quota in one of two ways. With <strong>Completes</strong> (the default),
+the survey fills as respondents complete it. With <strong>Prescreens</strong>, it
+fills as respondents complete the marketplace prescreener. Switching to
+<strong>Prescreens</strong> with a small quota at the start limits how many
+participants arrive at once, which protects the server from overload and
+the experiment from crashing. Under <strong>CALCULATION TYPE</strong>, choose
+<strong>Prescreens</strong> and start with a quota such as 10, then raise it as the
+experiment runs smoothly. Switch back to <strong>Completes</strong> if recruitment
+slows down.</p>
+<img alt="../../_images/quota-calculation-type.png" src="../../_images/quota-calculation-type.png" style="width: 8.5in;" />
+</li>
+</ol>
+</section>
+<section id="monitoring">
+<span id="lab-deployment-cint-monitoring"></span><h2>Monitoring<a class="headerlink" href="#monitoring" title="Link to this heading">¶</a></h2>
+<p>The dashboard’s <strong>Recruiter &gt; Lucid</strong> page shows the survey’s reports.
+Participants can’t contact you through CINT, so check these reports and the
+dashboard’s errors regularly.</p>
+<ol class="arabic">
+<li><p>Check how many participants are working, terminated and completed. Check
+the <strong>Termination reasons</strong> too, as they can reveal a problem with the
+experiment.</p>
+<img alt="../../_images/dashboard-status.png" src="../../_images/dashboard-status.png" style="width: 8.5in;" />
+</li>
+<li><p>Check the survey metrics. They settle only after the survey has run for
+a while, so early values can be misleading.</p>
+<ul class="simple">
+<li><p><strong>Conversion rate</strong>: the percentage of respondents who complete the
+study after leaving the marketplace prescreener. Aim for more than
+10%. To raise it, build quotas into the marketplace so that
+respondents aren’t turned away by quotas in the experiment itself.</p></li>
+<li><p><strong>Dropoff rate</strong>: the percentage of respondents who passed the
+qualifications but didn’t return to the marketplace. Aim for less
+than 20%. If it is higher, look for setup errors, for example in
+routing or in how images and videos are displayed.</p></li>
+<li><p><strong>Incidence rate</strong>: the percentage of respondents expected to qualify
+after qualification targeting. It comes from the <code class="docutils literal notranslate"><span class="pre">bid_incidence</span></code>
+argument of <code class="docutils literal notranslate"><span class="pre">get_lucid_settings</span></code> (default 66). Keep it as high as is
+realistic.</p></li>
+<li><p><strong>EPC (earnings per click)</strong>: the gross amount in dollars a supplier
+can expect for each respondent they send to the survey, which shows
+whether the survey is priced well. $0.20 to $0.30 is healthy; below
+$0.15, the survey struggles to attract respondents.</p></li>
+</ul>
+<img alt="../../_images/dashboard-metrics.png" src="../../_images/dashboard-metrics.png" style="width: 8.5in;" />
+</li>
+<li><p>Check the <strong>Respondents</strong> graph for how many participants enter the
+survey over time. If the number is falling off, adjust the quota.</p>
+<img alt="../../_images/respondents-over-time.png" src="../../_images/respondents-over-time.png" style="width: 8.5in;" />
+</li>
+<li><p>Check participant status on each survey page. Click a bar to see the
+participant IDs and termination reasons. A high termination rate early
+in the survey is normal.</p>
+<img alt="../../_images/responses-per-participant.png" src="../../_images/responses-per-participant.png" style="width: 8.5in;" />
+</li>
+<li><p>Check the completion and termination <strong>LOI</strong> (length of interview). The
+completion LOI should match your time estimate, and the termination LOI
+should be as low as possible. If either is higher than expected, look for
+errors in the experiment.</p>
+<img alt="../../_images/length-of-interview.png" src="../../_images/length-of-interview.png" style="width: 8.5in;" />
+</li>
+</ol>
+</section>
+<section id="ending-the-study">
+<h2>Ending the study<a class="headerlink" href="#ending-the-study" title="Link to this heading">¶</a></h2>
+<p>PsyNet ends the survey for you. Once the participants who have finished plus
+those still working cover the target, it pauses entry by lowering the
+survey’s quota, and it sets the survey to <strong>Complete</strong> once nobody is still
+working; if some of them fail and more participants are needed, it reopens
+entry. Don’t set the survey to <strong>Complete</strong> yourself while participants are
+still working: Lucid records anyone who returns after that as “Survey Closed”
+rather than as a complete. To stop early, first stop new entrants by lowering the
+survey’s quota to the number of completes it already has, wait until no
+participants are working, then set it to <strong>Complete</strong>.</p>
+<p>Then export the data again before destroying the app (see
+<a class="reference internal" href="../running_a_study.html"><span class="doc">Running a study</span></a>).</p>
+<img alt="../../_images/termination.png" src="../../_images/termination.png" style="width: 8.5in;" />
+<section id="reconciling-participants">
+<h3>Reconciling participants<a class="headerlink" href="#reconciling-participants" title="Link to this heading">¶</a></h3>
+<p>If participants were terminated for the wrong reason, or the experiment
+had errors, reconcile the survey once its status is <strong>Complete</strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>lucid<span class="w"> </span>compensate<span class="w"> </span>SURVEY_NUMBER<span class="w"> </span>RID_1<span class="w"> </span>RID_2<span class="w"> </span><span class="o">[</span>…<span class="o">]</span><span class="w"> </span>RID_N
+</pre></div>
+</div>
+<p>The command marks the listed RIDs as completed and every other participant
+as terminated. List every RID that should count as completed, <strong>including
+those already marked as completed</strong>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>The <a class="reference internal" href="../../skills/prepare-for-cint.html"><span class="doc">Prepare for Cint</span></a> skill walks through preparing an
+experiment for CINT.</p>
+</div>
+</section>
+</section>
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="prolific.html" rel="prev"><span>Previous</span><b>Prolific</b></a><a class="next" href="lab_recruiter.html" rel="next"><span>Next</span><b>Lab Recruiter</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#experiment-configuration">Experiment configuration</a><ul>
+<li><a class="reference internal" href="#consent">Consent</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#qualifications">Qualifications</a><ul>
+<li><a class="reference internal" href="#standard-cint-qualifications">Standard CINT qualifications</a></li>
+<li><a class="reference internal" href="#languages-and-countries">Languages and countries</a></li>
+<li><a class="reference internal" href="#creating-qualification-files">Creating qualification files</a></li>
+<li><a class="reference internal" href="#confirming-qualifications-in-the-experiment">Confirming qualifications in the experiment</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#after-deploying">After deploying</a></li>
+<li><a class="reference internal" href="#monitoring">Monitoring</a></li>
+<li><a class="reference internal" href="#ending-the-study">Ending the study</a><ul>
+<li><a class="reference internal" href="#reconciling-participants">Reconciling participants</a></li>
+</ul>
+</li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/deploy/recruiters/cint.rst">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../../introduction/index.html">About</a>
+    <a href="../../introduction/team.html">Team</a>
+    <a href="../../introduction/citing.html">Cite</a>
+    <a href="../../developer/index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Package-owned static resources | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=c601f6da" />
+<script src="../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../_static/site.js" defer></script>
+<script src="../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../genindex.html">
+<link rel="search" title="Search" href="../search.html">
+<link rel="prev" title="Making a release" href="making_a_release.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../learn.html">Learn</a>
+    <a href="../build.html">Build</a>
+    <a href="../run.html">Run</a>
+    <a href="../demos/index.html">Demos</a>
+    <a href="../reference/index.html">Reference</a>
+    <a href="../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="developer/package_static_resources.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../learn.html">Learn</a><a href="../build.html">Build</a><a href="../run.html">Run</a><a href="../demos/index.html">Demos</a><a href="../reference/index.html">Reference</a><a href="../whats_new/index.html">What's new</a></div>
+  <div><a href="index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Contributing<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Contributing"><a class="top" href="index.html">Contributing</a><p class="caption">Getting set up</p><ul>
+      <li><a href="additional_developer_installation.html">Setting up a development checkout</a></li></ul><p class="caption">Making changes</p><ul>
+      <li><a href="contributing_a_feature_or_bugfix.html">Contributing a feature/bugfix</a></li>
+      <li><a href="branch_review.html">Branch review in Cursor</a></li>
+      <li><a href="skills/index.html">Maintainer skills</a></li>
+      <li><a href="running_tests.html">Running tests</a></li>
+      <li><a href="asv_performance_tests.html">ASV performance tests</a></li>
+      <li><a href="https://psynetdev.gitlab.io/PsyNet/benchmarks/">Benchmarks</a></li></ul><p class="caption">How PsyNet works</p><ul>
+      <li><a href="page_lifecycle.html">Page rendering and lifecycle</a></li>
+      <li><a href="failure_semantics.html">Failure semantics</a></li>
+      <li><a href="synchronization_internals.html">Synchronization internals</a></li>
+      <li><a href="timeline_hold_traces.html">Timeline-hold traces and invariants</a></li>
+      <li><a href="sqlalchemy_performance.html">SQLAlchemy performance investigation notes</a></li></ul><p class="caption">Documentation and translation</p><ul>
+      <li><a href="updating_documentation.html">Updating documentation</a></li>
+      <li><a href="page_blocks.html">Page blocks</a></li>
+      <li><a href="translating_psynet.html">Translating PsyNet</a></li>
+      <li><a href="../dashboards/translation.html">Translation dashboard</a></li></ul><p class="caption">Releases</p><ul>
+      <li><a href="making_a_release.html">Making a release</a></li></ul><p class="caption">Extending PsyNet</p><ul>
+      <li><a href="#" aria-current="page">Package-owned static resources</a></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="index.html">Contributing</a></nav>
+  <article class="doc" role="main">
+  <section id="package-owned-static-resources">
+<h1>Package-owned static resources<a class="headerlink" href="#package-owned-static-resources" title="Link to this heading">¶</a></h1>
+<p>PsyNet components can be distributed in third-party Python packages. These
+packages should own and publish their JavaScript, CSS, images, and other static
+files rather than asking experiment authors to copy files into each
+experiment’s <code class="docutils literal notranslate"><span class="pre">static</span></code> directory.</p>
+<p>PsyNet discovers package-owned static roots through the <code class="docutils literal notranslate"><span class="pre">psynet.static</span></code>
+Python entry-point group. Discovery happens while deployment files are
+assembled, before dynamic PageMakers need to instantiate their components.</p>
+<section id="package-layout">
+<h2>Package layout<a class="headerlink" href="#package-layout" title="Link to this heading">¶</a></h2>
+<p>The simplest registration uses a conventional <code class="docutils literal notranslate"><span class="pre">static</span></code> directory inside the
+import package:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>my_components/
+    __init__.py
+    controls.py
+    static/
+        vendor/
+            chart.js
+        rating-control.js
+        rating-control.css
+</pre></div>
+</div>
+<p>Register the import package in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>:</p>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[project.entry-points.</span><span class="s2">"psynet.static"</span><span class="k">]</span>
+<span class="n">my-components</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"my_components"</span>
+</pre></div>
+</div>
+<p>Loading this entry point imports <code class="docutils literal notranslate"><span class="pre">my_components</span></code> during experiment setup.
+Packages with expensive or side-effectful <code class="docutils literal notranslate"><span class="pre">__init__.py</span></code> files should use the
+callable form described below from a lightweight submodule instead.</p>
+<p>PsyNet publishes this directory at:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/static/packages/my-components/
+</pre></div>
+</div>
+<p>Entry-point names form URL namespaces. Dots, underscores, and hyphens are
+canonicalized to lowercase hyphens, so <code class="docutils literal notranslate"><span class="pre">my_components</span></code> and
+<code class="docutils literal notranslate"><span class="pre">my.components</span></code> both become <code class="docutils literal notranslate"><span class="pre">my-components</span></code> and therefore conflict.</p>
+</section>
+<section id="using-package-urls">
+<h2>Using package URLs<a class="headerlink" href="#using-package-urls" title="Link to this heading">¶</a></h2>
+<p>Use <a class="reference internal" href="../reference/api/static_resources.html#psynet.static_resources.package_static_url" title="psynet.static_resources.package_static_url"><code class="xref py py-func docutils literal notranslate"><span class="pre">psynet.static_resources.package_static_url()</span></code></a> rather than constructing
+package URLs manually:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">psynet.modular_page</span><span class="w"> </span><span class="kn">import</span> <span class="n">Control</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">psynet.static_resources</span><span class="w"> </span><span class="kn">import</span> <span class="n">package_static_url</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">RatingControl</span><span class="p">(</span><span class="n">Control</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_js_dependencies</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">[</span>
+            <span class="n">package_static_url</span><span class="p">(</span>
+                <span class="s2">"my-components"</span><span class="p">,</span>
+                <span class="s2">"vendor/chart.js"</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_js_page_modules</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">[</span>
+            <span class="n">package_static_url</span><span class="p">(</span>
+                <span class="s2">"my-components"</span><span class="p">,</span>
+                <span class="s2">"rating-control.js"</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">]</span>
+</pre></div>
+</div>
+<p>The helper canonicalizes the namespace, URL-escapes safe relative paths, and
+rejects absolute paths, URL schemes, backslashes, query strings, fragments, and
+<code class="docutils literal notranslate"><span class="pre">..</span></code> traversal.</p>
+</section>
+<section id="custom-resource-roots">
+<h2>Custom resource roots<a class="headerlink" href="#custom-resource-roots" title="Link to this heading">¶</a></h2>
+<p>If the package cannot use the conventional <code class="docutils literal notranslate"><span class="pre">static</span></code> directory, its entry
+point may load a callable returning another package resource root:</p>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[project.entry-points.</span><span class="s2">"psynet.static"</span><span class="k">]</span>
+<span class="n">my-components</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"my_components.assets:static_root"</span>
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">importlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">resources</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">static_root</span><span class="p">():</span>
+    <span class="k">return</span> <span class="n">resources</span><span class="o">.</span><span class="n">files</span><span class="p">(</span><span class="s2">"my_components"</span><span class="p">)</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="s2">"web_assets"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The callable must return a path-like resource directory supporting
+<code class="docutils literal notranslate"><span class="pre">is_dir()</span></code>. Missing or invalid roots fail before deployment.</p>
+</section>
+<section id="filesystem-and-zip-backed-packages">
+<h2>Filesystem and zip-backed packages<a class="headerlink" href="#filesystem-and-zip-backed-packages" title="Link to this heading">¶</a></h2>
+<p>Dallinger requires ordinary filesystem paths when collating deployment files.
+If <code class="docutils literal notranslate"><span class="pre">importlib.resources</span></code> returns a non-filesystem Traversable, such as a
+<code class="docutils literal notranslate"><span class="pre">zipfile.Path</span></code>, PsyNet copies that root into a process-lifetime temporary
+directory before staging. Normal filesystem roots are used directly.</p>
+<p>Discovery is cached for the process lifetime. Development tools or tests that
+install plugins in an already running process can call
+<a class="reference internal" href="../reference/api/static_resources.html#psynet.static_resources.clear_static_package_cache" title="psynet.static_resources.clear_static_package_cache"><code class="xref py py-func docutils literal notranslate"><span class="pre">psynet.static_resources.clear_static_package_cache()</span></code></a> to rediscover entry
+points and remove materialized temporary roots. Normal deployments should
+install all packages before the process starts.</p>
+</section>
+<section id="packaging-requirements">
+<h2>Packaging requirements<a class="headerlink" href="#packaging-requirements" title="Link to this heading">¶</a></h2>
+<p>The static directory must be included in the built wheel and source
+distribution. Package authors should inspect the wheel contents or install the
+wheel into a clean environment as part of CI; editable installs can hide
+missing build-inclusion rules.</p>
+<p>For Hatch, a package included in the wheel normally includes its <code class="docutils literal notranslate"><span class="pre">static</span></code>
+subdirectory automatically. An explicit configuration can make the intention
+clear:</p>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[tool.hatch.build.targets.wheel]</span>
+<span class="n">include</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"/my_components"</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>For setuptools, declare the package data:</p>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[tool.setuptools.package-data]</span>
+<span class="n">my_components</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"static/**/*"</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>Always inspect the built wheel, because build-backend defaults differ.</p>
+</section>
+<section id="registration-and-staging">
+<h2>Registration and staging<a class="headerlink" href="#registration-and-staging" title="Link to this heading">¶</a></h2>
+<p>During <code class="xref py py-meth docutils literal notranslate"><span class="pre">psynet.experiment.Experiment.extra_files()</span></code>, PsyNet:</p>
+<ol class="arabic simple">
+<li><p>discovers all installed <code class="docutils literal notranslate"><span class="pre">psynet.static</span></code> entry points;</p></li>
+<li><p>canonicalizes and sorts namespaces deterministically;</p></li>
+<li><p>rejects duplicate namespaces with both distribution names;</p></li>
+<li><p>imports each package or calls its root provider;</p></li>
+<li><p>validates that the static root exists;</p></li>
+<li><p>stages it under <code class="docutils literal notranslate"><span class="pre">/static/packages/&lt;namespace&gt;</span></code>.</p></li>
+</ol>
+<p>Registration is package-level rather than component-instance-level. This is
+important because components created by dynamic PageMakers may not exist when
+deployment files are collected.</p>
+</section>
+<section id="security-and-ownership">
+<h2>Security and ownership<a class="headerlink" href="#security-and-ownership" title="Link to this heading">¶</a></h2>
+<p>Packages cannot choose arbitrary static destinations. PsyNet derives the
+destination from the validated entry-point name and validates resource URLs
+independently.</p>
+<p>Installed entry-point packages are trusted Python plugins: their entry-point
+module or callable executes during experiment setup. Experiments should depend
+only on component packages they trust.</p>
+</section>
+<section id="psynet-s-own-resources">
+<h2>PsyNet’s own resources<a class="headerlink" href="#psynet-s-own-resources" title="Link to this heading">¶</a></h2>
+<p>PsyNet registers its bundled <code class="docutils literal notranslate"><span class="pre">psynet/static</span></code> root through the same
+<code class="docutils literal notranslate"><span class="pre">psynet.static</span></code> entry-point protocol under the <code class="docutils literal notranslate"><span class="pre">psynet</span></code> namespace. Existing
+legacy built-in URLs remain as explicit aliases while components migrate to
+namespaced package URLs. Only migrated assets live in <code class="docutils literal notranslate"><span class="pre">psynet/static</span></code>, so the
+new package mount does not duplicate PsyNet’s complete legacy resource tree.</p>
+</section>
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="making_a_release.html" rel="prev"><span>Previous</span><b>Making a release</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#package-layout">Package layout</a></li>
+<li><a class="reference internal" href="#using-package-urls">Using package URLs</a></li>
+<li><a class="reference internal" href="#custom-resource-roots">Custom resource roots</a></li>
+<li><a class="reference internal" href="#filesystem-and-zip-backed-packages">Filesystem and zip-backed packages</a></li>
+<li><a class="reference internal" href="#packaging-requirements">Packaging requirements</a></li>
+<li><a class="reference internal" href="#registration-and-staging">Registration and staging</a></li>
+<li><a class="reference internal" href="#security-and-ownership">Security and ownership</a></li>
+<li><a class="reference internal" href="#psynet-s-own-resources">PsyNet’s own resources</a></li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/developer/package_static_resources.rst">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../introduction/index.html">About</a>
+    <a href="../introduction/team.html">Team</a>
+    <a href="../introduction/citing.html">Cite</a>
+    <a href="index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

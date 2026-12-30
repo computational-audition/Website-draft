@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Unity integration | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=c601f6da" />
+<script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../../_static/site.js" defer></script>
+<script src="../../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../../genindex.html">
+<link rel="search" title="Search" href="../../search.html">
+<link rel="next" title="Writing a static trial maker" href="../writing_a_trial_maker.html">
+<link rel="prev" title="Exchanging data with the server" href="custom_routes.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../../learn.html">Learn</a>
+    <a href="../../build.html" aria-current="true">Build</a>
+    <a href="../../run.html">Run</a>
+    <a href="../../demos/index.html">Demos</a>
+    <a href="../../reference/index.html">Reference</a>
+    <a href="../../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="code/pages/unity_integration.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../../learn.html">Learn</a><a href="../../build.html">Build</a><a href="../../run.html">Run</a><a href="../../demos/index.html">Demos</a><a href="../../reference/index.html">Reference</a><a href="../../whats_new/index.html">What's new</a></div>
+  <div><a href="../../developer/index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Build<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Build"><a class="top" href="../../build.html">Build</a><ul>
+      <li><a href="../../design/index.html">Design</a></li>
+      <li class="open"><a href="../index.html">Code</a><p class="caption">Starting a project</p><ul>
+      <li><a href="../project/agentic_programming.html">Working with a coding agent</a></li>
+      <li><a href="../project/creating_an_experiment.html">Starting from a demo or an existing experiment</a></li>
+      <li><a href="../project/experiment_directory.html">Experiment directory</a></li>
+      <li><a href="../project/dependencies.html">Managing dependencies</a></li>
+      <li><a href="../project/running_and_debugging.html">Running and debugging locally</a></li>
+      <li><a href="../project/version_control_with_git.html">Using Git with an experiment</a></li>
+      <li><a href="../project/using_local_psynet_and_dallinger.html">Using a local copy of PsyNet or Dallinger</a></li></ul><p class="caption">Timeline</p><ul>
+      <li><a href="../writing_a_timeline.html">Writing a timeline</a></li></ul><p class="caption">Pages</p><ul>
+      <li><a href="../writing_pages.html">Writing pages</a></li>
+      <li><a href="control_gallery.html">Control gallery</a></li>
+      <li><a href="recording.html">Recording video and audio, and handling uploads</a></li>
+      <li><a href="event_management.html">Event management</a></li>
+      <li><a href="theming.html">Theming</a></li>
+      <li><a href="graphics.html">Graphics</a></li>
+      <li><a href="custom_front_ends.html">Custom front ends</a></li>
+      <li><a href="custom_routes.html">Exchanging data with the server</a></li>
+      <li><a href="#" aria-current="page">Unity integration</a></li></ul><p class="caption">Trials</p><ul>
+      <li><a href="../writing_a_trial_maker.html">Writing a static trial maker</a></li>
+      <li><a href="../trials/keeping_a_task_on_one_page.html">Keeping a task on one page</a></li>
+      <li><a href="../writing_a_chain_experiment.html">Writing a chain experiment</a></li>
+      <li><a href="../trials/create_and_rate.html">Create and rate</a></li>
+      <li><a href="../trials/participant_and_trial_failure.html">Handling failed participants and trials</a></li></ul><p class="caption">Stimuli and media</p><ul>
+      <li><a href="../using_stimuli.html">Using stimuli and media</a></li>
+      <li><a href="../stimuli_on_s3.html">Hosting stimuli on S3</a></li>
+      <li><a href="../trials/assets.html">Managing assets</a></li></ul><p class="caption">Participants</p><ul>
+      <li><a href="../participants/consent.html">Consent</a></li>
+      <li><a href="../participants/prescreening_and_questionnaires.html">Pre-screening and questionnaires</a></li>
+      <li><a href="../participants/creating_prescreening_tasks.html">Creating pre-screening tasks</a></li>
+      <li><a href="../participants/payment.html">Payment</a></li>
+      <li><a href="../participants/internationalization.html">Internationalization</a></li></ul><p class="caption">Groups</p><ul>
+      <li><a href="../multiplayer/writing_a_round_based_experiment.html">Writing a round-based experiment</a></li>
+      <li><a href="../multiplayer/chatroom.html">Chatrooms</a></li>
+      <li><a href="../multiplayer/pseudonyms.html">Pseudonyms</a></li>
+      <li><a href="../multiplayer/synchronization.html">Groups and barriers in detail</a></li>
+      <li><a href="../multiplayer/late_slow_and_leaving_players.html">Late, slow and leaving players: case studies</a></li>
+      <li><a href="../multiplayer/live_game_tutorial.html">Building a live game</a></li>
+      <li><a href="../multiplayer/live_games.html">Live games: reference</a></li>
+      <li><a href="../multiplayer/realtime_interaction.html">Real-time interaction</a></li></ul><p class="caption">Database</p><ul>
+      <li><a href="../project/classes_and_sqlalchemy.html">Querying and storing database objects</a></li></ul><p class="caption">Exercises</p><ul>
+      <li><a href="../exercises/timeline.html">Timeline exercise</a></li>
+      <li><a href="../exercises/graphics.html">Graphics exercise</a></li>
+      <li><a href="../exercises/js_synth.html">JSSynth exercises</a></li>
+      <li><a href="../exercises/donation_game.html">Donation game exercise</a></li></ul></li>
+      <li><a href="../../test/index.html">Test</a></li>
+      <li><a href="../../skills/index.html">Agent Skills</a></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../../build.html">Build</a><span aria-hidden="true">/</span><a href="../index.html">Writing code</a></nav>
+  <article class="doc" role="main">
+  <section id="unity-integration">
+<h1>Unity integration<a class="headerlink" href="#unity-integration" title="Link to this heading">¶</a></h1>
+<p><a class="reference internal" href="../../reference/api/page.html#psynet.page.UnityPage" title="psynet.page.UnityPage"><code class="xref py py-class docutils literal notranslate"><span class="pre">UnityPage</span></code></a> embeds a game built with
+<a class="reference external" href="https://unity.com/">Unity</a> as a WebGL app in a PsyNet page. Unity suits
+experiments that need a game-like 2D or 3D environment, physics, or
+components from the Unity Asset Store. PsyNet sends parameters to the game,
+and the game reports events such as collected objects back to PsyNet as page
+answers.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">demos/experiments/unity_autoplay</span></code> demo embeds a simple game. The
+player (yellow cylinder) collects objects (red and blue cubes) to gain points:</p>
+<figure class="align-center" id="id1">
+<img alt="../../_images/unity_3d_player.png" src="../../_images/unity_3d_player.png" width="600" />
+<figcaption>
+<p><span class="caption-text">A Unity 3D scene with a player and collectable objects</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id2">
+<img alt="../../_images/unity_3d_score.png" src="../../_images/unity_3d_score.png" width="600" />
+<figcaption>
+<p><span class="caption-text">The score increases with each collected object</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id3">
+<img alt="../../_images/unity_3d_game_over.png" src="../../_images/unity_3d_game_over.png" width="600" />
+<figcaption>
+<p><span class="caption-text">The game ends when the score reaches the goal</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<section id="how-psynet-and-unity-communicate">
+<h2>How PsyNet and Unity communicate<a class="headerlink" href="#how-psynet-and-unity-communicate" title="Link to this heading">¶</a></h2>
+<figure class="align-center">
+<img alt="../../_images/unity_3d_workflow.png" src="../../_images/unity_3d_workflow.png" width="800" />
+</figure>
+<p>PsyNet puts the game parameters in the page’s <code class="docutils literal notranslate"><span class="pre">contents</span></code>. When the game
+starts, Unity reads them. As the game proceeds, Unity submits answers to
+PsyNet, for example each time the participant collects an object. PsyNet can
+then send a new page with different parameters. Consecutive pages with the
+same <code class="docutils literal notranslate"><span class="pre">session_id</span></code> update the running game instead of reloading it: PsyNet
+updates <code class="docutils literal notranslate"><span class="pre">psynet.page</span></code> and triggers the <code class="docutils literal notranslate"><span class="pre">pageUpdated</span></code> event. The game
+decides when it has finished and moves the timeline forward.</p>
+</section>
+<section id="the-psynet-side">
+<h2>The PsyNet side<a class="headerlink" href="#the-psynet-side" title="Link to this heading">¶</a></h2>
+<p>In the demo, each participant is assigned one gain at random: the number of
+points per collected object. The goal is the score that ends the game. Both
+are set at the top of <code class="docutils literal notranslate"><span class="pre">experiment.py</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">DEBUG</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="n">GAINS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"2"</span><span class="p">,</span> <span class="s2">"3"</span><span class="p">,</span> <span class="s2">"4"</span><span class="p">]</span>  <span class="c1"># Points for collecting an object; one condition per value</span>
+<span class="n">GOAL</span> <span class="o">=</span> <span class="mi">3</span>  <span class="c1"># Once the score reaches this goal the game is finished</span>
+</pre></div>
+</div>
+<p>The page class sets the location of the Unity build and the size of the game
+container:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">UnityGamePage</span><span class="p">(</span><span class="n">UnityPage</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">contents</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span>
+        <span class="n">session_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">time_estimate</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
+    <span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
+            <span class="n">title</span><span class="o">=</span><span class="s2">"Unity Game"</span><span class="p">,</span>
+            <span class="n">resources</span><span class="o">=</span><span class="s2">"/static"</span><span class="p">,</span>
+            <span class="n">contents</span><span class="o">=</span><span class="n">contents</span><span class="p">,</span>
+            <span class="n">session_id</span><span class="o">=</span><span class="n">session_id</span><span class="p">,</span>
+            <span class="n">debug</span><span class="o">=</span><span class="n">DEBUG</span><span class="p">,</span>
+            <span class="n">time_estimate</span><span class="o">=</span><span class="n">time_estimate</span><span class="p">,</span>
+            <span class="n">game_container_width</span><span class="o">=</span><span class="s2">"960px"</span><span class="p">,</span>
+            <span class="n">game_container_height</span><span class="o">=</span><span class="s2">"600px"</span><span class="p">,</span>
+            <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">format_answer</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">raw_answer</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"----------------- format answer -----------------"</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="n">raw_answer</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">raw_answer</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">resources</span></code> is the URL of the directory that contains the build, under the
+experiment’s <code class="docutils literal notranslate"><span class="pre">static</span></code> directory. PsyNet loads the build from
+<code class="docutils literal notranslate"><span class="pre">&lt;resources&gt;/scripts/Build/WebGL.*</span></code>. <code class="docutils literal notranslate"><span class="pre">debug</span></code> selects the debug page
+described under <a class="reference internal" href="#debugging-the-game">Debugging the game</a>.</p>
+<p>The game runs as a <a class="reference internal" href="../writing_a_trial_maker.html"><span class="doc">static trial maker</span></a>.
+Each trial shows one Unity page, which passes the goal and gain to Unity as
+<code class="docutils literal notranslate"><span class="pre">contents</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">show_trial</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">experiment</span><span class="p">,</span> <span class="n">participant</span><span class="p">):</span>
+    <span class="n">gain</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">definition</span><span class="p">[</span><span class="s2">"gain"</span><span class="p">]</span>
+    <span class="n">goal</span> <span class="o">=</span> <span class="n">GOAL</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"goal"</span><span class="p">:</span> <span class="n">goal</span><span class="p">,</span>
+        <span class="s2">"gain"</span><span class="p">:</span> <span class="n">gain</span><span class="p">,</span>
+    <span class="p">}</span>
+
+    <span class="n">page</span> <span class="o">=</span> <span class="n">UnityGamePage</span><span class="p">(</span>
+        <span class="c1"># Send this string to Unity</span>
+        <span class="n">contents</span><span class="o">=</span><span class="n">data</span><span class="p">,</span>
+        <span class="c1"># We stay in the same session.</span>
+        <span class="n">session_id</span><span class="o">=</span><span class="n">SAME_SESSION_ID</span><span class="p">,</span>
+        <span class="n">time_estimate</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+        <span class="n">bot_response</span><span class="o">=</span><span class="p">{</span><span class="s2">"reward"</span><span class="p">:</span> <span class="mi">50</span><span class="p">,</span> <span class="s2">"expire"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">page</span>  <span class="c1"># list_of_pages</span>
+</pre></div>
+</div>
+<p>When an answer contains <code class="docutils literal notranslate"><span class="pre">&quot;expire&quot;:</span> <span class="pre">true</span></code>, the trial maker’s
+<code class="docutils literal notranslate"><span class="pre">finalize_trial</span></code> records this in a participant variable, and
+<code class="docutils literal notranslate"><span class="pre">prepare_trial</span></code> then ends the game:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">prepare_trial</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">experiment</span><span class="p">,</span> <span class="n">participant</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">participant</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">has</span><span class="p">(</span><span class="s2">"expire"</span><span class="p">):</span>  <span class="c1"># Finish the game</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Ending game"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"exit"</span>
+    <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">prepare_trial</span><span class="p">(</span><span class="n">experiment</span><span class="p">,</span> <span class="n">participant</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The trial maker is an ordinary element of the timeline:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Exp</span><span class="p">(</span><span class="n">psynet</span><span class="o">.</span><span class="n">experiment</span><span class="o">.</span><span class="n">Experiment</span><span class="p">):</span>
+    <span class="n">label</span> <span class="o">=</span> <span class="s2">"Unity autoplay demo"</span>
+
+    <span class="n">timeline</span> <span class="o">=</span> <span class="n">Timeline</span><span class="p">(</span>
+        <span class="n">MainConsent</span><span class="p">(),</span>
+        <span class="n">trial_maker</span><span class="p">,</span>  <span class="c1"># The Unity game</span>
+        <span class="n">InfoPage</span><span class="p">(</span><span class="s2">"You finished the experiment!"</span><span class="p">,</span> <span class="n">time_estimate</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="the-unity-side">
+<h2>The Unity side<a class="headerlink" href="#the-unity-side" title="Link to this heading">¶</a></h2>
+<p>The PsyNet API for Unity consists of two files, which the demo provides in
+<code class="docutils literal notranslate"><span class="pre">UnityFiles/</span></code>:</p>
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">JaveScriptUnity.jslib</span></code></dt><dd><p>A plugin that reads the participant and page identity from the PsyNet
+page and exchanges JSON data with it. Place it in the Unity project’s
+<code class="docutils literal notranslate"><span class="pre">Plugins</span></code> folder and leave it unchanged:</p>
+<figure class="align-center">
+<img alt="../../_images/unity_3d_JaveScriptUnity.jslib.png" src="../../_images/unity_3d_JaveScriptUnity.jslib.png" width="340" />
+</figure>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">WebRequestManager.cs</span></code></dt><dd><p>A script that sends requests to PsyNet and reports the results through
+the <code class="docutils literal notranslate"><span class="pre">onPsynetSyncResponse</span></code> event. Attach it to an empty game object in
+the scene:</p>
+<figure class="align-center">
+<img alt="../../_images/unity_3d_WebRequestManager.png" src="../../_images/unity_3d_WebRequestManager.png" width="800" />
+</figure>
+</dd>
+</dl>
+<p>The C# snippets below come from the <code class="docutils literal notranslate"><span class="pre">GameManager</span></code> script of the Unity
+project used to build the demo. The Unity project itself is not included in
+the PsyNet repository.</p>
+<section id="handling-responses-from-psynet">
+<h3>Handling responses from PsyNet<a class="headerlink" href="#handling-responses-from-psynet" title="Link to this heading">¶</a></h3>
+<p>Subscribe to <code class="docutils literal notranslate"><span class="pre">WebRequestManager.onPsynetSyncResponse</span></code> in <code class="docutils literal notranslate"><span class="pre">OnEnable</span></code>:</p>
+<div class="highlight-csharp notranslate"><div class="highlight"><pre><span></span><span class="k">void</span><span class="w"> </span><span class="nf">OnEnable</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">WebRequestManager</span><span class="p">.</span><span class="n">onPsynetSyncResponse</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">HandlePsynetSyncResult</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The handler receives a <code class="docutils literal notranslate"><span class="pre">PsynetSyncResponse</span></code>, whose <code class="docutils literal notranslate"><span class="pre">opCode</span></code> identifies
+the request that it answers:</p>
+<div class="highlight-csharp notranslate"><div class="highlight"><pre><span></span><span class="k">private</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">HandlePsynetSyncResult</span><span class="p">(</span><span class="n">PsynetSyncResponse</span><span class="w"> </span><span class="n">res</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">opcode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">res</span><span class="p">.</span><span class="n">opCode</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">string</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">res</span><span class="p">.</span><span class="n">data</span><span class="p">;</span>
+<span class="w">    </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">opcode</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="n">Constants</span><span class="p">.</span><span class="n">PAGE_SUBMITTTED</span><span class="p">:</span>
+<span class="w">            </span><span class="n">AfterPageSubmitted</span><span class="p">();</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="n">Constants</span><span class="p">.</span><span class="n">PAGE_UPDATED</span><span class="p">:</span>
+<span class="w">            </span><span class="n">AfterPageUpdate</span><span class="p">(</span><span class="n">data</span><span class="p">);</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="n">Constants</span><span class="p">.</span><span class="n">PAGE_INIT</span><span class="p">:</span>
+<span class="w">            </span><span class="n">StartCoroutine</span><span class="p">(</span><span class="n">WebRequestManager</span><span class="p">.</span><span class="n">instance</span><span class="p">.</span><span class="n">GetPage</span><span class="p">(</span><span class="n">Constants</span><span class="p">.</span><span class="n">PAGE_UPDATED</span><span class="p">));</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="n">Constants</span><span class="p">.</span><span class="n">PAGE_ERROR</span><span class="p">:</span>
+<span class="w">            </span><span class="n">terminateGame</span><span class="p">.</span><span class="n">SetActive</span><span class="p">(</span><span class="k">true</span><span class="p">);</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="starting-the-game">
+<h3>Starting the game<a class="headerlink" href="#starting-the-game" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">Start()</span></code> calls <code class="docutils literal notranslate"><span class="pre">WebRequestManager.Init()</span></code>, which fetches the participant
+and page identity. Requests to PsyNet are asynchronous, so they run as
+coroutines and report back through the handler:</p>
+<div class="highlight-csharp notranslate"><div class="highlight"><pre><span></span><span class="k">void</span><span class="w"> </span><span class="nf">Start</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">StartCoroutine</span><span class="p">(</span><span class="n">WebRequestManager</span><span class="p">.</span><span class="n">instance</span><span class="p">.</span><span class="n">Init</span><span class="p">(</span><span class="n">Constants</span><span class="p">.</span><span class="n">PAGE_INIT</span><span class="p">));</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>When <code class="docutils literal notranslate"><span class="pre">Init()</span></code> completes, the handler calls <code class="docutils literal notranslate"><span class="pre">GetPage()</span></code> to fetch the page
+contents. Game logic that depends on the parameters should start only in
+<code class="docutils literal notranslate"><span class="pre">AfterPageUpdate(data)</span></code>, once the contents have arrived.</p>
+</section>
+<section id="reading-parameters-from-psynet">
+<h3>Reading parameters from PsyNet<a class="headerlink" href="#reading-parameters-from-psynet" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">AfterPageUpdate</span></code> parses the page as JSON. The <code class="docutils literal notranslate"><span class="pre">Ucontents</span></code> class in the
+<code class="docutils literal notranslate"><span class="pre">Settings</span></code> script must match the <code class="docutils literal notranslate"><span class="pre">contents</span></code> dictionary in
+<code class="docutils literal notranslate"><span class="pre">experiment.py</span></code> by name and type:</p>
+<div class="highlight-csharp notranslate"><div class="highlight"><pre><span></span><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Ucontents</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">goal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">gain</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Ucontents</span></code> is part of <code class="docutils literal notranslate"><span class="pre">DashboardJson</span></code>, which does not need changing:</p>
+<div class="highlight-csharp notranslate"><div class="highlight"><pre><span></span><span class="na">[Serializable]</span>
+<span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">DashboardJson</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="n">Uattributes</span><span class="w"> </span><span class="n">attributes</span><span class="p">;</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="n">Ucontents</span><span class="w"> </span><span class="n">contents</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">GameManager</span></code> parses the page into a <code class="docutils literal notranslate"><span class="pre">DashboardJson</span></code> object and reads the
+parameters:</p>
+<div class="highlight-csharp notranslate"><div class="highlight"><pre><span></span><span class="k">public</span><span class="w"> </span><span class="n">DashboardJson</span><span class="w"> </span><span class="n">dashboardJson</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">DashboardJson</span><span class="p">();</span>
+
+<span class="c1">// In AfterPageUpdate</span>
+<span class="n">dashboardJson</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JsonUtility</span><span class="p">.</span><span class="n">FromJson</span><span class="o">&lt;</span><span class="n">DashboardJson</span><span class="o">&gt;</span><span class="p">(</span><span class="n">jsonData</span><span class="p">);</span>
+<span class="n">m_Gain</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dashboardJson</span><span class="p">.</span><span class="n">contents</span><span class="p">.</span><span class="n">gain</span><span class="p">;</span>
+<span class="n">m_Goal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dashboardJson</span><span class="p">.</span><span class="n">contents</span><span class="p">.</span><span class="n">goal</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="sending-answers-to-psynet">
+<h3>Sending answers to PsyNet<a class="headerlink" href="#sending-answers-to-psynet" title="Link to this heading">¶</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">Answer</span></code> class in the <code class="docutils literal notranslate"><span class="pre">Settings</span></code> script defines the answer that Unity
+submits. <code class="docutils literal notranslate"><span class="pre">expire</span></code> tells PsyNet that the game has finished:</p>
+<div class="highlight-csharp notranslate"><div class="highlight"><pre><span></span><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Answer</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">score</span><span class="p">,</span><span class="w"> </span><span class="n">reward</span><span class="p">;</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">timeElapsed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">expire</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">false</span><span class="p">;</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">answer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"This is place holder for comments"</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>In the demo, <code class="docutils literal notranslate"><span class="pre">ScoreUp()</span></code> runs each time the player collects an object and
+submits the answer with <code class="docutils literal notranslate"><span class="pre">SubmitPage()</span></code>:</p>
+<div class="highlight-csharp notranslate"><div class="highlight"><pre><span></span><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">ScoreUp</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">m_Score</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">m_Gain</span><span class="p">;</span>
+<span class="w">    </span><span class="n">score</span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Score: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">m_Score</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">m_Score</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">m_Goal</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">answer</span><span class="p">.</span><span class="n">expire</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="w">        </span><span class="n">terminateGame</span><span class="p">.</span><span class="n">SetActive</span><span class="p">(</span><span class="k">true</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">answer</span><span class="p">.</span><span class="n">score</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m_Score</span><span class="p">;</span>
+<span class="w">    </span><span class="n">answer</span><span class="p">.</span><span class="n">reward</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m_Gain</span><span class="p">;</span>
+<span class="w">    </span><span class="n">StartCoroutine</span><span class="p">(</span><span class="n">WebRequestManager</span><span class="p">.</span><span class="n">instance</span><span class="p">.</span><span class="n">SubmitPage</span><span class="p">(</span><span class="n">answer</span><span class="p">,</span><span class="w"> </span><span class="n">metadata</span><span class="p">,</span><span class="w"> </span><span class="n">Constants</span><span class="p">.</span><span class="n">PAGE_SUBMITTTED</span><span class="p">));</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>After a submission, PsyNet may send a new page, for example to change the
+game’s parameters. <code class="docutils literal notranslate"><span class="pre">AfterPageSubmitted()</span></code> fetches it:</p>
+<div class="highlight-csharp notranslate"><div class="highlight"><pre><span></span><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">AfterPageSubmitted</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">StartCoroutine</span><span class="p">(</span><span class="n">WebRequestManager</span><span class="p">.</span><span class="n">instance</span><span class="p">.</span><span class="n">GetPage</span><span class="p">(</span><span class="n">Constants</span><span class="p">.</span><span class="n">PAGE_UPDATED</span><span class="p">));</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="building-and-running-the-game">
+<h2>Building and running the game<a class="headerlink" href="#building-and-running-the-game" title="Link to this heading">¶</a></h2>
+<p>The demo was built with Unity 2020.3, using the free
+<a class="reference external" href="https://unity.com/products/unity-personal">Unity Personal</a> license.</p>
+<section id="debugging-the-game">
+<h3>Debugging the game<a class="headerlink" href="#debugging-the-game" title="Link to this heading">¶</a></h3>
+<p>The game can run inside the Unity editor while it communicates with a local
+PsyNet experiment. Set <code class="docutils literal notranslate"><span class="pre">DEBUG</span> <span class="pre">=</span> <span class="pre">True</span></code> in <code class="docutils literal notranslate"><span class="pre">experiment.py</span></code> and run
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code>. After the consent page, PsyNet shows a debug page
+with the game parameters instead of the game:</p>
+<figure class="align-center">
+<img alt="../../_images/unity_3d_debug_page.png" src="../../_images/unity_3d_debug_page.png" width="800" />
+</figure>
+<p>Then run the game in the Unity editor, where <code class="docutils literal notranslate"><span class="pre">WebRequestManager</span></code> connects
+to <code class="docutils literal notranslate"><span class="pre">http://localhost:5000</span></code>. Running the game in Unity without a PsyNet
+experiment produces errors such as these:</p>
+<figure class="align-center">
+<img alt="../../_images/unity_3d_errors.png" src="../../_images/unity_3d_errors.png" width="800" />
+</figure>
+</section>
+<section id="building-for-webgl">
+<h3>Building for WebGL<a class="headerlink" href="#building-for-webgl" title="Link to this heading">¶</a></h3>
+<ol class="arabic">
+<li><p>In Unity, open <strong>File &gt; Build Settings</strong> and select <strong>WebGL</strong>:</p>
+<figure class="align-center">
+<img alt="../../_images/unity_3d_build_settings.png" src="../../_images/unity_3d_build_settings.png" width="800" />
+</figure>
+</li>
+<li><p>Open <strong>Player Settings</strong>, and under <strong>Publishing Settings</strong> set
+<strong>Compression Format</strong> to <strong>Disabled</strong>:</p>
+<figure class="align-center">
+<img alt="../../_images/unity_3d_build_settings_disable_compression.png" src="../../_images/unity_3d_build_settings_disable_compression.png" width="800" />
+</figure>
+</li>
+<li><p>Name the app <code class="docutils literal notranslate"><span class="pre">WebGL</span></code>, because PsyNet loads files named <code class="docutils literal notranslate"><span class="pre">WebGL.*</span></code>.</p></li>
+<li><p>Click <strong>Build And Run</strong>. Unity opens the build in a browser, where it
+reports an error because PsyNet is not running.</p></li>
+<li><p>Check that the <code class="docutils literal notranslate"><span class="pre">Build</span></code> folder in the WebGL output contains these files:</p>
+<figure class="align-center">
+<img alt="../../_images/unity_3d_build_folder.png" src="../../_images/unity_3d_build_folder.png" width="340" />
+</figure>
+</li>
+<li><p>Copy the <code class="docutils literal notranslate"><span class="pre">Build</span></code> and <code class="docutils literal notranslate"><span class="pre">TemplateData</span></code> folders into the PsyNet
+experiment’s <code class="docutils literal notranslate"><span class="pre">static/scripts/</span></code> directory.</p></li>
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">DEBUG</span> <span class="pre">=</span> <span class="pre">False</span></code> in <code class="docutils literal notranslate"><span class="pre">experiment.py</span></code>.</p></li>
+</ol>
+<p>Run <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code> from the experiment directory. After the consent
+page, the game runs embedded in the page, and the timeline continues when the
+game ends.</p>
+</section>
+</section>
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="custom_routes.html" rel="prev"><span>Previous</span><b>Exchanging data with the server</b></a><a class="next" href="../writing_a_trial_maker.html" rel="next"><span>Next</span><b>Writing a static trial maker</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#how-psynet-and-unity-communicate">How PsyNet and Unity communicate</a></li>
+<li><a class="reference internal" href="#the-psynet-side">The PsyNet side</a></li>
+<li><a class="reference internal" href="#the-unity-side">The Unity side</a><ul>
+<li><a class="reference internal" href="#handling-responses-from-psynet">Handling responses from PsyNet</a></li>
+<li><a class="reference internal" href="#starting-the-game">Starting the game</a></li>
+<li><a class="reference internal" href="#reading-parameters-from-psynet">Reading parameters from PsyNet</a></li>
+<li><a class="reference internal" href="#sending-answers-to-psynet">Sending answers to PsyNet</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#building-and-running-the-game">Building and running the game</a><ul>
+<li><a class="reference internal" href="#debugging-the-game">Debugging the game</a></li>
+<li><a class="reference internal" href="#building-for-webgl">Building for WebGL</a></li>
+</ul>
+</li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/code/pages/unity_integration.rst">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../../introduction/index.html">About</a>
+    <a href="../../introduction/team.html">Team</a>
+    <a href="../../introduction/citing.html">Cite</a>
+    <a href="../../developer/index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

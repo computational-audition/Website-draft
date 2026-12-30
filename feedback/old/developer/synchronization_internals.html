@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Synchronization internals &#8212; PsyNet documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/demo_carousel.css?v=9d2f2d60" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=501727f4" />
+  
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=eef4a3d2"></script>
+    <script src="../_static/tabs.js?v=3ee01567"></script>
+    <script src="../_static/js/demo_carousel.js?v=30ba205a"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'developer/synchronization_internals';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/js/custom.js?v=ca86d9ac"></script>
+    <link rel="icon" href="../_static/psynet.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Timeline-hold traces and invariants" href="timeline_hold_traces.html" />
+    <link rel="prev" title="Failure semantics" href="failure_semantics.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">PsyNet documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="index.html">
+    Contributing
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting set up</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="additional_developer_installation.html">Setting up a development checkout</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Making changes</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="contributing_a_feature_or_bugfix.html">Contributing a feature/bugfix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="branch_review.html">Branch review in Cursor</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="skills/index.html">Maintainer skills</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="skills/announce-release.html">Announce a release</a></li>
+<li class="toctree-l2"><a class="reference internal" href="skills/branch-review.html">Branch Review</a></li>
+<li class="toctree-l2"><a class="reference internal" href="skills/branch-review-loop.html">Branch review loop</a></li>
+<li class="toctree-l2"><a class="reference internal" href="skills/create-skill.html">Create a skill</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="skills/deployment-test.html">Deployment test</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="skills/deployment-test/references/browser-and-dashboard.html">Browser workflow and dashboard shortcuts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="skills/deployment-test/references/deploy-from-test-branch.html">Deploy test experiments from the test branch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="skills/deployment-test/references/dozzle-log-download.html">Dozzle full log download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="skills/deployment-test/references/log-review-checklist.html">Log review checklist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="skills/deployment-test/references/observe-prolific-completion.html">Observe until Prolific completion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="skills/deployment-test/references/recruiter-variants.html">Prepare recruiter variants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="skills/deployment-test/references/reporting.html">Reporting</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="skills/refactor.html">Refactor</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="skills/release.html">PsyNet release process</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="skills/release/references/major-minor-release.html">Major and minor release path</a></li>
+<li class="toctree-l3"><a class="reference internal" href="skills/release/references/patch-release.html">Patch release path</a></li>
+<li class="toctree-l3"><a class="reference internal" href="skills/release/references/release-candidates.html">Release candidates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="skills/release/references/shared-steps.html">Shared release steps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="skills/release/references/version-reference.html">Version and naming reference</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="skills/update-onto-target.html">Update Onto Target</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="running_tests.html">Running tests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="asv_performance_tests.html">ASV performance tests</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://psynetdev.gitlab.io/PsyNet/benchmarks/">Benchmarks</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">How PsyNet works</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="page_lifecycle.html">Page rendering and lifecycle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="failure_semantics.html">Failure semantics</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Synchronization internals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="timeline_hold_traces.html">Timeline-hold traces and invariants</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sqlalchemy_performance.html">SQLAlchemy performance investigation notes</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Documentation and translation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="updating_documentation.html">Updating documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_psynet.html">Translating PsyNet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../dashboards/translation.html">Translation dashboard</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Releases</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="making_a_release.html">Making a release</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Extending PsyNet</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="package_static_resources.html">Package-owned static resources</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Contributing</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Synchronization internals</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="synchronization-internals">
+<h1>Synchronization internals<a class="headerlink" href="#synchronization-internals" title="Link to this heading">#</a></h1>
+<p>This page covers how <a class="reference internal" href="../reference/api/sync.html#module-psynet.sync" title="psynet.sync"><code class="xref py py-mod docutils literal notranslate"><span class="pre">psynet.sync</span></code></a> evaluates barriers. Experiment
+authors use the public interface described in
+<a class="reference internal" href="../code/multiplayer/synchronization.html"><span class="doc">Groups and barriers in detail</span></a>.
+<a class="reference internal" href="timeline_hold_traces.html#timeline-hold-traces"><span class="std std-ref">Timeline-hold traces and invariants</span></a> lists the concurrent interleavings that tests
+must cover.</p>
+<section id="releasing-participants">
+<h2>Releasing participants<a class="headerlink" href="#releasing-participants" title="Link to this heading">#</a></h2>
+<p>The browser receives a WebSocket notification when a barrier releases, and
+makes occasional HTTP checks as a fallback.</p>
+<p>When the last needed member arrives, PsyNet commits the arrival and then
+evaluates the barrier in a short coordination transaction, before rendering
+the response. A <a class="reference internal" href="../reference/api/sync.html#psynet.sync.SimpleGrouper" title="psynet.sync.SimpleGrouper"><code class="xref py py-class docutils literal notranslate"><span class="pre">SimpleGrouper</span></code></a> can therefore form the
+group immediately, and a <a class="reference internal" href="../reference/api/sync.html#psynet.sync.GroupBarrier" title="psynet.sync.GroupBarrier"><code class="xref py py-class docutils literal notranslate"><span class="pre">GroupBarrier</span></code></a> releases the
+partners without waiting for the poller. The last participant to arrive
+skips the wait indicator and continues to the next page. If a partner’s wait row, or the row
+of a group that accepts top-ups, stays locked, the regular 0.5-second barrier check completes
+the release instead.</p>
+</section>
+<section id="the-barrier-poller">
+<span id="sync-barrier-poller"></span><h2>The barrier poller<a class="headerlink" href="#the-barrier-poller" title="Link to this heading">#</a></h2>
+<p>The clock process runs <a class="reference internal" href="../reference/api/sync.html#psynet.sync.check_barriers" title="psynet.sync.check_barriers"><code class="xref py py-func docutils literal notranslate"><span class="pre">check_barriers()</span></code></a> every
+0.5 seconds. It splits the pools of a <a class="reference internal" href="../reference/api/sync.html#psynet.sync.Regrouper" title="psynet.sync.Regrouper"><code class="xref py py-class docutils literal notranslate"><span class="pre">Regrouper</span></code></a> with
+<code class="docutils literal notranslate"><span class="pre">every</span></code>: an arrival there cannot make the pool ready, so the arrival doesn’t
+queue a check of the pool. For arrivals submitted with Next, the poller makes a
+due split at its next check, normally within a second. An arrival or reload in
+<code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/timeline</span></code>, or a bot’s poll, still checks the waiter’s visit (see
+<a class="reference external" href="https://gitlab.com/PsyNetDev/PsyNet/-/issues/1159">issue #1159</a>). A browser’s safety poll on the
+wait page (<code class="docutils literal notranslate"><span class="pre">timeline_hold_resume</span></code>) does not check the barrier for a hold
+that isn’t released yet. The poller is also a backstop: for a release whose
+request-side check was deferred or lost, for barriers with explicit
+<code class="docutils literal notranslate"><span class="pre">waiting_logic</span></code> (whose wait pages don’t check the barrier), and for waiters
+who have left.</p>
+<p>Each sweep first tries again to dissolve groups marked <code class="docutils literal notranslate"><span class="pre">dissolving</span></code>. It
+then applies <code class="docutils literal notranslate"><span class="pre">max_wait_time</span></code> to waiters whose deadline has
+passed, since nobody else would: their own request normally does it. This
+covers waiters at the default wait indicator and at explicit
+<code class="docutils literal notranslate"><span class="pre">waiting_logic</span></code> pages, whose link records its own deadline, even if they
+are still partway through a filler page. It then checks waiting visits.
+Visits whose <code class="docutils literal notranslate"><span class="pre">next_due_at</span></code> has come go first: each check of a visit
+records there when a time-based rule (<code class="docutils literal notranslate"><span class="pre">late_after</span></code>, <code class="docutils literal notranslate"><span class="pre">top_up_wait</span></code>,
+<code class="docutils literal notranslate"><span class="pre">start_short_after</span></code>, or a <a class="reference internal" href="../reference/api/sync.html#psynet.sync.Regrouper" title="psynet.sync.Regrouper"><code class="xref py py-class docutils literal notranslate"><span class="pre">Regrouper</span></code></a> deadline or
+<code class="docutils literal notranslate"><span class="pre">every</span></code> tick) next lets a check change something (see
+<code class="docutils literal notranslate"><span class="pre">Barrier._due_times</span></code>). A due visit goes first once per due time, so one
+whose check is deferred or fails then waits its turn. The other visits
+follow least recently checked
+first, with a 5-second head start for visits that
+are new or whose waiters or sync group changed since this process last
+checked them. This rotation also covers what <code class="docutils literal notranslate"><span class="pre">next_due_at</span></code> misses, such
+as a custom release rule that depends on time, or a group that falls below
+its quorum when a member returns without a barrier check; with many
+waiting visits such a release can take several sweeps. A visit whose check is deferred or fails is retried at most
+once in the same sweep and then queued like a checked one, and a waiter
+whose timeout fails goes behind the other overdue waiters, so a broken item
+cannot hold up the rest. Each of
+the two steps stops starting new work after 0.2 seconds, so with thousands
+of waiters a sweep normally stays within its interval and later sweeps reach
+the remaining visits. One timeout or check can still overrun while it waits
+for a row lock.</p>
+</section>
+<section id="sync-group-lock-order">
+<span id="id1"></span><h2>Sync group lock order<a class="headerlink" href="#sync-group-lock-order" title="Link to this heading">#</a></h2>
+<p>Barrier checks and participant requests take their locks in this order:</p>
+<ol class="arabic simple">
+<li><p>The barrier visit’s advisory claim, held on a separate database
+connection for the length of the check.</p></li>
+<li><p>Participant rows. A barrier check locks the waiters’ barrier links and
+rows with <code class="docutils literal notranslate"><span class="pre">NOWAIT</span></code>; a participant’s own request locks their own row,
+waiting for it.</p></li>
+<li><p>The sync group row, <code class="docutils literal notranslate"><span class="pre">FOR</span> <span class="pre">NO</span> <span class="pre">KEY</span> <span class="pre">UPDATE</span></code>. Joins inside barrier checks,
+<a class="reference internal" href="../reference/api/sync.html#psynet.sync.check_sync_groups" title="psynet.sync.check_sync_groups"><code class="xref py py-func docutils literal notranslate"><span class="pre">check_sync_groups()</span></code></a>, the poller’s retry of a
+dissolution and a <a class="reference internal" href="../reference/api/sync.html#psynet.sync.Regrouper" title="psynet.sync.Regrouper"><code class="xref py py-class docutils literal notranslate"><span class="pre">Regrouper</span></code></a> closing a cohort
+(<code class="docutils literal notranslate"><span class="pre">stop_top_ups_after_rounds</span></code>) use <code class="docutils literal notranslate"><span class="pre">SKIP</span> <span class="pre">LOCKED</span></code>. A <a class="reference internal" href="../reference/api/sync.html#psynet.sync.GroupBarrier" title="psynet.sync.GroupBarrier"><code class="xref py py-class docutils literal notranslate"><span class="pre">GroupBarrier</span></code></a>
+check takes the row of each waiting group that accepts top-ups with
+<code class="docutils literal notranslate"><span class="pre">NOWAIT</span></code>, so that a busy group defers the check. A newcomer’s own
+request waits up to a second for an open group (see below). A member who leaves or fails changes the group
+with an <code class="docutils literal notranslate"><span class="pre">UPDATE</span></code>, which waits up to <code class="docutils literal notranslate"><span class="pre">timeline_lock_timeout_seconds</span></code>.
+A live game’s ending job removing absent players (<code class="docutils literal notranslate"><span class="pre">absent_action</span></code>)
+holds the remaining players’ rows, and locks the rows of the groups they
+leave in id order, waiting, and reloads their member links, so sibling
+games sharing a group count each other’s leavers. It does this before
+paying anyone, which locks the players’ trials (step 5). With
+<code class="docutils literal notranslate"><span class="pre">absent_action=&quot;fail&quot;</span></code> that is every group they’re in, and they are
+failed only after everyone is paid, so failing them, which locks their
+unfinished trials, takes no other group’s row. The author’s
+<code class="docutils literal notranslate"><span class="pre">participant_fail_routines</span></code> run while the job holds these locks, and
+an error there rolls back the whole ending transaction, rewards included.
+A synchronized trial maker recording a run’s choices in the group’s
+<code class="docutils literal notranslate"><span class="pre">trial_maker_runs</span></code> also waits for the row, after locking any
+participant rows it needs.</p></li>
+<li><p>The unique index on a group’s rounds (<code class="docutils literal notranslate"><span class="pre">sync_group_round</span></code>), on which
+a cue that creates a round waits for another request creating the same
+round, so that members cueing at once share one round; the later insert
+does nothing and loads the earlier one’s round. Neither the round nor
+the trial has a foreign key to the group row, so cues take no lock on
+it. Releases and dissolution don’t need a round lock: a barrier waits
+for every admitted member, so none of them can still be about to cue the
+round it closes, and dissolution reads the rounds under the members’ row
+locks.</p></li>
+<li><p>Members’ rows when dissolving the group, with <code class="docutils literal notranslate"><span class="pre">SKIP</span> <span class="pre">LOCKED</span></code>, then the
+rows of links, trials and nodes, and of other groups. A between-barrier
+timeout locks late members’ rows (also <code class="docutils literal notranslate"><span class="pre">SKIP</span> <span class="pre">LOCKED</span></code>) earlier, in
+<a class="reference internal" href="../reference/api/sync.html#psynet.sync.GroupBarrier.check_waiting_participants" title="psynet.sync.GroupBarrier.check_waiting_participants"><code class="xref py py-meth docutils literal notranslate"><span class="pre">check_waiting_participants()</span></code></a>. This can’t
+deadlock: late members’ rows are skipped if busy.</p></li>
+</ol>
+<p>So, in framework code, a request holding a sync group row takes other
+participants’ rows only with <code class="docutils literal notranslate"><span class="pre">SKIP</span> <span class="pre">LOCKED</span></code> or <code class="docutils literal notranslate"><span class="pre">NOWAIT</span></code>:</p>
+<ul class="simple">
+<li><p>Group dissolution locks the members’ rows with <code class="docutils literal notranslate"><span class="pre">SKIP</span> <span class="pre">LOCKED</span></code>, and is
+all or nothing. If another member’s request holds their row, nobody is
+removed: the group is marked <code class="docutils literal notranslate"><span class="pre">dissolving</span></code> and the barrier poller tries the whole
+dissolution again on each sweep, so every member leaves the group, and
+learns why, at the same time. A group back at its quorum by then is no
+longer dissolved. Its pending members are turned away as
+<code class="docutils literal notranslate"><span class="pre">&quot;not_admitted&quot;</span></code>.</p></li>
+<li><p>A between-barrier timeout (<code class="docutils literal notranslate"><span class="pre">late_after</span></code>) also skips busy late members,
+all or nothing as in dissolution, with either <code class="docutils literal notranslate"><span class="pre">late_action</span></code>: removing
+only the free ones could leave the group below quorum and dissolve it
+around a busy late member, who would then leave with the group instead
+of as late. The late members are reconsidered at the barrier’s next
+check, which the poller makes on each sweep, and the group waits for
+them meanwhile. Lateness is decided before the rows are
+locked, so it is decided again for the members locked: one whose request
+brought them to the barrier, or started a timed page, in between is no
+longer late. Removal writes
+the member’s links and trial outcome, so without the row lock a member’s
+own request could act on stale group state, for example storing an
+answer after the rest of the group moved on without them.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sync_group.leader_id</span></code>, like <code class="docutils literal notranslate"><span class="pre">participant_link_barrier.sync_group_id</span></code>
+and <code class="docutils literal notranslate"><span class="pre">trial.sync_group_id</span></code>, has no foreign key: PostgreSQL re-checks a
+foreign key when a row written earlier in the transaction is updated
+again, and that check would wait for a request holding the leader’s row.</p></li>
+</ul>
+<p>Two members failing at the same moment therefore do not deadlock: each
+fails itself, and the second request to reach the group, or else the
+poller, dissolves it. Author callbacks that run under these locks, such as
+<code class="docutils literal notranslate"><span class="pre">on_release</span></code>, are not bound by the rule: if one locks other rows, it
+can deadlock, and PostgreSQL then aborts one of the transactions. The rule
+also does not order rows of <em>different</em> sync groups, so participants in
+several groups at once, failing together, can deadlock in the same way.</p>
+<p>Joining an open group (<code class="docutils literal notranslate"><span class="pre">join_existing_groups=True</span></code>) locks the group row
+and re-counts its members under that lock, so two newcomers can’t both take
+its last place; a busy group is skipped for the next candidate. Each
+candidate is locked in a savepoint, rolled back unless the newcomer joins
+that group, so a joiner holds at most one group row. A
+<a class="reference internal" href="../reference/api/sync.html#psynet.sync.GroupBarrier" title="psynet.sync.GroupBarrier"><code class="xref py py-class docutils literal notranslate"><span class="pre">GroupBarrier</span></code></a> check holds the same lock, and reloads
+the group’s members under it, while it decides, so a newcomer joins either
+before the check counts them or after it commits. If no free group has
+room but one was busy, the newcomer’s own request waits up to a second for
+the best busy one, instead of waiting at the grouper for the barrier
+poller. That lock is taken in a savepoint too, so a busy group found full
+after the wait is released. The wait can’t deadlock only because it holds
+no other group’s row: the newcomer has no link in the group yet, so whoever
+holds the group’s row has no reason to lock the newcomer’s. Joins inside barrier
+checks don’t wait. The poller can still make a join that waits: after a
+check, it moves the waiters it released on through their timelines, and a
+waiter who reaches a grouper joins as their own request would. So it can
+wait up to a second per waiter, outside its 0.2-second budget.</p>
+<p>A barrier check that finds a waiter or a group busy is rolled back and
+deferred: the last arrival retries it once, and the poller retries it in
+the same sweep and again on later ones. PostgreSQL logs each such
+<code class="docutils literal notranslate"><span class="pre">NOWAIT</span></code> miss as an error (see <a class="reference internal" href="../deploy/reference/troubleshooting.html#deploy-troubleshooting-lock-errors"><span class="std std-ref">PostgreSQL logs could not obtain lock on row</span></a>),
+and PsyNet logs at <code class="docutils literal notranslate"><span class="pre">DEBUG</span></code> that it deferred the check.</p>
+<p>Barrier evaluation and participant locking belong to the framework and are
+not extension points. Custom barriers override
+<a class="reference internal" href="../reference/api/sync.html#psynet.sync.Barrier.check_waiting_participants" title="psynet.sync.Barrier.check_waiting_participants"><code class="xref py py-meth docutils literal notranslate"><span class="pre">check_waiting_participants()</span></code></a>,
+<a class="reference internal" href="../reference/api/sync.html#psynet.sync.Barrier.choose_who_to_release" title="psynet.sync.Barrier.choose_who_to_release"><code class="xref py py-meth docutils literal notranslate"><span class="pre">choose_who_to_release()</span></code></a> and
+<a class="reference internal" href="../reference/api/sync.html#psynet.sync.Barrier.would_release" title="psynet.sync.Barrier.would_release"><code class="xref py py-meth docutils literal notranslate"><span class="pre">would_release()</span></code></a> only.</p>
+</section>
+<section id="reconstructed-barriers">
+<span id="sync-reconstructed-barriers"></span><h2>Reconstructed barriers<a class="headerlink" href="#reconstructed-barriers" title="Link to this heading">#</a></h2>
+<p>PsyNet persists the release behavior of each active waiting pool as a
+versioned declarative specification
+(<a class="reference internal" href="../reference/api/sync.html#psynet.barrier_spec.barrier_from_spec_json" title="psynet.barrier_spec.barrier_from_spec_json"><code class="xref py py-func docutils literal notranslate"><span class="pre">barrier_from_spec_json()</span></code></a>). Barrier checks,
+<code class="docutils literal notranslate"><span class="pre">on_release</span></code> and arrival-message lookups run on a barrier reconstructed
+from that specification, not on the live timeline object. Custom attributes
+read by the release hooks must therefore hold JSON-compatible values,
+supported callables, classes, or persisted PsyNet ORM records.</p>
+<p>The reconstructed barrier has <code class="docutils literal notranslate"><span class="pre">id</span></code>, custom release state, scalar
+presentation fields (<code class="docutils literal notranslate"><span class="pre">waiting_message</span></code> and the timeouts) and notification
+settings. Wait-page construction (<code class="docutils literal notranslate"><span class="pre">waiting_logic</span></code>, <code class="docutils literal notranslate"><span class="pre">waiting_screen</span></code>,
+<code class="docutils literal notranslate"><span class="pre">_uses_timeline_hold</span></code> and the expected repetitions of <code class="docutils literal notranslate"><span class="pre">waiting_logic</span></code>)
+stays on the live timeline object, as
+do <a class="reference internal" href="../reference/api/sync.html#psynet.sync.Barrier.receive_participant" title="psynet.sync.Barrier.receive_participant"><code class="xref py py-meth docutils literal notranslate"><span class="pre">receive_participant()</span></code></a> and arrival
+notification. <a class="reference internal" href="../reference/api/sync.html#psynet.sync.Barrier" title="psynet.sync.Barrier"><code class="xref py py-class docutils literal notranslate"><span class="pre">Barrier</span></code></a> documents which methods are
+live-only.</p>
+<p>The overlay text may differ between participants in one pool, because it
+doesn’t affect release behavior. A barrier ID identifies one release
+behavior, so PsyNet rejects a timeline that uses the same ID for two
+different behaviors when the experiment is constructed.</p>
+</section>
+<section id="arrival-notices">
+<h2>Arrival notices<a class="headerlink" href="#arrival-notices" title="Link to this heading">#</a></h2>
+<p>The browser opens the live-update WebSocket for arrival notices only while
+the participant is in an active sync group, or has a removal notice for the
+current page. Hold pages reuse the hold-channel socket instead.</p>
+<p>Arrivals in concurrent requests don’t see each other’s uncommitted links, so
+a count read in the arriving request can be too low. Arrival and departure
+updates therefore carry no counts: they ask the browser to fetch
+<code class="docutils literal notranslate"><span class="pre">/timeline/arrival_notice</span></code> (<a class="reference internal" href="../reference/api/sync.html#psynet.sync.arrival_notice_payload" title="psynet.sync.arrival_notice_payload"><code class="xref py py-func docutils literal notranslate"><span class="pre">psynet.sync.arrival_notice_payload()</span></code></a>)
+again. That request starts after the update’s commit, so the response to the
+last update counts every arrival. Responses can come back out of order, and
+the browser drops any response to an earlier request than one it has shown.
+The response also has the seats of the members waiting in each of the
+participant’s groups, for the ticks of <a class="reference internal" href="../reference/api/group_prompt.html#psynet.group_prompt.GroupPrompt" title="psynet.group_prompt.GroupPrompt"><code class="xref py py-class docutils literal notranslate"><span class="pre">GroupPrompt</span></code></a>,
+and of those among them whose latest timed page ran out of time
+(<code class="docutils literal notranslate"><span class="pre">ParticipantLinkBarrier.ran_out_of_time</span></code>), who get a dash. Pages record
+the time-out as it happens in <code class="docutils literal notranslate"><span class="pre">Participant.timed_out_since_barrier</span></code>, which
+the next barrier copies onto the visit and clears; waiting pages and a trial’s
+feedback pages leave it alone (<code class="docutils literal notranslate"><span class="pre">Page._time_limit_counts</span></code>; the feedback page
+maker marks the pages it makes with <code class="docutils literal notranslate"><span class="pre">_after_trial</span></code>, as does
+<a class="reference internal" href="../reference/api/trial/main.html#psynet.trial.main.TrialMaker.show_after_trial" title="psynet.trial.main.TrialMaker.show_after_trial"><code class="xref py py-meth docutils literal notranslate"><span class="pre">show_after_trial()</span></code></a>).
+Hold overlays for members who are already waiting are still sent with the
+update, so their counts can lag until the next arrival.</p>
+</section>
+<section id="waiting-pages">
+<h2>Waiting pages<a class="headerlink" href="#waiting-pages" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">Participant.waiting_barrier_id</span></code> names the barrier whose
+<code class="docutils literal notranslate"><span class="pre">waiting_logic</span></code> the participant is in. The barrier sets it on arrival,
+and a step after the waiting logic hands it back to the enclosing barrier,
+if any. A page tests it, not where the page came from, to decide whether a
+release may end it, and whether its time limit counts for the group’s
+dashes and between-barrier timeout. Page makers can show waiting pages
+again outside the waiting logic, so the page itself can’t tell.</p>
+</section>
+<section id="time-credit">
+<h2>Time credit<a class="headerlink" href="#time-credit" title="Link to this heading">#</a></h2>
+<p>Default holds credit the visible waiting time, including the interval
+between the server release and the browser resuming, up to
+<code class="docutils literal notranslate"><span class="pre">max_wait_time</span></code>. Progress uses the estimated duration, so participants who
+arrive early do not appear further through the experiment. When
+<code class="docutils literal notranslate"><span class="pre">expected_wait</span></code> is omitted, a default hold expects 1.5 seconds and
+<code class="docutils literal notranslate"><span class="pre">waiting_logic</span></code> three passes. A given <code class="docutils literal notranslate"><span class="pre">expected_wait</span></code> sets the expected
+repetitions of <code class="docutils literal notranslate"><span class="pre">waiting_logic</span></code> to <code class="docutils literal notranslate"><span class="pre">ceil(expected_wait</span> <span class="pre">/</span> <span class="pre">estimate_duration(waiting_logic))</span></code>
+(at least one), so progress can slightly exceed <code class="docutils literal notranslate"><span class="pre">expected_wait</span></code>.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="failure_semantics.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Failure semantics</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="timeline_hold_traces.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Timeline-hold traces and invariants</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#releasing-participants">Releasing participants</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-barrier-poller">The barrier poller</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sync-group-lock-order">Sync group lock order</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reconstructed-barriers">Reconstructed barriers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#arrival-notices">Arrival notices</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#waiting-pages">Waiting pages</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#time-credit">Time credit</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/developer/synchronization_internals.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitLab
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

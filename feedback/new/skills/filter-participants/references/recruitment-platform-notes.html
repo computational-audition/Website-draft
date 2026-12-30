@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Recruitment platform notes for pre-screening | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../../../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../../../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../../../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../../../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../../../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../../../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=c601f6da" />
+<script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../../../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../../../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../../../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../../../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../../../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../../../_static/site.js" defer></script>
+<script src="../../../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../../../genindex.html">
+<link rel="search" title="Search" href="../../../search.html">
+<link rel="next" title="Implement PsyNet experiments" href="../../implement-experiment.html">
+<link rel="prev" title="Implement task-specific pre-screening" href="../../filter-participants.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../../../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../../../learn.html">Learn</a>
+    <a href="../../../build.html" aria-current="true">Build</a>
+    <a href="../../../run.html">Run</a>
+    <a href="../../../demos/index.html">Demos</a>
+    <a href="../../../reference/index.html">Reference</a>
+    <a href="../../../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../../../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="skills/filter-participants/references/recruitment-platform-notes.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../../../learn.html">Learn</a><a href="../../../build.html">Build</a><a href="../../../run.html">Run</a><a href="../../../demos/index.html">Demos</a><a href="../../../reference/index.html">Reference</a><a href="../../../whats_new/index.html">What's new</a></div>
+  <div><a href="../../../developer/index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Build<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Build"><a class="top" href="../../../build.html">Build</a><ul>
+      <li><a href="../../../design/index.html">Design</a></li>
+      <li><a href="../../../code/index.html">Code</a></li>
+      <li><a href="../../../test/index.html">Test</a></li>
+      <li class="open"><a href="../../index.html">Agent Skills</a><ul>
+      <li><a href="../../basic-data.html">Basic data</a></li>
+      <li><a href="../../basic-data-group-experiment.html">Process group experiment data</a></li>
+      <li><a href="../../deploy-experiment.html">PsyNet Deployment Ops</a></li>
+      <li><a href="../../develop-experiment-back-end.html">Develop experiment back end</a></li>
+      <li><a href="../../develop-experiment-front-end.html">Develop experiment front end</a></li>
+      <li><a href="../../explore-psynet-repository.html">Explore PsyNet repository</a></li>
+      <li class="open"><a href="../../filter-participants.html">Implement task-specific pre-screening</a><ul>
+      <li><a href="#" aria-current="page">Recruitment platform notes for pre-screening</a></li></ul></li>
+      <li><a href="../../implement-experiment.html">Implement PsyNet experiments</a></li>
+      <li><a href="../../make-experiment-adaptive.html">Make an experiment adaptive</a></li>
+      <li><a href="../../monitor-experiment.html">PsyNet experiment monitoring</a></li>
+      <li><a href="../../participant-quality-telemetry.html">PsyNet participant quality telemetry</a></li>
+      <li><a href="../../participant-response-models.html">Participant response models</a></li>
+      <li><a href="../../plan-server-resources.html">Plan server resources</a></li>
+      <li><a href="../../playwright-testing.html">Playwright testing</a></li>
+      <li><a href="../../power-analysis.html">Power analysis</a></li>
+      <li><a href="../../precision-estimation.html">Precision estimation</a></li>
+      <li><a href="../../prepare-for-cint.html">Prepare for Cint</a></li>
+      <li><a href="../../prepare-for-translation.html">Prepare for translation</a></li>
+      <li><a href="../../produce-experiment-audit.html">Produce an experiment audit</a></li>
+      <li><a href="../../psychophysics.html">Psychophysics experiments</a></li>
+      <li><a href="../../public-tunnel.html">Public tunnel</a></li>
+      <li><a href="../../realtime-synchronous-experiments.html">Implement real-time synchronous PsyNet experiments</a></li>
+      <li><a href="../../record-participant-video.html">Record participant visual evidence</a></li>
+      <li><a href="../../simulate-participants.html">PsyNet simulated participants</a></li>
+      <li><a href="../../synchronous-experiments.html">Implement synchronous PsyNet experiments</a></li>
+      <li><a href="../../tapping-experiments.html">Tapping experiments</a></li>
+      <li><a href="../../turn-pure-experiment-to-ai-hybrid.html">Turn a pure-human experiment into an AI hybrid</a></li>
+      <li><a href="../../upgrade-to-psynet-14.html">Upgrade to PsyNet 14</a></li>
+      <li><a href="../../verify-ai-model-usability.html">Verify AI model usability</a></li></ul></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../../../build.html">Build</a><span aria-hidden="true">/</span><a href="../../index.html">Agent Skills</a><span aria-hidden="true">/</span><a href="../../filter-participants.html">Implement task-specific pre-screening</a></nav>
+  <article class="doc" role="main">
+  <section id="recruitment-platform-notes-for-pre-screening">
+<h1>Recruitment platform notes for pre-screening<a class="headerlink" href="#recruitment-platform-notes-for-pre-screening" title="Link to this heading">¶</a></h1>
+<p>These notes summarize platform behavior relevant to PsyNet prescreening. Verify
+the live platform documentation before launch, because payment and screen-out
+policies change.</p>
+<section id="general-mapping">
+<h2>General mapping<a class="headerlink" href="#general-mapping" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Use platform filters or qualifications for stable attributes already known to
+the recruiter, such as age range, country, language, education, prior
+participation, or panel-profile fields.</p></li>
+<li><p>Use in-experiment PsyNet gates for current capabilities that the platform
+cannot know reliably, such as headphones, microphone/tapping setup, volume,
+task comprehension, attention, or stimulus-specific vocabulary.</p></li>
+<li><p>Use both when the platform recommends validation of a profile attribute. Put
+validation questions at the start of the participant flow and word them
+consistently with the platform-side screener when policy requires it.</p></li>
+<li><p>Avoid screening late. If a participant can fail, the failure branch should come
+before expensive main-task trials and before grouped or limited-capacity trial
+makers whenever possible.</p></li>
+</ul>
+</section>
+<section id="prolific">
+<h2>Prolific<a class="headerlink" href="#prolific" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Built-in pre-screeners, also called filters, restrict study access by
+participant attributes. API filters are either <code class="docutils literal notranslate"><span class="pre">select</span></code> or <code class="docutils literal notranslate"><span class="pre">range</span></code> types.</p></li>
+<li><p>For criteria not covered by built-in filters, Prolific documents custom
+screening and two-study screening approaches. Custom screening requires
+screen-out slots, a fixed screen-out reward, and a redirect/completion path for
+screened-out participants.</p></li>
+<li><p>Prolific recommends keeping custom screening questions vague, required, and at
+the beginning of the study so participants are not influenced toward the
+desired answer and are screened out promptly.</p></li>
+<li><p>PsyNet’s Prolific integration has its own failure and return-for-bonus paths.
+Check the current PsyNet recruiter code and configuration before assuming that
+an in-experiment failure maps to Prolific’s current custom-screening API.</p></li>
+</ul>
+</section>
+<section id="lucid-cint">
+<span id="lucidcint"></span><h2>Lucid/Cint<a class="headerlink" href="#lucid-cint" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Cint/Lucid standard qualifications are profiling questions used as
+pre-screeners for audience targeting. Custom qualifications are used for more
+specific audiences or quality checks.</p></li>
+<li><p>In PsyNet, Lucid studies often combine <code class="docutils literal notranslate"><span class="pre">LucidConsent</span></code>, a Lucid qualification
+JSON file, <code class="docutils literal notranslate"><span class="pre">get_lucid_settings(...)</span></code>, and optional
+<code class="docutils literal notranslate"><span class="pre">verify_lucid_qualifications(...)</span></code> pages in the timeline.</p></li>
+<li><p>PsyNet maps <code class="docutils literal notranslate"><span class="pre">performance_check</span></code> failure tags to Lucid security termination
+behavior, so failure tags are not just local metadata.</p></li>
+<li><p>Keep country/language-specific qualification files synchronized with the
+experiment’s language, consent, and translation plan.</p></li>
+</ul>
+</section>
+<section id="cloudresearch-connect">
+<h2>CloudResearch Connect<a class="headerlink" href="#cloudresearch-connect" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Connect supports targeting through participant-profile qualifications, quotas,
+and platform targeting for past participation or IDs.</p></li>
+<li><p>When a needed qualification is missing, Connect guidance describes requesting a
+demographic/qualification, running a separate pre-study screen, or adding
+within-survey screening with branch-specific partial payment.</p></li>
+<li><p>Within-study screening should use early branching, clear exit messaging, and
+partial payment for the time spent on the screener.</p></li>
+</ul>
+</section>
+<section id="lab-and-custom-recruiters">
+<h2>Lab and custom recruiters<a class="headerlink" href="#lab-and-custom-recruiters" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Custom recruiters often receive only status, failure reason, or failure tags.
+Make these tags meaningful and stable, for example <code class="docutils literal notranslate"><span class="pre">headphone_check</span></code>,
+<code class="docutils literal notranslate"><span class="pre">language_vocabulary</span></code>, or <code class="docutils literal notranslate"><span class="pre">task_comprehension</span></code>.</p></li>
+<li><p>Deployment folders should include any recruiter/qualification JSON files the
+experiment references. See <code class="docutils literal notranslate"><span class="pre">deploy-experiment/SKILL.md</span></code> for deployment
+readiness checks.</p></li>
+</ul>
+</section>
+<section id="patterns-observed-in-lab-experiments">
+<h2>Patterns observed in lab experiments<a class="headerlink" href="#patterns-observed-in-lab-experiments" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Audio and music studies commonly combine recruiter-side language/country
+targeting with in-experiment headphones, volume, microphone, vocabulary, or
+REPP setup checks.</p></li>
+<li><p>Cross-national studies commonly switch consent and recruiter configuration by
+platform and locale; qualification files must follow the same locale choices.</p></li>
+<li><p>Prolific studies commonly load local qualification JSON, then adapt exported
+<code class="docutils literal notranslate"><span class="pre">eligibility_requirements</span></code> into the shape expected by the Dallinger/PsyNet
+Prolific client.</p></li>
+<li><p>Some studies use platform qualifications only, while others add task-specific
+PsyNet gates. The right split depends on whether the requirement is a stable
+participant attribute or a current task capability.</p></li>
+</ul>
+</section>
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="../../filter-participants.html" rel="prev"><span>Previous</span><b>Implement task-specific pre-screening</b></a><a class="next" href="../../implement-experiment.html" rel="next"><span>Next</span><b>Implement PsyNet experiments</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#general-mapping">General mapping</a></li>
+<li><a class="reference internal" href="#prolific">Prolific</a></li>
+<li><a class="reference internal" href="#lucid-cint">Lucid/Cint</a></li>
+<li><a class="reference internal" href="#cloudresearch-connect">CloudResearch Connect</a></li>
+<li><a class="reference internal" href="#lab-and-custom-recruiters">Lab and custom recruiters</a></li>
+<li><a class="reference internal" href="#patterns-observed-in-lab-experiments">Patterns observed in lab experiments</a></li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/skills/filter-participants/references/recruitment-platform-notes.md">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../../../introduction/index.html">About</a>
+    <a href="../../../introduction/team.html">Team</a>
+    <a href="../../../introduction/citing.html">Cite</a>
+    <a href="../../../developer/index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

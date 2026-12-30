@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Graphics | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=c601f6da" />
+<script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../../_static/site.js" defer></script>
+<script src="../../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../../genindex.html">
+<link rel="search" title="Search" href="../../search.html">
+<link rel="next" title="JSSynth" href="js_synth.html">
+<link rel="prev" title="ModularPage" href="modular_page.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../../learn.html">Learn</a>
+    <a href="../../build.html">Build</a>
+    <a href="../../run.html">Run</a>
+    <a href="../../demos/index.html">Demos</a>
+    <a href="../index.html" aria-current="true">Reference</a>
+    <a href="../../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="reference/api/graphics.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../../learn.html">Learn</a><a href="../../build.html">Build</a><a href="../../run.html">Run</a><a href="../../demos/index.html">Demos</a><a href="../index.html">Reference</a><a href="../../whats_new/index.html">What's new</a></div>
+  <div><a href="../../developer/index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Reference<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Reference"><a class="top" href="../index.html">Reference</a><ul>
+      <li><a href="../configuration.html">Configuration</a></li>
+      <li><a href="../command_line.html">Command line</a></li>
+      <li class="open"><a href="index.html">API reference</a><p class="caption">Project</p><ul>
+      <li><a href="experiment.html">Experiment</a></li>
+      <li><a href="command_line.html">Command-line implementation</a></li>
+      <li><a href="utils.html">Utils</a></li>
+      <li><a href="error.html">Error</a></li>
+      <li><a href="version.html">Version</a></li>
+      <li><a href="artifact.html">Artifact storage</a></li></ul><p class="caption">Timeline</p><ul>
+      <li><a href="timeline.html">Timeline</a></li>
+      <li><a href="end.html">End logic</a></li>
+      <li><a href="consent.html">Consent</a></li></ul><p class="caption">Pages</p><ul>
+      <li><a href="page.html">Page</a></li>
+      <li><a href="modular_page.html">ModularPage</a></li>
+      <li><a href="#" aria-current="page">Graphics</a></li>
+      <li><a href="js_synth.html">JSSynth</a></li>
+      <li><a href="audio_mixer.html">AudioMixer</a></li>
+      <li><a href="static_resources.html">Static resources</a></li>
+      <li><a href="equipment.html">Equipment</a></li>
+      <li><a href="server_api.html">Server API</a></li></ul><p class="caption">Trials</p><ul>
+      <li><a href="trial/index.html">Trial</a></li></ul><p class="caption">Stimuli and media</p><ul>
+      <li><a href="asset.html">Asset</a></li>
+      <li><a href="media.html">Media</a></li></ul><p class="caption">Participants</p><ul>
+      <li><a href="participant.html">Participant</a></li>
+      <li><a href="exit.html">Participant exit</a></li>
+      <li><a href="prescreen.html">Prescreen</a></li>
+      <li><a href="demography.html">Demography</a></li>
+      <li><a href="recruiters.html">Recruiters</a></li>
+      <li><a href="lucid.html">Cint/Lucid</a></li>
+      <li><a href="capacity.html">Capacity</a></li></ul><p class="caption">Groups</p><ul>
+      <li><a href="sync.html">Sync</a></li>
+      <li><a href="live_game.html">Live games</a></li>
+      <li><a href="chatroom.html">Chatroom</a></li>
+      <li><a href="pseudonym.html">Pseudonyms</a></li>
+      <li><a href="group_prompt.html">Group prompt</a></li></ul><p class="caption">Database</p><ul>
+      <li><a href="data.html">Data</a></li>
+      <li><a href="field.html">Field</a></li>
+      <li><a href="serialize.html">Serialize</a></li>
+      <li><a href="redis.html">Redis</a></li>
+      <li><a href="async_job.html">Async jobs</a></li></ul><p class="caption">Testing</p><ul>
+      <li><a href="bot.html">Bot</a></li></ul></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../index.html">Reference</a><span aria-hidden="true">/</span><a href="index.html">API reference</a></nav>
+  <article class="doc" role="main">
+  <section id="module-psynet.graphics">
+<span id="graphics"></span><h1>Graphics<a class="headerlink" href="#module-psynet.graphics" title="Link to this heading">¶</a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.graphics.Animation">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.graphics.</span></span><span class="sig-name descname"><span class="pre">Animation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">final_attributes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">duration</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">easing</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'linear'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/graphics.html#Animation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.graphics.Animation" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>An <code class="xref py py-class docutils literal notranslate"><span class="pre">psynet.graphic.Animation</span></code> can be added to an <code class="xref py py-class docutils literal notranslate"><span class="pre">psynet.graphic.Object</span></code> to provide motion.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>final_attributes</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></span>) – The final set of attributes that the object should attain by the end of the animation.
+Only animated attributes need to be mentioned.
+For example, to say that the object should reach an x position of 60 by the end of the animation,
+we write <code class="docutils literal notranslate"><span class="pre">final_attributes={&quot;x&quot;:</span> <span class="pre">60}</span></code>.
+See <a class="reference external" href="https://dmitrybaranovskiy.github.io/raphael/reference.html#Element.attr">https://dmitrybaranovskiy.github.io/raphael/reference.html#Element.attr</a> and <a class="reference external" href="https://www.w3.org/TR/SVG/">https://www.w3.org/TR/SVG/</a>
+for available attributes.
+Note that the x and y coordinates for circles and ellipses are called <code class="docutils literal notranslate"><span class="pre">cx</span></code> and <code class="docutils literal notranslate"><span class="pre">cy</span></code>.</p></li>
+<li><p><strong>duration</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></span>) – The time that the animation should take to complete, in seconds.</p></li>
+<li><p><strong>easing</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span>) – Determines the dynamics of the transition between initial and final attributes.
+Permitted values are <code class="docutils literal notranslate"><span class="pre">&quot;linear&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;ease-in&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;ease-out&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;ease-in-out&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;back-in&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;back-out&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;elastic&quot;</span></code>, and <code class="docutils literal notranslate"><span class="pre">&quot;bounce&quot;</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.graphics.Circle">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.graphics.</span></span><span class="sig-name descname"><span class="pre">Circle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">id_</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/graphics.html#Circle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.graphics.Circle" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#psynet.graphics.GraphicObject" title="psynet.graphics.GraphicObject"><code class="xref py py-class docutils literal notranslate"><span class="pre">GraphicObject</span></code></a></p>
+<p>A circle object.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – A unique identifier for the object.</p></li>
+<li><p><strong>x</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></span>) – x coordinate.</p></li>
+<li><p><strong>y</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></span>) – y coordinate.</p></li>
+<li><p><strong>radius</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></span>) – The circle’s radius.</p></li>
+<li><p><strong>**kwargs</strong> – Additional parameters passed to <code class="xref py py-class docutils literal notranslate"><span class="pre">GraphicObject</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.graphics.Ellipse">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.graphics.</span></span><span class="sig-name descname"><span class="pre">Ellipse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">id_</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius_x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius_y</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/graphics.html#Ellipse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.graphics.Ellipse" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#psynet.graphics.GraphicObject" title="psynet.graphics.GraphicObject"><code class="xref py py-class docutils literal notranslate"><span class="pre">GraphicObject</span></code></a></p>
+<p>An ellipse object.
+Note that for a rotated ellipse you should use the <code class="docutils literal notranslate"><span class="pre">transform</span></code> attribute.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – A unique identifier for the object.</p></li>
+<li><p><strong>x</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></span>) – x coordinate.</p></li>
+<li><p><strong>y</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></span>) – y coordinate.</p></li>
+<li><p><strong>radius_x</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></span>) – The ellipse’s x radius.</p></li>
+<li><p><strong>radius_y</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></span>) – The ellipses’s y radius.</p></li>
+<li><p><strong>**kwargs</strong> – Additional parameters passed to <code class="xref py py-class docutils literal notranslate"><span class="pre">GraphicObject</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.graphics.Frame">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.graphics.</span></span><span class="sig-name descname"><span class="pre">Frame</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">objects</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">duration</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">audio_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">activate_control_response</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">activate_control_submit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/graphics.html#Frame"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.graphics.Frame" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>A <code class="xref py py-class docutils literal notranslate"><span class="pre">psynet.graphic.Frame</span></code> defines an image to show to the participant.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>objects</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">List</span></code>[<a class="reference internal" href="#psynet.graphics.GraphicObject" title="psynet.graphics.GraphicObject"><code class="xref py py-class docutils literal notranslate"><span class="pre">GraphicObject</span></code></a>]</span>) – A list of <code class="xref py py-class docutils literal notranslate"><span class="pre">psynet.graphic.Object</span></code> objects to include in the frame.</p></li>
+<li><p><strong>duration</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>]</span>) – The duration of the frame, in seconds. If <code class="docutils literal notranslate"><span class="pre">None</span></code>, then the frame lasts forever.</p></li>
+<li><p><strong>audio_id</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>]</span>) – An optional ID for an audio file to play when the frame starts. This audio file must be provided in
+the <code class="docutils literal notranslate"><span class="pre">media</span></code> slot of the parent <code class="xref py py-class docutils literal notranslate"><span class="pre">psynet.graphic.GraphicMixin</span></code>.</p></li>
+<li><p><strong>activate_control_response</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></span>) – If <code class="docutils literal notranslate"><span class="pre">True</span></code>, then activate responses for the page’s <a class="reference internal" href="modular_page.html#psynet.modular_page.Control" title="psynet.modular_page.Control"><code class="xref py py-class docutils literal notranslate"><span class="pre">psynet.modular_page.Control</span></code></a> object
+once this frame is reached.</p></li>
+<li><p><strong>activate_control_submit</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></span>) – If <code class="docutils literal notranslate"><span class="pre">True</span></code>, then enable response submission for the page’s <a class="reference internal" href="modular_page.html#psynet.modular_page.Control" title="psynet.modular_page.Control"><code class="xref py py-class docutils literal notranslate"><span class="pre">psynet.modular_page.Control</span></code></a> object
+once this frame is reached.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.graphics.GraphicControl">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.graphics.</span></span><span class="sig-name descname"><span class="pre">GraphicControl</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">auto_advance_after</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/graphics.html#GraphicControl"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.graphics.GraphicControl" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#psynet.graphics.GraphicMixin" title="psynet.graphics.GraphicMixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">GraphicMixin</span></code></a>, <a class="reference internal" href="modular_page.html#psynet.modular_page.Control" title="psynet.modular_page.Control"><code class="xref py py-class docutils literal notranslate"><span class="pre">Control</span></code></a></p>
+<p>A graphic control for use in <a class="reference internal" href="modular_page.html#psynet.modular_page.ModularPage" title="psynet.modular_page.ModularPage"><code class="xref py py-class docutils literal notranslate"><span class="pre">psynet.modular_page.ModularPage</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>auto_advance_after</strong> (<em>float</em>) – If not <code class="docutils literal notranslate"><span class="pre">None</span></code>, a time in seconds after which the page will automatically advance to the next page.</p></li>
+<li><p><strong>**kwargs</strong> – Parameters passed to <code class="xref py py-class docutils literal notranslate"><span class="pre">GraphicMixin</span></code> and <a class="reference internal" href="modular_page.html#psynet.modular_page.Control" title="psynet.modular_page.Control"><code class="xref py py-class docutils literal notranslate"><span class="pre">Control</span></code></a>.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.graphics.GraphicControl.get_bot_response">
+<span class="sig-name descname"><span class="pre">get_bot_response</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">experiment</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bot</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">page</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prompt</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/graphics.html#GraphicControl.get_bot_response"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.graphics.GraphicControl.get_bot_response" title="Link to this definition">¶</a></dt>
+<dd><p>This function is used when a bot simulates a participant responding to a given page.
+In the simplest form, the function just returns the value of the
+answer that the bot returns, which is saved without passing through <code class="xref py py-meth docutils literal notranslate"><span class="pre">format_answer()</span></code>.
+For more sophisticated treatment, the function can return a
+<code class="docutils literal notranslate"><span class="pre">BotResponse</span></code> object which contains other parameters
+such as <code class="docutils literal notranslate"><span class="pre">blobs</span></code> and <code class="docutils literal notranslate"><span class="pre">metadata</span></code>.
+PsyNet’s built-in answer controls return <code class="docutils literal notranslate"><span class="pre">BotResponse(raw_answer=...)</span></code> with
+what the browser would submit, so that bot answers pass through the same
+<code class="docutils literal notranslate"><span class="pre">format_answer</span></code> methods as browser answers and are saved with the same type and shape.
+Controls without a meaningful answer, such as <code class="xref py py-class docutils literal notranslate"><span class="pre">NullControl</span></code>, return the answer directly.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.graphics.GraphicMixin">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.graphics.</span></span><span class="sig-name descname"><span class="pre">GraphicMixin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">id_</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frames</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dimensions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">viewport_width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_viewport_height</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">loop</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">media</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/graphics.html#GraphicMixin"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.graphics.GraphicMixin" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>A mix-in corresponding to a graphic panel.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – An identifier for the graphic, should be parsable as a valid variable name.</p></li>
+<li><p><strong>frames</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">List</span></code>[<a class="reference internal" href="#psynet.graphics.Frame" title="psynet.graphics.Frame"><code class="xref py py-class docutils literal notranslate"><span class="pre">Frame</span></code></a>]</span>) – List of <code class="xref py py-class docutils literal notranslate"><span class="pre">psynet.graphic.Frame</span></code> objects.
+These frames will be displayed in sequence to the participant.</p></li>
+<li><p><strong>dimensions</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">List</span></code></span>) – A list containing two positive finite real numbers, corresponding to the
+x and y dimensions of the graphic. Strings are not accepted.
+The ratio of these numbers determines the aspect ratio of the graphic.
+They define the coordinate system according to which objects are plotted.
+However, the absolute size of the graphic is independent of the size of these numbers
+(i.e. a 200x200 graphic occupies the same size on the screen as a 100x100 graphic).</p></li>
+<li><p><strong>viewport_width</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></span>) – The width of the graphic display, expressed as a fraction of the browser window’s width.
+The default value (0.6) means that the graphic occupies 60% of the window’s width.
+Must be a positive finite real number.
+The used width is the minimum of that fraction, the content surface, the
+width implied by <code class="docutils literal notranslate"><span class="pre">max_viewport_height</span></code>, and the width implied by
+leaving room for page chrome (<code class="docutils literal notranslate"><span class="pre">--psynet-graphic-vertical-chrome</span></code>), so
+the blueprint aspect ratio is preserved when any of those caps bind.
+The chrome cap will not shrink the graphic below
+<code class="docutils literal notranslate"><span class="pre">--psynet-graphic-min-size</span></code>, so a landscape phone cannot collapse it
+to zero.</p></li>
+<li><p><strong>max_viewport_height</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>]</span>) – Upper bound on the graphic’s height, expressed as a fraction of the browser
+window’s height. Default: <code class="docutils literal notranslate"><span class="pre">0.6</span></code>. Reaching this bound reduces the width too.
+On short windows the page-chrome cap usually binds first, so the graphic
+shrinks further and the prompt, Next button and footer still fit. Must be
+a positive finite real number.</p></li>
+<li><p><strong>loop</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></span>) – Whether the graphic should loop back to the first frame once the last frame has finished.</p></li>
+<li><p><strong>media</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<a class="reference internal" href="timeline.html#psynet.timeline.MediaSpec" title="psynet.timeline.MediaSpec"><code class="xref py py-class docutils literal notranslate"><span class="pre">MediaSpec</span></code></a>]</span>) – Optional <a class="reference internal" href="timeline.html#psynet.timeline.MediaSpec" title="psynet.timeline.MediaSpec"><code class="xref py py-class docutils literal notranslate"><span class="pre">psynet.timeline.MediaSpec</span></code></a> object providing audio and image files to
+be used within the graphic.</p></li>
+<li><p><strong>**kwargs</strong> – Additional parameters passed to parent classes.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.graphics.GraphicMixin.border_color">
+<span class="sig-name descname"><span class="pre">border_color</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'#cfcfcf'</span></span><a class="headerlink" href="#psynet.graphics.GraphicMixin.border_color" title="Link to this definition">¶</a></dt>
+<dd><p>CSS border-color property for the graphic panel.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.graphics.GraphicMixin.border_style">
+<span class="sig-name descname"><span class="pre">border_style</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'none'</span></span><a class="headerlink" href="#psynet.graphics.GraphicMixin.border_style" title="Link to this definition">¶</a></dt>
+<dd><p>CSS border-style property for the graphic panel.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.graphics.GraphicMixin.border_width">
+<span class="sig-name descname"><span class="pre">border_width</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'1px'</span></span><a class="headerlink" href="#psynet.graphics.GraphicMixin.border_width" title="Link to this definition">¶</a></dt>
+<dd><p>CSS border-width property for the graphic panel.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.graphics.GraphicMixin.css_box_width">
+<span class="sig-name descname"><span class="pre">css_box_width</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/graphics.html#GraphicMixin.css_box_width"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.graphics.GraphicMixin.css_box_width" title="Link to this definition">¶</a></dt>
+<dd><p>Return a CSS <code class="docutils literal notranslate"><span class="pre">width</span></code> that keeps the blueprint aspect ratio.</p>
+<p>Four caps are applied as width constraints: the requested window
+fraction, the parent content surface (<code class="docutils literal notranslate"><span class="pre">100%</span></code>), the width implied
+by <code class="docutils literal notranslate"><span class="pre">max_viewport_height</span></code>, and the width implied by leaving room for
+page chrome (<code class="docutils literal notranslate"><span class="pre">--psynet-graphic-vertical-chrome</span></code>). The chrome cap
+is floored at <code class="docutils literal notranslate"><span class="pre">--psynet-graphic-min-size</span></code> so a short window cannot
+collapse the graphic to zero. Height then follows from
+<code class="docutils literal notranslate"><span class="pre">aspect-ratio</span></code>, so a landscape graphic on a wide window cannot
+outgrow the surface, and a square graphic on a laptop window cannot
+make the page scroll.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.graphics.GraphicMixin.margin">
+<span class="sig-name descname"><span class="pre">margin</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'25px'</span></span><a class="headerlink" href="#psynet.graphics.GraphicMixin.margin" title="Link to this definition">¶</a></dt>
+<dd><p>CSS margin property for the graphic panel.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.graphics.GraphicMixin.max_viewport_height">
+<span class="sig-name descname"><span class="pre">max_viewport_height</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.6</span></span><a class="headerlink" href="#psynet.graphics.GraphicMixin.max_viewport_height" title="Link to this definition">¶</a></dt>
+<dd><p>Upper bound on the graphic’s height, expressed as a fraction of the browser
+window’s height. This stops a wide graphic from pushing the response
+controls underneath the footer on short screens. The blueprint aspect ratio
+is always preserved, so reaching this bound reduces the width too. A
+separate page-chrome cap (<code class="docutils literal notranslate"><span class="pre">--psynet-graphic-vertical-chrome</span></code>) shrinks the
+graphic further when 60% of the window would leave the page able to scroll,
+but never below <code class="docutils literal notranslate"><span class="pre">--psynet-graphic-min-size</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.graphics.GraphicMixin.validate_dimensions">
+<span class="sig-name descname"><span class="pre">validate_dimensions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dimensions</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/graphics.html#GraphicMixin.validate_dimensions"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.graphics.GraphicMixin.validate_dimensions" title="Link to this definition">¶</a></dt>
+<dd><p>Reject dimensions that would emit invalid CSS or divide by zero.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.graphics.GraphicMixin.validate_max_viewport_height">
+<span class="sig-name descname"><span class="pre">validate_max_viewport_height</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">max_viewport_height</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/graphics.html#GraphicMixin.validate_max_viewport_height"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.graphics.GraphicMixin.validate_max_viewport_height" title="Link to this definition">¶</a></dt>
+<dd><p>Reject a height cap that would collapse the graphic to zero.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.graphics.GraphicMixin.validate_viewport_width">
+<span class="sig-name descname"><span class="pre">validate_viewport_width</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">viewport_width</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/graphics.html#GraphicMixin.validate_viewport_width"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.graphics.GraphicMixin.validate_viewport_width" title="Link to this definition">¶</a></dt>
+<dd><p>Reject a viewport width that cannot produce a visible graphic.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.graphics.GraphicObject">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.graphics.</span></span><span class="sig-name descname"><span class="pre">GraphicObject</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">id_</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">click_to_answer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">persist</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attributes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">animations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">loop_animations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/graphics.html#GraphicObject"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.graphics.GraphicObject" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>An object that is displayed as part of a <code class="xref py py-class docutils literal notranslate"><span class="pre">psynet.graphic.Frame</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – A unique identifier for the object. This should be parsable as a valid variable name.</p></li>
+<li><p><strong>click_to_answer</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></span>) – Whether clicking on the object constitutes a valid answer, thereby advancing to the next page.</p></li>
+<li><p><strong>persist</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></span>) – Whether the object should persist into successive frames.
+In this case, the object must not share an ID with any objects in these successive frames.</p></li>
+<li><p><strong>attributes</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code>]</span>) – A collection of attributes to give the object.
+See <a class="reference external" href="https://dmitrybaranovskiy.github.io/raphael/reference.html#Element.attr">https://dmitrybaranovskiy.github.io/raphael/reference.html#Element.attr</a> for valid attributes,
+and <a class="reference external" href="https://www.w3.org/TR/SVG/">https://www.w3.org/TR/SVG/</a> for further details.
+For example, one might write <code class="docutils literal notranslate"><span class="pre">{&quot;fill&quot;:</span> <span class="pre">&quot;red&quot;,</span> <span class="pre">&quot;opacity&quot;</span> <span class="pre">=</span> <span class="pre">0.5}</span></code>.</p></li>
+<li><p><strong>animations</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">List</span></code>]</span>) – A list of <code class="xref py py-class docutils literal notranslate"><span class="pre">psynet.graphic.Animation</span></code> objects .</p></li>
+<li><p><strong>loop_animations</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></span>) – If <code class="docutils literal notranslate"><span class="pre">True</span></code>, then the object’s animations will be looped back to the beginning once they finish.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.graphics.GraphicPage">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.graphics.</span></span><span class="sig-name descname"><span class="pre">GraphicPage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">label</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_estimate</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/graphics.html#GraphicPage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.graphics.GraphicPage" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="modular_page.html#psynet.modular_page.ModularPage" title="psynet.modular_page.ModularPage"><code class="xref py py-class docutils literal notranslate"><span class="pre">ModularPage</span></code></a></p>
+<p>A page that contains a single graphic.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>label</strong> – A label for the page.</p></li>
+<li><p><strong>time_estimate</strong> – A time estimate for the page (seconds).</p></li>
+<li><p><strong>**kwargs</strong> – Parameters passed to <code class="xref py py-class docutils literal notranslate"><span class="pre">GraphicControl</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.graphics.GraphicPrompt">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.graphics.</span></span><span class="sig-name descname"><span class="pre">GraphicPrompt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">prevent_control_response</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prevent_control_submit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/graphics.html#GraphicPrompt"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.graphics.GraphicPrompt" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#psynet.graphics.GraphicMixin" title="psynet.graphics.GraphicMixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">GraphicMixin</span></code></a>, <a class="reference internal" href="modular_page.html#psynet.modular_page.Prompt" title="psynet.modular_page.Prompt"><code class="xref py py-class docutils literal notranslate"><span class="pre">Prompt</span></code></a></p>
+<p>A graphic prompt for use in <a class="reference internal" href="modular_page.html#psynet.modular_page.ModularPage" title="psynet.modular_page.ModularPage"><code class="xref py py-class docutils literal notranslate"><span class="pre">psynet.modular_page.ModularPage</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>prevent_control_response</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></span>) – If <code class="docutils literal notranslate"><span class="pre">True</span></code>, the response interface in the <a class="reference internal" href="modular_page.html#psynet.modular_page.Control" title="psynet.modular_page.Control"><code class="xref py py-class docutils literal notranslate"><span class="pre">psynet.modular_page.Control</span></code></a> object is not activated
+until explicitly instructed by one of the <code class="xref py py-class docutils literal notranslate"><span class="pre">psynet.graphic.Frame</span></code> objects.</p></li>
+<li><p><strong>prevent_control_submit</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></span>) – If <code class="docutils literal notranslate"><span class="pre">True</span></code>, participants are not allowed to submit responses
+until explicitly instructed by one of the <code class="xref py py-class docutils literal notranslate"><span class="pre">psynet.graphic.Frame</span></code> objects.</p></li>
+<li><p><strong>**kwargs</strong> – Parameters passed to <code class="xref py py-class docutils literal notranslate"><span class="pre">GraphicMixin</span></code> and <a class="reference internal" href="modular_page.html#psynet.modular_page.Prompt" title="psynet.modular_page.Prompt"><code class="xref py py-class docutils literal notranslate"><span class="pre">Prompt</span></code></a>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.graphics.Image">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.graphics.</span></span><span class="sig-name descname"><span class="pre">Image</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">id_</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">media_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">anchor_x</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">anchor_y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/graphics.html#Image"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.graphics.Image" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#psynet.graphics.GraphicObject" title="psynet.graphics.GraphicObject"><code class="xref py py-class docutils literal notranslate"><span class="pre">GraphicObject</span></code></a></p>
+<p>An image object.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – A unique identifier for the object.</p></li>
+<li><p><strong>media_id</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span>) – The ID for the media source, which will be looked up in the graphic’s <cite>:class:`psynet.timeline.MediaSpec</cite>
+object.</p></li>
+<li><p><strong>x</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></span>) – x coordinate.</p></li>
+<li><p><strong>y</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></span>) – y coordinate.</p></li>
+<li><p><strong>width</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></span>) – Width of the drawn image.</p></li>
+<li><p><strong>height</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>]</span>) – Height of the drawn image. If <code class="docutils literal notranslate"><span class="pre">None</span></code>, the height is set automatically with reference to <code class="docutils literal notranslate"><span class="pre">width</span></code>.</p></li>
+<li><p><strong>anchor_x</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></span>) – Determines the x-alignment of the image. A value of 0.5 (default) means that the image is center-aligned.
+This alignment is achieved using the <code class="docutils literal notranslate"><span class="pre">transform</span></code> attribute of the image,
+bear this in mind when overriding this attribute.</p></li>
+<li><p><strong>anchor_y</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></span>) – Determines the y-alignment of the image. A value of 0.5 (default) means that the image is center-aligned.
+This alignment is achieved using the <code class="docutils literal notranslate"><span class="pre">transform</span></code> attribute of the image,
+bear this in mind when overriding this attribute.</p></li>
+<li><p><strong>**kwargs</strong> – Additional parameters passed to <code class="xref py py-class docutils literal notranslate"><span class="pre">GraphicObject</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.graphics.Path">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.graphics.</span></span><span class="sig-name descname"><span class="pre">Path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">id_</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path_string</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/graphics.html#Path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.graphics.Path" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#psynet.graphics.GraphicObject" title="psynet.graphics.GraphicObject"><code class="xref py py-class docutils literal notranslate"><span class="pre">GraphicObject</span></code></a></p>
+<p>A path object. Paths provide the most flexible way to draw arbitrary vector graphics.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – A unique identifier for the object.</p></li>
+<li><p><strong>path_string</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span>) – The object’s path string. This should be in SVG format,
+see <a class="reference external" href="https://dmitrybaranovskiy.github.io/raphael/reference.html#Paper.path">https://dmitrybaranovskiy.github.io/raphael/reference.html#Paper.path</a>
+and <a class="reference external" href="https://www.w3.org/TR/SVG/paths.html#PathData">https://www.w3.org/TR/SVG/paths.html#PathData</a> for information.</p></li>
+<li><p><strong>**kwargs</strong> – Additional parameters passed to <code class="xref py py-class docutils literal notranslate"><span class="pre">GraphicObject</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.graphics.Rectangle">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.graphics.</span></span><span class="sig-name descname"><span class="pre">Rectangle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">id_</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">corner_radius</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/graphics.html#Rectangle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.graphics.Rectangle" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#psynet.graphics.GraphicObject" title="psynet.graphics.GraphicObject"><code class="xref py py-class docutils literal notranslate"><span class="pre">GraphicObject</span></code></a></p>
+<p>A rectangle object.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – A unique identifier for the object.</p></li>
+<li><p><strong>x</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></span>) – x coordinate.</p></li>
+<li><p><strong>y</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></span>) – y coordinate.</p></li>
+<li><p><strong>width</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></span>) – Width.</p></li>
+<li><p><strong>height</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></span>) – Height.</p></li>
+<li><p><strong>corner_radius</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></span>) – Radius of the rounded corners, defaults to zero (no rounding).</p></li>
+<li><p><strong>**kwargs</strong> – Additional parameters passed to <code class="xref py py-class docutils literal notranslate"><span class="pre">GraphicObject</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.graphics.Text">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.graphics.</span></span><span class="sig-name descname"><span class="pre">Text</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">id_</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">text</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/graphics.html#Text"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.graphics.Text" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#psynet.graphics.GraphicObject" title="psynet.graphics.GraphicObject"><code class="xref py py-class docutils literal notranslate"><span class="pre">GraphicObject</span></code></a></p>
+<p>A text object.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> – A unique identifier for the object.</p></li>
+<li><p><strong>text</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span>) – Text to display.</p></li>
+<li><p><strong>x</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></span>) – x coordinate.</p></li>
+<li><p><strong>y</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></span>) – y coordinate.</p></li>
+<li><p><strong>**kwargs</strong> – Additional parameters passed to <code class="xref py py-class docutils literal notranslate"><span class="pre">GraphicObject</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="modular_page.html" rel="prev"><span>Previous</span><b>ModularPage</b></a><a class="next" href="js_synth.html" rel="next"><span>Next</span><b>JSSynth</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#psynet.graphics.Animation"><code class="docutils literal notranslate"><span class="pre">Animation</span></code></a></li>
+<li><a class="reference internal" href="#psynet.graphics.Circle"><code class="docutils literal notranslate"><span class="pre">Circle</span></code></a></li>
+<li><a class="reference internal" href="#psynet.graphics.Ellipse"><code class="docutils literal notranslate"><span class="pre">Ellipse</span></code></a></li>
+<li><a class="reference internal" href="#psynet.graphics.Frame"><code class="docutils literal notranslate"><span class="pre">Frame</span></code></a></li>
+<li><a class="reference internal" href="#psynet.graphics.GraphicControl"><code class="docutils literal notranslate"><span class="pre">GraphicControl</span></code></a><ul>
+<li><a class="reference internal" href="#psynet.graphics.GraphicControl.get_bot_response"><code class="docutils literal notranslate"><span class="pre">GraphicControl.get_bot_response()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#psynet.graphics.GraphicMixin"><code class="docutils literal notranslate"><span class="pre">GraphicMixin</span></code></a><ul>
+<li><a class="reference internal" href="#psynet.graphics.GraphicMixin.border_color"><code class="docutils literal notranslate"><span class="pre">GraphicMixin.border_color</span></code></a></li>
+<li><a class="reference internal" href="#psynet.graphics.GraphicMixin.border_style"><code class="docutils literal notranslate"><span class="pre">GraphicMixin.border_style</span></code></a></li>
+<li><a class="reference internal" href="#psynet.graphics.GraphicMixin.border_width"><code class="docutils literal notranslate"><span class="pre">GraphicMixin.border_width</span></code></a></li>
+<li><a class="reference internal" href="#psynet.graphics.GraphicMixin.css_box_width"><code class="docutils literal notranslate"><span class="pre">GraphicMixin.css_box_width()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.graphics.GraphicMixin.margin"><code class="docutils literal notranslate"><span class="pre">GraphicMixin.margin</span></code></a></li>
+<li><a class="reference internal" href="#psynet.graphics.GraphicMixin.max_viewport_height"><code class="docutils literal notranslate"><span class="pre">GraphicMixin.max_viewport_height</span></code></a></li>
+<li><a class="reference internal" href="#psynet.graphics.GraphicMixin.validate_dimensions"><code class="docutils literal notranslate"><span class="pre">GraphicMixin.validate_dimensions()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.graphics.GraphicMixin.validate_max_viewport_height"><code class="docutils literal notranslate"><span class="pre">GraphicMixin.validate_max_viewport_height()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.graphics.GraphicMixin.validate_viewport_width"><code class="docutils literal notranslate"><span class="pre">GraphicMixin.validate_viewport_width()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#psynet.graphics.GraphicObject"><code class="docutils literal notranslate"><span class="pre">GraphicObject</span></code></a></li>
+<li><a class="reference internal" href="#psynet.graphics.GraphicPage"><code class="docutils literal notranslate"><span class="pre">GraphicPage</span></code></a></li>
+<li><a class="reference internal" href="#psynet.graphics.GraphicPrompt"><code class="docutils literal notranslate"><span class="pre">GraphicPrompt</span></code></a></li>
+<li><a class="reference internal" href="#psynet.graphics.Image"><code class="docutils literal notranslate"><span class="pre">Image</span></code></a></li>
+<li><a class="reference internal" href="#psynet.graphics.Path"><code class="docutils literal notranslate"><span class="pre">Path</span></code></a></li>
+<li><a class="reference internal" href="#psynet.graphics.Rectangle"><code class="docutils literal notranslate"><span class="pre">Rectangle</span></code></a></li>
+<li><a class="reference internal" href="#psynet.graphics.Text"><code class="docutils literal notranslate"><span class="pre">Text</span></code></a></li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/reference/api/graphics.rst">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../../introduction/index.html">About</a>
+    <a href="../../introduction/team.html">Team</a>
+    <a href="../../introduction/citing.html">Cite</a>
+    <a href="../../developer/index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

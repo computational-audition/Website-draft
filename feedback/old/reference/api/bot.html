@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Bot &#8212; PsyNet documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/demo_carousel.css?v=9d2f2d60" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=501727f4" />
+  
+  
+  <script defer src="../../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=eef4a3d2"></script>
+    <script src="../../_static/tabs.js?v=3ee01567"></script>
+    <script src="../../_static/js/demo_carousel.js?v=30ba205a"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/api/bot';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/js/custom.js?v=ca86d9ac"></script>
+    <link rel="icon" href="../../_static/psynet.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="What’s new" href="../../whats_new/index.html" />
+    <link rel="prev" title="Async jobs" href="async_job.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">PsyNet documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../configuration.html">Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../command_line.html">Command line</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">API reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="experiment.html">Experiment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="command_line.html">Command-line implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils.html">Utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="error.html">Error</a></li>
+<li class="toctree-l2"><a class="reference internal" href="version.html">Version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="artifact.html">Artifact storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="timeline.html">Timeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="end.html">End logic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="consent.html">Consent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="page.html">Page</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modular_page.html">ModularPage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="graphics.html">Graphics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="js_synth.html">JSSynth</a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio_mixer.html">AudioMixer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="static_resources.html">Static resources</a></li>
+<li class="toctree-l2"><a class="reference internal" href="equipment.html">Equipment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="server_api.html">Server API</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="trial/index.html">Trial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="trial/audio.html">Audio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/chain.html">Chain</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/create_and_rate.html">Create and rate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/dense.html">Dense</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/generic.html">Generic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/gibbs.html">Gibbs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/audio_gibbs.html">AudioGibbs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/graph.html">Graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/imitation_chain.html">ImitationChain</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/main.html">Main</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/media_gibbs.html">MediaGibbs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/mcmcp.html">MCMCP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/record.html">Record</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/staircase.html">Staircase paradigms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/static.html">Static</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/video.html">Video</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="asset.html">Asset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="media.html">Media</a></li>
+<li class="toctree-l2"><a class="reference internal" href="participant.html">Participant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="exit.html">Participant exit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="prescreen.html">Prescreen</a></li>
+<li class="toctree-l2"><a class="reference internal" href="demography.html">Demography</a></li>
+<li class="toctree-l2"><a class="reference internal" href="recruiters.html">Recruiters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lucid.html">Cint/Lucid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="capacity.html">Capacity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sync.html">Sync</a></li>
+<li class="toctree-l2"><a class="reference internal" href="live_game.html">Live games</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chatroom.html">Chatroom</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pseudonym.html">Pseudonyms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group_prompt.html">Group prompt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="data.html">Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="field.html">Field</a></li>
+<li class="toctree-l2"><a class="reference internal" href="serialize.html">Serialize</a></li>
+<li class="toctree-l2"><a class="reference internal" href="redis.html">Redis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="async_job.html">Async jobs</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Bot</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">API reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Bot</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-psynet.bot">
+<span id="bot"></span><h1>Bot<a class="headerlink" href="#module-psynet.bot" title="Link to this heading">#</a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.bot.Bot">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.bot.</span></span><span class="sig-name descname"><span class="pre">Bot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/bot.html#Bot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.bot.Bot" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="participant.html#psynet.participant.Participant" title="psynet.participant.Participant"><code class="xref py py-class docutils literal notranslate"><span class="pre">Participant</span></code></a></p>
+<p>Simulated participant stored in the participant table, used for automated tests and simulations.</p>
+<p>Creating a bot waits for the experiment launch to finish, calls
+<a class="reference internal" href="experiment.html#psynet.experiment.Experiment.initialize_bot" title="psynet.experiment.Experiment.initialize_bot"><code class="xref py py-meth docutils literal notranslate"><span class="pre">initialize_bot()</span></code></a>, and advances the bot to the first page.
+Hooks such as <a class="reference internal" href="experiment.html#psynet.experiment.Experiment.test_check_bot" title="psynet.experiment.Experiment.test_check_bot"><code class="xref py py-meth docutils literal notranslate"><span class="pre">test_check_bot()</span></code></a> receive <code class="docutils literal notranslate"><span class="pre">Bot</span></code> objects.
+To drive a bot through pages over HTTP, use <a class="reference internal" href="#psynet.bot.BotDriver" title="psynet.bot.BotDriver"><code class="xref py py-class docutils literal notranslate"><span class="pre">BotDriver</span></code></a>.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.bot.Bot.assignment_id">
+<span class="sig-name descname"><span class="pre">assignment_id</span></span><a class="headerlink" href="#psynet.bot.Bot.assignment_id" title="Link to this definition">#</a></dt>
+<dd><p>A String, the assignment id of the participant.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.bot.Bot.base_pay">
+<span class="sig-name descname"><span class="pre">base_pay</span></span><a class="headerlink" href="#psynet.bot.Bot.base_pay" title="Link to this definition">#</a></dt>
+<dd><p>The amount the participant was paid for finishing the
+experiment.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.bot.Bot.bonus">
+<span class="sig-name descname"><span class="pre">bonus</span></span><a class="headerlink" href="#psynet.bot.Bot.bonus" title="Link to this definition">#</a></dt>
+<dd><p>the amount the participant was paid as a bonus.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.bot.Bot.creation_time">
+<span class="sig-name descname"><span class="pre">creation_time</span></span><a class="headerlink" href="#psynet.bot.Bot.creation_time" title="Link to this definition">#</a></dt>
+<dd><p>the time at which the Network was created.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.bot.Bot.details">
+<span class="sig-name descname"><span class="pre">details</span></span><a class="headerlink" href="#psynet.bot.Bot.details" title="Link to this definition">#</a></dt>
+<dd><p>a generic column for storing structured JSON data</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.bot.Bot.end_time">
+<span class="sig-name descname"><span class="pre">end_time</span></span><a class="headerlink" href="#psynet.bot.Bot.end_time" title="Link to this definition">#</a></dt>
+<dd><p>The time at which the participant finished.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.bot.Bot.entry_information">
+<span class="sig-name descname"><span class="pre">entry_information</span></span><a class="headerlink" href="#psynet.bot.Bot.entry_information" title="Link to this definition">#</a></dt>
+<dd><p>column containing structured data from the recruiter</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.bot.Bot.failed">
+<span class="sig-name descname"><span class="pre">failed</span></span><a class="headerlink" href="#psynet.bot.Bot.failed" title="Link to this definition">#</a></dt>
+<dd><p>boolean indicating whether the Network has failed which
+prompts Dallinger to ignore it unless specified otherwise. Objects are
+usually failed to indicate something has gone wrong.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.bot.Bot.failed_reason">
+<span class="sig-name descname"><span class="pre">failed_reason</span></span><a class="headerlink" href="#psynet.bot.Bot.failed_reason" title="Link to this definition">#</a></dt>
+<dd><p>an optional reason the object was failed. If the object is failed as
+part of a cascading failure triggered from another object, the chain
+of objects will be captured in this field.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.bot.Bot.fingerprint_hash">
+<span class="sig-name descname"><span class="pre">fingerprint_hash</span></span><a class="headerlink" href="#psynet.bot.Bot.fingerprint_hash" title="Link to this definition">#</a></dt>
+<dd><p>A String, the fingerprint hash of the participant.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.bot.Bot.hit_id">
+<span class="sig-name descname"><span class="pre">hit_id</span></span><a class="headerlink" href="#psynet.bot.Bot.hit_id" title="Link to this definition">#</a></dt>
+<dd><p>A String, the id of the hit the participant is working on</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.bot.Bot.id">
+<span class="sig-name descname"><span class="pre">id</span></span><a class="headerlink" href="#psynet.bot.Bot.id" title="Link to this definition">#</a></dt>
+<dd><p>a unique number for every entry. 1, 2, 3 and so on…</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.bot.Bot.mode">
+<span class="sig-name descname"><span class="pre">mode</span></span><a class="headerlink" href="#psynet.bot.Bot.mode" title="Link to this definition">#</a></dt>
+<dd><p>live,
+sandbox or debug.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A String, the mode in which Dallinger is running</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.bot.Bot.property1">
+<span class="sig-name descname"><span class="pre">property1</span></span><a class="headerlink" href="#psynet.bot.Bot.property1" title="Link to this definition">#</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.bot.Bot.property2">
+<span class="sig-name descname"><span class="pre">property2</span></span><a class="headerlink" href="#psynet.bot.Bot.property2" title="Link to this definition">#</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.bot.Bot.property3">
+<span class="sig-name descname"><span class="pre">property3</span></span><a class="headerlink" href="#psynet.bot.Bot.property3" title="Link to this definition">#</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.bot.Bot.property4">
+<span class="sig-name descname"><span class="pre">property4</span></span><a class="headerlink" href="#psynet.bot.Bot.property4" title="Link to this definition">#</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.bot.Bot.property5">
+<span class="sig-name descname"><span class="pre">property5</span></span><a class="headerlink" href="#psynet.bot.Bot.property5" title="Link to this definition">#</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.bot.Bot.recruiter_id">
+<span class="sig-name descname"><span class="pre">recruiter_id</span></span><a class="headerlink" href="#psynet.bot.Bot.recruiter_id" title="Link to this definition">#</a></dt>
+<dd><p>A String, the nickname of the recruiter used by this participant.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.bot.Bot.status">
+<span class="sig-name descname"><span class="pre">status</span></span><a class="headerlink" href="#psynet.bot.Bot.status" title="Link to this definition">#</a></dt>
+<dd><p>String representing the current status of the participant, can be:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">abandoned</span></code> - they ran out of time</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">approved</span></code> - their work has been approved and they have been paid</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bad_data</span></code> - the participant finished, but their data was
+malformed</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">did_not_attend</span></code> - the participant finished, but failed the
+attention check</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">missing_notification</span></code> - this indicates that Dallinger has
+inferred that a Mechanical Turk notification corresponding to this
+participant failed to arrive. This is an uncommon, but potentially
+serious issue.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">overrecruited</span></code> - number of recruited participants exceed number required for the experiment, so this participant will not be used</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">recruiter_submission_started</span></code> - participant has submitted their assignment to their recruiter, but the recruiter is still processing it</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rejected</span></code> - their work has been rejected</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">replaced</span></code> - they have been replaced by another participant</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">returned</span></code> - they returned the hit before finishing</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">screened_out</span></code> - they were screened out (Prolific only)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">submitted</span></code> - participant’s assignment submission processing has been completed by their recruiter</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">working</span></code> - participant is working</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.bot.Bot.time_of_death">
+<span class="sig-name descname"><span class="pre">time_of_death</span></span><a class="headerlink" href="#psynet.bot.Bot.time_of_death" title="Link to this definition">#</a></dt>
+<dd><p>the time at which failing occurred</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.bot.Bot.timed_out_since_barrier">
+<span class="sig-name descname"><span class="pre">timed_out_since_barrier</span></span><a class="headerlink" href="#psynet.bot.Bot.timed_out_since_barrier" title="Link to this definition">#</a></dt>
+<dd><p>whether the latest timed page answered outside waiting logic
+and outside a trial’s feedback since the last barrier ended on its time
+limit. The next barrier copies it onto the visit
+(<code class="docutils literal notranslate"><span class="pre">ParticipantLinkBarrier.ran_out_of_time</span></code>) and clears it. To find
+answers given when a time limit ran out, read <a class="reference internal" href="trial/main.html#psynet.trial.main.Trial.time_limit_reached" title="psynet.trial.main.Trial.time_limit_reached"><code class="xref py py-attr docutils literal notranslate"><span class="pre">psynet.trial.main.Trial.time_limit_reached</span></code></a>
+or <a class="reference internal" href="timeline.html#psynet.timeline.Response.time_limit_reached" title="psynet.timeline.Response.time_limit_reached"><code class="xref py py-attr docutils literal notranslate"><span class="pre">psynet.timeline.Response.time_limit_reached</span></code></a> instead.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Internal</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.bot.Bot.type">
+<span class="sig-name descname"><span class="pre">type</span></span><a class="headerlink" href="#psynet.bot.Bot.type" title="Link to this definition">#</a></dt>
+<dd><p>a String giving the name of the class. Defaults to
+“participant”. This allows subclassing.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.bot.Bot.unique_id">
+<span class="sig-name descname"><span class="pre">unique_id</span></span><a class="headerlink" href="#psynet.bot.Bot.unique_id" title="Link to this definition">#</a></dt>
+<dd><p>A String, a concatenation of <code class="xref py py-attr docutils literal notranslate"><span class="pre">worker_id</span></code>
+and <code class="xref py py-attr docutils literal notranslate"><span class="pre">assignment_id</span></code></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.bot.Bot.vars">
+<span class="sig-name descname"><span class="pre">vars</span></span><a class="headerlink" href="#psynet.bot.Bot.vars" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.bot.Bot.worker_id">
+<span class="sig-name descname"><span class="pre">worker_id</span></span><a class="headerlink" href="#psynet.bot.Bot.worker_id" title="Link to this definition">#</a></dt>
+<dd><p>A String, the worker id of the participant.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.bot.BotDriver">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.bot.</span></span><span class="sig-name descname"><span class="pre">BotDriver</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">id_</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/bot.html#BotDriver"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.bot.BotDriver" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#psynet.participant.ParticipantDriver" title="psynet.participant.ParticipantDriver"><code class="xref py py-class docutils literal notranslate"><span class="pre">ParticipantDriver</span></code></a></p>
+<p>Driver class for automating bot participants in an experiment.</p>
+<p>The <a class="reference internal" href="#psynet.bot.BotDriver" title="psynet.bot.BotDriver"><code class="xref py py-class docutils literal notranslate"><span class="pre">BotDriver</span></code></a> class is a convenience subclass of <a class="reference internal" href="#psynet.participant.ParticipantDriver" title="psynet.participant.ParticipantDriver"><code class="xref py py-class docutils literal notranslate"><span class="pre">ParticipantDriver</span></code></a>
+specifically focused on creating and controlling bot participants.</p>
+<p>If no <code class="docutils literal notranslate"><span class="pre">id_</span></code> is specified, a new <a class="reference internal" href="#psynet.bot.Bot" title="psynet.bot.Bot"><code class="xref py py-class docutils literal notranslate"><span class="pre">Bot</span></code></a> instance is created automatically.
+Otherwise, behaves like <a class="reference internal" href="#psynet.participant.ParticipantDriver" title="psynet.participant.ParticipantDriver"><code class="xref py py-class docutils literal notranslate"><span class="pre">ParticipantDriver</span></code></a>.</p>
+<p>This class is primarily used for automated testing, simulation studies, and experiments where human participants
+interact with virtual (bot) participants. Like its parent, it interacts with the experiment server via HTTP requests,
+ensuring that the simulation closely matches real participant behavior.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>id</strong> (<em>int</em><em>, </em><em>optional</em>) – The ID of the participant to automate
+(i.e. corresponding to the <code class="docutils literal notranslate"><span class="pre">id</span></code> column in the Participant table).
+If not provided, a new bot participant is created.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.bot.BotResponse">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.bot.</span></span><span class="sig-name descname"><span class="pre">BotResponse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">raw_answer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">NoArgumentProvided</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">answer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">NoArgumentProvided</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metadata</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">NoArgumentProvided</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blobs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">NoArgumentProvided</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_limit_reached</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/bot.html#BotResponse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.bot.BotResponse" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Defines a bot’s response to a given page.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>raw_answer</strong> – The raw_answer returned from the page. Whole-number floats in it,
+such as <code class="docutils literal notranslate"><span class="pre">3.0</span></code>, are submitted as <code class="docutils literal notranslate"><span class="pre">int</span></code>, as the browser submits them.</p></li>
+<li><p><strong>answer</strong> – The version of the answer that will be stored in the database,
+having been passed through .format_answer.</p></li>
+<li><p><strong>metadata</strong> – A dictionary of metadata.</p></li>
+<li><p><strong>blobs</strong> – A dictionary of blobs returned from the front-end.</p></li>
+<li><p><strong>time_limit_reached</strong> – If <code class="docutils literal notranslate"><span class="pre">True</span></code>, the bot lets the page’s <code class="docutils literal notranslate"><span class="pre">time_limit</span></code> run out, as a
+participant who doesn’t answer in time. The page records its
+<code class="docutils literal notranslate"><span class="pre">time_limit_answer</span></code> without validating it, and
+<a class="reference internal" href="timeline.html#psynet.timeline.Response.time_limit_reached" title="psynet.timeline.Response.time_limit_reached"><code class="xref py py-attr docutils literal notranslate"><span class="pre">time_limit_reached</span></code></a> is <code class="docutils literal notranslate"><span class="pre">True</span></code>.
+The server accepts this at once, so the bot doesn’t wait for the
+deadline; use
+<a class="reference internal" href="#psynet.participant.ParticipantDriver.run_out_of_time" title="psynet.participant.ParticipantDriver.run_out_of_time"><code class="xref py py-meth docutils literal notranslate"><span class="pre">run_out_of_time()</span></code></a> when
+the test needs the time to pass. <code class="docutils literal notranslate"><span class="pre">raw_answer</span></code> defaults to
+<code class="docutils literal notranslate"><span class="pre">None</span></code>; with <code class="docutils literal notranslate"><span class="pre">time_limit_answer=CURRENT_ANSWER</span></code>, pass the
+answer entered so far as <code class="docutils literal notranslate"><span class="pre">raw_answer</span></code>. Pages without a
+<code class="docutils literal notranslate"><span class="pre">time_limit</span></code> raise an error.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.bot.advance_past_wait_pages">
+<span class="sig-prename descclassname"><span class="pre">psynet.bot.</span></span><span class="sig-name descname"><span class="pre">advance_past_wait_pages</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bots</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_iterations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">NoArgumentProvided</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stop_at</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/bot.html#advance_past_wait_pages"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.bot.advance_past_wait_pages" title="Link to this definition">#</a></dt>
+<dd><p>Repeatedly take wait pages and timeline holds for a group of bots until none are waiting.</p>
+<p>Useful in synchronous bot tests, where bots must pass barriers or wait pages together.
+After the first two passes over <code class="docutils literal notranslate"><span class="pre">bots</span></code>, it polls every half second, as a
+browser would, so it also works when barriers release on a clock or a
+deadline, as in round-based games.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>bots</strong> (<em>list</em><em> of </em><a class="reference internal" href="#psynet.bot.BotDriver" title="psynet.bot.BotDriver"><em>BotDriver</em></a>) – Bots to advance.</p></li>
+<li><p><strong>max_iterations</strong> (<em>int</em><em>, </em><em>optional</em>) – Deprecated; use <code class="docutils literal notranslate"><span class="pre">timeout</span></code>. If given, also stop after this many passes.</p></li>
+<li><p><strong>timeout</strong> (<em>float</em><em>, </em><em>optional</em>) – Seconds to keep trying before giving up. <code class="docutils literal notranslate"><span class="pre">None</span></code> means no limit.
+Default: 10, or no limit if only <code class="docutils literal notranslate"><span class="pre">max_iterations</span></code> is given.</p></li>
+<li><p><strong>stop_at</strong> (<em>str</em><em> or </em><em>sequence</em><em> of </em><em>str</em>) – ID or IDs of barriers to leave bots waiting at, for example a responder
+waiting for the proposer’s offer while the test plays the proposer.
+Only matches bots on the waiting indicator of a barrier, grouper or
+regrouper with that ID that has no <code class="docutils literal notranslate"><span class="pre">waiting_logic</span></code>, and only while
+that barrier hasn’t released them: bots it has released, for example
+a turn-taking game’s waiters once the writer submits, still catch up.
+Bots on a <code class="docutils literal notranslate"><span class="pre">WaitPage</span></code> or on <code class="docutils literal notranslate"><span class="pre">waiting_logic</span></code> pages are always
+advanced.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>RuntimeError</strong> – If some bots are still waiting after <code class="docutils literal notranslate"><span class="pre">timeout</span></code> seconds (or
+    <code class="docutils literal notranslate"><span class="pre">max_iterations</span></code> passes).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.bot.bots_by_sync_group">
+<span class="sig-prename descclassname"><span class="pre">psynet.bot.</span></span><span class="sig-name descname"><span class="pre">bots_by_sync_group</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bots</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">group_type</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/bot.html#bots_by_sync_group"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.bot.bots_by_sync_group" title="Link to this definition">#</a></dt>
+<dd><p>Return the bots grouped by their current group of <code class="docutils literal notranslate"><span class="pre">group_type</span></code>.</p>
+<p>Groupers and regroupers can group bots in any order, so a test can use this
+to find who plays with whom. Bots not in a group of that type are left out.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>bots</strong> (<em>list</em><em> of </em><a class="reference internal" href="#psynet.bot.BotDriver" title="psynet.bot.BotDriver"><em>BotDriver</em></a>) – Bots to sort into groups.</p></li>
+<li><p><strong>group_type</strong> (<em>str</em>) – The group type, as in <code class="docutils literal notranslate"><span class="pre">participant.in_sync_group(group_type)</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>One list per group, ordered by group ID, each ordered by bot ID.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list of list of <a class="reference internal" href="#psynet.bot.BotDriver" title="psynet.bot.BotDriver">BotDriver</a></p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">first</span><span class="p">,</span> <span class="n">second</span> <span class="ow">in</span> <span class="n">bots_by_sync_group</span><span class="p">(</span><span class="n">bots</span><span class="p">,</span> <span class="s2">"pair"</span><span class="p">):</span>
+    <span class="n">first</span><span class="o">.</span><span class="n">take_page</span><span class="p">(</span><span class="n">response</span><span class="o">=</span><span class="s2">"circle"</span><span class="p">)</span>
+    <span class="n">second</span><span class="o">.</span><span class="n">take_page</span><span class="p">(</span><span class="n">response</span><span class="o">=</span><span class="s2">"square"</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.bot.make_late_now">
+<span class="sig-prename descclassname"><span class="pre">psynet.bot.</span></span><span class="sig-name descname"><span class="pre">make_late_now</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bots</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">barrier_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stop_at</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/bot.html#make_late_now"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.bot.make_late_now" title="Link to this definition">#</a></dt>
+<dd><p>Pretend a <a class="reference internal" href="sync.html#psynet.sync.GroupBarrier" title="psynet.sync.GroupBarrier"><code class="xref py py-class docutils literal notranslate"><span class="pre">GroupBarrier</span></code></a>’s <code class="docutils literal notranslate"><span class="pre">late_after</span></code> has passed, then move the bots on.</p>
+<p>Members who haven’t reached the barrier are now late, so the barrier’s
+<code class="docutils literal notranslate"><span class="pre">late_action</span></code> applies to them, and the bots waiting there move on, as
+<a class="reference internal" href="#psynet.bot.advance_past_wait_pages" title="psynet.bot.advance_past_wait_pages"><code class="xref py py-func docutils literal notranslate"><span class="pre">advance_past_wait_pages()</span></code></a> would move them. A bot test would
+otherwise sleep for <code class="docutils literal notranslate"><span class="pre">late_after</span></code> to test a player who goes quiet.</p>
+<p>For each group of a bot waiting at
+the barrier, this moves the group’s clocks back: the time it last passed
+a barrier, and its members’ times of joining and page deadlines. They
+move back by <code class="docutils literal notranslate"><span class="pre">late_after</span></code>, plus what is left of a quiet member’s timed
+page and the grace for its answer, from which <code class="docutils literal notranslate"><span class="pre">late_after</span></code> counts.
+The barrier’s next check, when the waiting bots poll it, then removes
+every member who isn’t waiting there, with its <code class="docutils literal notranslate"><span class="pre">late_action</span></code>. Bots not
+waiting there, such as the quiet ones, aren’t advanced: a quiet bot sees
+that its group went on without it, and the test takes its page next.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>bots</strong> (<em>list</em><em> of </em><a class="reference internal" href="#psynet.bot.BotDriver" title="psynet.bot.BotDriver"><em>BotDriver</em></a>) – Bots to advance; include the ones waiting at the barrier. Quiet
+bots may be included and stay on their page.</p></li>
+<li><p><strong>barrier_id</strong> (<em>str</em>) – The barrier’s ID.</p></li>
+<li><p><strong>timeout</strong> (<em>float</em><em>, </em><em>optional</em>) – Passed to <a class="reference internal" href="#psynet.bot.advance_past_wait_pages" title="psynet.bot.advance_past_wait_pages"><code class="xref py py-func docutils literal notranslate"><span class="pre">advance_past_wait_pages()</span></code></a>.</p></li>
+<li><p><strong>stop_at</strong> (<em>str</em><em> or </em><em>sequence</em><em> of </em><em>str</em>) – Passed to <a class="reference internal" href="#psynet.bot.advance_past_wait_pages" title="psynet.bot.advance_past_wait_pages"><code class="xref py py-func docutils literal notranslate"><span class="pre">advance_past_wait_pages()</span></code></a>: IDs of barriers to leave
+bots waiting at once they are past this one, such as the next turn’s.
+It can name <code class="docutils literal notranslate"><span class="pre">barrier_id</span></code> itself, for a turn-taking game whose turns
+share one barrier: the bots then stop at its next visit.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If none of the bots is waiting at the barrier, or the barrier has no
+    <code class="docutils literal notranslate"><span class="pre">late_after</span></code>.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">bots</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">take_page</span><span class="p">(</span><span class="n">response</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="n">bots</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">take_page</span><span class="p">(</span><span class="n">response</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<span class="n">make_late_now</span><span class="p">(</span><span class="n">bots</span><span class="p">,</span> <span class="s2">"round_finished"</span><span class="p">)</span>  <span class="c1"># bots[2] goes quiet.</span>
+
+<span class="c1"># The others finish the turn and wait at the next turn's visit of</span>
+<span class="c1"># the barrier that every turn shares.</span>
+<span class="n">make_late_now</span><span class="p">(</span><span class="n">bots</span><span class="p">,</span> <span class="s2">"turn_finished"</span><span class="p">,</span> <span class="n">stop_at</span><span class="o">=</span><span class="s2">"turn_finished"</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.bot.regroup_now">
+<span class="sig-prename descclassname"><span class="pre">psynet.bot.</span></span><span class="sig-name descname"><span class="pre">regroup_now</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bots</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">regrouper</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stop_at</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/bot.html#regroup_now"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.bot.regroup_now" title="Link to this definition">#</a></dt>
+<dd><p>Pretend a <a class="reference internal" href="sync.html#psynet.sync.Regrouper" title="psynet.sync.Regrouper"><code class="xref py py-class docutils literal notranslate"><span class="pre">Regrouper</span></code></a>’s deadline has passed, then move the bots on.</p>
+<p>The bots’ pools split now, as at the regrouper’s <code class="docutils literal notranslate"><span class="pre">deadline</span></code> or next
+<code class="docutils literal notranslate"><span class="pre">every</span></code> tick, and the bots move on into their new groups, as
+<a class="reference internal" href="#psynet.bot.advance_past_wait_pages" title="psynet.bot.advance_past_wait_pages"><code class="xref py py-func docutils literal notranslate"><span class="pre">advance_past_wait_pages()</span></code></a> would move them. A bot test would
+otherwise sleep until the deadline, for example to test a round that
+starts without a member who is still reading their results.</p>
+<p>This moves two clocks back by
+one <code class="docutils literal notranslate"><span class="pre">deadline</span></code> (or <code class="docutils literal notranslate"><span class="pre">every</span></code> period): the bots’ arrival times at the
+regrouper and the creation times of the groups their pools’ earlier
+splits formed. The next check then splits the pools as the deadline or
+tick would. Group memberships and roles are untouched, so a player still
+in last round’s group keeps their role. <code class="docutils literal notranslate"><span class="pre">max_wait_time</span></code> doesn’t
+move: it counts from the bots’ real arrivals. A player waiting alone for
+cohort members who are still playing isn’t released: that needs a second
+deadline (or tick), so a single call leaves them waiting.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>bots</strong> (<em>list</em><em> of </em><a class="reference internal" href="#psynet.bot.BotDriver" title="psynet.bot.BotDriver"><em>BotDriver</em></a>) – Bots waiting at the regrouper, and any others to advance with them.
+Only these bots’ arrivals move back, so with <code class="docutils literal notranslate"><span class="pre">every</span></code> pass every bot
+waiting in the pool.</p></li>
+<li><p><strong>regrouper</strong> (<a class="reference internal" href="sync.html#psynet.sync.Regrouper" title="psynet.sync.Regrouper"><em>Regrouper</em></a>) – The regrouper from the timeline.</p></li>
+<li><p><strong>timeout</strong> (<em>float</em><em>, </em><em>optional</em>) – Passed to <a class="reference internal" href="#psynet.bot.advance_past_wait_pages" title="psynet.bot.advance_past_wait_pages"><code class="xref py py-func docutils literal notranslate"><span class="pre">advance_past_wait_pages()</span></code></a>.</p></li>
+<li><p><strong>stop_at</strong> (<em>str</em><em> or </em><em>sequence</em><em> of </em><em>str</em>) – Passed to <a class="reference internal" href="#psynet.bot.advance_past_wait_pages" title="psynet.bot.advance_past_wait_pages"><code class="xref py py-func docutils literal notranslate"><span class="pre">advance_past_wait_pages()</span></code></a>: IDs of barriers after the
+regrouper, such as one inside the round, to leave bots waiting at.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If the regrouper has neither <code class="docutils literal notranslate"><span class="pre">deadline</span></code> nor <code class="docutils literal notranslate"><span class="pre">every</span></code>, none of the
+    bots is waiting at it, or <code class="docutils literal notranslate"><span class="pre">stop_at</span></code> names the regrouper itself.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">bot</span> <span class="ow">in</span> <span class="n">bots</span><span class="p">[:</span><span class="mi">3</span><span class="p">]:</span>
+    <span class="n">bot</span><span class="o">.</span><span class="n">take_page</span><span class="p">()</span>  <span class="c1"># The fourth player is still reading.</span>
+<span class="n">regroup_now</span><span class="p">(</span><span class="n">bots</span><span class="p">[:</span><span class="mi">3</span><span class="p">],</span> <span class="n">pairing</span><span class="p">)</span>
+
+<span class="c1"># Responders wait at "offer_made" while the test plays the proposers.</span>
+<span class="n">regroup_now</span><span class="p">(</span><span class="n">bots</span><span class="p">,</span> <span class="n">pairing</span><span class="p">,</span> <span class="n">stop_at</span><span class="o">=</span><span class="s2">"offer_made"</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.bot.run_bots_to_completion">
+<span class="sig-prename descclassname"><span class="pre">psynet.bot.</span></span><span class="sig-name descname"><span class="pre">run_bots_to_completion</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bots</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">60.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/bot.html#run_bots_to_completion"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.bot.run_bots_to_completion" title="Link to this definition">#</a></dt>
+<dd><p>Take pages for bots in turn until all of them have finished the experiment.</p>
+<p>Use this instead of calling <code class="docutils literal notranslate"><span class="pre">run_to_completion</span></code> on each bot when the bots
+still wait for each other, for example players a
+<a class="reference internal" href="sync.html#psynet.sync.Regrouper" title="psynet.sync.Regrouper"><code class="xref py py-class docutils literal notranslate"><span class="pre">Regrouper</span></code></a> keeps pairing: one bot run to completion on
+its own would wait at the next barrier for partners who never move. Each
+pass takes one page for every bot that is still working, answering with
+the page’s bot response; a bot waiting at a barrier polls it, as a browser
+would.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>bots</strong> (<em>list</em><em> of </em><a class="reference internal" href="#psynet.bot.BotDriver" title="psynet.bot.BotDriver"><em>BotDriver</em></a>) – Bots to run.</p></li>
+<li><p><strong>timeout</strong> (<em>float</em><em>, </em><em>optional</em>) – Seconds to keep going before giving up (default 60). <code class="docutils literal notranslate"><span class="pre">None</span></code> means
+no limit.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>RuntimeError</strong> – If some bots are still working after <code class="docutils literal notranslate"><span class="pre">timeout</span></code> seconds.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.participant.ParticipantDriver">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.participant.</span></span><span class="sig-name descname"><span class="pre">ParticipantDriver</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">id_</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/participant.html#ParticipantDriver"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.participant.ParticipantDriver" title="Link to this definition">#</a></dt>
+<dd><p>Driver class for automating participant actions in an experiment.</p>
+<p>The <a class="reference internal" href="#psynet.participant.ParticipantDriver" title="psynet.participant.ParticipantDriver"><code class="xref py py-class docutils literal notranslate"><span class="pre">ParticipantDriver</span></code></a> class contrasts with the <a class="reference internal" href="participant.html#psynet.participant.Participant" title="psynet.participant.Participant"><code class="xref py py-class docutils literal notranslate"><span class="pre">Participant</span></code></a> class.
+<a class="reference internal" href="participant.html#psynet.participant.Participant" title="psynet.participant.Participant"><code class="xref py py-class docutils literal notranslate"><span class="pre">Participant</span></code></a> instances correspond to rows in the Participant table in the database.
+These <a class="reference internal" href="participant.html#psynet.participant.Participant" title="psynet.participant.Participant"><code class="xref py py-class docutils literal notranslate"><span class="pre">Participant</span></code></a> instances are used in the primary experiment logic.
+The <a class="reference internal" href="#psynet.participant.ParticipantDriver" title="psynet.participant.ParticipantDriver"><code class="xref py py-class docutils literal notranslate"><span class="pre">ParticipantDriver</span></code></a> class is meanwhile used to simulate how a human actually
+interacts with the user interface.
+This simulation is primarily useful for automated testing, but it is also
+used for simulation studies as well as for studies where human participants interact
+with virtual participants.</p>
+<p>From an implementation perspective, the primary reason why we have this driver class
+in addition to the <a class="reference internal" href="participant.html#psynet.participant.Participant" title="psynet.participant.Participant"><code class="xref py py-class docutils literal notranslate"><span class="pre">Participant</span></code></a> class
+is to avoid having long-lived database object proxies.
+Such long-lived proxies can cause hard-to-debug issues such as database deadlocks.
+Where possible, the class uses HTTP requests to interact with the experiment server
+rather than directly interacting with the database; this helps us to ensure
+that the simulation is as close as possible to the real thing.</p>
+<p>In most cases, we anticipate users will want to use the convenience subclass <a class="reference internal" href="#psynet.bot.BotDriver" title="psynet.bot.BotDriver"><code class="xref py py-class docutils literal notranslate"><span class="pre">BotDriver</span></code></a>,
+which is a subclass of <a class="reference internal" href="#psynet.participant.ParticipantDriver" title="psynet.participant.ParticipantDriver"><code class="xref py py-class docutils literal notranslate"><span class="pre">ParticipantDriver</span></code></a> that is specifically focused on creating
+and controlling bot participants. However, the <a class="reference internal" href="#psynet.participant.ParticipantDriver" title="psynet.participant.ParticipantDriver"><code class="xref py py-class docutils literal notranslate"><span class="pre">ParticipantDriver</span></code></a> class can be used
+in the rare case where we want to occasionally control individual actions of a
+human participant.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>id</strong> (<em>int</em><em>, </em><em>optional</em>) – The ID of the participant to automate
+(i.e. corresponding to the <code class="docutils literal notranslate"><span class="pre">id</span></code> column in the Participant table).
+If not provided, a new bot participant is created.</p>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.participant.ParticipantDriver.stop_event">
+<span class="sig-name descname"><span class="pre">stop_event</span></span><a class="headerlink" href="#psynet.participant.ParticipantDriver.stop_event" title="Link to this definition">#</a></dt>
+<dd><p>If set while the driver is taking pages, the next page raises
+<code class="xref py py-class docutils literal notranslate"><span class="pre">DriverStopped</span></code>. Load tests use this to end bots that run in
+threads.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>threading.Event or None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.participant.ParticipantDriver.allow_failure">
+<span class="sig-name descname"><span class="pre">allow_failure</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/participant.html#ParticipantDriver.allow_failure"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.participant.ParticipantDriver.allow_failure" title="Link to this definition">#</a></dt>
+<dd><p>Tell the default <a class="reference internal" href="experiment.html#psynet.experiment.Experiment.test_check_bot" title="psynet.experiment.Experiment.test_check_bot"><code class="xref py py-meth docutils literal notranslate"><span class="pre">test_check_bot()</span></code></a> that this bot may fail.</p>
+<p>Use it for bots that the test makes fail on purpose, such as the partner
+of a bot that drops out.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="psynet.participant.ParticipantDriver.current_notice">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">current_notice</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#psynet.participant.ParticipantDriver.current_notice" title="Link to this definition">#</a></dt>
+<dd><p>The notice that the participant’s progress bar shows now, if any.</p>
+<p>For example “Your partner is no longer in your group. Please continue.”
+after their group dissolved, or a partner-ready notice.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="psynet.participant.ParticipantDriver.current_page_label">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">current_page_label</span></span><a class="headerlink" href="#psynet.participant.ParticipantDriver.current_page_label" title="Link to this definition">#</a></dt>
+<dd><p>Label of the current page, or <code class="docutils literal notranslate"><span class="pre">None</span></code> once the participant has left.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="psynet.participant.ParticipantDriver.current_page_text">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">current_page_text</span></span><a class="headerlink" href="#psynet.participant.ParticipantDriver.current_page_text" title="Link to this definition">#</a></dt>
+<dd><p>Text of the current page, or <code class="docutils literal notranslate"><span class="pre">None</span></code> once the participant has left.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="psynet.participant.ParticipantDriver.current_page_time_estimate">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">current_page_time_estimate</span></span><a class="headerlink" href="#psynet.participant.ParticipantDriver.current_page_time_estimate" title="Link to this definition">#</a></dt>
+<dd><p>Time estimate of the current page, or <code class="docutils literal notranslate"><span class="pre">None</span></code> once the participant has left.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.participant.ParticipantDriver.drop_out">
+<span class="sig-name descname"><span class="pre">drop_out</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/participant.html#ParticipantDriver.drop_out"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.participant.ParticipantDriver.drop_out" title="Link to this definition">#</a></dt>
+<dd><p>Leave the experiment as if returning the study on the recruitment platform.</p>
+<p>The participant is failed with the <code class="docutils literal notranslate"><span class="pre">premature_exit</span></code> tag, and their
+group reacts as it would to a real dropout. The default
+<a class="reference internal" href="experiment.html#psynet.experiment.Experiment.test_check_bot" title="psynet.experiment.Experiment.test_check_bot"><code class="xref py py-meth docutils literal notranslate"><span class="pre">test_check_bot()</span></code></a> accepts bots that
+dropped out. To simulate a participant who closes the tab without
+telling the platform, stop taking pages for that bot instead, and let
+the barriers’ timeouts deal with them.</p>
+<p>Barriers where their group waits are checked before this returns, so
+members waiting there for them have been released. On a server, the
+periodic barrier check releases them a few seconds later.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.participant.ParticipantDriver.fail">
+<span class="sig-name descname"><span class="pre">fail</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reason</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">redirect_to_end</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/participant.html#ParticipantDriver.fail"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.participant.ParticipantDriver.fail" title="Link to this definition">#</a></dt>
+<dd><p>Fail the participant, as after a failed check.</p>
+<p>Barriers where their group waits are checked before this returns, so
+members waiting there for them have been released.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="psynet.participant.ParticipantDriver.failed">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">failed</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#psynet.participant.ParticipantDriver.failed" title="Link to this definition">#</a></dt>
+<dd><p>Whether the participant has failed, read from the database.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="psynet.participant.ParticipantDriver.http_session">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">http_session</span></span><a class="headerlink" href="#psynet.participant.ParticipantDriver.http_session" title="Link to this definition">#</a></dt>
+<dd><p>Return this participant’s own <code class="docutils literal notranslate"><span class="pre">requests.Session</span></code>, as a browser tab would keep.</p>
+<p>Reusing connections keeps bots cheap under load; opening a new HTTPS
+connection for every request can make the bots, not the server, the
+bottleneck of a performance test.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="psynet.participant.ParticipantDriver.is_waiting">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">is_waiting</span></span><a class="headerlink" href="#psynet.participant.ParticipantDriver.is_waiting" title="Link to this definition">#</a></dt>
+<dd><p>Whether the current page is a waiting page, such as one at a barrier.</p>
+<p>Like the other <code class="docutils literal notranslate"><span class="pre">current_page_*</span></code> properties, this reads the status as
+of the last <a class="reference internal" href="#psynet.participant.ParticipantDriver.take_page" title="psynet.participant.ParticipantDriver.take_page"><code class="xref py py-meth docutils literal notranslate"><span class="pre">take_page()</span></code></a> or <a class="reference internal" href="#psynet.participant.ParticipantDriver.refresh_status" title="psynet.participant.ParticipantDriver.refresh_status"><code class="xref py py-meth docutils literal notranslate"><span class="pre">refresh_status()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.participant.ParticipantDriver.refresh_status">
+<span class="sig-name descname"><span class="pre">refresh_status</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/participant.html#ParticipantDriver.refresh_status"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.participant.ParticipantDriver.refresh_status" title="Link to this definition">#</a></dt>
+<dd><p>Reload the cached page and response files from the experiment server.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.participant.ParticipantDriver.run_out_of_time">
+<span class="sig-name descname"><span class="pre">run_out_of_time</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/participant.html#ParticipantDriver.run_out_of_time"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.participant.ParticipantDriver.run_out_of_time" title="Link to this definition">#</a></dt>
+<dd><p>Let the time limit of the bot’s current page run out without answering.</p>
+<p>Waits until the page’s <code class="docutils literal notranslate"><span class="pre">time_limit</span></code> has passed, then submits as the
+browser does at that moment, so the page saves its <code class="docutils literal notranslate"><span class="pre">time_limit_answer</span></code>
+and <a class="reference internal" href="timeline.html#psynet.timeline.Response.time_limit_reached" title="psynet.timeline.Response.time_limit_reached"><code class="xref py py-attr docutils literal notranslate"><span class="pre">time_limit_reached</span></code></a> is <code class="docutils literal notranslate"><span class="pre">True</span></code>.
+The bot is still on time for a barrier’s <code class="docutils literal notranslate"><span class="pre">late_after</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if the participant should continue, <code class="docutils literal notranslate"><span class="pre">False</span></code> if finished.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.participant.ParticipantDriver.run_to_completion">
+<span class="sig-name descname"><span class="pre">run_to_completion</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">render_pages</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_factor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/participant.html#ParticipantDriver.run_to_completion"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.participant.ParticipantDriver.run_to_completion" title="Link to this definition">#</a></dt>
+<dd><p>Take pages until the participant has finished the experiment.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.participant.ParticipantDriver.run_until">
+<span class="sig-name descname"><span class="pre">run_until</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">condition</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">render_pages</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_factor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/participant.html#ParticipantDriver.run_until"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.participant.ParticipantDriver.run_until" title="Link to this definition">#</a></dt>
+<dd><p>Take pages until a condition is met.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.participant.ParticipantDriver.send_chat_message">
+<span class="sig-name descname"><span class="pre">send_chat_message</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">content</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/participant.html#ParticipantDriver.send_chat_message"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.participant.ParticipantDriver.send_chat_message" title="Link to this definition">#</a></dt>
+<dd><p>Post <code class="docutils literal notranslate"><span class="pre">content</span></code> to the <a class="reference internal" href="chatroom.html#psynet.chatroom.ChatRoom" title="psynet.chatroom.ChatRoom"><code class="xref py py-class docutils literal notranslate"><span class="pre">ChatRoom</span></code></a> on the bot’s current page.</p>
+<p>The message goes through the same handler as one typed on the page, so
+the bot first joins the room.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.participant.ParticipantDriver.take_experiment">
+<span class="sig-name descname"><span class="pre">take_experiment</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">render_pages</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_factor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/participant.html#ParticipantDriver.take_experiment"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.participant.ParticipantDriver.take_experiment" title="Link to this definition">#</a></dt>
+<dd><p>Run the participant through the entire experiment.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.participant.ParticipantDriver.take_page">
+<span class="sig-name descname"><span class="pre">take_page</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">render_pages</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_factor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">response</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">NoArgumentProvided</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/participant.html#ParticipantDriver.take_page"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.participant.ParticipantDriver.take_page" title="Link to this definition">#</a></dt>
+<dd><p>Advance the participant by one page. Returns False if finished.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>render_pages</strong> (<em>bool</em><em>, </em><em>optional</em>) – Whether to render pages during automation (default is True).</p></li>
+<li><p><strong>time_factor</strong> (<em>float</em><em>, </em><em>optional</em>) – Factor to multiply the simulated page time by (default is 0.0).</p></li>
+<li><p><strong>response</strong> (<em>optional</em>) – If provided, submitted as the page’s final answer instead of the
+page’s bot response, without passing through <code class="docutils literal notranslate"><span class="pre">format_answer</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True if the participant should continue, False if finished.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.participant.ParticipantDriver.with_participant">
+<span class="sig-name descname"><span class="pre">with_participant</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">function</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/participant.html#ParticipantDriver.with_participant"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.participant.ParticipantDriver.with_participant" title="Link to this definition">#</a></dt>
+<dd><p>Return <code class="docutils literal notranslate"><span class="pre">function(participant)</span></code>, called with the bot’s database row.</p>
+<p>Useful for questions that take a participant, for example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">reason</span> <span class="o">=</span> <span class="n">bot</span><span class="o">.</span><span class="n">with_participant</span><span class="p">(</span>
+    <span class="k">lambda</span> <span class="n">p</span><span class="p">:</span> <span class="n">p</span><span class="o">.</span><span class="n">sync_group_removal_reason</span><span class="p">(</span><span class="s2">"pair"</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="n">pair_id</span> <span class="o">=</span> <span class="n">bot</span><span class="o">.</span><span class="n">with_participant</span><span class="p">(</span><span class="k">lambda</span> <span class="n">p</span><span class="p">:</span> <span class="n">p</span><span class="o">.</span><span class="n">active_sync_groups</span><span class="p">[</span><span class="s2">"pair"</span><span class="p">]</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Return plain values rather than database objects, which expire when the
+call ends.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="async_job.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Async jobs</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../../whats_new/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">What’s new</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.bot.Bot"><code class="docutils literal notranslate"><span class="pre">Bot</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.bot.Bot.assignment_id"><code class="docutils literal notranslate"><span class="pre">Bot.assignment_id</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.bot.Bot.base_pay"><code class="docutils literal notranslate"><span class="pre">Bot.base_pay</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.bot.Bot.bonus"><code class="docutils literal notranslate"><span class="pre">Bot.bonus</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.bot.Bot.creation_time"><code class="docutils literal notranslate"><span class="pre">Bot.creation_time</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.bot.Bot.details"><code class="docutils literal notranslate"><span class="pre">Bot.details</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.bot.Bot.end_time"><code class="docutils literal notranslate"><span class="pre">Bot.end_time</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.bot.Bot.entry_information"><code class="docutils literal notranslate"><span class="pre">Bot.entry_information</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.bot.Bot.failed"><code class="docutils literal notranslate"><span class="pre">Bot.failed</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.bot.Bot.failed_reason"><code class="docutils literal notranslate"><span class="pre">Bot.failed_reason</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.bot.Bot.fingerprint_hash"><code class="docutils literal notranslate"><span class="pre">Bot.fingerprint_hash</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.bot.Bot.hit_id"><code class="docutils literal notranslate"><span class="pre">Bot.hit_id</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.bot.Bot.id"><code class="docutils literal notranslate"><span class="pre">Bot.id</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.bot.Bot.mode"><code class="docutils literal notranslate"><span class="pre">Bot.mode</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.bot.Bot.property1"><code class="docutils literal notranslate"><span class="pre">Bot.property1</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.bot.Bot.property2"><code class="docutils literal notranslate"><span class="pre">Bot.property2</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.bot.Bot.property3"><code class="docutils literal notranslate"><span class="pre">Bot.property3</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.bot.Bot.property4"><code class="docutils literal notranslate"><span class="pre">Bot.property4</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.bot.Bot.property5"><code class="docutils literal notranslate"><span class="pre">Bot.property5</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.bot.Bot.recruiter_id"><code class="docutils literal notranslate"><span class="pre">Bot.recruiter_id</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.bot.Bot.status"><code class="docutils literal notranslate"><span class="pre">Bot.status</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.bot.Bot.time_of_death"><code class="docutils literal notranslate"><span class="pre">Bot.time_of_death</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.bot.Bot.timed_out_since_barrier"><code class="docutils literal notranslate"><span class="pre">Bot.timed_out_since_barrier</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.bot.Bot.type"><code class="docutils literal notranslate"><span class="pre">Bot.type</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.bot.Bot.unique_id"><code class="docutils literal notranslate"><span class="pre">Bot.unique_id</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.bot.Bot.vars"><code class="docutils literal notranslate"><span class="pre">Bot.vars</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.bot.Bot.worker_id"><code class="docutils literal notranslate"><span class="pre">Bot.worker_id</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.bot.BotDriver"><code class="docutils literal notranslate"><span class="pre">BotDriver</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.bot.BotResponse"><code class="docutils literal notranslate"><span class="pre">BotResponse</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.bot.advance_past_wait_pages"><code class="docutils literal notranslate"><span class="pre">advance_past_wait_pages()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.bot.bots_by_sync_group"><code class="docutils literal notranslate"><span class="pre">bots_by_sync_group()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.bot.make_late_now"><code class="docutils literal notranslate"><span class="pre">make_late_now()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.bot.regroup_now"><code class="docutils literal notranslate"><span class="pre">regroup_now()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.bot.run_bots_to_completion"><code class="docutils literal notranslate"><span class="pre">run_bots_to_completion()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.ParticipantDriver"><code class="docutils literal notranslate"><span class="pre">ParticipantDriver</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.ParticipantDriver.stop_event"><code class="docutils literal notranslate"><span class="pre">ParticipantDriver.stop_event</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.ParticipantDriver.allow_failure"><code class="docutils literal notranslate"><span class="pre">ParticipantDriver.allow_failure()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.ParticipantDriver.current_notice"><code class="docutils literal notranslate"><span class="pre">ParticipantDriver.current_notice</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.ParticipantDriver.current_page_label"><code class="docutils literal notranslate"><span class="pre">ParticipantDriver.current_page_label</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.ParticipantDriver.current_page_text"><code class="docutils literal notranslate"><span class="pre">ParticipantDriver.current_page_text</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.ParticipantDriver.current_page_time_estimate"><code class="docutils literal notranslate"><span class="pre">ParticipantDriver.current_page_time_estimate</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.ParticipantDriver.drop_out"><code class="docutils literal notranslate"><span class="pre">ParticipantDriver.drop_out()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.ParticipantDriver.fail"><code class="docutils literal notranslate"><span class="pre">ParticipantDriver.fail()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.ParticipantDriver.failed"><code class="docutils literal notranslate"><span class="pre">ParticipantDriver.failed</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.ParticipantDriver.http_session"><code class="docutils literal notranslate"><span class="pre">ParticipantDriver.http_session</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.ParticipantDriver.is_waiting"><code class="docutils literal notranslate"><span class="pre">ParticipantDriver.is_waiting</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.ParticipantDriver.refresh_status"><code class="docutils literal notranslate"><span class="pre">ParticipantDriver.refresh_status()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.ParticipantDriver.run_out_of_time"><code class="docutils literal notranslate"><span class="pre">ParticipantDriver.run_out_of_time()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.ParticipantDriver.run_to_completion"><code class="docutils literal notranslate"><span class="pre">ParticipantDriver.run_to_completion()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.ParticipantDriver.run_until"><code class="docutils literal notranslate"><span class="pre">ParticipantDriver.run_until()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.ParticipantDriver.send_chat_message"><code class="docutils literal notranslate"><span class="pre">ParticipantDriver.send_chat_message()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.ParticipantDriver.take_experiment"><code class="docutils literal notranslate"><span class="pre">ParticipantDriver.take_experiment()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.ParticipantDriver.take_page"><code class="docutils literal notranslate"><span class="pre">ParticipantDriver.take_page()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.ParticipantDriver.with_participant"><code class="docutils literal notranslate"><span class="pre">ParticipantDriver.with_participant()</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/reference/api/bot.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitLab
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

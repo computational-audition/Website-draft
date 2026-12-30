@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>JSSynth | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=c601f6da" />
+<script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../../_static/site.js" defer></script>
+<script src="../../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../../genindex.html">
+<link rel="search" title="Search" href="../../search.html">
+<link rel="next" title="AudioMixer" href="audio_mixer.html">
+<link rel="prev" title="Graphics" href="graphics.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../../learn.html">Learn</a>
+    <a href="../../build.html">Build</a>
+    <a href="../../run.html">Run</a>
+    <a href="../../demos/index.html">Demos</a>
+    <a href="../index.html" aria-current="true">Reference</a>
+    <a href="../../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="reference/api/js_synth.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../../learn.html">Learn</a><a href="../../build.html">Build</a><a href="../../run.html">Run</a><a href="../../demos/index.html">Demos</a><a href="../index.html">Reference</a><a href="../../whats_new/index.html">What's new</a></div>
+  <div><a href="../../developer/index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Reference<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Reference"><a class="top" href="../index.html">Reference</a><ul>
+      <li><a href="../configuration.html">Configuration</a></li>
+      <li><a href="../command_line.html">Command line</a></li>
+      <li class="open"><a href="index.html">API reference</a><p class="caption">Project</p><ul>
+      <li><a href="experiment.html">Experiment</a></li>
+      <li><a href="command_line.html">Command-line implementation</a></li>
+      <li><a href="utils.html">Utils</a></li>
+      <li><a href="error.html">Error</a></li>
+      <li><a href="version.html">Version</a></li>
+      <li><a href="artifact.html">Artifact storage</a></li></ul><p class="caption">Timeline</p><ul>
+      <li><a href="timeline.html">Timeline</a></li>
+      <li><a href="end.html">End logic</a></li>
+      <li><a href="consent.html">Consent</a></li></ul><p class="caption">Pages</p><ul>
+      <li><a href="page.html">Page</a></li>
+      <li><a href="modular_page.html">ModularPage</a></li>
+      <li><a href="graphics.html">Graphics</a></li>
+      <li><a href="#" aria-current="page">JSSynth</a></li>
+      <li><a href="audio_mixer.html">AudioMixer</a></li>
+      <li><a href="static_resources.html">Static resources</a></li>
+      <li><a href="equipment.html">Equipment</a></li>
+      <li><a href="server_api.html">Server API</a></li></ul><p class="caption">Trials</p><ul>
+      <li><a href="trial/index.html">Trial</a></li></ul><p class="caption">Stimuli and media</p><ul>
+      <li><a href="asset.html">Asset</a></li>
+      <li><a href="media.html">Media</a></li></ul><p class="caption">Participants</p><ul>
+      <li><a href="participant.html">Participant</a></li>
+      <li><a href="exit.html">Participant exit</a></li>
+      <li><a href="prescreen.html">Prescreen</a></li>
+      <li><a href="demography.html">Demography</a></li>
+      <li><a href="recruiters.html">Recruiters</a></li>
+      <li><a href="lucid.html">Cint/Lucid</a></li>
+      <li><a href="capacity.html">Capacity</a></li></ul><p class="caption">Groups</p><ul>
+      <li><a href="sync.html">Sync</a></li>
+      <li><a href="live_game.html">Live games</a></li>
+      <li><a href="chatroom.html">Chatroom</a></li>
+      <li><a href="pseudonym.html">Pseudonyms</a></li>
+      <li><a href="group_prompt.html">Group prompt</a></li></ul><p class="caption">Database</p><ul>
+      <li><a href="data.html">Data</a></li>
+      <li><a href="field.html">Field</a></li>
+      <li><a href="serialize.html">Serialize</a></li>
+      <li><a href="redis.html">Redis</a></li>
+      <li><a href="async_job.html">Async jobs</a></li></ul><p class="caption">Testing</p><ul>
+      <li><a href="bot.html">Bot</a></li></ul></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../index.html">Reference</a><span aria-hidden="true">/</span><a href="index.html">API reference</a></nav>
+  <article class="doc" role="main">
+  <section id="module-psynet.js_synth">
+<span id="jssynth"></span><h1>JSSynth<a class="headerlink" href="#module-psynet.js_synth" title="Link to this heading">¶</a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.js_synth.ADSRTimbre">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.js_synth.</span></span><span class="sig-name descname"><span class="pre">ADSRTimbre</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">attack</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">decay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sustain_amp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.8</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">release</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.4</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/js_synth.html#ADSRTimbre"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.js_synth.ADSRTimbre" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#psynet.js_synth.Timbre" title="psynet.js_synth.Timbre"><code class="xref py py-class docutils literal notranslate"><span class="pre">Timbre</span></code></a></p>
+<p>ADSR timbre base class - not to be instantiated directly.</p>
+<p>ADSR is an acronym for ‘Attack, Decay, Sustain, Release’.
+It is a well-known simple model for the temporal dynamics of an instrument sound.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>attack</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></span>) – Duration of the ‘attack’ portion of the sound, in seconds.</p></li>
+<li><p><strong>decay</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></span>) – Duration of the ‘decay’ portion of the sound, in seconds.</p></li>
+<li><p><strong>sustain_amp</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></span>) – Amplitude of the ‘sustain’ portion of the sound, in seconds,
+where ‘1’ corresponds to the maximum amplitude of the sound
+(as experienced at the transition between the ‘attack’ and
+‘decay’ portions).</p></li>
+<li><p><strong>release</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></span>) – Duration of the ‘release’ portion of the sound, in seconds.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.js_synth.AdditiveTimbre">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.js_synth.</span></span><span class="sig-name descname"><span class="pre">AdditiveTimbre</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frequencies</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">amplitudes</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/js_synth.html#AdditiveTimbre"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.js_synth.AdditiveTimbre" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#psynet.js_synth.ADSRTimbre" title="psynet.js_synth.ADSRTimbre"><code class="xref py py-class docutils literal notranslate"><span class="pre">ADSRTimbre</span></code></a></p>
+<p>Defines an additive timbre. An additive timbre is defined by a collection
+of frequencies and corresponding amplitudes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>frequencies</strong> – A list of frequencies, expressed in units of the fundamental frequency.</p></li>
+<li><p><strong>amplitudes</strong> – A list of amplitudes, where 1 is typically the amplitude of the fundamental frequency.</p></li>
+<li><p><strong>**kwargs</strong> – Extra parameters to pass to <a class="reference internal" href="#psynet.js_synth.ADSRTimbre" title="psynet.js_synth.ADSRTimbre"><code class="xref py py-class docutils literal notranslate"><span class="pre">ADSRTimbre</span></code></a>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.js_synth.Chord">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.js_synth.</span></span><span class="sig-name descname"><span class="pre">Chord</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pitches</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">duration</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'default'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">silence</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'default'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timbre</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'default'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pan</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">volume</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/js_synth.html#Chord"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.js_synth.Chord" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></p>
+<p>A chord is a collection of notes to be played to the user.
+Chords can be played using the <a class="reference internal" href="#psynet.js_synth.JSSynth" title="psynet.js_synth.JSSynth"><code class="xref py py-class docutils literal notranslate"><span class="pre">JSSynth</span></code></a> control.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>pitches</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">List</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>]</span>) – A list of pitches to be played, with each pitch expressed as a number on the MIDI scale,
+where 60 corresponds to middle C (C4) and integer values correspond to semitones.</p></li>
+<li><p><strong>duration</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>]</span>) – The duration of the chord, in seconds.
+If left to its default value (<cite>“default”</cite>), then the chord’s duration will instead be inherited
+from the <code class="docutils literal notranslate"><span class="pre">default_duration</span></code> argument provided to <a class="reference internal" href="#psynet.js_synth.JSSynth" title="psynet.js_synth.JSSynth"><code class="xref py py-class docutils literal notranslate"><span class="pre">JSSynth</span></code></a>.</p></li>
+<li><p><strong>silence</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>]</span>) – The length of silence to have after the chord, in seconds.
+If left to its default value (<cite>“default”</cite>), then the chord’s duration will instead be inherited
+from the <code class="docutils literal notranslate"><span class="pre">default_silence</span></code> argument provided to <a class="reference internal" href="#psynet.js_synth.JSSynth" title="psynet.js_synth.JSSynth"><code class="xref py py-class docutils literal notranslate"><span class="pre">JSSynth</span></code></a>.</p></li>
+<li><p><strong>timbre</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">List</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>]]</span>) – <p>The timbre with which to play the chord, specified as a string.
+There are three different configurations that one can use:</p>
+<ul>
+<li><p>Leave both <code class="docutils literal notranslate"><span class="pre">timbre</span></code> arguments at their default values of <code class="docutils literal notranslate"><span class="pre">&quot;default&quot;</span></code>. In this case the chord
+will be played with a standard harmonic complex tone.</p></li>
+<li><p>Set the <code class="docutils literal notranslate"><span class="pre">timbre</span></code> argument in <a class="reference internal" href="#psynet.js_synth.JSSynth" title="psynet.js_synth.JSSynth"><code class="xref py py-class docutils literal notranslate"><span class="pre">JSSynth</span></code></a> to a customized timbre,
+for example <code class="docutils literal notranslate"><span class="pre">InstrumentTimbre(&quot;piano&quot;)</span></code>, while leaving the timbre argument in <a class="reference internal" href="#psynet.js_synth.Chord" title="psynet.js_synth.Chord"><code class="xref py py-class docutils literal notranslate"><span class="pre">Chord</span></code></a>
+to its default value. In this case the chord will be played with the customized timbre.</p></li>
+<li><p>Set the <code class="docutils literal notranslate"><span class="pre">timbre</span></code> argument in <a class="reference internal" href="#psynet.js_synth.JSSynth" title="psynet.js_synth.JSSynth"><code class="xref py py-class docutils literal notranslate"><span class="pre">JSSynth</span></code></a> to a dictionary of customized timbres,
+and select from this dictionary by specifying an appropriate key in the <code class="docutils literal notranslate"><span class="pre">timbre</span></code> argument
+of the <a class="reference internal" href="#psynet.js_synth.Chord" title="psynet.js_synth.Chord"><code class="xref py py-class docutils literal notranslate"><span class="pre">Chord</span></code></a> object. This provides a way to move between multiple timbres
+in the same sequence.</p></li>
+</ul>
+<p>Applying the same logic, one may also pass a list of strings, where each element provides the timbre
+for a different note in the chord.</p>
+</p></li>
+<li><p><strong>pan</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">List</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>]]</span>) – Optional panning parameter, taking values between -1 (full-left) and +1 (full-right).
+If this is provided as a list of numbers then these numbers are applied to the respective
+notes as specified in <code class="docutils literal notranslate"><span class="pre">pitches</span></code>.</p></li>
+<li><p><strong>volume</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></span>) – Optional volume parameter, taking values between 0 and 1. Passed directly to JSSynth.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.js_synth.CompressedTimbre">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.js_synth.</span></span><span class="sig-name descname"><span class="pre">CompressedTimbre</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_harmonics</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">roll_off</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">12.0</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/js_synth.html#CompressedTimbre"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.js_synth.CompressedTimbre" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#psynet.js_synth.ADSRTimbre" title="psynet.js_synth.ADSRTimbre"><code class="xref py py-class docutils literal notranslate"><span class="pre">ADSRTimbre</span></code></a></p>
+<p>This is like the <a class="reference internal" href="#psynet.js_synth.HarmonicTimbre" title="psynet.js_synth.HarmonicTimbre"><code class="xref py py-class docutils literal notranslate"><span class="pre">HarmonicTimbre</span></code></a>, except with the frequencies compressed slightly,
+such that the octave corresponds to a frequency ratio of 1.9 rather than 2.0.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>num_harmonics</strong> – Number of harmonics; defaults to 10.</p></li>
+<li><p><strong>roll_off</strong> – Roll-off of the harmonic amplitudes in units of dB/octave; defaults to 12.0.</p></li>
+<li><p><strong>**kwargs</strong> – Extra parameters to pass to <a class="reference internal" href="#psynet.js_synth.ADSRTimbre" title="psynet.js_synth.ADSRTimbre"><code class="xref py py-class docutils literal notranslate"><span class="pre">ADSRTimbre</span></code></a>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.js_synth.HarmonicTimbre">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.js_synth.</span></span><span class="sig-name descname"><span class="pre">HarmonicTimbre</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_harmonics</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">roll_off</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">12.0</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/js_synth.html#HarmonicTimbre"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.js_synth.HarmonicTimbre" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#psynet.js_synth.ADSRTimbre" title="psynet.js_synth.ADSRTimbre"><code class="xref py py-class docutils literal notranslate"><span class="pre">ADSRTimbre</span></code></a></p>
+<p>Defines a simple harmonic timbre, where all the frequencies are at integer multiples of one another,
+and the amplitudes decline predictably with increasing harmonic number.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>num_harmonics</strong> – Number of harmonics; defaults to 10.</p></li>
+<li><p><strong>roll_off</strong> – Roll-off of the harmonic amplitudes in units of dB/octave; defaults to 12.0.</p></li>
+<li><p><strong>**kwargs</strong> – Extra parameters to pass to <a class="reference internal" href="#psynet.js_synth.ADSRTimbre" title="psynet.js_synth.ADSRTimbre"><code class="xref py py-class docutils literal notranslate"><span class="pre">ADSRTimbre</span></code></a>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.js_synth.InstrumentTimbre">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.js_synth.</span></span><span class="sig-name descname"><span class="pre">InstrumentTimbre</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">samples</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">base_url</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/js_synth.html#InstrumentTimbre"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.js_synth.InstrumentTimbre" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#psynet.js_synth.Timbre" title="psynet.js_synth.Timbre"><code class="xref py py-class docutils literal notranslate"><span class="pre">Timbre</span></code></a></p>
+<p>Defines an instrument timbre. The timbre is constructed using the Sampler class of Tone.js with samples
+taken from the MIDI.js Soundfont database (<a class="reference external" href="https://github.com/gleitz/midi-js-soundfonts">https://github.com/gleitz/midi-js-soundfonts</a>). The Tone.js
+sampler is provided a note-to-sample dictionary which it then uses to synthesize tones for any
+required pitch. This is done by pitch-shifting the nearest pitch sample in the dictionary to the
+desired value, allowing for continuous pitch manipulation.
+For specific implementation details, see (<a class="reference external" href="https://github.com/Tonejs/Tone.js/blob/c313bc6/Tone/instrument/Sampler.ts">https://github.com/Tonejs/Tone.js/blob/c313bc6/Tone/instrument/Sampler.ts</a>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>type</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span>) – Instrument to select. This can be drawn from a list of built-in options (see below),
+alternatively a custom instrument name can be specified, as long as a dictionary of samples
+is provided to the samples argument.</p></li>
+<li><p><strong>samples</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code>]</span>) – An optional dictionary of samples to use for synthesis. The keys of this dictionary should be
+note names, for example “F4”, “Gb4”, and so on. The values should be URLs for the sound files.</p></li>
+<li><p><strong>base_url</strong> – An optional base_url which is prefixed to the URLs in <code class="docutils literal notranslate"><span class="pre">samples</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.js_synth.JSSynth">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.js_synth.</span></span><span class="sig-name descname"><span class="pre">JSSynth</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sequence</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timbre</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'default'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default_duration</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.75</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default_silence</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">text_align</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'left'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">controls</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/js_synth.html#JSSynth"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.js_synth.JSSynth" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="modular_page.html#psynet.modular_page.BaseAudioPrompt" title="psynet.modular_page.BaseAudioPrompt"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseAudioPrompt</span></code></a></p>
+<p>JS synthesizer.
+This uses a Javascript library (‘js-synthesizer’)written by Raja Marjieh,
+which itself depends heavily on the Tone.JS library.
+The API for this synthesizer should be considered experimental and potentially subject to change.</p>
+<p>The synthesizer allows for playing sequences of arbitrary notes or chords.
+Only a limited form of polyphony is supported: specifically, the synthesizer can play chords,
+but all the notes in an individual chord must start and end at the same time.</p>
+<p>Note: due to a limitation of the underlying library, performance will suffer drastically
+if you try and combine Shepard tones with harmonic tones in the same sequence.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>text</strong> – Text to display to the participant. This can either be a string
+for plain text, or an HTML specification from <code class="docutils literal notranslate"><span class="pre">markupsafe.Markup</span></code>.</p></li>
+<li><p><strong>sequence</strong> – Sequence to play to the participant. This should be a list of objects
+of class <a class="reference internal" href="#psynet.js_synth.Chord" title="psynet.js_synth.Chord"><code class="xref py py-class docutils literal notranslate"><span class="pre">Chord</span></code></a> or of class <a class="reference internal" href="#psynet.js_synth.Note" title="psynet.js_synth.Note"><code class="xref py py-class docutils literal notranslate"><span class="pre">Note</span></code></a>.</p></li>
+<li><p><strong>timbre</strong> – Optional dictionary of timbres to draw from. The keys of this dictionary should link
+to the timbre arguments of the <a class="reference internal" href="#psynet.js_synth.Chord" title="psynet.js_synth.Chord"><code class="xref py py-class docutils literal notranslate"><span class="pre">Chord</span></code></a>/<a class="reference internal" href="#psynet.js_synth.Note" title="psynet.js_synth.Note"><code class="xref py py-class docutils literal notranslate"><span class="pre">Note</span></code></a> objects
+in <code class="docutils literal notranslate"><span class="pre">sequence</span></code>. The values should be objects of class <a class="reference internal" href="#psynet.js_synth.Timbre" title="psynet.js_synth.Timbre"><code class="xref py py-class docutils literal notranslate"><span class="pre">Timbre</span></code></a>.
+The default is a harmonic complex tone.</p></li>
+<li><p><strong>default_duration</strong> – Default duration of each chord/note in seconds. This may be overridden by
+specifying the <code class="docutils literal notranslate"><span class="pre">duration</span></code> argument in the <a class="reference internal" href="#psynet.js_synth.Chord" title="psynet.js_synth.Chord"><code class="xref py py-class docutils literal notranslate"><span class="pre">Chord</span></code></a>/<a class="reference internal" href="#psynet.js_synth.Note" title="psynet.js_synth.Note"><code class="xref py py-class docutils literal notranslate"><span class="pre">Note</span></code></a> objects.</p></li>
+<li><p><strong>default_silence</strong> – Default silence after each chord/note in seconds. This may be overridden by
+specifying the <code class="docutils literal notranslate"><span class="pre">silence</span></code> argument in the <a class="reference internal" href="#psynet.js_synth.Chord" title="psynet.js_synth.Chord"><code class="xref py py-class docutils literal notranslate"><span class="pre">Chord</span></code></a>/<a class="reference internal" href="#psynet.js_synth.Note" title="psynet.js_synth.Note"><code class="xref py py-class docutils literal notranslate"><span class="pre">Note</span></code></a> objects.</p></li>
+<li><p><strong>text_align</strong> – CSS alignment of the text (default = <code class="docutils literal notranslate"><span class="pre">&quot;left&quot;</span></code>).</p></li>
+<li><p><strong>controls</strong> – Whether to give the user playback controls, and which controls (default = <code class="docutils literal notranslate"><span class="pre">False</span></code>).
+Accepts either a boolean or an iterable (dictionary, set, list).
+False results in no controls being displayed.
+True results in all controls being displayed (Play, Stop, Loop).
+An iterable can be used to select specific controls to display. A list, set, or dictionary with
+empty values will use standard labels. Custom labels can be specified as the dictionary values.
+A boolean, set, or list will result in automatically translated button labels if using translation.
+A dictionary will not be automatically translated - use this to specify custom values for button labels.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.js_synth.Note">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.js_synth.</span></span><span class="sig-name descname"><span class="pre">Note</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pitch</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/js_synth.html#Note"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.js_synth.Note" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#psynet.js_synth.Chord" title="psynet.js_synth.Chord"><code class="xref py py-class docutils literal notranslate"><span class="pre">Chord</span></code></a></p>
+<p>A convenience wrapper for <a class="reference internal" href="#psynet.js_synth.Chord" title="psynet.js_synth.Chord"><code class="xref py py-class docutils literal notranslate"><span class="pre">Chord</span></code></a> where each chord only contains one note.
+This is useful for writing melodies.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>pitch</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></span>) – The note’s pitch, expressed as a number on the MIDI scale,
+where 60 corresponds to middle C (C4) and integer values correspond to semitones.</p></li>
+<li><p><strong>**kwargs</strong> – Further options passed to <a class="reference internal" href="#psynet.js_synth.Chord" title="psynet.js_synth.Chord"><code class="xref py py-class docutils literal notranslate"><span class="pre">Chord</span></code></a>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.js_synth.Rest">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.js_synth.</span></span><span class="sig-name descname"><span class="pre">Rest</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">duration</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/js_synth.html#Rest"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.js_synth.Rest" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#psynet.js_synth.Chord" title="psynet.js_synth.Chord"><code class="xref py py-class docutils literal notranslate"><span class="pre">Chord</span></code></a></p>
+<p>A convenience wrapper for <a class="reference internal" href="#psynet.js_synth.Chord" title="psynet.js_synth.Chord"><code class="xref py py-class docutils literal notranslate"><span class="pre">Chord</span></code></a> that defines a rest,
+i.e., a silence of a specified duration.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>duration</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Union</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code>]</span>) – Duration of the rest (in seconds).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.js_synth.ShepardTimbre">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.js_synth.</span></span><span class="sig-name descname"><span class="pre">ShepardTimbre</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_octave_transpositions</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shepard_center</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">65.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shepard_width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">8.2</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/js_synth.html#ShepardTimbre"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.js_synth.ShepardTimbre" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#psynet.js_synth.ADSRTimbre" title="psynet.js_synth.ADSRTimbre"><code class="xref py py-class docutils literal notranslate"><span class="pre">ADSRTimbre</span></code></a></p>
+<p>Defines a Shepard tone timbre. Shepard tones are generated by introducing octave transpositions
+for each of the partials provided in a given additive synthesis. Concretely, each of the specified
+partials (e.g. in a harmonic complex tone) is augmented by 2 * num_octave_transpositions octaves,
+positioned symmetrically around each partial frequency. The octave transpositions are weighted using
+Gaussian weights. By default the Gaussian mean is set to 65.5 semitones and has a standard deviation
+of 8.2 semitones.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>num_octave_transpositions</strong> – Number of octave transpositions to use in the Shepard synthesis; defaults to 4.</p></li>
+<li><p><strong>shepard_center</strong> – The mean of the Gaussian weights used in the Shepard synthesis; defaults to 65.5.</p></li>
+<li><p><strong>shepard_width</strong> – The standard deviation of the Gaussian weights used in the Shepard synthesis; defaults to 8.2.</p></li>
+<li><p><strong>**kwargs</strong> – Extra parameters to pass to <a class="reference internal" href="#psynet.js_synth.ADSRTimbre" title="psynet.js_synth.ADSRTimbre"><code class="xref py py-class docutils literal notranslate"><span class="pre">ADSRTimbre</span></code></a>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.js_synth.StretchedTimbre">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.js_synth.</span></span><span class="sig-name descname"><span class="pre">StretchedTimbre</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_harmonics</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">roll_off</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">12.0</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/js_synth.html#StretchedTimbre"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.js_synth.StretchedTimbre" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#psynet.js_synth.ADSRTimbre" title="psynet.js_synth.ADSRTimbre"><code class="xref py py-class docutils literal notranslate"><span class="pre">ADSRTimbre</span></code></a></p>
+<p>This is like the <a class="reference internal" href="#psynet.js_synth.HarmonicTimbre" title="psynet.js_synth.HarmonicTimbre"><code class="xref py py-class docutils literal notranslate"><span class="pre">HarmonicTimbre</span></code></a>, except with the frequencies stretched slightly,
+such that the octave corresponds to a frequency ratio of 2.1 rather than 2.0.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>num_harmonics</strong> – Number of harmonics; defaults to 10.</p></li>
+<li><p><strong>roll_off</strong> – Roll-off of the harmonic amplitudes in units of dB/octave; defaults to 12.0.</p></li>
+<li><p><strong>**kwargs</strong> – Extra parameters to pass to <a class="reference internal" href="#psynet.js_synth.ADSRTimbre" title="psynet.js_synth.ADSRTimbre"><code class="xref py py-class docutils literal notranslate"><span class="pre">ADSRTimbre</span></code></a>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.js_synth.Timbre">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.js_synth.</span></span><span class="sig-name descname"><span class="pre">Timbre</span></span><a class="reference internal" href="../../_modules/psynet/js_synth.html#Timbre"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.js_synth.Timbre" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></p>
+<p>Timbre base class - not to be instantiated directly.</p>
+</dd></dl>
+
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="graphics.html" rel="prev"><span>Previous</span><b>Graphics</b></a><a class="next" href="audio_mixer.html" rel="next"><span>Next</span><b>AudioMixer</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#psynet.js_synth.ADSRTimbre"><code class="docutils literal notranslate"><span class="pre">ADSRTimbre</span></code></a></li>
+<li><a class="reference internal" href="#psynet.js_synth.AdditiveTimbre"><code class="docutils literal notranslate"><span class="pre">AdditiveTimbre</span></code></a></li>
+<li><a class="reference internal" href="#psynet.js_synth.Chord"><code class="docutils literal notranslate"><span class="pre">Chord</span></code></a></li>
+<li><a class="reference internal" href="#psynet.js_synth.CompressedTimbre"><code class="docutils literal notranslate"><span class="pre">CompressedTimbre</span></code></a></li>
+<li><a class="reference internal" href="#psynet.js_synth.HarmonicTimbre"><code class="docutils literal notranslate"><span class="pre">HarmonicTimbre</span></code></a></li>
+<li><a class="reference internal" href="#psynet.js_synth.InstrumentTimbre"><code class="docutils literal notranslate"><span class="pre">InstrumentTimbre</span></code></a></li>
+<li><a class="reference internal" href="#psynet.js_synth.JSSynth"><code class="docutils literal notranslate"><span class="pre">JSSynth</span></code></a></li>
+<li><a class="reference internal" href="#psynet.js_synth.Note"><code class="docutils literal notranslate"><span class="pre">Note</span></code></a></li>
+<li><a class="reference internal" href="#psynet.js_synth.Rest"><code class="docutils literal notranslate"><span class="pre">Rest</span></code></a></li>
+<li><a class="reference internal" href="#psynet.js_synth.ShepardTimbre"><code class="docutils literal notranslate"><span class="pre">ShepardTimbre</span></code></a></li>
+<li><a class="reference internal" href="#psynet.js_synth.StretchedTimbre"><code class="docutils literal notranslate"><span class="pre">StretchedTimbre</span></code></a></li>
+<li><a class="reference internal" href="#psynet.js_synth.Timbre"><code class="docutils literal notranslate"><span class="pre">Timbre</span></code></a></li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/reference/api/js_synth.rst">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../../introduction/index.html">About</a>
+    <a href="../../introduction/team.html">Team</a>
+    <a href="../../introduction/citing.html">Cite</a>
+    <a href="../../developer/index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

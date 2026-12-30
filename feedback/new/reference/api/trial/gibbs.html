@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Gibbs | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../../../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../../../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../../../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../../../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../../../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../../../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=c601f6da" />
+<script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../../../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../../../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../../../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../../../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../../../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../../../_static/site.js" defer></script>
+<script src="../../../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../../../genindex.html">
+<link rel="search" title="Search" href="../../../search.html">
+<link rel="next" title="AudioGibbs" href="audio_gibbs.html">
+<link rel="prev" title="Generic" href="generic.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../../../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../../../learn.html">Learn</a>
+    <a href="../../../build.html">Build</a>
+    <a href="../../../run.html">Run</a>
+    <a href="../../../demos/index.html">Demos</a>
+    <a href="../../index.html" aria-current="true">Reference</a>
+    <a href="../../../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../../../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="reference/api/trial/gibbs.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../../../learn.html">Learn</a><a href="../../../build.html">Build</a><a href="../../../run.html">Run</a><a href="../../../demos/index.html">Demos</a><a href="../../index.html">Reference</a><a href="../../../whats_new/index.html">What's new</a></div>
+  <div><a href="../../../developer/index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Reference<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Reference"><a class="top" href="../../index.html">Reference</a><ul>
+      <li><a href="../../configuration.html">Configuration</a></li>
+      <li><a href="../../command_line.html">Command line</a></li>
+      <li class="open"><a href="../index.html">API reference</a><p class="caption">Project</p><ul>
+      <li><a href="../experiment.html">Experiment</a></li>
+      <li><a href="../command_line.html">Command-line implementation</a></li>
+      <li><a href="../utils.html">Utils</a></li>
+      <li><a href="../error.html">Error</a></li>
+      <li><a href="../version.html">Version</a></li>
+      <li><a href="../artifact.html">Artifact storage</a></li></ul><p class="caption">Timeline</p><ul>
+      <li><a href="../timeline.html">Timeline</a></li>
+      <li><a href="../end.html">End logic</a></li>
+      <li><a href="../consent.html">Consent</a></li></ul><p class="caption">Pages</p><ul>
+      <li><a href="../page.html">Page</a></li>
+      <li><a href="../modular_page.html">ModularPage</a></li>
+      <li><a href="../graphics.html">Graphics</a></li>
+      <li><a href="../js_synth.html">JSSynth</a></li>
+      <li><a href="../audio_mixer.html">AudioMixer</a></li>
+      <li><a href="../static_resources.html">Static resources</a></li>
+      <li><a href="../equipment.html">Equipment</a></li>
+      <li><a href="../server_api.html">Server API</a></li></ul><p class="caption">Trials</p><ul>
+      <li class="open"><a href="index.html">Trial</a><p class="caption">Trial</p><ul>
+      <li><a href="audio.html">Audio</a></li>
+      <li><a href="chain.html">Chain</a></li>
+      <li><a href="create_and_rate.html">Create and rate</a></li>
+      <li><a href="dense.html">Dense</a></li>
+      <li><a href="generic.html">Generic</a></li>
+      <li><a href="#" aria-current="page">Gibbs</a></li>
+      <li><a href="audio_gibbs.html">AudioGibbs</a></li>
+      <li><a href="graph.html">Graph</a></li>
+      <li><a href="imitation_chain.html">ImitationChain</a></li>
+      <li><a href="main.html">Main</a></li>
+      <li><a href="media_gibbs.html">MediaGibbs</a></li>
+      <li><a href="mcmcp.html">MCMCP</a></li>
+      <li><a href="record.html">Record</a></li>
+      <li><a href="staircase.html">Staircase paradigms</a></li>
+      <li><a href="static.html">Static</a></li>
+      <li><a href="video.html">Video</a></li></ul></li></ul><p class="caption">Stimuli and media</p><ul>
+      <li><a href="../asset.html">Asset</a></li>
+      <li><a href="../media.html">Media</a></li></ul><p class="caption">Participants</p><ul>
+      <li><a href="../participant.html">Participant</a></li>
+      <li><a href="../exit.html">Participant exit</a></li>
+      <li><a href="../prescreen.html">Prescreen</a></li>
+      <li><a href="../demography.html">Demography</a></li>
+      <li><a href="../recruiters.html">Recruiters</a></li>
+      <li><a href="../lucid.html">Cint/Lucid</a></li>
+      <li><a href="../capacity.html">Capacity</a></li></ul><p class="caption">Groups</p><ul>
+      <li><a href="../sync.html">Sync</a></li>
+      <li><a href="../live_game.html">Live games</a></li>
+      <li><a href="../chatroom.html">Chatroom</a></li>
+      <li><a href="../pseudonym.html">Pseudonyms</a></li>
+      <li><a href="../group_prompt.html">Group prompt</a></li></ul><p class="caption">Database</p><ul>
+      <li><a href="../data.html">Data</a></li>
+      <li><a href="../field.html">Field</a></li>
+      <li><a href="../serialize.html">Serialize</a></li>
+      <li><a href="../redis.html">Redis</a></li>
+      <li><a href="../async_job.html">Async jobs</a></li></ul><p class="caption">Testing</p><ul>
+      <li><a href="../bot.html">Bot</a></li></ul></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../../index.html">Reference</a><span aria-hidden="true">/</span><a href="../index.html">API reference</a><span aria-hidden="true">/</span><a href="index.html">Trial</a></nav>
+  <article class="doc" role="main">
+  <section id="module-psynet.trial.gibbs">
+<span id="gibbs"></span><h1>Gibbs<a class="headerlink" href="#module-psynet.trial.gibbs" title="Link to this heading">¶</a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsNetwork">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.trial.gibbs.</span></span><span class="sig-name descname"><span class="pre">GibbsNetwork</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/psynet/trial/gibbs.html#GibbsNetwork"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.trial.gibbs.GibbsNetwork" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="chain.html#psynet.trial.chain.ChainNetwork" title="psynet.trial.chain.ChainNetwork"><code class="xref py py-class docutils literal notranslate"><span class="pre">ChainNetwork</span></code></a></p>
+<p>A Network class for Gibbs sampler chains.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsNetwork.creation_time">
+<span class="sig-name descname"><span class="pre">creation_time</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsNetwork.creation_time" title="Link to this definition">¶</a></dt>
+<dd><p>the time at which the Network was created.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsNetwork.details">
+<span class="sig-name descname"><span class="pre">details</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsNetwork.details" title="Link to this definition">¶</a></dt>
+<dd><p>a generic column for storing structured JSON data</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsNetwork.failed">
+<span class="sig-name descname"><span class="pre">failed</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsNetwork.failed" title="Link to this definition">¶</a></dt>
+<dd><p>boolean indicating whether the Network has failed which
+prompts Dallinger to ignore it unless specified otherwise. Objects are
+usually failed to indicate something has gone wrong.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsNetwork.failed_reason">
+<span class="sig-name descname"><span class="pre">failed_reason</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsNetwork.failed_reason" title="Link to this definition">¶</a></dt>
+<dd><p>an optional reason the object was failed. If the object is failed as
+part of a cascading failure triggered from another object, the chain
+of objects will be captured in this field.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsNetwork.full">
+<span class="sig-name descname"><span class="pre">full</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsNetwork.full" title="Link to this definition">¶</a></dt>
+<dd><p>Whether the network is currently full</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsNetwork.id">
+<span class="sig-name descname"><span class="pre">id</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsNetwork.id" title="Link to this definition">¶</a></dt>
+<dd><p>a unique number for every entry. 1, 2, 3 and so on…</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsNetwork.make_definition">
+<span class="sig-name descname"><span class="pre">make_definition</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/psynet/trial/gibbs.html#GibbsNetwork.make_definition"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.trial.gibbs.GibbsNetwork.make_definition" title="Link to this definition">¶</a></dt>
+<dd><p>Derives the definition for the network.
+This definition represents some collection of attributes
+that is shared by all nodes/trials in a network,
+but that may differ between networks.</p>
+<p>Suppose one wishes to have multiple networks in the experiment,
+each characterised by a different value of an attribute
+(e.g. a different color).
+One approach would be to sample randomly; however, this would not
+guarantee an even distribution of attribute values.
+In this case, a better approach is to use the
+<a class="reference internal" href="chain.html#psynet.trial.chain.ChainNetwork.balance_across_networks" title="psynet.trial.chain.ChainNetwork.balance_across_networks"><code class="xref py py-meth docutils literal notranslate"><span class="pre">psynet.trial.chain.ChainNetwork.balance_across_networks()</span></code></a>
+method, as follows:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">colors</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"red"</span><span class="p">,</span> <span class="s2">"green"</span><span class="p">,</span> <span class="s2">"blue"</span><span class="p">]</span>
+<span class="k">return</span> <span class="p">{</span>
+    <span class="s2">"color"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">balance_across_networks</span><span class="p">(</span><span class="n">colors</span><span class="p">)</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>See <a class="reference internal" href="chain.html#psynet.trial.chain.ChainNetwork.balance_across_networks" title="psynet.trial.chain.ChainNetwork.balance_across_networks"><code class="xref py py-meth docutils literal notranslate"><span class="pre">psynet.trial.chain.ChainNetwork.balance_across_networks()</span></code></a>
+for details on how this balancing works.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li></li>
+<li><p><em>object</em> – By default this returns an empty dictionary,
+but this can be customised by subclasses.
+The object should be suitable for serialisation to JSON.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsNetwork.max_size">
+<span class="sig-name descname"><span class="pre">max_size</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsNetwork.max_size" title="Link to this definition">¶</a></dt>
+<dd><p>How big the network can get, this number is used by the full()
+method to decide whether the network is full</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsNetwork.property1">
+<span class="sig-name descname"><span class="pre">property1</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsNetwork.property1" title="Link to this definition">¶</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsNetwork.property2">
+<span class="sig-name descname"><span class="pre">property2</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsNetwork.property2" title="Link to this definition">¶</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsNetwork.property3">
+<span class="sig-name descname"><span class="pre">property3</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsNetwork.property3" title="Link to this definition">¶</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsNetwork.property4">
+<span class="sig-name descname"><span class="pre">property4</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsNetwork.property4" title="Link to this definition">¶</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsNetwork.property5">
+<span class="sig-name descname"><span class="pre">property5</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsNetwork.property5" title="Link to this definition">¶</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsNetwork.role">
+<span class="sig-name descname"><span class="pre">role</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsNetwork.role" title="Link to this definition">¶</a></dt>
+<dd><p>The role of the network. By default dallinger initializes all
+networks as either “practice” or “experiment”</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsNetwork.time_of_death">
+<span class="sig-name descname"><span class="pre">time_of_death</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsNetwork.time_of_death" title="Link to this definition">¶</a></dt>
+<dd><p>the time at which failing occurred</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsNetwork.type">
+<span class="sig-name descname"><span class="pre">type</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsNetwork.type" title="Link to this definition">¶</a></dt>
+<dd><p>A String giving the name of the class. Defaults to
+“network”. This allows subclassing.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsNetwork.vars">
+<span class="sig-name descname"><span class="pre">vars</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsNetwork.vars" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsNode">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.trial.gibbs.</span></span><span class="sig-name descname"><span class="pre">GibbsNode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/psynet/trial/gibbs.html#GibbsNode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.trial.gibbs.GibbsNode" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="chain.html#psynet.trial.chain.ChainNode" title="psynet.trial.chain.ChainNode"><code class="xref py py-class docutils literal notranslate"><span class="pre">ChainNode</span></code></a></p>
+<p>A Node class for Gibbs sampler chains.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsNode.vector_length">
+<span class="sig-name descname"><span class="pre">vector_length</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsNode.vector_length" title="Link to this definition">¶</a></dt>
+<dd><p>Must be overridden with the length of the free parameter vector
+that is manipulated during the Gibbs sampling procedure.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsNode.create_definition_from_seed">
+<span class="sig-name descname"><span class="pre">create_definition_from_seed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">seed</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">experiment</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">participant</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/psynet/trial/gibbs.html#GibbsNode.create_definition_from_seed"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.trial.gibbs.GibbsNode.create_definition_from_seed" title="Link to this definition">¶</a></dt>
+<dd><p>Creates a <a class="reference internal" href="#psynet.trial.gibbs.GibbsNode" title="psynet.trial.gibbs.GibbsNode"><code class="xref py py-class docutils literal notranslate"><span class="pre">GibbsNode</span></code></a> definition
+from the seed passed by the previous <a class="reference internal" href="#psynet.trial.gibbs.GibbsNode" title="psynet.trial.gibbs.GibbsNode"><code class="xref py py-class docutils literal notranslate"><span class="pre">GibbsNode</span></code></a>
+or <code class="xref py py-class docutils literal notranslate"><span class="pre">GibbsSource</span></code> in the chain.
+The vector of parameters is preserved from the seed,
+but the ‘active index’ is increased by 1 modulo the length of the vector,
+meaning that the next parameter in the vector is chosen as the current free parameter.
+This method will typically not need to be overridden.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul>
+<li></li>
+<li><p><em>dict</em> – A dictionary of the following form:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+    <span class="s2">"vector"</span><span class="p">:</span> <span class="n">vector</span><span class="p">,</span>
+    <span class="s2">"initial_index"</span><span class="p">:</span> <span class="n">initial_index</span>
+    <span class="s2">"active_index"</span><span class="p">:</span> <span class="n">active_index</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>where <code class="docutils literal notranslate"><span class="pre">vector</span></code> is the vector passed by the seed,
+<code class="docutils literal notranslate"><span class="pre">initial_index</span></code> identifies the dimension of the first iteration,
+and <code class="docutils literal notranslate"><span class="pre">active_index</span></code> identifies the position of the new free parameter.</p>
+</li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsNode.create_initial_seed">
+<span class="sig-name descname"><span class="pre">create_initial_seed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">experiment</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">participant</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/psynet/trial/gibbs.html#GibbsNode.create_initial_seed"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.trial.gibbs.GibbsNode.create_initial_seed" title="Link to this definition">¶</a></dt>
+<dd><p>Generates the seed for the <code class="xref py py-class docutils literal notranslate"><span class="pre">GibbsSource</span></code>.
+By default the method samples the vector of parameters by repeatedly
+applying <code class="xref py py-meth docutils literal notranslate"><span class="pre">random_sample()</span></code>,
+and randomly chooses one of these parameters to be the initial free parameter (<code class="docutils literal notranslate"><span class="pre">&quot;initial_index&quot;</span></code>).
+Note that the source itself doesn’t receive trials, and the first proper node in the chain will actually have
+the free parameter after this one, see GibbsNode.create_definition_from_seed for the implementation.
+This method will not normally need to be overridden.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>experiment</strong> – An instantiation of <a class="reference internal" href="../experiment.html#psynet.experiment.Experiment" title="psynet.experiment.Experiment"><code class="xref py py-class docutils literal notranslate"><span class="pre">psynet.experiment.Experiment</span></code></a>,
+corresponding to the current experiment.</p></li>
+<li><p><strong>participant</strong> – An instantiation of <a class="reference internal" href="../participant.html#psynet.participant.Participant" title="psynet.participant.Participant"><code class="xref py py-class docutils literal notranslate"><span class="pre">psynet.participant.Participant</span></code></a>,
+corresponding to the current participant.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul>
+<li></li>
+<li><p><em>dict</em> – A dictionary of the following form:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+    <span class="s2">"vector"</span><span class="p">:</span> <span class="n">vector</span><span class="p">,</span>
+    <span class="s2">"initial_index"</span><span class="p">:</span> <span class="n">initial_index</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>where <code class="docutils literal notranslate"><span class="pre">vector</span></code> is the initial vector
+and <code class="docutils literal notranslate"><span class="pre">initial_index</span></code> identifies the initial position of the free parameter.</p>
+</li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsNode.creation_time">
+<span class="sig-name descname"><span class="pre">creation_time</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsNode.creation_time" title="Link to this definition">¶</a></dt>
+<dd><p>the time at which the Network was created.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsNode.details">
+<span class="sig-name descname"><span class="pre">details</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsNode.details" title="Link to this definition">¶</a></dt>
+<dd><p>a generic column for storing structured JSON data</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsNode.failed">
+<span class="sig-name descname"><span class="pre">failed</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsNode.failed" title="Link to this definition">¶</a></dt>
+<dd><p>boolean indicating whether the Network has failed which
+prompts Dallinger to ignore it unless specified otherwise. Objects are
+usually failed to indicate something has gone wrong.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsNode.failed_reason">
+<span class="sig-name descname"><span class="pre">failed_reason</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsNode.failed_reason" title="Link to this definition">¶</a></dt>
+<dd><p>an optional reason the object was failed. If the object is failed as
+part of a cascading failure triggered from another object, the chain
+of objects will be captured in this field.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsNode.id">
+<span class="sig-name descname"><span class="pre">id</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsNode.id" title="Link to this definition">¶</a></dt>
+<dd><p>a unique number for every entry. 1, 2, 3 and so on…</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsNode.network">
+<span class="sig-name descname"><span class="pre">network</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsNode.network" title="Link to this definition">¶</a></dt>
+<dd><p>the network the node is in</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsNode.network_id">
+<span class="sig-name descname"><span class="pre">network_id</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsNode.network_id" title="Link to this definition">¶</a></dt>
+<dd><p>the id of the network that this node is a part of</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsNode.participant">
+<span class="sig-name descname"><span class="pre">participant</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsNode.participant" title="Link to this definition">¶</a></dt>
+<dd><p>the participant the node is associated with</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsNode.participant_id">
+<span class="sig-name descname"><span class="pre">participant_id</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsNode.participant_id" title="Link to this definition">¶</a></dt>
+<dd><p>the id of the participant whose node this is</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsNode.property1">
+<span class="sig-name descname"><span class="pre">property1</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsNode.property1" title="Link to this definition">¶</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsNode.property2">
+<span class="sig-name descname"><span class="pre">property2</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsNode.property2" title="Link to this definition">¶</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsNode.property3">
+<span class="sig-name descname"><span class="pre">property3</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsNode.property3" title="Link to this definition">¶</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsNode.property4">
+<span class="sig-name descname"><span class="pre">property4</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsNode.property4" title="Link to this definition">¶</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsNode.property5">
+<span class="sig-name descname"><span class="pre">property5</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsNode.property5" title="Link to this definition">¶</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsNode.random_sample">
+<span class="sig-name descname"><span class="pre">random_sample</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">i</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/psynet/trial/gibbs.html#GibbsNode.random_sample"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.trial.gibbs.GibbsNode.random_sample" title="Link to this definition">¶</a></dt>
+<dd><p>(Abstract method, to be overridden)
+Randomly samples a new value for the ith element of the
+free parameter vector.
+This is used for initialising the participant’s response options.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>i</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></span>) – The index of the element that is being resampled.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li></li>
+<li><p><em>float</em> – The new parameter value.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsNode.summarize_trials">
+<span class="sig-name descname"><span class="pre">summarize_trials</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">trials</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">experiment</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">participant</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/psynet/trial/gibbs.html#GibbsNode.summarize_trials"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.trial.gibbs.GibbsNode.summarize_trials" title="Link to this definition">¶</a></dt>
+<dd><p>This method summarizes the answers to the provided trials.
+The default method averages over all the provided parameter vectors,
+and will typically not need to be overridden.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>trials</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></span>) – Trials to be summarized. By default only trials that are completed
+(i.e. have received a response) and processed
+(i.e. aren’t waiting for an async job)
+are provided here.</p></li>
+<li><p><strong>experiment</strong> – An instantiation of <a class="reference internal" href="../experiment.html#psynet.experiment.Experiment" title="psynet.experiment.Experiment"><code class="xref py py-class docutils literal notranslate"><span class="pre">psynet.experiment.Experiment</span></code></a>,
+corresponding to the current experiment.</p></li>
+<li><p><strong>participant</strong> – The participant who initiated the creation of the node.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul>
+<li></li>
+<li><p><em>dict</em> – A dictionary of the following form:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+    <span class="s2">"vector"</span><span class="p">:</span> <span class="n">summary_vector</span><span class="p">,</span>
+    <span class="s2">"initial_index"</span><span class="p">:</span> <span class="n">initial_index</span>
+    <span class="s2">"active_index"</span><span class="p">:</span> <span class="n">active_index</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>where <code class="docutils literal notranslate"><span class="pre">summary_vector</span></code> is the summary of all the vectors,
+and <code class="docutils literal notranslate"><span class="pre">active_index</span></code> is an integer identifying which was the
+free parameter. The initial index is also passed on, as it is
+used to identify the current dimension in the chain.</p>
+</li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsNode.time_of_death">
+<span class="sig-name descname"><span class="pre">time_of_death</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsNode.time_of_death" title="Link to this definition">¶</a></dt>
+<dd><p>the time at which failing occurred</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsNode.type">
+<span class="sig-name descname"><span class="pre">type</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsNode.type" title="Link to this definition">¶</a></dt>
+<dd><p>A String giving the name of the class. Defaults to
+<code class="docutils literal notranslate"><span class="pre">node</span></code>. This allows subclassing.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsNode.vars">
+<span class="sig-name descname"><span class="pre">vars</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsNode.vars" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsTrial">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.trial.gibbs.</span></span><span class="sig-name descname"><span class="pre">GibbsTrial</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/psynet/trial/gibbs.html#GibbsTrial"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.trial.gibbs.GibbsTrial" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="chain.html#psynet.trial.chain.ChainTrial" title="psynet.trial.chain.ChainTrial"><code class="xref py py-class docutils literal notranslate"><span class="pre">ChainTrial</span></code></a></p>
+<p>A Trial class for Gibbs sampler chains.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsTrial.resample_free_parameter">
+<span class="sig-name descname"><span class="pre">resample_free_parameter</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsTrial.resample_free_parameter" title="Link to this definition">¶</a></dt>
+<dd><p>If <code class="docutils literal notranslate"><span class="pre">True</span></code> (default), the starting value of the free parameter
+is resampled on each trial. Disable this behaviour
+by setting this parameter to <code class="docutils literal notranslate"><span class="pre">False</span></code> in the definition of
+the custom <a class="reference internal" href="#psynet.trial.gibbs.GibbsTrial" title="psynet.trial.gibbs.GibbsTrial"><code class="xref py py-class docutils literal notranslate"><span class="pre">GibbsTrial</span></code></a> class.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsTrial.initial_vector">
+<span class="sig-name descname"><span class="pre">initial_vector</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsTrial.initial_vector" title="Link to this definition">¶</a></dt>
+<dd><p>The starting vector that is presented to the participant
+at the beginning of the trial.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsTrial.initial_index">
+<span class="sig-name descname"><span class="pre">initial_index</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsTrial.initial_index" title="Link to this definition">¶</a></dt>
+<dd><p>The initial index of the parameter that the participant manipulates
+on the first trial.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsTrial.active_index">
+<span class="sig-name descname"><span class="pre">active_index</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsTrial.active_index" title="Link to this definition">¶</a></dt>
+<dd><p>The index of the parameter that the participant manipulates
+on this trial.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsTrial.reverse_scale">
+<span class="sig-name descname"><span class="pre">reverse_scale</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsTrial.reverse_scale" title="Link to this definition">¶</a></dt>
+<dd><p>Whether the response scale should be reversed.
+This reversal should be implemented on the front-end,
+with the correct numbers still being reported to the back-end.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsTrial.updated_vector">
+<span class="sig-name descname"><span class="pre">updated_vector</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsTrial.updated_vector" title="Link to this definition">¶</a></dt>
+<dd><p>The updated vector after the participant has responded.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsTrial.complete">
+<span class="sig-name descname"><span class="pre">complete</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsTrial.complete" title="Link to this definition">¶</a></dt>
+<dd><p>Whether the trial has been completed (i.e. received a response from the participant). It is set once all of <code class="xref py py-meth docutils literal notranslate"><span class="pre">show_trial()</span></code>’s pages have ended, before <code class="xref py py-meth docutils literal notranslate"><span class="pre">show_feedback()</span></code>, and also when a barrier’s release ends the trial’s page in <code class="docutils literal notranslate"><span class="pre">waiting_logic</span></code> before it is answered, in which case the trial is failed with <code class="docutils literal notranslate"><span class="pre">failed_reason=&quot;interrupted_by_release&quot;</span></code>, not finalized, and gets no <code class="xref py py-meth docutils literal notranslate"><span class="pre">show_feedback()</span></code>. The user should not typically change this directly.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsTrial.creation_time">
+<span class="sig-name descname"><span class="pre">creation_time</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsTrial.creation_time" title="Link to this definition">¶</a></dt>
+<dd><p>the time at which the Network was created.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsTrial.failed">
+<span class="sig-name descname"><span class="pre">failed</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsTrial.failed" title="Link to this definition">¶</a></dt>
+<dd><p>boolean indicating whether the Network has failed which
+prompts Dallinger to ignore it unless specified otherwise. Objects are
+usually failed to indicate something has gone wrong.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsTrial.failed_reason">
+<span class="sig-name descname"><span class="pre">failed_reason</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsTrial.failed_reason" title="Link to this definition">¶</a></dt>
+<dd><p>an optional reason the object was failed. If the object is failed as
+part of a cascading failure triggered from another object, the chain
+of objects will be captured in this field.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsTrial.group_round">
+<span class="sig-name descname"><span class="pre">group_round</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsTrial.group_round" title="Link to this definition">¶</a></dt>
+<dd><p>The <a class="reference internal" href="../sync.html#psynet.sync.SyncGroupRound" title="psynet.sync.SyncGroupRound"><code class="xref py py-class docutils literal notranslate"><span class="pre">SyncGroupRound</span></code></a> this trial was played in, shared with the trials of the other members in the round, or <code class="docutils literal notranslate"><span class="pre">None</span></code> for ungrouped trials. Its <code class="docutils literal notranslate"><span class="pre">var</span></code> holds the group’s results for the round, and <code class="docutils literal notranslate"><span class="pre">group_round.trials</span></code> the partners’ trials.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsTrial.id">
+<span class="sig-name descname"><span class="pre">id</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsTrial.id" title="Link to this definition">¶</a></dt>
+<dd><p>a unique number for every entry. 1, 2, 3 and so on…</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsTrial.make_definition">
+<span class="sig-name descname"><span class="pre">make_definition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">experiment</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">participant</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/psynet/trial/gibbs.html#GibbsTrial.make_definition"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.trial.gibbs.GibbsTrial.make_definition" title="Link to this definition">¶</a></dt>
+<dd><p>In the Gibbs sampler, a trial’s definition is created by taking the
+definition from the source
+<a class="reference internal" href="#psynet.trial.gibbs.GibbsNode" title="psynet.trial.gibbs.GibbsNode"><code class="xref py py-class docutils literal notranslate"><span class="pre">GibbsNode</span></code></a>,
+modifying it such that the free parameter has a randomised
+starting value, and adding a randomised Boolean determining whether the
+corresponding slider (or similar) has its direction reversed.
+Note that different trials at the same
+<a class="reference internal" href="#psynet.trial.gibbs.GibbsNode" title="psynet.trial.gibbs.GibbsNode"><code class="xref py py-class docutils literal notranslate"><span class="pre">GibbsNode</span></code></a> will have the same
+free parameters but different starting values for those free parameters.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>experiment</strong> – An instantiation of <a class="reference internal" href="../experiment.html#psynet.experiment.Experiment" title="psynet.experiment.Experiment"><code class="xref py py-class docutils literal notranslate"><span class="pre">psynet.experiment.Experiment</span></code></a>,
+corresponding to the current experiment.</p></li>
+<li><p><strong>participant</strong> – Optional participant with which to associate the trial.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li></li>
+<li><p><em>object</em> – The trial’s definition, equal to the node’s definition
+with the free parameter randomised.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsTrial.position">
+<span class="sig-name descname"><span class="pre">position</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsTrial.position" title="Link to this definition">¶</a></dt>
+<dd><p>Zero-based creation position among all trials from this trial maker for the participant, or, for trials made by <code class="xref py py-meth docutils literal notranslate"><span class="pre">Trial.cue()</span></code>, among the participant’s trials in the same module.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsTrial.sync_group_id">
+<span class="sig-name descname"><span class="pre">sync_group_id</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsTrial.sync_group_id" title="Link to this definition">¶</a></dt>
+<dd><p>The group of the trial maker’s (or, for cued trials, the trial class’s) <code class="docutils literal notranslate"><span class="pre">sync_group_type</span></code> that the participant was in when the trial was created, kept after the group ends.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsTrial.sync_group_outcome">
+<span class="sig-name descname"><span class="pre">sync_group_outcome</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsTrial.sync_group_outcome" title="Link to this definition">¶</a></dt>
+<dd><p>when the trial maker prepares the group’s next trials, <code class="docutils literal notranslate"><span class="pre">&quot;stayed&quot;</span></code> is written on the complete trials of the members still in the group. <code class="docutils literal notranslate"><span class="pre">None</span></code> while nothing has happened yet, and for ungrouped trials.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>How the group’s round ended for this player, for a trial in a group’s round (<a class="reference internal" href="#psynet.trial.gibbs.GibbsTrial.group_round" title="psynet.trial.gibbs.GibbsTrial.group_round"><code class="xref py py-attr docutils literal notranslate"><span class="pre">group_round</span></code></a>), one of <a class="reference internal" href="../sync.html#psynet.sync.SyncGroupOutcome" title="psynet.sync.SyncGroupOutcome"><code class="xref py py-data docutils literal notranslate"><span class="pre">SyncGroupOutcome</span></code></a>. It is written during the trial’s pages, that is, before <a class="reference internal" href="#psynet.trial.gibbs.GibbsTrial.complete" title="psynet.trial.gibbs.GibbsTrial.complete"><code class="xref py py-attr docutils literal notranslate"><span class="pre">complete</span></code></a> is set</p>
+</dd>
+<dt class="field-even">Type<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">&quot;stayed&quot;</span></code> once a <a class="reference internal" href="../sync.html#psynet.sync.GroupBarrier" title="psynet.sync.GroupBarrier"><code class="xref py py-class docutils literal notranslate"><span class="pre">GroupBarrier</span></code></a> in those pages, such as in <code class="xref py py-meth docutils literal notranslate"><span class="pre">show_trial()</span></code>, releases the group with the player in it, after which it doesn’t change. Before that, why the player left the group, one of the reasons of <a class="reference internal" href="../sync.html#psynet.sync.SyncGroup.remove_participant" title="psynet.sync.SyncGroup.remove_participant"><code class="xref py py-meth docutils literal notranslate"><span class="pre">remove_participant()</span></code></a>, such as <code class="docutils literal notranslate"><span class="pre">&quot;late&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;waited_too_long&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;left_experiment&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;group_dissolved&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;removed_by_experimenter&quot;</span></code>. Leaving after a release, for example by being late at a later barrier, shows in <a class="reference internal" href="../participant.html#psynet.participant.Participant.sync_group_removal_reason" title="psynet.participant.Participant.sync_group_removal_reason"><code class="xref py py-meth docutils literal notranslate"><span class="pre">sync_group_removal_reason()</span></code></a> and in the <code class="docutils literal notranslate"><span class="pre">left</span></code> of the next barrier’s <code class="docutils literal notranslate"><span class="pre">on_release</span></code> instead. Barriers and departures after the trial’s pages, such as in <code class="xref py py-meth docutils literal notranslate"><span class="pre">show_feedback()</span></code> or between rounds, write nothing. The exception is a trial maker’s round that no barrier in the trial’s pages released</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsTrial.sync_group_role">
+<span class="sig-name descname"><span class="pre">sync_group_role</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsTrial.sync_group_role" title="Link to this definition">¶</a></dt>
+<dd><p>The participant’s role in <code class="docutils literal notranslate"><span class="pre">sync_group_id</span></code>, if a Regrouper gave one.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsTrial.sync_group_round">
+<span class="sig-name descname"><span class="pre">sync_group_round</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsTrial.sync_group_round" title="Link to this definition">¶</a></dt>
+<dd><p>Which round of <code class="docutils literal notranslate"><span class="pre">sync_group_id</span></code> this trial belongs to, counted from 0. A member who joined the group late shares the group’s numbers. In a trial maker, a leader told to wait gives the group no trials, so the followers wait too and no number is used up. It equals the <code class="docutils literal notranslate"><span class="pre">number</span></code> of <a class="reference internal" href="#psynet.trial.gibbs.GibbsTrial.group_round" title="psynet.trial.gibbs.GibbsTrial.group_round"><code class="xref py py-attr docutils literal notranslate"><span class="pre">group_round</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsTrial.sync_group_round_id">
+<span class="sig-name descname"><span class="pre">sync_group_round_id</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsTrial.sync_group_round_id" title="Link to this definition">¶</a></dt>
+<dd><p>ID of <a class="reference internal" href="#psynet.trial.gibbs.GibbsTrial.group_round" title="psynet.trial.gibbs.GibbsTrial.group_round"><code class="xref py py-attr docutils literal notranslate"><span class="pre">group_round</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsTrial.time_of_death">
+<span class="sig-name descname"><span class="pre">time_of_death</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsTrial.time_of_death" title="Link to this definition">¶</a></dt>
+<dd><p>the time at which failing occurred</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsTrial.type">
+<span class="sig-name descname"><span class="pre">type</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsTrial.type" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsTrial.vars">
+<span class="sig-name descname"><span class="pre">vars</span></span><a class="headerlink" href="#psynet.trial.gibbs.GibbsTrial.vars" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsTrialMaker">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.trial.gibbs.</span></span><span class="sig-name descname"><span class="pre">GibbsTrialMaker</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">id_</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trial_class</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">node_class</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">network_class</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">chain_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expected_trials_per_participant</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_trials_per_participant</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_trials_per_block</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_nodes_per_chain</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">chains_per_participant</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">chains_per_experiment</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trials_per_node</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_repeat_trials</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_n_participants</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_participants_completion</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'experiment'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_nodes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">block_order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'random'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">chain_order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'random'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">interleave_chains</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">balance_across_chains</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">check_performance_at_end</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">check_performance_every_trial</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recruit_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fail_trials_on_premature_exit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fail_trials_on_participant_performance_check</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">propagate_failure</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wait_for_networks</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_revisiting_networks_in_across_chains</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">assets</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">choose_participant_group</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sync_group_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sync_group_max_wait_time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;class</span> <span class="pre">'psynet.utils.NoArgumentProvided'&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sync_group_max_wait_action</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'fail'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sync_group_late_after</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sync_group_late_action</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sync_group_also_leave</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sync_group_waiting_message</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sync_group_newcomer_max_wait</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/psynet/trial/gibbs.html#GibbsTrialMaker"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.trial.gibbs.GibbsTrialMaker" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="chain.html#psynet.trial.chain.ChainTrialMaker" title="psynet.trial.chain.ChainTrialMaker"><code class="xref py py-class docutils literal notranslate"><span class="pre">ChainTrialMaker</span></code></a></p>
+<p>A TrialMaker class for Gibbs sampler chains;
+see the documentation for
+<a class="reference internal" href="chain.html#psynet.trial.chain.ChainTrialMaker" title="psynet.trial.chain.ChainTrialMaker"><code class="xref py py-class docutils literal notranslate"><span class="pre">ChainTrialMaker</span></code></a>
+for usage instructions.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.trial.gibbs.GibbsTrialMaker.check_initialization">
+<span class="sig-name descname"><span class="pre">check_initialization</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/psynet/trial/gibbs.html#GibbsTrialMaker.check_initialization"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.trial.gibbs.GibbsTrialMaker.check_initialization" title="Link to this definition">¶</a></dt>
+<dd><p>Validate trial-maker hooks after construction.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="generic.html" rel="prev"><span>Previous</span><b>Generic</b></a><a class="next" href="audio_gibbs.html" rel="next"><span>Next</span><b>AudioGibbs</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsNetwork"><code class="docutils literal notranslate"><span class="pre">GibbsNetwork</span></code></a><ul>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsNetwork.creation_time"><code class="docutils literal notranslate"><span class="pre">GibbsNetwork.creation_time</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsNetwork.details"><code class="docutils literal notranslate"><span class="pre">GibbsNetwork.details</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsNetwork.failed"><code class="docutils literal notranslate"><span class="pre">GibbsNetwork.failed</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsNetwork.failed_reason"><code class="docutils literal notranslate"><span class="pre">GibbsNetwork.failed_reason</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsNetwork.full"><code class="docutils literal notranslate"><span class="pre">GibbsNetwork.full</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsNetwork.id"><code class="docutils literal notranslate"><span class="pre">GibbsNetwork.id</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsNetwork.make_definition"><code class="docutils literal notranslate"><span class="pre">GibbsNetwork.make_definition()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsNetwork.max_size"><code class="docutils literal notranslate"><span class="pre">GibbsNetwork.max_size</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsNetwork.property1"><code class="docutils literal notranslate"><span class="pre">GibbsNetwork.property1</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsNetwork.property2"><code class="docutils literal notranslate"><span class="pre">GibbsNetwork.property2</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsNetwork.property3"><code class="docutils literal notranslate"><span class="pre">GibbsNetwork.property3</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsNetwork.property4"><code class="docutils literal notranslate"><span class="pre">GibbsNetwork.property4</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsNetwork.property5"><code class="docutils literal notranslate"><span class="pre">GibbsNetwork.property5</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsNetwork.role"><code class="docutils literal notranslate"><span class="pre">GibbsNetwork.role</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsNetwork.time_of_death"><code class="docutils literal notranslate"><span class="pre">GibbsNetwork.time_of_death</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsNetwork.type"><code class="docutils literal notranslate"><span class="pre">GibbsNetwork.type</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsNetwork.vars"><code class="docutils literal notranslate"><span class="pre">GibbsNetwork.vars</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsNode"><code class="docutils literal notranslate"><span class="pre">GibbsNode</span></code></a><ul>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsNode.vector_length"><code class="docutils literal notranslate"><span class="pre">GibbsNode.vector_length</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsNode.create_definition_from_seed"><code class="docutils literal notranslate"><span class="pre">GibbsNode.create_definition_from_seed()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsNode.create_initial_seed"><code class="docutils literal notranslate"><span class="pre">GibbsNode.create_initial_seed()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsNode.creation_time"><code class="docutils literal notranslate"><span class="pre">GibbsNode.creation_time</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsNode.details"><code class="docutils literal notranslate"><span class="pre">GibbsNode.details</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsNode.failed"><code class="docutils literal notranslate"><span class="pre">GibbsNode.failed</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsNode.failed_reason"><code class="docutils literal notranslate"><span class="pre">GibbsNode.failed_reason</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsNode.id"><code class="docutils literal notranslate"><span class="pre">GibbsNode.id</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsNode.network"><code class="docutils literal notranslate"><span class="pre">GibbsNode.network</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsNode.network_id"><code class="docutils literal notranslate"><span class="pre">GibbsNode.network_id</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsNode.participant"><code class="docutils literal notranslate"><span class="pre">GibbsNode.participant</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsNode.participant_id"><code class="docutils literal notranslate"><span class="pre">GibbsNode.participant_id</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsNode.property1"><code class="docutils literal notranslate"><span class="pre">GibbsNode.property1</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsNode.property2"><code class="docutils literal notranslate"><span class="pre">GibbsNode.property2</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsNode.property3"><code class="docutils literal notranslate"><span class="pre">GibbsNode.property3</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsNode.property4"><code class="docutils literal notranslate"><span class="pre">GibbsNode.property4</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsNode.property5"><code class="docutils literal notranslate"><span class="pre">GibbsNode.property5</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsNode.random_sample"><code class="docutils literal notranslate"><span class="pre">GibbsNode.random_sample()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsNode.summarize_trials"><code class="docutils literal notranslate"><span class="pre">GibbsNode.summarize_trials()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsNode.time_of_death"><code class="docutils literal notranslate"><span class="pre">GibbsNode.time_of_death</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsNode.type"><code class="docutils literal notranslate"><span class="pre">GibbsNode.type</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsNode.vars"><code class="docutils literal notranslate"><span class="pre">GibbsNode.vars</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsTrial"><code class="docutils literal notranslate"><span class="pre">GibbsTrial</span></code></a><ul>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsTrial.resample_free_parameter"><code class="docutils literal notranslate"><span class="pre">GibbsTrial.resample_free_parameter</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsTrial.initial_vector"><code class="docutils literal notranslate"><span class="pre">GibbsTrial.initial_vector</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsTrial.initial_index"><code class="docutils literal notranslate"><span class="pre">GibbsTrial.initial_index</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsTrial.active_index"><code class="docutils literal notranslate"><span class="pre">GibbsTrial.active_index</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsTrial.reverse_scale"><code class="docutils literal notranslate"><span class="pre">GibbsTrial.reverse_scale</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsTrial.updated_vector"><code class="docutils literal notranslate"><span class="pre">GibbsTrial.updated_vector</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsTrial.complete"><code class="docutils literal notranslate"><span class="pre">GibbsTrial.complete</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsTrial.creation_time"><code class="docutils literal notranslate"><span class="pre">GibbsTrial.creation_time</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsTrial.failed"><code class="docutils literal notranslate"><span class="pre">GibbsTrial.failed</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsTrial.failed_reason"><code class="docutils literal notranslate"><span class="pre">GibbsTrial.failed_reason</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsTrial.group_round"><code class="docutils literal notranslate"><span class="pre">GibbsTrial.group_round</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsTrial.id"><code class="docutils literal notranslate"><span class="pre">GibbsTrial.id</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsTrial.make_definition"><code class="docutils literal notranslate"><span class="pre">GibbsTrial.make_definition()</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsTrial.position"><code class="docutils literal notranslate"><span class="pre">GibbsTrial.position</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsTrial.sync_group_id"><code class="docutils literal notranslate"><span class="pre">GibbsTrial.sync_group_id</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsTrial.sync_group_outcome"><code class="docutils literal notranslate"><span class="pre">GibbsTrial.sync_group_outcome</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsTrial.sync_group_role"><code class="docutils literal notranslate"><span class="pre">GibbsTrial.sync_group_role</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsTrial.sync_group_round"><code class="docutils literal notranslate"><span class="pre">GibbsTrial.sync_group_round</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsTrial.sync_group_round_id"><code class="docutils literal notranslate"><span class="pre">GibbsTrial.sync_group_round_id</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsTrial.time_of_death"><code class="docutils literal notranslate"><span class="pre">GibbsTrial.time_of_death</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsTrial.type"><code class="docutils literal notranslate"><span class="pre">GibbsTrial.type</span></code></a></li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsTrial.vars"><code class="docutils literal notranslate"><span class="pre">GibbsTrial.vars</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsTrialMaker"><code class="docutils literal notranslate"><span class="pre">GibbsTrialMaker</span></code></a><ul>
+<li><a class="reference internal" href="#psynet.trial.gibbs.GibbsTrialMaker.check_initialization"><code class="docutils literal notranslate"><span class="pre">GibbsTrialMaker.check_initialization()</span></code></a></li>
+</ul>
+</li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/reference/api/trial/gibbs.rst">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../../../introduction/index.html">About</a>
+    <a href="../../../introduction/team.html">Team</a>
+    <a href="../../../introduction/citing.html">Cite</a>
+    <a href="../../../developer/index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

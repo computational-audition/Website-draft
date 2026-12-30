@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Running tests &#8212; PsyNet documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/demo_carousel.css?v=9d2f2d60" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=501727f4" />
+  
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=eef4a3d2"></script>
+    <script src="../_static/tabs.js?v=3ee01567"></script>
+    <script src="../_static/js/demo_carousel.js?v=30ba205a"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'developer/running_tests';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/js/custom.js?v=ca86d9ac"></script>
+    <link rel="icon" href="../_static/psynet.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="ASV performance tests" href="asv_performance_tests.html" />
+    <link rel="prev" title="Update Onto Target" href="skills/update-onto-target.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">PsyNet documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="index.html">
+    Contributing
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting set up</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="additional_developer_installation.html">Setting up a development checkout</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Making changes</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="contributing_a_feature_or_bugfix.html">Contributing a feature/bugfix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="branch_review.html">Branch review in Cursor</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="skills/index.html">Maintainer skills</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="skills/announce-release.html">Announce a release</a></li>
+<li class="toctree-l2"><a class="reference internal" href="skills/branch-review.html">Branch Review</a></li>
+<li class="toctree-l2"><a class="reference internal" href="skills/branch-review-loop.html">Branch review loop</a></li>
+<li class="toctree-l2"><a class="reference internal" href="skills/create-skill.html">Create a skill</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="skills/deployment-test.html">Deployment test</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="skills/deployment-test/references/browser-and-dashboard.html">Browser workflow and dashboard shortcuts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="skills/deployment-test/references/deploy-from-test-branch.html">Deploy test experiments from the test branch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="skills/deployment-test/references/dozzle-log-download.html">Dozzle full log download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="skills/deployment-test/references/log-review-checklist.html">Log review checklist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="skills/deployment-test/references/observe-prolific-completion.html">Observe until Prolific completion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="skills/deployment-test/references/recruiter-variants.html">Prepare recruiter variants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="skills/deployment-test/references/reporting.html">Reporting</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="skills/refactor.html">Refactor</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="skills/release.html">PsyNet release process</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="skills/release/references/major-minor-release.html">Major and minor release path</a></li>
+<li class="toctree-l3"><a class="reference internal" href="skills/release/references/patch-release.html">Patch release path</a></li>
+<li class="toctree-l3"><a class="reference internal" href="skills/release/references/release-candidates.html">Release candidates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="skills/release/references/shared-steps.html">Shared release steps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="skills/release/references/version-reference.html">Version and naming reference</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="skills/update-onto-target.html">Update Onto Target</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Running tests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="asv_performance_tests.html">ASV performance tests</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://psynetdev.gitlab.io/PsyNet/benchmarks/">Benchmarks</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">How PsyNet works</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="page_lifecycle.html">Page rendering and lifecycle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="failure_semantics.html">Failure semantics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="synchronization_internals.html">Synchronization internals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="timeline_hold_traces.html">Timeline-hold traces and invariants</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sqlalchemy_performance.html">SQLAlchemy performance investigation notes</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Documentation and translation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="updating_documentation.html">Updating documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_psynet.html">Translating PsyNet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../dashboards/translation.html">Translation dashboard</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Releases</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="making_a_release.html">Making a release</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Extending PsyNet</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="package_static_resources.html">Package-owned static resources</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Contributing</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Running tests</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="running-tests">
+<h1>Running tests<a class="headerlink" href="#running-tests" title="Link to this heading">#</a></h1>
+<p>PsyNet contains a large number of automated tests to help protect the package
+from bugs. This test suite includes running all the demos and checking that
+they complete in the correct state.</p>
+<p>Whenever you push a contribution to a branch of the PsyNet repository,
+these automated tests will be automatically queued (merge requests stacked on
+another feature branch run only the fast checks; see below). They normally take 10-15 minutes
+to complete. Keep an eye on the GitLab interface to see if any errors have occurred.
+Resolve any errors before merging into <code class="docutils literal notranslate"><span class="pre">master</span></code>.</p>
+<p>Merge requests that change only documentation, changelog fragments, <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code>,
+or non-experiment Cursor skills skip the Docker pytest and Playwright jobs.
+The <code class="docutils literal notranslate"><span class="pre">.docker_test_rules</span></code> block in <code class="docutils literal notranslate"><span class="pre">.gitlab-ci.yml</span></code> lists the paths that
+still trigger them, including the few docs pages whose content tests check.
+Default-branch, tag, and non-MR branch pipelines always run the full suite.</p>
+<p>That list is an allowlist: a path missing from it skips the tests on merge
+requests that change only that path. If you add a top-level file or directory
+that tests or the CI image depend on, or a test that reads a docs page, add
+its path to <code class="docutils literal notranslate"><span class="pre">.docker_test_rules</span></code>.</p>
+<p>Merge requests stacked on another feature branch, whose target branch is
+neither <code class="docutils literal notranslate"><span class="pre">master</span></code> nor a <code class="docutils literal notranslate"><span class="pre">release-</span></code> branch, run only the fast checks (<code class="docutils literal notranslate"><span class="pre">pre_commit</span></code>,
+<code class="docutils literal notranslate"><span class="pre">validate_agent_skills</span></code> and <code class="docutils literal notranslate"><span class="pre">changelog_check</span></code>). The pytest, Playwright,
+<code class="docutils literal notranslate"><span class="pre">docs</span></code> and <code class="docutils literal notranslate"><span class="pre">asv_regression</span></code> jobs that the diff would otherwise trigger
+appear as optional manual jobs instead: start them from the pipeline page when
+you want a full run. Pipelines created after the merge request is retargeted
+to <code class="docutils literal notranslate"><span class="pre">master</span></code> run everything as usual.</p>
+<p>Merge-train pipelines skip jobs that already passed on the same files.
+Merging goes through a GitLab merge train, whose pipeline tests the commit that
+<code class="docutils literal notranslate"><span class="pre">master</span></code> will become. That commit often has exactly the same files as the
+merge request’s last merged-results pipeline: when <code class="docutils literal notranslate"><span class="pre">master</span></code> hasn’t moved and
+nothing is ahead of it in the train. Rerunning the suite on it would only
+delay the merge. The <code class="docutils literal notranslate"><span class="pre">check_already_tested</span></code> job runs first in each train
+pipeline. It runs <code class="docutils literal notranslate"><span class="pre">ci/already_tested.py</span></code>, which finds the newest finished
+merged-results pipeline of the merge request that tested identical files. The
+pytest, Playwright, <code class="docutils literal notranslate"><span class="pre">docs</span></code> and <code class="docutils literal notranslate"><span class="pre">asv_regression</span></code> jobs that passed there end
+successfully at once, and their logs link to that pipeline. If anything
+differs, or the check fails, every job runs as usual. <code class="docutils literal notranslate"><span class="pre">master</span></code> push
+pipelines always run the full suite.</p>
+<p>A job opts in by sourcing <code class="docutils literal notranslate"><span class="pre">ci/skip-if-already-passed.sh</span></code> at the start of its
+<code class="docutils literal notranslate"><span class="pre">before_script</span></code>. Only add this to jobs whose result is set by the
+repository files, and never to jobs that publish or deploy. Outside drift,
+such as a new dependency release or a dead external link, can still change a
+job’s result between two runs on the same files; the full <code class="docutils literal notranslate"><span class="pre">master</span></code> push
+pipeline catches that after the merge. <code class="docutils literal notranslate"><span class="pre">asv_regression</span></code> is the exception: it
+runs only on merge requests, and its result also depends on runner noise. It
+still opts in, because a train rerun would benchmark the same two commits
+again and could only add a chance of a noisy failure.</p>
+<section id="test-parallelization">
+<h2>Test parallelization<a class="headerlink" href="#test-parallelization" title="Link to this heading">#</a></h2>
+<p>The automated test suite is slow because it has to run more than 70 demo experiments
+and more than 170 isolated test files, each in its own pytest process.
+GitLab therefore splits these tests across several shard jobs, and each job
+runs several tests at once in <em>slots</em>. Running the full test
+suite locally will ordinarily take a very long time. It’s better instead to
+run individual tests locally and only run the full test suite on GitLab.</p>
+<p><code class="docutils literal notranslate"><span class="pre">run-ci-tests.sh</span></code> calls <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">dev</span> <span class="pre">ci</span> <span class="pre">run-tests</span></code>, which works as follows:</p>
+<ul class="simple">
+<li><p>Tests are assigned to shards so that each shard’s estimated duration is
+about the same. Estimates come from <code class="docutils literal notranslate"><span class="pre">ci/test_durations.json</span></code>; tests that
+are missing from that file get the median duration for their kind.</p></li>
+<li><p>Within a shard, <code class="docutils literal notranslate"><span class="pre">TEST_SLOTS</span></code> tests run concurrently. Slot 0 uses the job’s
+database and Redis server; every other slot gets its own database, its own
+Redis server and its own port (see <a class="reference internal" href="../code/project/running_and_debugging.html#running-several-local-experiments"><span class="std std-ref">Run several experiments at once</span></a>).</p></li>
+<li><p>Tests that use the same demo directory never run at the same time, because
+the <code class="docutils literal notranslate"><span class="pre">in_experiment_directory</span></code> fixture holds a lock on the directory.</p></li>
+</ul>
+<p id="refresh-test-durations">Each shard job publishes per-test logs in <code class="docutils literal notranslate"><span class="pre">public/test-logs</span></code> and its measured
+durations in <code class="docutils literal notranslate"><span class="pre">public/ci_durations_&lt;python&gt;_&lt;shard&gt;.json</span></code>; each Playwright
+shard publishes <code class="docutils literal notranslate"><span class="pre">public/playwright-&lt;mode&gt;-&lt;shard&gt;-junit.xml</span></code>. Stale estimates
+only make shards less even, so the release process refreshes them once per
+minor release. To refresh them from the latest passing <code class="docutils literal notranslate"><span class="pre">master</span></code> push pipeline
+(the artifacts are public, so no token is needed; requires <code class="docutils literal notranslate"><span class="pre">jq</span></code>), run this
+from the PsyNet checkout:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">P</span><span class="o">=</span>https://gitlab.com/api/v4/projects/PsyNetDev%2FPsyNet
+<span class="nv">PIPELINE</span><span class="o">=</span><span class="k">$(</span>curl<span class="w"> </span>-s<span class="w"> </span><span class="s2">"</span><span class="nv">$P</span><span class="s2">/pipelines?ref=master&amp;source=push&amp;status=success&amp;per_page=1"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span><span class="s1">'.[0].id'</span><span class="k">)</span>
+<span class="nv">DIR</span><span class="o">=</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="k">)</span>
+curl<span class="w"> </span>-s<span class="w"> </span><span class="s2">"</span><span class="nv">$P</span><span class="s2">/pipelines/</span><span class="nv">$PIPELINE</span><span class="s2">/jobs?per_page=100"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.[] | select(.name | test("^(tests_python_3_14|playwright_e2e_)")) | "\(.id) \(.name)"'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="p">|</span><span class="w"> </span><span class="k">while</span><span class="w"> </span><span class="nb">read</span><span class="w"> </span>-r<span class="w"> </span>id<span class="w"> </span>name<span class="w"> </span>shard<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">      </span><span class="nv">i</span><span class="o">=</span><span class="si">${</span><span class="nv">shard</span><span class="p">%/*</span><span class="si">}</span>
+<span class="w">      </span><span class="k">case</span><span class="w"> </span><span class="nv">$name</span><span class="w"> </span><span class="k">in</span>
+<span class="w">        </span>tests_*<span class="o">)</span><span class="w"> </span><span class="nv">f</span><span class="o">=</span>ci_durations_3.14_<span class="nv">$i</span>.json<span class="w"> </span><span class="p">;;</span>
+<span class="w">        </span>*<span class="o">)</span><span class="w"> </span><span class="nv">f</span><span class="o">=</span>playwright-<span class="si">${</span><span class="nv">name</span><span class="p">#playwright_e2e_</span><span class="si">}</span>-<span class="nv">$i</span>-junit.xml<span class="w"> </span><span class="p">;;</span>
+<span class="w">      </span><span class="k">esac</span>
+<span class="w">      </span>curl<span class="w"> </span>-sfL<span class="w"> </span>-o<span class="w"> </span><span class="s2">"</span><span class="nv">$DIR</span><span class="s2">/</span><span class="nv">$f</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$P</span><span class="s2">/jobs/</span><span class="nv">$id</span><span class="s2">/artifacts/public/</span><span class="nv">$f</span><span class="s2">"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"missing </span><span class="nv">$f</span><span class="s2">"</span>
+<span class="w">    </span><span class="k">done</span>
+psynet<span class="w"> </span>dev<span class="w"> </span>ci<span class="w"> </span>update-test-durations<span class="w"> </span><span class="s2">"</span><span class="nv">$DIR</span><span class="s2">"</span>/*
+</pre></div>
+</div>
+<p>You can reproduce one CI shard locally, for example shard 4 of 12 with two
+slots:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>dev<span class="w"> </span>ci<span class="w"> </span>run-tests<span class="w"> </span>--node-total<span class="w"> </span><span class="m">12</span><span class="w"> </span>--node-index<span class="w"> </span><span class="m">4</span><span class="w"> </span>--slots<span class="w"> </span><span class="m">2</span>
+</pre></div>
+</div>
+</section>
+<section id="identifying-which-test-failed">
+<h2>Identifying which test failed<a class="headerlink" href="#identifying-which-test-failed" title="Link to this heading">#</a></h2>
+<p>If you see that the automatic tests have failed,
+visit the GitLab error logs to see which particular test failed.
+You’re looking for a test script with a name like <code class="docutils literal notranslate"><span class="pre">test_assets.py</span></code>,
+and a test function within that, for example <code class="docutils literal notranslate"><span class="pre">test_assets_upload_correctly()</span></code>.</p>
+<p>Each shard job prints one <code class="docutils literal notranslate"><span class="pre">PASSED</span></code> or <code class="docutils literal notranslate"><span class="pre">FAILED</span></code> line per test file, followed by
+the full output of any failed test and a summary of all failures.
+The output of every test is also saved in the job’s <code class="docutils literal notranslate"><span class="pre">public/test-logs</span></code> artifact.</p>
+</section>
+<section id="debugging-tests-locally">
+<h2>Debugging tests locally<a class="headerlink" href="#debugging-tests-locally" title="Link to this heading">#</a></h2>
+<p>It is often faster to debug test failures on your local computer rather than
+on GitLab. The first step is to identify which test failed, following
+the instructions above. Let’s suppose that the test is located in
+<code class="docutils literal notranslate"><span class="pre">tests/isolated/test_assets.py</span></code>.
+The next step is to reproduce this failure on your local computer.
+You can do this by running the following in your terminal:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pytest</span> <span class="n">tests</span><span class="o">/</span><span class="n">isolated</span><span class="o">/</span><span class="n">test_assets</span><span class="o">.</span><span class="n">py</span> <span class="o">--</span><span class="n">chrome</span> <span class="o">-</span><span class="n">s</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">--chrome</span></code> argument is only needed for tests that invoke an automated
+web browser; if you omit this argument for such a test,
+then the test will be skipped. This behavior is inherited from Dallinger,
+we plan to remove it in the future.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">-s</span></code> argument tells pytest to log live output from the test as it runs.
+This is normally a good idea for keeping track of what’s going on.</p>
+<p>Tests reset their database and Redis and stop local servers that use them, so
+by default each local test session gets its own environment and leaves a
+running <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code> alone. The session prints where it runs, for
+example:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>Using<span class="w"> </span>database<span class="w"> </span>dallinger_test_5100,<span class="w"> </span>Redis<span class="w"> </span><span class="m">127</span>.0.0.1:6479<span class="w"> </span>and<span class="w"> </span>port<span class="w"> </span><span class="m">5100</span>.
+</pre></div>
+</div>
+<p>It claims a free web port 100 or more above your <code class="docutils literal notranslate"><span class="pre">base_port</span></code> (so from 5100
+by default), uses the database <code class="docutils literal notranslate"><span class="pre">&lt;database&gt;_test_&lt;port&gt;</span></code> next to
+<code class="docutils literal notranslate"><span class="pre">DATABASE_URL</span></code> and starts a private <code class="docutils literal notranslate"><span class="pre">redis-server</span></code>, so several test
+sessions can also run at once. Both are removed when the session ends. If <code class="docutils literal notranslate"><span class="pre">redis-server</span></code> isn’t installed (for example when Redis runs only in
+Docker), the session uses a spare database number on your Redis server
+instead, which keeps its data apart but can still send live notifications to a
+debug server’s participants. That database is emptied when the session ends. If the environment can’t be set up, the session stops
+with an error rather than falling back to your database.
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span> <span class="pre">--isolated</span></code> gives a debug server the same environment
+(see <a class="reference internal" href="../code/project/running_and_debugging.html#running-several-local-experiments"><span class="std std-ref">Run several experiments at once</span></a>).</p>
+<p>Each session has its own database, but all of them share your PostgreSQL
+server and its <code class="docutils literal notranslate"><span class="pre">max_connections</span></code> limit (100 by default). Several sessions at
+once, or a performance test with a few hundred bots, can use up that limit;
+PostgreSQL then refuses connections with “sorry, too many clients already”, and
+PsyNet says that the server ran out of connections. Run fewer bots or sessions
+at once, stop other local experiments, or raise <code class="docutils literal notranslate"><span class="pre">max_connections</span></code> in
+<code class="docutils literal notranslate"><span class="pre">postgresql.conf</span></code> (<code class="docutils literal notranslate"><span class="pre">psql</span> <span class="pre">-c</span> <span class="pre">'SHOW</span> <span class="pre">config_file'</span></code> shows where it is) and
+restart PostgreSQL.</p>
+<p>This applies to <code class="docutils literal notranslate"><span class="pre">pytest</span></code> runs from the PsyNet checkout, to experiments
+whose <code class="docutils literal notranslate"><span class="pre">pytest.ini</span></code> loads <code class="docutils literal notranslate"><span class="pre">-p</span> <span class="pre">psynet.pytest_environment</span></code> (run <code class="docutils literal notranslate"><span class="pre">psynet</span>
+<span class="pre">scripts</span> <span class="pre">update</span></code> in older experiments) and to <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span> <span class="pre">local</span></code>.
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span> <span class="pre">local</span> <span class="pre">--existing</span></code> tests a server that is already running, so it
+isn’t isolated. CI jobs (where <code class="docutils literal notranslate"><span class="pre">CI</span></code> is set) always use their configured
+services.</p>
+<p>Isolation covers services, not files: tests still create and remove generated
+files in the experiment directory. Each session therefore holds a lock on the
+directory: sessions in the same directory wait for each other, and a session
+refuses to start while <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span></code> (which holds the same lock) is serving
+it, as <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code> refuses a directory that a session is using.
+Run the tests from a copy of the experiment (such as a git worktree) instead.</p>
+<p>Set <code class="docutils literal notranslate"><span class="pre">PSYNET_TEST_ENVIRONMENT=shared</span></code> to use your current database, Redis and
+port, for example if your PostgreSQL user can’t create databases. The session
+then prints a warning, because it resets those services and stops any debug
+server that uses them. <code class="docutils literal notranslate"><span class="pre">PSYNET_TEST_ENVIRONMENT</span></code> accepts only <code class="docutils literal notranslate"><span class="pre">isolated</span></code>
+(the default) and <code class="docutils literal notranslate"><span class="pre">shared</span></code>; any other value is an error.</p>
+<p>In most IDEs, you can run tests through the integrated test interface
+or by right-clicking on test files/functions and selecting “Run Test” or “Debug Test”.
+The debugger will work with breakpoints as expected.</p>
+<p>If you are using PyCharm, it is usually preferable to run the tests through
+the PyCharm interface. First you have to configure PyCharm’s run configurations.
+Do this as follows:</p>
+<ol class="arabic simple">
+<li><p>Click ‘Run’, then ‘Edit configurations’;</p></li>
+<li><p>Click ‘Edit configuration templates’;</p></li>
+<li><p>Select ‘Python tests’;</p></li>
+<li><p>Select ‘pytest’;</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">--chrome</span> <span class="pre">-s</span></code> to ‘Additional arguments’;</p></li>
+<li><p>Click OK.</p></li>
+</ol>
+<p>Now you can right click on a particular test file or test function within PyCharm
+and run the test by clicking ‘Run pytest in …’, or alternatively
+‘Debug pytest in …’. The latter mode is slower but supports breakpoints.</p>
+<p>In rare cases, tests only fail when several tests are run in a particular sequence.
+This is usually due to some kind of caching issue.
+To reproduce such errors locally, note the failing job’s shard number
+(e.g. job 4/6 is shard 4 of 6) and run that shard with
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">dev</span> <span class="pre">ci</span> <span class="pre">run-tests</span></code> as described in the previous section.
+Use <code class="docutils literal notranslate"><span class="pre">--slots</span> <span class="pre">1</span></code> to check whether the failure depends on tests running concurrently.</p>
+</section>
+<section id="playwright-ui-tests">
+<h2>Playwright UI tests<a class="headerlink" href="#playwright-ui-tests" title="Link to this heading">#</a></h2>
+<p>PsyNet includes Playwright tests under <code class="docutils literal notranslate"><span class="pre">tests/playwright</span></code>. These can be run
+using Playwright’s UI mode during development:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>npm<span class="w"> </span>install
+npm<span class="w"> </span>run<span class="w"> </span>playwright:install
+<span class="nv">HEADLESS</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span>npx<span class="w"> </span>playwright<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--ui
+</pre></div>
+</div>
+<p>These tests launch demo experiments locally, so you still need PostgreSQL and
+Redis running (same as for the pytest-driven e2e tests). They need Node 20 or
+later, and <code class="docutils literal notranslate"><span class="pre">participant_recording.spec.js</span></code> also needs <code class="docutils literal notranslate"><span class="pre">ffmpeg</span></code> and
+<code class="docutils literal notranslate"><span class="pre">ffprobe</span></code> on <code class="docutils literal notranslate"><span class="pre">PATH</span></code>.</p>
+<section id="browser-projects">
+<h3>Browser projects<a class="headerlink" href="#browser-projects" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">playwright.config.js</span></code> defines one project per browser: <code class="docutils literal notranslate"><span class="pre">chromium</span></code>,
+<code class="docutils literal notranslate"><span class="pre">firefox</span></code> and <code class="docutils literal notranslate"><span class="pre">webkit</span></code> (the engine behind Safari), plus three mobile
+emulations: <code class="docutils literal notranslate"><span class="pre">iphone</span></code> (iPhone 15 on WebKit), <code class="docutils literal notranslate"><span class="pre">android</span></code> (Pixel 7 on
+Chromium) and <code class="docutils literal notranslate"><span class="pre">ipad</span></code> (an iPad that reports itself as a Mac, as iPadOS Safari
+does). Without <code class="docutils literal notranslate"><span class="pre">--project</span></code>, every spec runs on every project, so pick one:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>npx<span class="w"> </span>playwright<span class="w"> </span><span class="nb">test</span><span class="w"> </span>tests/playwright/demos/sliders.spec.js<span class="w"> </span>--project<span class="w"> </span>firefox
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">npm</span> <span class="pre">run</span> <span class="pre">playwright:test</span></code> runs the chromium project only.</p>
+<p>On a Linux distribution that Playwright does not support yet,
+<code class="docutils literal notranslate"><span class="pre">npx</span> <span class="pre">playwright</span> <span class="pre">install</span></code> cannot find WebKit and Firefox builds for it. Set
+<code class="docutils literal notranslate"><span class="pre">PLAYWRIGHT_HOST_PLATFORM_OVERRIDE</span></code> to the closest supported release, for
+example <code class="docutils literal notranslate"><span class="pre">PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=ubuntu24.04-x64</span> <span class="pre">npm</span> <span class="pre">run</span>
+<span class="pre">playwright:install</span></code>, and install any system libraries the browsers then
+report as missing.</p>
+<p>Firefox cannot fake a screen to capture, so specs that record the screen only
+pass on Firefox in a headed browser on an X display. CI runs Firefox headed on
+Xvfb. On a Wayland desktop, run it on X11 instead, or Firefox asks the
+desktop for permission to share the screen:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>env<span class="w"> </span>-u<span class="w"> </span>WAYLAND_DISPLAY<span class="w"> </span><span class="nv">MOZ_ENABLE_WAYLAND</span><span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="nv">HEADLESS</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>npx<span class="w"> </span>playwright<span class="w"> </span><span class="nb">test</span><span class="w"> </span>tests/playwright/demos/video_feature.spec.js<span class="w"> </span>--project<span class="w"> </span>firefox
+</pre></div>
+</div>
+</section>
+<section id="mode-tags">
+<h3>Mode tags<a class="headerlink" href="#mode-tags" title="Link to this heading">#</a></h3>
+<p>Every Playwright test must declare one CI mode tag via Playwright’s <code class="docutils literal notranslate"><span class="pre">tag</span></code>
+option:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&#64;both</span></code> — safe under both in-place and legacy full-reload modes</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&#64;inplace-only</span></code> — requires default <code class="docutils literal notranslate"><span class="pre">inplace_timeline_transitions</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&#64;legacy-only</span></code> — requires <code class="docutils literal notranslate"><span class="pre">inplace_timeline_transitions=false</span></code></p></li>
+</ul>
+<p>Also tag tests that record video with <code class="docutils literal notranslate"><span class="pre">&#64;media</span></code>
+(<code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">tag:</span> <span class="pre">[&quot;&#64;both&quot;,</span> <span class="pre">&quot;&#64;media&quot;]</span> <span class="pre">}</span></code>). Linux WebKit has no <code class="docutils literal notranslate"><span class="pre">MediaRecorder</span></code>, and
+the mobile projects emulate only screen size, touch and user agent, so
+<code class="docutils literal notranslate"><span class="pre">webkit</span></code>, <code class="docutils literal notranslate"><span class="pre">iphone</span></code>, <code class="docutils literal notranslate"><span class="pre">android</span></code> and <code class="docutils literal notranslate"><span class="pre">ipad</span></code> skip them.</p>
+<p>GitLab CI selects suites with <code class="docutils literal notranslate"><span class="pre">--grep</span></code> instead of hardcoding file paths:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">playwright_e2e_default</span></code> runs <code class="docutils literal notranslate"><span class="pre">&#64;both|&#64;inplace-only</span></code> on chromium</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">playwright_e2e_legacy</span></code> runs <code class="docutils literal notranslate"><span class="pre">&#64;both|&#64;legacy-only</span></code> on chromium</p></li>
+</ul>
+<p>Each job runs in three shards. <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">dev</span> <span class="pre">ci</span> <span class="pre">playwright-files</span></code> chooses each
+shard’s spec files using the durations in <code class="docutils literal notranslate"><span class="pre">ci/test_durations.json</span></code>, so a new
+spec file needs no CI changes.</p>
+<p>Two more jobs cover the other browser projects, in the default mode:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">playwright_e2e_browsers</span></code> normally runs on Firefox and WebKit for
+the spec files listed in its <code class="docutils literal notranslate"><span class="pre">PLAYWRIGHT_FILES</span></code>.
+Add a spec there when it covers behaviour that differs between browsers.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">playwright_e2e_nightly</span></code> runs the full default-mode suite on <code class="docutils literal notranslate"><span class="pre">firefox</span></code>,
+<code class="docutils literal notranslate"><span class="pre">webkit</span></code>, <code class="docutils literal notranslate"><span class="pre">iphone</span></code>, <code class="docutils literal notranslate"><span class="pre">android</span></code> and <code class="docutils literal notranslate"><span class="pre">ipad</span></code>, in three shards each.
+The nightly schedule selects it with <code class="docutils literal notranslate"><span class="pre">NIGHTLY_E2E=1</span></code>.</p></li>
+</ul>
+</section>
+<section id="testing-a-nightly-failure-before-merging">
+<h3>Testing a nightly failure before merging<a class="headerlink" href="#testing-a-nightly-failure-before-merging" title="Link to this heading">#</a></h3>
+<p>For a fix such as a change to <code class="docutils literal notranslate"><span class="pre">tests/playwright/psynetHarness.js</span></code>, add
+the <code class="docutils literal notranslate"><span class="pre">run-nightly-playwright</span></code> label when opening the merge request against
+<code class="docutils literal notranslate"><span class="pre">master</span></code>. If you add the label later, start a new merge request pipeline.
+The label applies only when at least one JavaScript file under
+<code class="docutils literal notranslate"><span class="pre">tests/playwright/</span></code> changes and the only other edits are <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code>
+or <code class="docutils literal notranslate"><span class="pre">changelog.d/*.md</span></code>. Otherwise normal CI applies.</p>
+<p>Look for 15 nightly jobs <strong>instead of</strong> the two Firefox and WebKit smoke
+jobs. Both Chromium modes and the three lightweight checks still run.
+Pytest, the combined test report and the docs build are skipped. The same
+selection applies on the merge train, which can reuse passing results for
+an identical tree.</p>
+</section>
+<section id="browser-specific-failures-and-mode-tags">
+<h3>Browser-specific failures and mode tags<a class="headerlink" href="#browser-specific-failures-and-mode-tags" title="Link to this heading">#</a></h3>
+<p>When a spec fails on one browser because of a known bug, mark it with
+<code class="docutils literal notranslate"><span class="pre">test.fail(browserName</span> <span class="pre">===</span> <span class="pre">&quot;...&quot;,</span> <span class="pre">&quot;...&quot;)</span></code> and link the issue, so the job
+stays green until the bug is fixed and then reports the fix. <code class="docutils literal notranslate"><span class="pre">test.fail</span></code>
+expects the test to fail every time, and a timeout does not count as a
+failure: when the bug makes the spec hang or fail only sometimes, use
+<code class="docutils literal notranslate"><span class="pre">test.skip</span></code> with the same condition and note instead.</p>
+<p>Playwright jobs run <code class="docutils literal notranslate"><span class="pre">node</span> <span class="pre">tests/playwright/check-mode-tags.js</span></code>, which fails if
+any test is missing one of those tags. When adding a new lifecycle fixture,
+prefer <code class="docutils literal notranslate"><span class="pre">&#64;inplace-only</span></code> unless the assertions adapt to both modes (as demos
+and <code class="docutils literal notranslate"><span class="pre">managed_page_javascript</span></code> do with <code class="docutils literal notranslate"><span class="pre">&#64;both</span></code>).</p>
+<p>Example:</p>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="nx">test</span><span class="p">(</span><span class="s2">"my lifecycle case"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">tag</span><span class="o">:</span><span class="w"> </span><span class="s2">"@inplace-only"</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">({</span><span class="w"> </span><span class="nx">page</span><span class="p">,</span><span class="w"> </span><span class="nx">context</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="c1">// ...</span>
+<span class="p">});</span>
+</pre></div>
+</div>
+</section>
+<section id="hold-resume-probes">
+<h3>Hold-resume probes<a class="headerlink" href="#hold-resume-probes" title="Link to this heading">#</a></h3>
+<p>Hold specs use the helpers in <code class="docutils literal notranslate"><span class="pre">tests/playwright/psynetHarness.js</span></code> and
+<code class="docutils literal notranslate"><span class="pre">tests/playwright/stackedHoldHarness.js</span></code>; experiments cannot import them.
+When the contract is first paint, for example the last group member skipping
+a partner wait, <code class="docutils literal notranslate"><span class="pre">enterTimelineAfterGateway</span></code> returns the first
+<code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/timeline</span></code> HTML (<code class="docutils literal notranslate"><span class="pre">entry.timeline.durationMs</span></code>), and
+<code class="docutils literal notranslate"><span class="pre">lastArriverWorkRecord</span></code> returns the last arriver’s grouping request (the
+302 or the submit POST), whose handler time <code class="docutils literal notranslate"><span class="pre">requestHandlerMs</span></code> reads. An
+eventual prompt can arrive from the poller after a hold was already shown,
+so do not assert it instead. When a partner is already on a hold,
+<code class="docutils literal notranslate"><span class="pre">enterWaitingHold</span></code> wraps the resume probe, silences the 2s safety poll, and
+arms <code class="docutils literal notranslate"><span class="pre">waitForHeldParticipantToResume</span></code> before the last arriver consents;
+<code class="docutils literal notranslate"><span class="pre">assertWaiterReleasedWithLastArriver</span></code> then checks the release against
+<code class="docutils literal notranslate"><span class="pre">enterSkippingHold</span></code>’s entry. Concurrent late arrivals must wrap and arm at
+first paint, inside the same <code class="docutils literal notranslate"><span class="pre">Promise.all</span></code> as consent.</p>
+<p>Legacy hold resumes reload the document, which destroys Playwright’s execution
+context. <code class="docutils literal notranslate"><span class="pre">wrapTimelineHoldResumeProbe</span></code> retries <code class="docutils literal notranslate"><span class="pre">page.evaluate</span></code> after that
+navigation. <code class="docutils literal notranslate"><span class="pre">waitForHeldParticipantToResume</span></code> treats the same navigation as a
+retry, including Playwright <code class="docutils literal notranslate"><span class="pre">toHaveCount</span></code> failures that report
+<code class="docutils literal notranslate"><span class="pre">Received:</span> <span class="pre">undefined</span></code> instead of <code class="docutils literal notranslate"><span class="pre">Execution</span> <span class="pre">context</span> <span class="pre">was</span> <span class="pre">destroyed</span></code>. If a
+stacked last-arrival hold clears while the test is arming the probe, treat the
+page as a cleared hold (wake token and hold-resume POST) instead of failing on
+the destroyed context.</p>
+<p>Overlay linger after a published wake is last-wake→last-end wallclock,
+including gunicorn listen-queue. Summaries log that interval. Stacked-hold
+tests have no performance budgets, because CI load routinely doubles request
+times; the only time limit is a 30000ms hang cap (fail-fast versus the 120s
+step timeout) on requests, signups and overlays. A slow approved POST is not a missed wake; still assert
+that the resume reason is not <code class="docutils literal notranslate"><span class="pre">safety</span> <span class="pre">poll</span></code> or <code class="docutils literal notranslate"><span class="pre">hold</span> <span class="pre">timeout</span></code>. If a
+legacy reload drops in-page wake clocks, a published wake token plus an
+approved hold-resume POST still counts as a server wake.
+Hold-release summaries print <code class="docutils literal notranslate"><span class="pre">Server-Timing</span></code> <code class="docutils literal notranslate"><span class="pre">app</span></code> versus browser wall
+time (<code class="docutils literal notranslate"><span class="pre">queue~</span></code>) for the last arriver’s request and the waiter’s hold-resume
+POST so a long linger can be split into handler time versus pool occupancy.
+Do not subtract <code class="docutils literal notranslate"><span class="pre">queue~</span></code> from overlay linger.
+<code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/timeline</span></code> also prints <code class="docutils literal notranslate"><span class="pre">lock</span></code>, <code class="docutils literal notranslate"><span class="pre">page</span></code>, <code class="docutils literal notranslate"><span class="pre">barriers</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">render</span></code>. Blocking-request checks use <code class="docutils literal notranslate"><span class="pre">app</span></code> when that header is present, so
+worker-pool queueing is not treated as a slow handler. They cover
+<code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/timeline</span></code> and <code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/load-participant</span></code>, not <code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/participant</span></code>:
+Dallinger <code class="docutils literal notranslate"><span class="pre">&#64;db.serialized</span></code> retries concurrent signups with
+<code class="docutils literal notranslate"><span class="pre">expovariate(0.5)</span></code> sleep (mean 2s). GitLab Playwright jobs always set
+<code class="docutils literal notranslate"><span class="pre">PSYNET_USE_LEGACY_DEBUG=1</span></code>, so they
+run <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">--legacy</span></code> (gunicorn). The default single-process Flask
+reloader (<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code> without <code class="docutils literal notranslate"><span class="pre">--legacy</span></code>) is not exercised in
+CI; run that locally when debugging reloader-only issues. Playwright hold
+tests set the worker
+count to the session count plus two spares so concurrent last-arrival work can
+overlap every waiter hold-resume POST without starving a waiter Redis subscribe.
+A short HTTP 503 on hold-resume is the
+<code class="docutils literal notranslate"><span class="pre">NOWAIT</span></code> busy retry when those requests hit the same participant row;
+the browser retries once after 250ms; if that is still busy, one delayed
+<code class="docutils literal notranslate"><span class="pre">queued</span> <span class="pre">hold</span> <span class="pre">wake</span></code> runs. Playwright judges a busy 503 only by the same hang
+cap as other requests, because its duration varies with CI load; the
+unit test <code class="docutils literal notranslate"><span class="pre">test_process_response_ready_hold_resume_locks_with_nowait</span></code>
+checks that hold-resume uses <code class="docutils literal notranslate"><span class="pre">NOWAIT</span></code>. An in-page
+probe that counts hold wakes or schedule calls must
+swallow <code class="docutils literal notranslate"><span class="pre">psynet.resumeTimelineHold</span></code> and call
+<code class="docutils literal notranslate"><span class="pre">window.__settleTimelineHoldResume</span></code> before installing its counters. The helper
+waits for <code class="docutils literal notranslate"><span class="pre">resumeInFlight</span></code> to clear and then yields one <code class="docutils literal notranslate"><span class="pre">setTimeout(0)</span></code>: a
+resume that settles with <code class="docutils literal notranslate"><span class="pre">resumeRequested</span></code> set queues a 0ms
+<code class="docutils literal notranslate"><span class="pre">queued</span> <span class="pre">hold</span> <span class="pre">wake</span></code>, which would otherwise land in the probe.
+A <code class="docutils literal notranslate"><span class="pre">wait_while</span></code> test that asserts <code class="docutils literal notranslate"><span class="pre">timelineHoldWakeReceived</span></code>
+must silence that 1s safety poll after the hold chip appears. Otherwise an
+in-place hold-resume POST can stop the controller before the websocket
+message dispatches the event, and a counter installed only with
+<code class="docutils literal notranslate"><span class="pre">page.addInitScript</span></code> after consent is already loaded never attaches.
+Concurrent last arrivals may post a fourth hold-resume when the
+poller and <code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/timeline</span></code> both publish, a stacked-hold reload posts
+again once its websocket confirms it is listening, and a still-on-hold server notification posts
+once more before <code class="docutils literal notranslate"><span class="pre">ModularPage</span></code>; sequential last arrivals stay at two. Both Playwright
+CI jobs use gunicorn; the default vs legacy job is in-place vs full reload.
+Worker-pool <code class="docutils literal notranslate"><span class="pre">queue~</span></code> is therefore not reload-specific.</p>
+<p>Last-arrival <code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/timeline</span></code> can 302 when <code class="docutils literal notranslate"><span class="pre">page_uuid</span></code> advances during
+read-only render. First-paint assertions wait for the following 200 HTML
+document. Waiter release clocks are compared with the last arriver’s grouping
+request (the first GET or the choice POST), not with how long that browser
+took to paint after a legacy reload. <code class="docutils literal notranslate"><span class="pre">waitForHeldParticipantToResume</span></code> keeps
+the previous <code class="docutils literal notranslate"><span class="pre">holdEndedAtMs</span></code> across a later <code class="docutils literal notranslate"><span class="pre">timelineHoldStarted</span></code> and
+falls back to the context <code class="docutils literal notranslate"><span class="pre">resumeLog</span></code>.</p>
+</section>
+<section id="faster-local-iteration-for-playwright-tests">
+<h3>Faster local iteration for Playwright tests<a class="headerlink" href="#faster-local-iteration-for-playwright-tests" title="Link to this heading">#</a></h3>
+<p>During local test development, startup and teardown of <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code> can
+dominate the runtime. You can avoid this by running the backend once and reusing
+its recruitment URL across repeated Playwright runs.</p>
+<ol class="arabic simple">
+<li><p>In one terminal, start the demo backend once:</p></li>
+</ol>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>demos/experiments/graphics
+psynet<span class="w"> </span>debug<span class="w"> </span><span class="nb">local</span>
+</pre></div>
+</div>
+<ol class="arabic simple" start="2">
+<li><p>Copy the recruitment URL printed in the logs (it looks like
+<code class="docutils literal notranslate"><span class="pre">http://127.0.0.1:5000/ad?...&amp;mode=debug</span></code>).</p></li>
+<li><p>In a second terminal, run Playwright with <code class="docutils literal notranslate"><span class="pre">PSYNET_RECRUITMENT_URL</span></code>:</p></li>
+</ol>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nv">PSYNET_RECRUITMENT_URL</span><span class="o">=</span><span class="s2">"http://127.0.0.1:5000/ad?recruiter=hotair&amp;assignmentId=...&amp;hitId=...&amp;workerId=...&amp;mode=debug"</span><span class="w"> </span><span class="se">\</span>
+npx<span class="w"> </span>playwright<span class="w"> </span><span class="nb">test</span><span class="w"> </span>tests/playwright/demos/graphics.spec.js<span class="w"> </span>--reporter<span class="o">=</span>line
+</pre></div>
+</div>
+<p>When this environment variable is set, the Playwright harness attaches to the
+already running backend and skips backend spawn/teardown for each test run.
+This can significantly speed up iterative debugging.</p>
+<p>If you change Python experiment code, restart <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code> before the
+next test run so your changes are loaded.</p>
+</section>
+<section id="playwright-harness-startup-options">
+<h3>Playwright harness startup options<a class="headerlink" href="#playwright-harness-startup-options" title="Link to this heading">#</a></h3>
+<p>The Playwright harness launches experiments with <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code> by default
+and does not force legacy mode. That Flask reloader is one process; use
+<code class="docutils literal notranslate"><span class="pre">PSYNET_USE_LEGACY_DEBUG=1</span></code> (or <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span> <span class="pre">--legacy</span></code>) for gunicorn
+workers. GitLab Playwright jobs set
+<code class="docutils literal notranslate"><span class="pre">PSYNET_USE_LEGACY_DEBUG=1</span></code> so those runs use gunicorn. CI therefore never
+exercises the default single-process Flask debug server. <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span>
+<span class="pre">--legacy</span></code> starts four gunicorn workers by default. Playwright stacked-hold
+tests set <code class="docutils literal notranslate"><span class="pre">PSYNET_LEGACY_DEBUG_GUNICORN_THREADS</span></code> to the session count plus
+two spares so concurrent last-arrival <code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/timeline</span></code> can overlap every waiter
+hold-resume POST without starving a waiter Redis subscribe. The
+default vs legacy <em>job</em> split is still in-place vs full reload
+(<code class="docutils literal notranslate"><span class="pre">inplace_timeline_transitions</span></code>), not Flask vs gunicorn.</p>
+<p>Specs still stop their own servers with <code class="docutils literal notranslate"><span class="pre">stopExperiment</span></code> in a <code class="docutils literal notranslate"><span class="pre">finally</span></code>
+block. A test that times out may never get there, so an automatic fixture in
+<code class="docutils literal notranslate"><span class="pre">tests/playwright/fixtures.js</span></code> also stops any server that
+<code class="docutils literal notranslate"><span class="pre">startExperiment</span></code> started and nothing stopped, before the next test needs
+the port. Specs must therefore import <code class="docutils literal notranslate"><span class="pre">test</span></code> from
+<code class="docutils literal notranslate"><span class="pre">tests/playwright/fixtures.js</span></code>, not from <code class="docutils literal notranslate"><span class="pre">&#64;playwright/test</span></code>, and must not
+share one server between tests.</p>
+<p>Optional environment variables:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">PSYNET_USE_LEGACY_DEBUG=1</span></code>: add <code class="docutils literal notranslate"><span class="pre">--legacy</span></code> to the debug command.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PSYNET_LEGACY_DEBUG_GUNICORN_THREADS</span></code>: gunicorn worker processes for
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span> <span class="pre">--legacy</span></code> (default <code class="docutils literal notranslate"><span class="pre">4</span></code>). Stacked-hold tests set this to
+the session count plus two spares.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PSYNET_DEBUG_EXTRA_FLAGS=&quot;...&quot;</span></code>: append extra flags to the debug command
+(for local troubleshooting).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PSYNET_USE_UV_RUN=1</span></code>: launch via <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span></code> instead of invoking <code class="docutils literal notranslate"><span class="pre">psynet</span></code>
+directly (useful when <code class="docutils literal notranslate"><span class="pre">psynet</span></code> resolves to the wrong Python environment).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PSYNET_UV_RUN_TARGET=&quot;...&quot;</span></code>: optional override for the command target used
+with <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span></code> (defaults to the resolved <code class="docutils literal notranslate"><span class="pre">psynet</span></code> command path).</p></li>
+</ul>
+<p>Example using uv-backed startup for a single Playwright test:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nv">PSYNET_USE_UV_RUN</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+npx<span class="w"> </span>playwright<span class="w"> </span><span class="nb">test</span><span class="w"> </span>tests/playwright/demos/graphics.spec.js<span class="w"> </span>--reporter<span class="o">=</span>line
+</pre></div>
+</div>
+</section>
+<section id="finding-playwright-ci-artifacts-in-gitlab">
+<h3>Finding Playwright CI artifacts in GitLab<a class="headerlink" href="#finding-playwright-ci-artifacts-in-gitlab" title="Link to this heading">#</a></h3>
+<p>Playwright artifacts are uploaded by every Playwright job. The chromium jobs
+<code class="docutils literal notranslate"><span class="pre">playwright_e2e_default</span></code> and <code class="docutils literal notranslate"><span class="pre">playwright_e2e_legacy</span></code> have three shards
+(<code class="docutils literal notranslate"><span class="pre">1/3</span></code> to <code class="docutils literal notranslate"><span class="pre">3/3</span></code>), and each shard uploads the artifacts of its own spec
+files.</p>
+<p>To view them in GitLab:</p>
+<ol class="arabic simple">
+<li><p>Open the pipeline.</p></li>
+<li><p>Open the relevant Playwright job.</p></li>
+<li><p>In the <strong>Job artifacts</strong> section on the right sidebar you can download or browse uploaded artifacts.</p></li>
+</ol>
+<p>Uploaded artifacts include:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">playwright-report/</span></code>: Playwright HTML report (open <code class="docutils literal notranslate"><span class="pre">playwright-report/index.html</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">test-results/</span></code>: per-test failure assets (screenshots, traces, videos).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">public/playwright-&lt;mode&gt;-&lt;project&gt;-&lt;shard&gt;-junit.xml</span></code>: JUnit XML used for
+test report integration and, for the chromium project, for refreshing
+<code class="docutils literal notranslate"><span class="pre">ci/test_durations.json</span></code>.</p></li>
+</ul>
+</section>
+</section>
+<section id="debugging-tests-via-docker">
+<h2>Debugging tests via Docker<a class="headerlink" href="#debugging-tests-via-docker" title="Link to this heading">#</a></h2>
+<p>If you are making changes to the <code class="docutils literal notranslate"><span class="pre">Dockerfile</span></code> in your merge request,
+then these changes may not be reflected in the tests you run, because the
+tests by default pull the PsyNet master Docker base image.
+In order to make these tests work properly, you need to run the tests on
+a Docker image built from your branch. To do this, do the following.</p>
+<p>First, go to your PsyNet source code directory and run the following
+(make sure you are not within a demo directory):</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span>registry.gitlab.com/psynetdev/psynet:master<span class="w"> </span>.
+</pre></div>
+</div>
+<p>This will build the PsyNet docker image from your local branch and tag it as if it were
+the master branch. Don’t worry, this won’t be uploaded to GitLab unless you say so.</p>
+<p>If you now want to run a demo test, then you should be able to do so as follows:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span><span class="nb">test</span><span class="w"> </span><span class="nb">local</span>
+</pre></div>
+</div>
+<p>Note that this does not quite match the Docker environment that the CI tests are using,
+but it should be close enough. We might document alternative approaches later.</p>
+</section>
+<section id="occasional-test-failures-and-running-tests-repeatedly">
+<h2>Occasional test failures, and running tests repeatedly<a class="headerlink" href="#occasional-test-failures-and-running-tests-repeatedly" title="Link to this heading">#</a></h2>
+<p>Sometimes we encounter test failures that only occur occasionally. Often the best way to
+reproduce such failures is to run the test script repeatedly until a failure happens to occur.
+This can be done with a script like the following:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="k">while</span><span class="w"> </span>psynet<span class="w"> </span><span class="nb">test</span><span class="w"> </span>local<span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>:<span class="p">;</span><span class="w"> </span><span class="k">done</span>
+</pre></div>
+</div>
+<p>Sporadic test failures typically involve race conditions where two separate processes try to
+operate on the same database objects simultaneously. This can cause inconsistent object states
+and apparent logic errors. Processes to consider include:</p>
+<ul class="simple">
+<li><p>‘Web’ processes (invoked when a participant submits a response and/or navigates to a new page)</p></li>
+<li><p>‘Clock’ processes (in particular growing networks and checking barriers)</p></li>
+<li><p>‘Worker’ processes (e.g. asynchronous processing of an audio recording)</p></li>
+</ul>
+<p>The best way to avoid such errors is typically to add some database locking.
+In SQLAlchemy this is achieved using the <code class="docutils literal notranslate"><span class="pre">.for_update</span></code> method, which tells
+the database that certain rows should be left alone by other processes until the current
+process calls <code class="docutils literal notranslate"><span class="pre">commit()</span></code>. For example, in the <code class="docutils literal notranslate"><span class="pre">grow_network</span></code> method we have the following:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nv">network</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">(</span>
+<span class="w">    </span>TrialNetwork.query.with_for_update<span class="o">(</span><span class="nv">of</span><span class="o">=[</span>TrialNetwork,<span class="w"> </span>TrialNode<span class="o">])</span>
+<span class="w">    </span>.populate_existing<span class="o">()</span>
+<span class="w">    </span>.get<span class="o">(</span>network_id<span class="o">)</span>
+<span class="o">)</span>
+</pre></div>
+</div>
+<p>This logic means that noone can touch the selected network or its head node until
+the next <code class="docutils literal notranslate"><span class="pre">commit()</span></code> call.</p>
+<p>Note that we almost always combine <code class="docutils literal notranslate"><span class="pre">with_for_update</span></code> with <code class="docutils literal notranslate"><span class="pre">.populate_existing</span></code>;
+the latter is important for ensuring that object attributes are updated to their latest values.</p>
+<p>Participant rows are an exception: a locked participant load that waits can
+join the participant’s current trial as it was before the wait. Use
+<code class="docutils literal notranslate"><span class="pre">get_participant(...,</span> <span class="pre">for_update=True)</span></code> or the <code class="docutils literal notranslate"><span class="pre">get_participant_from_*</span></code>
+getters with <code class="docutils literal notranslate"><span class="pre">for_update=True</span></code>; see
+<a class="reference internal" href="sqlalchemy_performance.html#sqlalchemy-lock-participant-row-first"><span class="std std-ref">Lock the participant row before loading it</span></a>.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="skills/update-onto-target.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Update Onto Target</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="asv_performance_tests.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">ASV performance tests</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#test-parallelization">Test parallelization</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-which-test-failed">Identifying which test failed</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#debugging-tests-locally">Debugging tests locally</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#playwright-ui-tests">Playwright UI tests</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#browser-projects">Browser projects</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mode-tags">Mode tags</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#testing-a-nightly-failure-before-merging">Testing a nightly failure before merging</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#browser-specific-failures-and-mode-tags">Browser-specific failures and mode tags</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hold-resume-probes">Hold-resume probes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#faster-local-iteration-for-playwright-tests">Faster local iteration for Playwright tests</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#playwright-harness-startup-options">Playwright harness startup options</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-playwright-ci-artifacts-in-gitlab">Finding Playwright CI artifacts in GitLab</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#debugging-tests-via-docker">Debugging tests via Docker</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#occasional-test-failures-and-running-tests-repeatedly">Occasional test failures, and running tests repeatedly</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/developer/running_tests.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitLab
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

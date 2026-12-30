@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Writing a static trial maker | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=c601f6da" />
+<script src="../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../_static/site.js" defer></script>
+<script src="../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../genindex.html">
+<link rel="search" title="Search" href="../search.html">
+<link rel="next" title="Keeping a task on one page" href="trials/keeping_a_task_on_one_page.html">
+<link rel="prev" title="Unity integration" href="pages/unity_integration.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../learn.html">Learn</a>
+    <a href="../build.html" aria-current="true">Build</a>
+    <a href="../run.html">Run</a>
+    <a href="../demos/index.html">Demos</a>
+    <a href="../reference/index.html">Reference</a>
+    <a href="../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="code/writing_a_trial_maker.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../learn.html">Learn</a><a href="../build.html">Build</a><a href="../run.html">Run</a><a href="../demos/index.html">Demos</a><a href="../reference/index.html">Reference</a><a href="../whats_new/index.html">What's new</a></div>
+  <div><a href="../developer/index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Build<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Build"><a class="top" href="../build.html">Build</a><ul>
+      <li><a href="../design/index.html">Design</a></li>
+      <li class="open"><a href="index.html">Code</a><p class="caption">Starting a project</p><ul>
+      <li><a href="project/agentic_programming.html">Working with a coding agent</a></li>
+      <li><a href="project/creating_an_experiment.html">Starting from a demo or an existing experiment</a></li>
+      <li><a href="project/experiment_directory.html">Experiment directory</a></li>
+      <li><a href="project/dependencies.html">Managing dependencies</a></li>
+      <li><a href="project/running_and_debugging.html">Running and debugging locally</a></li>
+      <li><a href="project/version_control_with_git.html">Using Git with an experiment</a></li>
+      <li><a href="project/using_local_psynet_and_dallinger.html">Using a local copy of PsyNet or Dallinger</a></li></ul><p class="caption">Timeline</p><ul>
+      <li><a href="writing_a_timeline.html">Writing a timeline</a></li></ul><p class="caption">Pages</p><ul>
+      <li><a href="writing_pages.html">Writing pages</a></li>
+      <li><a href="pages/control_gallery.html">Control gallery</a></li>
+      <li><a href="pages/recording.html">Recording video and audio, and handling uploads</a></li>
+      <li><a href="pages/event_management.html">Event management</a></li>
+      <li><a href="pages/theming.html">Theming</a></li>
+      <li><a href="pages/graphics.html">Graphics</a></li>
+      <li><a href="pages/custom_front_ends.html">Custom front ends</a></li>
+      <li><a href="pages/custom_routes.html">Exchanging data with the server</a></li>
+      <li><a href="pages/unity_integration.html">Unity integration</a></li></ul><p class="caption">Trials</p><ul>
+      <li><a href="#" aria-current="page">Writing a static trial maker</a></li>
+      <li><a href="trials/keeping_a_task_on_one_page.html">Keeping a task on one page</a></li>
+      <li><a href="writing_a_chain_experiment.html">Writing a chain experiment</a></li>
+      <li><a href="trials/create_and_rate.html">Create and rate</a></li>
+      <li><a href="trials/participant_and_trial_failure.html">Handling failed participants and trials</a></li></ul><p class="caption">Stimuli and media</p><ul>
+      <li><a href="using_stimuli.html">Using stimuli and media</a></li>
+      <li><a href="stimuli_on_s3.html">Hosting stimuli on S3</a></li>
+      <li><a href="trials/assets.html">Managing assets</a></li></ul><p class="caption">Participants</p><ul>
+      <li><a href="participants/consent.html">Consent</a></li>
+      <li><a href="participants/prescreening_and_questionnaires.html">Pre-screening and questionnaires</a></li>
+      <li><a href="participants/creating_prescreening_tasks.html">Creating pre-screening tasks</a></li>
+      <li><a href="participants/payment.html">Payment</a></li>
+      <li><a href="participants/internationalization.html">Internationalization</a></li></ul><p class="caption">Groups</p><ul>
+      <li><a href="multiplayer/writing_a_round_based_experiment.html">Writing a round-based experiment</a></li>
+      <li><a href="multiplayer/chatroom.html">Chatrooms</a></li>
+      <li><a href="multiplayer/pseudonyms.html">Pseudonyms</a></li>
+      <li><a href="multiplayer/synchronization.html">Groups and barriers in detail</a></li>
+      <li><a href="multiplayer/late_slow_and_leaving_players.html">Late, slow and leaving players: case studies</a></li>
+      <li><a href="multiplayer/live_game_tutorial.html">Building a live game</a></li>
+      <li><a href="multiplayer/live_games.html">Live games: reference</a></li>
+      <li><a href="multiplayer/realtime_interaction.html">Real-time interaction</a></li></ul><p class="caption">Database</p><ul>
+      <li><a href="project/classes_and_sqlalchemy.html">Querying and storing database objects</a></li></ul><p class="caption">Exercises</p><ul>
+      <li><a href="exercises/timeline.html">Timeline exercise</a></li>
+      <li><a href="exercises/graphics.html">Graphics exercise</a></li>
+      <li><a href="exercises/js_synth.html">JSSynth exercises</a></li>
+      <li><a href="exercises/donation_game.html">Donation game exercise</a></li></ul></li>
+      <li><a href="../test/index.html">Test</a></li>
+      <li><a href="../skills/index.html">Agent Skills</a></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../build.html">Build</a><span aria-hidden="true">/</span><a href="index.html">Writing code</a></nav>
+  <article class="doc" role="main">
+  <section id="writing-a-static-trial-maker">
+<h1>Writing a static trial maker<a class="headerlink" href="#writing-a-static-trial-maker" title="Link to this heading">¶</a></h1>
+<p>Most examples on this page come from <code class="docutils literal notranslate"><span class="pre">demos/pipelines/simple_rating</span></code>, in
+which participants rate instrument sounds on two scales. To run it from a
+PsyNet source checkout:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">cd demos/pipelines/simple_rating</span>
+<span class="go">psynet debug local</span>
+</pre></div>
+</div>
+<div class="slides-frame slides-demos" role="group" aria-label="Demos"><div class="slides"><div class="slide"><span class="slide-picture slide-phone"><img src="../_static/images/demos/pipelines__simple_rating.webp" width="390" height="520" alt="" loading="lazy"><video src="../_static/images/demos/pipelines__simple_rating.webm" muted playsinline preload="none" aria-hidden="true"></video></span><span class="slide-text"><a class="slide-title" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/pipelines/simple_rating">Rating sounds (adjectives)</a></span></div><div class="slide"><span class="slide-picture slide-phone"><img src="../_static/images/demos/experiments__static.webp" width="390" height="520" alt="" loading="lazy"><video src="../_static/images/demos/experiments__static.webm" muted playsinline preload="none" aria-hidden="true"></video></span><span class="slide-text"><a class="slide-title" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/experiments/static">Rating pictures</a></span></div><div class="slide"><span class="slide-picture slide-phone"><img src="../_static/images/demos/experiments__static_audio.webp" width="390" height="520" alt="" loading="lazy"><video src="../_static/images/demos/experiments__static_audio.webm" muted playsinline preload="none" aria-hidden="true"></video></span><span class="slide-text"><a class="slide-title" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/experiments/static_audio">Repeating a spoken word</a></span></div><div class="slide"><span class="slide-picture slide-phone"><img src="../_static/images/demos/features__dense_color.webp" width="390" height="520" alt="" loading="lazy"><video src="../_static/images/demos/features__dense_color.webm" muted playsinline preload="none" aria-hidden="true"></video></span><span class="slide-text"><a class="slide-title" href="https://gitlab.com/PsyNetDev/PsyNet/-/tree/master/demos/features/dense_color">Rating colors</a></span></div></div></div><section id="how-it-works">
+<h2>How it works<a class="headerlink" href="#how-it-works" title="Link to this heading">¶</a></h2>
+<p>Nodes are usually built in a <code class="docutils literal notranslate"><span class="pre">get_nodes</span></code> function. Here, one
+<a class="reference internal" href="../reference/api/trial/static.html#psynet.trial.static.StaticNode" title="psynet.trial.static.StaticNode"><code class="xref py py-class docutils literal notranslate"><span class="pre">StaticNode</span></code></a> is created per audio file in
+<code class="docutils literal notranslate"><span class="pre">static/instrument_sounds</span></code>, and the file’s URL is stored in the definition:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">get_nodes</span><span class="p">():</span>
+    <span class="k">return</span> <span class="p">[</span>
+        <span class="n">StaticNode</span><span class="p">(</span>
+            <span class="n">definition</span><span class="o">=</span><span class="p">{</span>
+                <span class="s2">"stimulus_name"</span><span class="p">:</span> <span class="n">path</span><span class="o">.</span><span class="n">stem</span><span class="p">,</span>
+                <span class="s2">"audio_url"</span><span class="p">:</span> <span class="n">static_url_for</span><span class="p">(</span><span class="n">path</span><span class="p">),</span>
+            <span class="p">},</span>
+        <span class="p">)</span>
+        <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">STIMULUS_DIR</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="n">STIMULUS_PATTERN</span><span class="p">))</span>
+    <span class="p">]</span>
+</pre></div>
+</div>
+<p>The trial is a subclass of <a class="reference internal" href="../reference/api/trial/static.html#psynet.trial.static.StaticTrial" title="psynet.trial.static.StaticTrial"><code class="xref py py-class docutils literal notranslate"><span class="pre">StaticTrial</span></code></a>. It needs
+a <code class="docutils literal notranslate"><span class="pre">time_estimate</span></code> in seconds and a <code class="docutils literal notranslate"><span class="pre">show_trial</span></code> method that returns the
+page. The trial’s definition is available as <code class="docutils literal notranslate"><span class="pre">self.definition</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">CustomTrial</span><span class="p">(</span><span class="n">StaticTrial</span><span class="p">):</span>
+    <span class="n">time_estimate</span> <span class="o">=</span> <span class="mi">10</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">show_trial</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">experiment</span><span class="p">,</span> <span class="n">participant</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">ModularPage</span><span class="p">(</span>
+            <span class="s2">"ratings"</span><span class="p">,</span>
+            <span class="n">AudioPrompt</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">definition</span><span class="p">[</span><span class="s2">"audio_url"</span><span class="p">],</span>
+                <span class="s2">"Please rate the sound. You can replay it as many times as you like."</span><span class="p">,</span>
+                <span class="n">controls</span><span class="o">=</span><span class="s2">"Play"</span><span class="p">,</span>
+                <span class="n">show_playing</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="p">),</span>
+            <span class="n">MultiRatingControl</span><span class="p">(</span>
+                <span class="n">RatingScale</span><span class="p">(</span>
+                    <span class="n">name</span><span class="o">=</span><span class="s2">"brightness"</span><span class="p">,</span>
+                    <span class="n">values</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+                    <span class="n">title</span><span class="o">=</span><span class="s2">"Brightness"</span><span class="p">,</span>
+                    <span class="n">min_description</span><span class="o">=</span><span class="s2">"Dark"</span><span class="p">,</span>
+                    <span class="n">max_description</span><span class="o">=</span><span class="s2">"Bright"</span><span class="p">,</span>
+                <span class="p">),</span>
+                <span class="n">RatingScale</span><span class="p">(</span>
+                    <span class="n">name</span><span class="o">=</span><span class="s2">"roughness"</span><span class="p">,</span>
+                    <span class="n">values</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+                    <span class="n">title</span><span class="o">=</span><span class="s2">"Roughness"</span><span class="p">,</span>
+                    <span class="n">min_description</span><span class="o">=</span><span class="s2">"Smooth"</span><span class="p">,</span>
+                    <span class="n">max_description</span><span class="o">=</span><span class="s2">"Rough"</span><span class="p">,</span>
+                <span class="p">),</span>
+            <span class="p">),</span>
+            <span class="n">events</span><span class="o">=</span><span class="p">{</span>
+                <span class="s2">"submitEnable"</span><span class="p">:</span> <span class="n">Event</span><span class="p">(</span><span class="n">is_triggered_by</span><span class="o">=</span><span class="s2">"promptEnd"</span><span class="p">),</span>
+            <span class="p">},</span>
+        <span class="p">)</span>
+</pre></div>
+</div>
+<p>The <a class="reference internal" href="../reference/api/trial/static.html#psynet.trial.static.StaticTrialMaker" title="psynet.trial.static.StaticTrialMaker"><code class="xref py py-class docutils literal notranslate"><span class="pre">StaticTrialMaker</span></code></a> goes in the timeline:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">get_timeline</span><span class="p">():</span>
+    <span class="k">return</span> <span class="n">Timeline</span><span class="p">(</span>
+        <span class="n">InfoPage</span><span class="p">(</span>
+<span class="w">            </span><span class="sd">"""</span>
+<span class="sd">            In this experiment you will hear some sounds.</span>
+<span class="sd">            Your task will be to rate them from 1 to 5 on several scales.</span>
+<span class="sd">            """</span><span class="p">,</span>
+            <span class="n">time_estimate</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+        <span class="p">),</span>
+        <span class="n">StaticTrialMaker</span><span class="p">(</span>
+            <span class="n">id_</span><span class="o">=</span><span class="s2">"ratings"</span><span class="p">,</span>
+            <span class="n">trial_class</span><span class="o">=</span><span class="n">CustomTrial</span><span class="p">,</span>
+            <span class="n">nodes</span><span class="o">=</span><span class="n">get_nodes</span><span class="p">,</span>
+            <span class="n">expected_trials_per_participant</span><span class="o">=</span><span class="s2">"n_nodes"</span><span class="p">,</span>
+        <span class="p">),</span>
+        <span class="n">InfoPage</span><span class="p">(</span>
+            <span class="s2">"Thank you for your participation!"</span><span class="p">,</span>
+            <span class="n">time_estimate</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+        <span class="p">),</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+<p>To collect several responses in one trial, return several pages from
+<code class="docutils literal notranslate"><span class="pre">show_trial()</span></code> with <code class="docutils literal notranslate"><span class="pre">join(...)</span></code>, give each page its own label, and set
+<code class="docutils literal notranslate"><span class="pre">accumulate_answers</span> <span class="pre">=</span> <span class="pre">True</span></code> on the trial class. The trial’s answer is then
+a dictionary with one entry per page label, as in
+<a class="reference download internal" download="" href="../_downloads/a2f6b00e02f838106e2c8567b763ca8b/experiment.py"><code class="xref download docutils literal notranslate"><span class="pre">the</span> <span class="pre">two-rating</span> <span class="pre">example</span></code></a>.
+To present several trials on one page instead, see
+<a class="reference internal" href="trials/keeping_a_task_on_one_page.html"><span class="doc">Keeping a task on one page</span></a>.</p>
+</section>
+<section id="what-the-trial-adds">
+<h2>What the trial adds<a class="headerlink" href="#what-the-trial-adds" title="Link to this heading">¶</a></h2>
+<p>Override <a class="reference internal" href="../reference/api/trial/main.html#psynet.trial.main.Trial.finalize_definition" title="psynet.trial.main.Trial.finalize_definition"><code class="xref py py-meth docutils literal notranslate"><span class="pre">finalize_definition()</span></code></a>. It receives a
+copy of the node’s definition and returns the trial’s definition. In
+<code class="docutils literal notranslate"><span class="pre">demos/experiments/static</span></code>, each trial draws a random text color:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="k">def</span><span class="w"> </span><span class="nf">finalize_definition</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">definition</span><span class="p">,</span> <span class="n">experiment</span><span class="p">,</span> <span class="n">participant</span><span class="p">):</span>
+        <span class="n">definition</span><span class="p">[</span><span class="s2">"background"</span><span class="p">]</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">BACKGROUNDS</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">definition</span>
+</pre></div>
+</div>
+<p>The method runs once, when the trial is created, so random draws belong here.
+Variation that only changes how existing files are presented, such as the
+order of response options, needs no new files. To generate a new media file
+for each trial, see <a class="reference internal" href="trials/assets.html"><span class="doc">Managing assets</span></a>.</p>
+<p>For dense paradigms, where each trial samples a stimulus from a continuous
+space, <a class="reference internal" href="../reference/api/trial/dense.html#module-psynet.trial.dense" title="psynet.trial.dense"><code class="xref py py-mod docutils literal notranslate"><span class="pre">psynet.trial.dense</span></code></a> provides trial classes that do the sampling,
+such as <a class="reference internal" href="../reference/api/trial/dense.html#psynet.trial.dense.SingleStimulusTrial" title="psynet.trial.dense.SingleStimulusTrial"><code class="xref py py-class docutils literal notranslate"><span class="pre">SingleStimulusTrial</span></code></a>. The
+<code class="docutils literal notranslate"><span class="pre">demos/features/dense_color</span></code> demo shows one in use.</p>
+</section>
+<section id="choosing-the-next-node">
+<h2>Choosing the next node<a class="headerlink" href="#choosing-the-next-node" title="Link to this heading">¶</a></h2>
+<p>Allocation is set with arguments to
+<a class="reference internal" href="../reference/api/trial/static.html#psynet.trial.static.StaticTrialMaker" title="psynet.trial.static.StaticTrialMaker"><code class="xref py py-class docutils literal notranslate"><span class="pre">StaticTrialMaker</span></code></a>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">expected_trials_per_participant</span></code> and <code class="docutils literal notranslate"><span class="pre">max_trials_per_participant</span></code>:
+an integer, or <code class="docutils literal notranslate"><span class="pre">&quot;n_nodes&quot;</span></code> for one per node.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">block_order</span></code> (default <code class="docutils literal notranslate"><span class="pre">&quot;random&quot;</span></code>) and <code class="docutils literal notranslate"><span class="pre">node_order</span></code> (default
+<code class="docutils literal notranslate"><span class="pre">&quot;balanced&quot;</span></code>); see <a class="reference internal" href="#trial-order"><span class="std std-ref">Trial order</span></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">allow_repeated_nodes</span></code> (default <code class="docutils literal notranslate"><span class="pre">False</span></code>) and <code class="docutils literal notranslate"><span class="pre">n_repeat_trials</span></code>
+(default <code class="docutils literal notranslate"><span class="pre">0</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">max_trials_per_block</span></code>.</p></li>
+</ul>
+<p>Blocks are set on the nodes. The <code class="docutils literal notranslate"><span class="pre">demos/experiments/static</span></code> demo puts each
+animal in three blocks:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">nodes</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">StaticNode</span><span class="p">(</span>
+        <span class="n">definition</span><span class="o">=</span><span class="p">{</span><span class="s2">"animal"</span><span class="p">:</span> <span class="n">animal</span><span class="p">},</span>
+        <span class="n">block</span><span class="o">=</span><span class="n">block</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">for</span> <span class="n">animal</span> <span class="ow">in</span> <span class="n">ANIMALS</span>
+    <span class="k">for</span> <span class="n">block</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">,</span> <span class="s2">"C"</span><span class="p">]</span>
+<span class="p">]</span>
+
+
+</pre></div>
+</div>
+<p>and limits each block to two trials, with three repeat trials at the end:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">trial_maker</span> <span class="o">=</span> <span class="n">AnimalTrialMaker</span><span class="p">(</span>
+    <span class="n">id_</span><span class="o">=</span><span class="s2">"animals"</span><span class="p">,</span>
+    <span class="n">trial_class</span><span class="o">=</span><span class="n">AnimalTrial</span><span class="p">,</span>
+    <span class="n">nodes</span><span class="o">=</span><span class="n">nodes</span><span class="p">,</span>
+    <span class="n">expected_trials_per_participant</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span>
+    <span class="n">max_trials_per_block</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+    <span class="n">allow_repeated_nodes</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">check_performance_at_end</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">check_performance_every_trial</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">target_n_participants</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+    <span class="n">target_trials_per_node</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">recruit_mode</span><span class="o">=</span><span class="s2">"n_participants"</span><span class="p">,</span>
+    <span class="n">n_repeat_trials</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+</pre></div>
+</div>
+<p>Participant groups are also set on the nodes:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">StaticNode</span><span class="p">(</span><span class="n">definition</span><span class="o">=</span><span class="p">{</span><span class="s2">"instrument"</span><span class="p">:</span> <span class="s2">"trumpet"</span><span class="p">},</span> <span class="n">participant_group</span><span class="o">=</span><span class="s2">"brass_players"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>To assign participant groups, pass <code class="docutils literal notranslate"><span class="pre">choose_participant_group</span></code>, a function
+from the participant to a group name. It is required whenever nodes have
+participant groups:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">StaticTrialMaker</span><span class="p">(</span>
+    <span class="o">...</span><span class="p">,</span>
+    <span class="n">choose_participant_group</span><span class="o">=</span><span class="k">lambda</span> <span class="n">participant</span><span class="p">:</span> <span class="n">participant</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">instrument_family</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>To let the trial maker decide when recruitment stops, pass
+<code class="docutils literal notranslate"><span class="pre">recruit_mode=&quot;n_participants&quot;</span></code> with <code class="docutils literal notranslate"><span class="pre">target_n_participants</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">recruit_mode=&quot;n_trials&quot;</span></code> with <code class="docutils literal notranslate"><span class="pre">target_trials_per_node</span></code>. A target without
+its matching <code class="docutils literal notranslate"><span class="pre">recruit_mode</span></code> raises an error.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">&quot;n_participants&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">n_participants_completion</span></code> decides who fills the
+quota. <code class="docutils literal notranslate"><span class="pre">&quot;experiment&quot;</span></code> (the default) counts participants who finish the
+whole experiment. <code class="docutils literal notranslate"><span class="pre">&quot;trial_maker&quot;</span></code> counts participants who finish this trial
+maker, even if they leave before the end page. In both cases, people still
+working in the experiment hold a slot so PsyNet does not recruit a
+replacement straight away. Passing <code class="docutils literal notranslate"><span class="pre">&quot;trial_maker&quot;</span></code> with
+<code class="docutils literal notranslate"><span class="pre">recruit_mode=None</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;n_trials&quot;</span></code> raises an error.</p>
+<p id="custom-node-selection">To choose the node yourself, for example in an adaptive design, override two
+hooks. <a class="reference internal" href="../reference/api/trial/static.html#psynet.trial.static.StaticTrialMaker.custom_node_filter" title="psynet.trial.static.StaticTrialMaker.custom_node_filter"><code class="xref py py-meth docutils literal notranslate"><span class="pre">custom_node_filter()</span></code></a>
+removes nodes the participant must not receive, and
+<a class="reference internal" href="../reference/api/trial/static.html#psynet.trial.static.StaticTrialMaker.select_node" title="psynet.trial.static.StaticTrialMaker.select_node"><code class="xref py py-meth docutils literal notranslate"><span class="pre">select_node()</span></code></a> picks one of the
+rest; blocks, repeat rules, performance checks and trial-based recruitment
+keep working. The nodes arrive in selection order (see
+<a class="reference internal" href="#trial-selection-performance"><span class="std std-ref">Keeping selection fast</span></a>), and the default <code class="docutils literal notranslate"><span class="pre">select_node</span></code> takes
+the first. <code class="docutils literal notranslate"><span class="pre">select_node</span></code> must return one of the objects it was given, not a
+re-queried copy, either directly or wrapped in a
+<a class="reference internal" href="../reference/api/trial/main.html#psynet.trial.main.Selection" title="psynet.trial.main.Selection"><code class="xref py py-class docutils literal notranslate"><span class="pre">Selection</span></code></a> with a <code class="docutils literal notranslate"><span class="pre">context</span></code>. Returning <code class="docutils literal notranslate"><span class="pre">None</span></code>
+raises <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>. PsyNet passes the context to
+<a class="reference internal" href="../reference/api/trial/main.html#psynet.trial.main.NetworkTrialMaker.on_trial_created" title="psynet.trial.main.NetworkTrialMaker.on_trial_created"><code class="xref py py-meth docutils literal notranslate"><span class="pre">on_trial_created()</span></code></a> as
+<code class="docutils literal notranslate"><span class="pre">selection_context</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">AdaptiveTrialMaker</span><span class="p">(</span><span class="n">StaticTrialMaker</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">select_node</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nodes</span><span class="p">,</span> <span class="n">participant</span><span class="p">,</span> <span class="n">experiment</span><span class="p">):</span>
+        <span class="n">scores</span> <span class="o">=</span> <span class="p">[</span><span class="n">score_item</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">definition</span><span class="p">)</span> <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">nodes</span><span class="p">]</span>
+        <span class="n">best</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">nodes</span><span class="p">)),</span> <span class="n">key</span><span class="o">=</span><span class="n">scores</span><span class="o">.</span><span class="fm">__getitem__</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">Selection</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">nodes</span><span class="p">[</span><span class="n">best</span><span class="p">],</span> <span class="n">context</span><span class="o">=</span><span class="p">{</span><span class="s2">"score"</span><span class="p">:</span> <span class="n">scores</span><span class="p">[</span><span class="n">best</span><span class="p">]})</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">on_trial_created</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">trial</span><span class="p">,</span> <span class="n">experiment</span><span class="p">,</span> <span class="n">participant</span><span class="p">,</span> <span class="n">selection_context</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="n">record</span> <span class="o">=</span> <span class="n">SelectionRecord</span><span class="p">(</span><span class="n">participant_id</span><span class="o">=</span><span class="n">participant</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">details</span><span class="o">=</span><span class="n">selection_context</span><span class="p">)</span>
+        <span class="n">record</span><span class="o">.</span><span class="n">trial</span> <span class="o">=</span> <span class="n">trial</span>
+        <span class="n">db</span><span class="o">.</span><span class="n">session</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">record</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">on_trial_created</span></code> runs in the same database transaction as trial creation,
+once per selection, for primary trials only: not for repeat trials or for the
+copies given to other members of a synchronized group. Chain trial makers have
+the equivalent hooks for chains; see <a class="reference internal" href="writing_a_chain_experiment.html"><span class="doc">Writing a chain experiment</span></a>.</p>
+<section id="trial-order">
+<span id="id1"></span><h3>Trial order<a class="headerlink" href="#trial-order" title="Link to this heading">¶</a></h3>
+<p>A participant works through their blocks one at a time, and PsyNet only
+considers nodes in the current block. The block ends when the participant
+reaches <code class="docutils literal notranslate"><span class="pre">max_trials_per_block</span></code>, when
+<a class="reference internal" href="../reference/api/trial/chain.html#psynet.trial.chain.ChainTrialMaker.should_finish_block" title="psynet.trial.chain.ChainTrialMaker.should_finish_block"><code class="xref py py-meth docutils literal notranslate"><span class="pre">should_finish_block()</span></code></a> returns
+<code class="docutils literal notranslate"><span class="pre">True</span></code> (it receives <code class="docutils literal notranslate"><span class="pre">participant</span></code> and the block’s name), or when the
+block has nothing more to give them. PsyNet then moves
+to the next block, or leaves the trial maker after the last one.</p>
+<p><code class="docutils literal notranslate"><span class="pre">block_order</span></code> sets the order of the blocks:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;random&quot;</span></code> (default): a new random order for each participant.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;listed&quot;</span></code>: the order in which the blocks first appear in <code class="docutils literal notranslate"><span class="pre">nodes</span></code>.</p></li>
+<li><p>A list of block names, used for every participant. It may name only some
+of the blocks.</p></li>
+<li><p>A function that takes any of <code class="docutils literal notranslate"><span class="pre">participant</span></code>, <code class="docutils literal notranslate"><span class="pre">experiment</span></code> and
+<code class="docutils literal notranslate"><span class="pre">blocks</span></code> and returns a list of block names. It may leave blocks out to
+give a participant only some of them, but must keep at least one.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">node_order</span></code> sets the order of the nodes within a block. Dynamic orders
+are recomputed in the database for each trial:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;balanced&quot;</span></code> (default): nodes with the fewest trials first, counting
+trials in progress, with ties broken at random. Participants requesting
+a trial at the same moment are given different nodes where possible,
+unless node selection runs in Python (see <a class="reference internal" href="#trial-selection-performance"><span class="std std-ref">Keeping selection fast</span></a>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;random&quot;</span></code>: a fresh random draw for each trial. Without
+<code class="docutils literal notranslate"><span class="pre">allow_repeated_nodes</span></code> this gives each participant the block’s nodes in
+a random order; with it, a node can come up again before others have been
+seen. For a shuffle without such repeats, use a function such as
+<code class="docutils literal notranslate"><span class="pre">lambda</span> <span class="pre">nodes:</span> <span class="pre">random.sample(nodes,</span> <span class="pre">len(nodes))</span></code>.</p></li>
+</ul>
+<p>A custom <a class="reference internal" href="../reference/api/trial/static.html#psynet.trial.static.StaticTrialMaker.node_priority" title="psynet.trial.static.StaticTrialMaker.node_priority"><code class="xref py py-meth docutils literal notranslate"><span class="pre">node_priority()</span></code></a> sorts
+first; a dynamic order only breaks ties among the nodes it ranks equally.</p>
+<p>Planned orders are fixed when the participant enters the block:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;listed&quot;</span></code>: the order of <code class="docutils literal notranslate"><span class="pre">nodes</span></code>.</p></li>
+<li><p>A function that takes any of <code class="docutils literal notranslate"><span class="pre">participant</span></code>, <code class="docutils literal notranslate"><span class="pre">experiment</span></code>, <code class="docutils literal notranslate"><span class="pre">block</span></code>
+(the block’s name) and <code class="docutils literal notranslate"><span class="pre">nodes</span></code> (the block’s nodes in listed order), by
+name, and returns the nodes in the order to present them. Returning fewer
+nodes gives the participant only those; set
+<code class="docutils literal notranslate"><span class="pre">expected_trials_per_participant</span></code> to match, as PsyNet uses it for
+progress and payment estimates. With <code class="docutils literal notranslate"><span class="pre">allow_repeated_nodes=True</span></code> (which
+also needs <code class="docutils literal notranslate"><span class="pre">max_trials_per_participant</span></code> or <code class="docutils literal notranslate"><span class="pre">max_trials_per_block</span></code>) it
+may list a node more than once.</p></li>
+</ul>
+<p>To use a different order in each block, pass a dict from block name to
+order; it must name every block. For example, to counterbalance the block
+order across participants and shuffle the conditions within each block with
+at most two trials of the same condition in a row:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">psynet.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">shuffle_with_max_run</span>
+
+<span class="n">StaticTrialMaker</span><span class="p">(</span>
+    <span class="o">...</span><span class="p">,</span>
+    <span class="n">block_order</span><span class="o">=</span><span class="k">lambda</span> <span class="n">participant</span><span class="p">:</span> <span class="p">[</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">]</span> <span class="k">if</span> <span class="n">participant</span><span class="o">.</span><span class="n">id</span> <span class="o">%</span> <span class="mi">2</span> <span class="k">else</span> <span class="p">[</span><span class="s2">"B"</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">],</span>
+    <span class="n">node_order</span><span class="o">=</span><span class="k">lambda</span> <span class="n">nodes</span><span class="p">:</span> <span class="n">shuffle_with_max_run</span><span class="p">(</span>
+        <span class="n">nodes</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">node</span><span class="p">:</span> <span class="n">node</span><span class="o">.</span><span class="n">definition</span><span class="p">[</span><span class="s2">"condition"</span><span class="p">],</span> <span class="n">max_run</span><span class="o">=</span><span class="mi">2</span>
+    <span class="p">),</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>A planned order gives the participant exactly the nodes it lists, however
+many trials those nodes already have. If a planned node is waiting for
+asynchronous processing, the participant waits for it; if it has failed,
+PsyNet skips it and logs a warning. A planned order already decides which node comes next, so it cannot
+be combined with <code class="docutils literal notranslate"><span class="pre">select_node</span></code>, <code class="docutils literal notranslate"><span class="pre">node_priority</span></code> or <code class="docutils literal notranslate"><span class="pre">find_nodes</span></code>; filter
+with <code class="docutils literal notranslate"><span class="pre">filter_nodes_query</span></code> or <code class="docutils literal notranslate"><span class="pre">custom_node_filter</span></code> instead. Repeat trials
+come after the last block and are not part of the plan.</p>
+<p>Chain trial makers take <code class="docutils literal notranslate"><span class="pre">block_order</span></code> too, and <code class="docutils literal notranslate"><span class="pre">chain_order</span></code> in place of
+<code class="docutils literal notranslate"><span class="pre">node_order</span></code>; see <a class="reference internal" href="writing_a_chain_experiment.html"><span class="doc">Writing a chain experiment</span></a>.</p>
+</section>
+<section id="keeping-selection-fast">
+<span id="trial-selection-performance"></span><h3>Keeping selection fast<a class="headerlink" href="#keeping-selection-fast" title="Link to this heading">¶</a></h3>
+<p>PsyNet finds each trial’s node in the database, without loading the other
+candidates. It orders the eligible nodes by any custom priority, then by
+balancing (with <code class="docutils literal notranslate"><span class="pre">node_order=&quot;balanced&quot;</span></code>), then randomly, and loads only
+the first. With <code class="docutils literal notranslate"><span class="pre">&quot;balanced&quot;</span></code>, no Python selection hooks and no
+<code class="docutils literal notranslate"><span class="pre">node_priority</span></code>, PsyNet locks that node until the trial is saved and skips
+nodes that simultaneous requests have locked, so participants arriving
+together are spread across the best 20 nodes; beyond that, they share. A
+<code class="docutils literal notranslate"><span class="pre">node_priority</span></code> always wins, so simultaneous participants may share its
+top node. Nodes are not eligible if they are waiting
+for asynchronous processing, or if they are outside the participant’s group
+or current block. <code class="docutils literal notranslate"><span class="pre">target_trials_per_node</span></code> only decides when
+<code class="docutils literal notranslate"><span class="pre">recruit_mode=&quot;n_trials&quot;</span></code> stops recruiting; it never makes a node
+ineligible. Planned orders (see <a class="reference internal" href="#trial-order"><span class="std std-ref">Trial order</span></a>) load the block’s nodes
+once, when the participant enters the block.</p>
+<p>Balancing counts each eligible node’s trials for every selection. An index
+keeps this cheap, but the cost still grows slowly with the trials collected:
+in local tests with 300 nodes it took about 15 ms at 200,000 trials and
+50 ms at a million. If one trial maker will collect far more trials than
+that, <code class="docutils literal notranslate"><span class="pre">node_order=&quot;random&quot;</span></code>, which counts nothing, stays fast.</p>
+<p><code class="docutils literal notranslate"><span class="pre">custom_node_filter</span></code>, <code class="docutils literal notranslate"><span class="pre">select_node</span></code> and <code class="docutils literal notranslate"><span class="pre">find_nodes</span></code> run in Python, so
+overriding them makes PsyNet load every eligible node for every trial. With a
+few hundred nodes that is fine. With thousands it slows each response, and
+PsyNet logs a warning. There are three ways to keep it fast:</p>
+<ul class="simple">
+<li><p>Filter and rank in the database.
+<a class="reference internal" href="../reference/api/trial/static.html#psynet.trial.static.StaticTrialMaker.filter_nodes_query" title="psynet.trial.static.StaticTrialMaker.filter_nodes_query"><code class="xref py py-meth docutils literal notranslate"><span class="pre">filter_nodes_query()</span></code></a> receives
+the query and returns it with extra conditions.
+<a class="reference internal" href="../reference/api/trial/static.html#psynet.trial.static.StaticTrialMaker.node_priority" title="psynet.trial.static.StaticTrialMaker.node_priority"><code class="xref py py-meth docutils literal notranslate"><span class="pre">node_priority()</span></code></a> returns SQL
+expressions to sort by. Both can use columns of <code class="docutils literal notranslate"><span class="pre">self.network_class</span></code> and
+of your node class, including columns you add to it. Refer to those columns
+through your own class (<code class="docutils literal notranslate"><span class="pre">ColorNode.difficulty</span></code> in the example), because a
+static trial maker’s <code class="docutils literal notranslate"><span class="pre">self.node_class</span></code> is always <code class="docutils literal notranslate"><span class="pre">StaticNode</span></code>.</p></li>
+<li><p>Decide whether the participant should get a trial at all in
+<a class="reference internal" href="../reference/api/trial/chain.html#psynet.trial.chain.ChainTrialMaker.before_selection" title="psynet.trial.chain.ChainTrialMaker.before_selection"><code class="xref py py-meth docutils literal notranslate"><span class="pre">before_selection()</span></code></a>. It runs before
+PsyNet looks for nodes and returns <code class="docutils literal notranslate"><span class="pre">&quot;wait&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;exit&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code> (go
+ahead).</p></li>
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">selection_pool_size</span></code> to pass only the best-ranked eligible nodes to
+the Python hooks. Nodes outside the pool are ignored for that trial, unless
+<code class="docutils literal notranslate"><span class="pre">custom_node_filter</span></code> rejects every available node in the pool; PsyNet then
+loads them all and filters again, so the filter may see the same node twice
+in one selection. Keep filters free of side effects.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sqlalchemy</span><span class="w"> </span><span class="kn">import</span> <span class="n">Column</span><span class="p">,</span> <span class="n">Integer</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">ColorNode</span><span class="p">(</span><span class="n">StaticNode</span><span class="p">):</span>
+    <span class="n">difficulty</span> <span class="o">=</span> <span class="n">Column</span><span class="p">(</span><span class="n">Integer</span><span class="p">)</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">ColorTrialMaker</span><span class="p">(</span><span class="n">StaticTrialMaker</span><span class="p">):</span>
+    <span class="n">selection_pool_size</span> <span class="o">=</span> <span class="mi">50</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">filter_nodes_query</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">query</span><span class="p">,</span> <span class="n">participant</span><span class="p">,</span> <span class="n">experiment</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">query</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">ColorNode</span><span class="o">.</span><span class="n">difficulty</span> <span class="o">&lt;=</span> <span class="n">participant</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">level</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">node_priority</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">participant</span><span class="p">,</span> <span class="n">experiment</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">ColorNode</span><span class="o">.</span><span class="n">difficulty</span><span class="o">.</span><span class="n">desc</span><span class="p">()]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">select_node</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nodes</span><span class="p">,</span> <span class="n">participant</span><span class="p">,</span> <span class="n">experiment</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="n">nodes</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">node</span><span class="p">:</span> <span class="n">score_item</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">definition</span><span class="p">))</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">filter_nodes_query</span></code> and <code class="docutils literal notranslate"><span class="pre">node_priority</span></code> work in SQL, so they cannot read
+<code class="docutils literal notranslate"><span class="pre">node.definition</span></code>, which PsyNet stores in encoded form. Store anything you
+filter or rank on in its own column. Chain trial makers have the same
+hooks under the names <code class="docutils literal notranslate"><span class="pre">filter_chains_query</span></code> and <code class="docutils literal notranslate"><span class="pre">chain_priority</span></code>.</p>
+</section>
+</section>
+<section id="pages-between-trials">
+<h2>Pages between trials<a class="headerlink" href="#pages-between-trials" title="Link to this heading">¶</a></h2>
+<p>To show a page between trials, such as a break halfway through, override
+<a class="reference internal" href="../reference/api/trial/main.html#psynet.trial.main.TrialMaker.show_after_trial" title="psynet.trial.main.TrialMaker.show_after_trial"><code class="xref py py-meth docutils literal notranslate"><span class="pre">show_after_trial()</span></code></a>. It receives the trial
+that just finished and returns pages to show next, or <code class="docutils literal notranslate"><span class="pre">None</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">RatingTrialMaker</span><span class="p">(</span><span class="n">StaticTrialMaker</span><span class="p">):</span>
+    <span class="n">time_estimate_after_trials</span> <span class="o">=</span> <span class="mi">60</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">show_after_trial</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">trial</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">trial</span><span class="o">.</span><span class="n">position</span> <span class="o">==</span> <span class="mi">24</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">InfoPage</span><span class="p">(</span><span class="s2">"Take a break."</span><span class="p">,</span> <span class="n">time_estimate</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>These pages run once the trial is finalized and its feedback shown, and before
+the next trial is prepared, so they don’t affect either trial, and recordings
+made on them belong to the participant. They are skipped after a failed trial.
+The next trial can’t be known yet, so check <code class="docutils literal notranslate"><span class="pre">trial.position</span></code> rather than showing a page
+after every trial, which would include the last one.</p>
+<p>Give each page a <code class="docutils literal notranslate"><span class="pre">time_estimate</span></code>, which is the time credit the participant
+earns for it; a page without one raises an error. PsyNet can’t tell in advance
+how many of these pages a participant will see, so set
+<a class="reference internal" href="../reference/api/trial/main.html#psynet.trial.main.TrialMaker.time_estimate_after_trials" title="psynet.trial.main.TrialMaker.time_estimate_after_trials"><code class="xref py py-attr docutils literal notranslate"><span class="pre">time_estimate_after_trials</span></code></a> to the total
+time you expect them to take. It is added to the experiment’s duration
+estimate, and the progress bar moves on by it when the trial loop ends rather
+than during the pages themselves. In trial makers with
+sync groups, the rest of the group waits at the next barrier, and the break
+counts towards that barrier’s <code class="docutils literal notranslate"><span class="pre">late_after</span></code> unless the page has a
+<code class="docutils literal notranslate"><span class="pre">time_limit</span></code>.</p>
+</section>
+<section id="showing-the-next-trials-without-waiting">
+<span id="id2"></span><h2>Showing the next trials without waiting<a class="headerlink" href="#showing-the-next-trials-without-waiting" title="Link to this heading">¶</a></h2>
+<p>After each response, the browser normally waits for the server to send the
+next trial’s page, and then for that page’s sound, video or image to
+download. When the trial order doesn’t depend on the participant’s answers,
+pass <code class="docutils literal notranslate"><span class="pre">prepare_trials_in_advance=True</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">StaticTrialMaker</span><span class="p">(</span>
+    <span class="n">id_</span><span class="o">=</span><span class="s2">"ratings"</span><span class="p">,</span>
+    <span class="n">trial_class</span><span class="o">=</span><span class="n">RatingTrial</span><span class="p">,</span>
+    <span class="n">nodes</span><span class="o">=</span><span class="n">nodes</span><span class="p">,</span>
+    <span class="n">expected_trials_per_participant</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">nodes</span><span class="p">),</span>
+    <span class="n">prepare_trials_in_advance</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>The trial maker then keeps the participant’s next <code class="docutils literal notranslate"><span class="pre">n_upcoming_trials</span></code>
+trials (two by default) created ahead of the current one, and each trial page
+lists the files of those trials’ pages.
+The browser downloads them while the participant works on the current trial,
+so the next page usually opens without waiting for its file. This covers the
+page’s media, such as an <a class="reference internal" href="../reference/api/modular_page.html#psynet.modular_page.AudioPrompt" title="psynet.modular_page.AudioPrompt"><code class="xref py py-class docutils literal notranslate"><span class="pre">AudioPrompt</span></code></a> or
+<a class="reference internal" href="../reference/api/modular_page.html#psynet.modular_page.VideoPrompt" title="psynet.modular_page.VideoPrompt"><code class="xref py py-class docutils literal notranslate"><span class="pre">VideoPrompt</span></code></a>, and the picture of an
+<a class="reference internal" href="../reference/api/modular_page.html#psynet.modular_page.ImagePrompt" title="psynet.modular_page.ImagePrompt"><code class="xref py py-class docutils literal notranslate"><span class="pre">ImagePrompt</span></code></a>. A custom page lists any other files
+it shows in <a class="reference internal" href="../reference/api/timeline.html#psynet.timeline.Page.prefetch_urls" title="psynet.timeline.Page.prefetch_urls"><code class="xref py py-attr docutils literal notranslate"><span class="pre">prefetch_urls</span></code></a>. The downloaded files
+stay in the browser’s memory, so this needs in-place timeline transitions,
+which are on by default. An image shows without asking the server again only
+if the browser may cache it: files that PsyNet serves as assets are, and so
+are files in the experiment’s <code class="docutils literal notranslate"><span class="pre">static</span></code> folder that an
+<a class="reference internal" href="../reference/api/modular_page.html#psynet.modular_page.ImagePrompt" title="psynet.modular_page.ImagePrompt"><code class="xref py py-class docutils literal notranslate"><span class="pre">ImagePrompt</span></code></a> shows, whose URLs it gives a content
+version (<code class="docutils literal notranslate"><span class="pre">?v=...</span></code>).</p>
+<p>Each trial page also carries the next trials’ pages, rendered in advance. When
+the participant answers, the browser swaps in the next trial’s page at once,
+and sends the answers to the server in the background, one at a time and in
+order. The swapped-in page runs as usual, so trial events and page scripts
+need no changes. The server still checks each answer: if it turns one down,
+the browser shows its message and loads that trial again, and drops the
+answers given after it. If the server’s page for a trial differs from the one
+swapped in, for example because it shows something that an earlier answer
+changed, the browser replaces it with the server’s page and logs a warning.</p>
+<p id="prepared-trials-swapped-in">Only a <a class="reference internal" href="../reference/api/modular_page.html#psynet.modular_page.ModularPage" title="psynet.modular_page.ModularPage"><code class="xref py py-class docutils literal notranslate"><span class="pre">ModularPage</span></code></a> whose prompt and control
+allow it is swapped in (a <a class="reference internal" href="../reference/api/page.html#psynet.page.JSPage" title="psynet.page.JSPage"><code class="xref py py-class docutils literal notranslate"><span class="pre">JSPage</span></code></a> stays on screen
+instead; see <a class="reference internal" href="trials/keeping_a_task_on_one_page.html"><span class="doc">Keeping a task on one page</span></a>), which means that they render the same while an
+earlier trial is on screen as when the server serves them, and run as usual
+when swapped in. The built-in <code class="docutils literal notranslate"><span class="pre">Prompt</span></code>, <code class="docutils literal notranslate"><span class="pre">ImagePrompt</span></code>, <code class="docutils literal notranslate"><span class="pre">AudioPrompt</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ColorPrompt</span></code> and <code class="docutils literal notranslate"><span class="pre">MusicNotationPrompt</span></code> allow it, and so do <code class="docutils literal notranslate"><span class="pre">NullControl</span></code>, <code class="docutils literal notranslate"><span class="pre">PushButtonControl</span></code>,
+<code class="docutils literal notranslate"><span class="pre">KeyboardPushButtonControl</span></code>, <code class="docutils literal notranslate"><span class="pre">TextControl</span></code>, <code class="docutils literal notranslate"><span class="pre">RadioButtonControl</span></code>,
+<code class="docutils literal notranslate"><span class="pre">CheckboxControl</span></code>, <code class="docutils literal notranslate"><span class="pre">DropdownControl</span></code>, <code class="docutils literal notranslate"><span class="pre">NumberControl</span></code>, <code class="docutils literal notranslate"><span class="pre">SliderControl</span></code>,
+<code class="docutils literal notranslate"><span class="pre">MultiRatingControl</span></code> and <code class="docutils literal notranslate"><span class="pre">RatingControl</span></code>. A prompt or control of your own
+allows it by setting <code class="docutils literal notranslate"><span class="pre">can_swap_in_advance</span> <span class="pre">=</span> <span class="pre">True</span></code> in its class body; a
+subclass doesn’t inherit the setting, as it may add behaviour that isn’t safe.
+The server must also accept any answer to the trial page, which would
+otherwise be turned down with the next trial already on screen. So a
+<code class="docutils literal notranslate"><span class="pre">RadioButtonControl</span></code>, <code class="docutils literal notranslate"><span class="pre">CheckboxControl</span></code> or <code class="docutils literal notranslate"><span class="pre">DropdownControl</span></code> with
+<code class="docutils literal notranslate"><span class="pre">force_selection=True</span></code> (the default for radio buttons and dropdowns), which
+asks for a missing answer, still waits for the server, and so does a
+<code class="docutils literal notranslate"><span class="pre">NumberControl</span></code>. The server log says why a trial maker’s pages wait.</p>
+<p>The browser also waits for the server as before when:</p>
+<ul class="simple">
+<li><p>a trial’s <code class="docutils literal notranslate"><span class="pre">show_trial</span></code> returns more than one page, or a page with a
+<code class="docutils literal notranslate"><span class="pre">time_limit</span></code>, recording, a full page reload, a <code class="docutils literal notranslate"><span class="pre">session_id</span></code> or
+<code class="docutils literal notranslate"><span class="pre">render_in_advance=False</span></code>;</p></li>
+<li><p>the page has a <code class="docutils literal notranslate"><span class="pre">validate</span></code> function or <code class="docutils literal notranslate"><span class="pre">check_ready_for_response</span></code>;</p></li>
+<li><p>an answer includes a recording or another file to upload;</p></li>
+<li><p>a trial gives feedback, or <code class="docutils literal notranslate"><span class="pre">show_after_trial</span></code> returns a page; the trial
+after it waits for the server;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">check_performance_every_trial</span></code> checks a trial (see
+<a class="reference internal" href="../reference/api/trial/main.html#psynet.trial.main.TrialMaker.should_check_performance_after" title="psynet.trial.main.TrialMaker.should_check_performance_after"><code class="xref py py-meth docutils literal notranslate"><span class="pre">should_check_performance_after()</span></code></a>); the
+trial after it waits for the check, though its files still download early.</p></li>
+</ul>
+<p>Pages directly in the timeline are also shown without waiting; see
+<a class="reference internal" href="writing_a_timeline.html#showing-the-next-page-without-waiting"><span class="std std-ref">Showing the next page without waiting</span></a>.</p>
+<p>Some trial makers can’t prepare trials in advance; see the
+<code class="docutils literal notranslate"><span class="pre">prepare_trials_in_advance</span></code> parameter of
+<a class="reference internal" href="../reference/api/trial/static.html#psynet.trial.static.StaticTrialMaker" title="psynet.trial.static.StaticTrialMaker"><code class="xref py py-class docutils literal notranslate"><span class="pre">StaticTrialMaker</span></code></a>. A page module can keep one
+page on screen for all the trials instead; see
+<a class="reference internal" href="trials/keeping_a_task_on_one_page.html"><span class="doc">Keeping a task on one page</span></a>.
+<a class="reference download internal" download="" href="../_downloads/65fce6bd7bc9e5574eb83ebe7973b261/experiment.py"><code class="xref download docutils literal notranslate"><span class="pre">The</span> <span class="pre">simple</span> <span class="pre">audio</span> <span class="pre">rating</span> <span class="pre">demo</span></code></a>
+downloads its sounds this way, and
+<a class="reference download internal" download="" href="../_downloads/cf0f6df062d82dcd8f88e53461097783/experiment.py"><code class="xref download docutils literal notranslate"><span class="pre">the</span> <span class="pre">rapid</span> <span class="pre">ratings</span> <span class="pre">with</span> <span class="pre">built-in</span> <span class="pre">pages</span> <span class="pre">demo</span></code></a>
+swaps in each picture at once.</p>
+</section>
+<section id="after-the-response">
+<span id="trial-after-the-response"></span><h2>After the response<a class="headerlink" href="#after-the-response" title="Link to this heading">¶</a></h2>
+<p><a class="reference internal" href="../reference/api/trial/main.html#psynet.trial.main.Trial.score_answer" title="psynet.trial.main.Trial.score_answer"><code class="xref py py-meth docutils literal notranslate"><span class="pre">score_answer()</span></code></a> returns the trial’s score, which
+is stored as <code class="docutils literal notranslate"><span class="pre">self.score</span></code>. From <code class="docutils literal notranslate"><span class="pre">demos/experiments/static</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="k">def</span><span class="w"> </span><span class="nf">score_answer</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">answer</span><span class="p">,</span> <span class="n">definition</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">answer</span> <span class="o">==</span> <span class="s2">"Not at all"</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mf">0.0</span>
+        <span class="k">return</span> <span class="mf">1.0</span>
+</pre></div>
+</div>
+<p><a class="reference internal" href="../reference/api/trial/main.html#psynet.trial.main.Trial.show_feedback" title="psynet.trial.main.Trial.show_feedback"><code class="xref py py-meth docutils literal notranslate"><span class="pre">show_feedback()</span></code></a> returns a page shown after the
+response:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">show_feedback</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">experiment</span><span class="p">,</span> <span class="n">participant</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">InfoPage</span><span class="p">(</span><span class="s2">"Correct!"</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">score</span> <span class="k">else</span> <span class="s2">"Incorrect."</span><span class="p">,</span> <span class="n">time_estimate</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>For recordings, return a page with an
+<a class="reference internal" href="../reference/api/modular_page.html#psynet.modular_page.AudioRecordControl" title="psynet.modular_page.AudioRecordControl"><code class="xref py py-class docutils literal notranslate"><span class="pre">AudioRecordControl</span></code></a> or
+<a class="reference internal" href="../reference/api/modular_page.html#psynet.modular_page.VideoRecordControl" title="psynet.modular_page.VideoRecordControl"><code class="xref py py-class docutils literal notranslate"><span class="pre">VideoRecordControl</span></code></a>. To analyze the recording on
+the server, inherit from <a class="reference internal" href="../reference/api/trial/audio.html#psynet.trial.audio.AudioRecordTrial" title="psynet.trial.audio.AudioRecordTrial"><code class="xref py py-class docutils literal notranslate"><span class="pre">AudioRecordTrial</span></code></a> (or
+<a class="reference internal" href="../reference/api/trial/video.html#psynet.trial.video.CameraRecordTrial" title="psynet.trial.video.CameraRecordTrial"><code class="xref py py-class docutils literal notranslate"><span class="pre">CameraRecordTrial</span></code></a>) <em>before</em> the trial class, and
+define <code class="docutils literal notranslate"><span class="pre">analyze_recording</span></code>. With the classes the other way round, the
+analysis never runs. The returned dictionary must include <code class="docutils literal notranslate"><span class="pre">&quot;failed&quot;</span></code>;
+<code class="docutils literal notranslate"><span class="pre">True</span></code> fails the trial. The <code class="docutils literal notranslate"><span class="pre">demos/pipelines/tapping</span></code> demo analyzes each
+tapping recording:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="k">def</span><span class="w"> </span><span class="nf">analyze_recording</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">audio_file</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">output_plot</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="n">info</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_info</span><span class="p">()</span>
+        <span class="n">stim_name</span> <span class="o">=</span> <span class="n">info</span><span class="p">[</span><span class="s2">"stim_name"</span><span class="p">]</span>
+        <span class="n">title_in_graph</span> <span class="o">=</span> <span class="s2">"Participant </span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">participant_id</span><span class="p">)</span>
+        <span class="n">analysis</span> <span class="o">=</span> <span class="n">REPPAnalysis</span><span class="p">(</span><span class="n">config</span><span class="o">=</span><span class="n">sms_tapping</span><span class="p">)</span>
+        <span class="n">output</span><span class="p">,</span> <span class="n">analysis</span><span class="p">,</span> <span class="n">is_failed</span> <span class="o">=</span> <span class="n">analysis</span><span class="o">.</span><span class="n">do_analysis</span><span class="p">(</span>
+            <span class="n">info</span><span class="p">,</span> <span class="n">audio_file</span><span class="p">,</span> <span class="n">title_in_graph</span><span class="p">,</span> <span class="n">output_plot</span>
+        <span class="p">)</span>
+        <span class="n">output</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">output</span><span class="p">,</span> <span class="bp">cls</span><span class="o">=</span><span class="n">NumpySerializer</span><span class="p">)</span>
+        <span class="n">analysis</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">analysis</span><span class="p">,</span> <span class="bp">cls</span><span class="o">=</span><span class="n">NumpySerializer</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">"failed"</span><span class="p">:</span> <span class="n">is_failed</span><span class="p">[</span><span class="s2">"failed"</span><span class="p">],</span>
+            <span class="s2">"reason"</span><span class="p">:</span> <span class="n">is_failed</span><span class="p">[</span><span class="s2">"reason"</span><span class="p">],</span>
+            <span class="s2">"output"</span><span class="p">:</span> <span class="n">output</span><span class="p">,</span>
+            <span class="s2">"analysis"</span><span class="p">:</span> <span class="n">analysis</span><span class="p">,</span>
+            <span class="s2">"stim_name"</span><span class="p">:</span> <span class="n">stim_name</span><span class="p">,</span>
+        <span class="p">}</span>
+</pre></div>
+</div>
+<p>The analysis runs in a background process. By default, feedback waits until
+the trial is finalized (the analysis has finished and <code class="docutils literal notranslate"><span class="pre">on_finalized</span></code> has set
+<code class="docutils literal notranslate"><span class="pre">score</span></code>) or has failed, for example because the analysis rejected the
+recording. In <code class="docutils literal notranslate"><span class="pre">show_feedback</span></code>, check <code class="docutils literal notranslate"><span class="pre">self.failed</span></code> to tell the two apart.
+Results such as <code class="docutils literal notranslate"><span class="pre">self.analysis</span></code> exist only if the analysis ran; for
+recording trials, <code class="docutils literal notranslate"><span class="pre">failed_reason</span> <span class="pre">==</span> <span class="pre">&quot;analysis&quot;</span></code> means it ran and rejected
+the recording.
+Set <code class="docutils literal notranslate"><span class="pre">wait_for_feedback</span> <span class="pre">=</span> <span class="pre">False</span></code> on the trial class to skip waiting; feedback
+may then see a trial whose analysis is still running.</p>
+<p>For a performance check, set <code class="docutils literal notranslate"><span class="pre">check_performance_at_end=True</span></code> or
+<code class="docutils literal notranslate"><span class="pre">check_performance_every_trial=True</span></code> and choose a built-in check with
+<code class="docutils literal notranslate"><span class="pre">performance_check_type</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;score&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;performance&quot;</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">&quot;consistency&quot;</span></code>) and <code class="docutils literal notranslate"><span class="pre">performance_threshold</span></code>. With <code class="docutils literal notranslate"><span class="pre">score_answer</span></code>
+defined, this passes participants whose total score is at least 5:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">CustomTrialMaker</span><span class="p">(</span><span class="n">StaticTrialMaker</span><span class="p">):</span>
+    <span class="n">performance_check_type</span> <span class="o">=</span> <span class="s2">"score"</span>
+    <span class="n">performance_threshold</span> <span class="o">=</span> <span class="mi">5</span>
+
+<span class="n">CustomTrialMaker</span><span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="n">check_performance_at_end</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>PsyNet raises an error if checks are enabled without a
+<code class="docutils literal notranslate"><span class="pre">performance_check_type</span></code> or a custom check. For other rules, override
+<a class="reference internal" href="../reference/api/trial/main.html#psynet.trial.main.NetworkTrialMaker.performance_check" title="psynet.trial.main.NetworkTrialMaker.performance_check"><code class="xref py py-meth docutils literal notranslate"><span class="pre">performance_check()</span></code></a> and return a
+dictionary with <code class="docutils literal notranslate"><span class="pre">score</span></code> and <code class="docutils literal notranslate"><span class="pre">passed</span></code>. To show a page to participants who
+pass, set <code class="docutils literal notranslate"><span class="pre">give_end_feedback_passed</span> <span class="pre">=</span> <span class="pre">True</span></code> and override
+<a class="reference internal" href="../reference/api/trial/main.html#psynet.trial.main.TrialMaker.get_end_feedback_passed_page" title="psynet.trial.main.TrialMaker.get_end_feedback_passed_page"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_end_feedback_passed_page()</span></code></a>. The
+<code class="docutils literal notranslate"><span class="pre">demos/experiments/static</span></code> demo does both:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">AnimalTrialMaker</span><span class="p">(</span><span class="n">StaticTrialMaker</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">performance_check</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">experiment</span><span class="p">,</span> <span class="n">participant</span><span class="p">,</span> <span class="n">participant_trials</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Should return a dict: {"score": float, "passed": bool}"""</span>
+        <span class="n">score</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">failed</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">for</span> <span class="n">trial</span> <span class="ow">in</span> <span class="n">participant_trials</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">trial</span><span class="o">.</span><span class="n">answer</span> <span class="o">==</span> <span class="s2">"Not at all"</span><span class="p">:</span>
+                <span class="n">failed</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">score</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"score"</span><span class="p">:</span> <span class="n">score</span><span class="p">,</span> <span class="s2">"passed"</span><span class="p">:</span> <span class="ow">not</span> <span class="n">failed</span><span class="p">}</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute_performance_reward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">score</span><span class="p">,</span> <span class="n">passed</span><span class="p">):</span>
+        <span class="c1"># At the end of the trial maker, we give the participant 1 dollar for each point.</span>
+        <span class="c1"># This is combined with their trial-level performance reward to give their overall performance reward.</span>
+        <span class="k">return</span> <span class="mf">1.0</span> <span class="o">*</span> <span class="n">score</span>
+
+    <span class="n">give_end_feedback_passed</span> <span class="o">=</span> <span class="kc">True</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_end_feedback_passed_page</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">score</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">InfoPage</span><span class="p">(</span>
+            <span class="n">Markup</span><span class="p">(</span><span class="s2">"You finished the animal questions! Your score was </span><span class="si">{}</span><span class="s2">."</span><span class="p">)</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+                <span class="n">score</span>
+            <span class="p">),</span>
+            <span class="n">time_estimate</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+        <span class="p">)</span>
+</pre></div>
+</div>
+<p>To change what failing participants see, override
+<a class="reference internal" href="../reference/api/trial/main.html#psynet.trial.main.TrialMaker.check_fail_logic" title="psynet.trial.main.TrialMaker.check_fail_logic"><code class="xref py py-meth docutils literal notranslate"><span class="pre">check_fail_logic()</span></code></a>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">fail_trials_on_participant_performance_check</span></code> (default <code class="docutils literal notranslate"><span class="pre">True</span></code>) controls
+whether a failed check also fails the participant’s trials in this trial
+maker. See <a class="reference internal" href="trials/participant_and_trial_failure.html"><span class="doc">Handling failed participants and trials</span></a>.</p>
+</section>
+<section id="trials-without-a-trial-maker">
+<h2>Trials without a trial maker<a class="headerlink" href="#trials-without-a-trial-maker" title="Link to this heading">¶</a></h2>
+<p><a class="reference internal" href="../reference/api/trial/main.html#psynet.trial.main.Trial.cue" title="psynet.trial.main.Trial.cue"><code class="xref py py-meth docutils literal notranslate"><span class="pre">cue()</span></code></a> puts a single trial into the timeline,
+with no trial maker. You then choose the trials yourself with timeline
+constructs such as <a class="reference internal" href="../reference/api/timeline.html#psynet.timeline.for_loop" title="psynet.timeline.for_loop"><code class="xref py py-func docutils literal notranslate"><span class="pre">for_loop()</span></code></a>. The argument is the
+trial’s definition as a <code class="docutils literal notranslate"><span class="pre">dict</span></code>, a function returning one, or a
+<a class="reference internal" href="../reference/api/trial/chain.html#psynet.trial.chain.ChainNode" title="psynet.trial.chain.ChainNode"><code class="xref py py-class docutils literal notranslate"><span class="pre">ChainNode</span></code></a>. In <code class="docutils literal notranslate"><span class="pre">demos/experiments/trial</span></code>, each
+participant rates three randomly sampled words:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">word_ratings</span> <span class="o">=</span> <span class="n">Module</span><span class="p">(</span>
+    <span class="s2">"word_ratings"</span><span class="p">,</span>
+    <span class="c1"># Randomly sample three words from the word list.</span>
+    <span class="n">for_loop</span><span class="p">(</span>
+        <span class="n">iterate_over</span><span class="o">=</span><span class="k">lambda</span><span class="p">:</span> <span class="n">random</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">WORDS</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
+        <span class="n">logic</span><span class="o">=</span><span class="k">lambda</span> <span class="n">word</span><span class="p">:</span> <span class="n">RateTrial</span><span class="o">.</span><span class="n">cue</span><span class="p">(</span>
+            <span class="p">{</span>
+                <span class="s2">"word"</span><span class="p">:</span> <span class="n">word</span><span class="p">,</span>
+            <span class="p">}</span>
+        <span class="p">),</span>
+        <span class="n">time_estimate_per_iteration</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+    <span class="p">),</span>
+<span class="p">)</span>
+
+
+</pre></div>
+</div>
+<p>With a node, the trial takes the node’s definition and can use its assets
+through <code class="docutils literal notranslate"><span class="pre">self.node.assets</span></code>. Pass the nodes to the enclosing
+<a class="reference internal" href="../reference/api/timeline.html#psynet.timeline.Module" title="psynet.timeline.Module"><code class="xref py py-class docutils literal notranslate"><span class="pre">Module</span></code></a>; functions inside the module can then take a
+<code class="docutils literal notranslate"><span class="pre">nodes</span></code> argument. From <code class="docutils literal notranslate"><span class="pre">demos/experiments/trial_2</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">NODES</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">Node</span><span class="p">(</span>
+        <span class="n">definition</span><span class="o">=</span><span class="p">{</span>
+            <span class="s2">"frequency_gradient"</span><span class="p">:</span> <span class="n">frequency_gradient</span><span class="p">,</span>
+            <span class="s2">"start_frequency"</span><span class="p">:</span> <span class="n">start_frequency</span><span class="p">,</span>
+            <span class="s2">"frequencies"</span><span class="p">:</span> <span class="p">[</span><span class="n">start_frequency</span> <span class="o">+</span> <span class="n">i</span> <span class="o">*</span> <span class="n">frequency_gradient</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">)],</span>
+        <span class="p">},</span>
+        <span class="n">assets</span><span class="o">=</span><span class="p">{</span>
+            <span class="s2">"stimulus"</span><span class="p">:</span> <span class="n">asset</span><span class="p">(</span>
+                <span class="n">synth_stimulus</span><span class="p">,</span>
+                <span class="n">extension</span><span class="o">=</span><span class="s2">".wav"</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">},</span>
+    <span class="p">)</span>
+    <span class="k">for</span> <span class="n">frequency_gradient</span> <span class="ow">in</span> <span class="p">[</span><span class="o">-</span><span class="mi">100</span><span class="p">,</span> <span class="o">-</span><span class="mi">50</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">100</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">start_frequency</span> <span class="ow">in</span> <span class="p">[</span><span class="o">-</span><span class="mi">100</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">]</span>
+<span class="p">]</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">RateTrial</span><span class="p">(</span><span class="n">Trial</span><span class="p">):</span>
+    <span class="n">time_estimate</span> <span class="o">=</span> <span class="mi">5</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">show_trial</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">experiment</span><span class="p">,</span> <span class="n">participant</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">ModularPage</span><span class="p">(</span>
+            <span class="s2">"audio_rating"</span><span class="p">,</span>
+            <span class="n">AudioPrompt</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">node</span><span class="o">.</span><span class="n">assets</span><span class="p">[</span><span class="s2">"stimulus"</span><span class="p">],</span>
+                <span class="n">text</span><span class="o">=</span><span class="s2">"How happy is the following word?"</span><span class="p">,</span>
+                <span class="n">show_playing</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="p">),</span>
+            <span class="n">PushButtonControl</span><span class="p">(</span>
+                <span class="p">[</span><span class="s2">"Not at all"</span><span class="p">,</span> <span class="s2">"A little"</span><span class="p">,</span> <span class="s2">"Very much"</span><span class="p">],</span>
+                <span class="n">arrange_vertically</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="p">),</span>
+        <span class="p">)</span>
+
+
+<span class="n">audio_ratings</span> <span class="o">=</span> <span class="n">Module</span><span class="p">(</span>
+    <span class="s2">"audio_ratings"</span><span class="p">,</span>
+    <span class="c1"># Deliver 5 random samples from the stimulus set.</span>
+    <span class="n">for_loop</span><span class="p">(</span>
+        <span class="n">iterate_over</span><span class="o">=</span><span class="k">lambda</span> <span class="n">nodes</span><span class="p">:</span> <span class="n">random</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">nodes</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span>
+        <span class="n">logic</span><span class="o">=</span><span class="k">lambda</span> <span class="n">node</span><span class="p">:</span> <span class="n">RateTrial</span><span class="o">.</span><span class="n">cue</span><span class="p">(</span><span class="n">node</span><span class="p">),</span>
+        <span class="n">time_estimate_per_iteration</span><span class="o">=</span><span class="n">RateTrial</span><span class="o">.</span><span class="n">time_estimate</span><span class="p">,</span>
+        <span class="n">expected_repetitions</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="n">nodes</span><span class="o">=</span><span class="n">NODES</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+</pre></div>
+</div>
+<p>Without nodes, pass trial-specific assets to <code class="docutils literal notranslate"><span class="pre">cue</span></code> with <code class="docutils literal notranslate"><span class="pre">assets</span></code>. This
+suits externally hosted and on-demand assets, as in
+<code class="docutils literal notranslate"><span class="pre">demos/experiments/trial_3</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">audio_ratings</span> <span class="o">=</span> <span class="n">Module</span><span class="p">(</span>
+    <span class="s2">"audio_ratings"</span><span class="p">,</span>
+    <span class="c1"># Deliver 5 trials with randomly sampled parameters.</span>
+    <span class="n">for_loop</span><span class="p">(</span>
+        <span class="n">iterate_over</span><span class="o">=</span><span class="k">lambda</span><span class="p">:</span> <span class="p">[</span>
+            <span class="p">{</span>
+                <span class="s2">"frequency_gradient"</span><span class="p">:</span> <span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="o">-</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">),</span>
+                <span class="s2">"start_frequency"</span><span class="p">:</span> <span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="o">-</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">),</span>
+            <span class="p">}</span>
+            <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+        <span class="p">],</span>
+        <span class="n">logic</span><span class="o">=</span><span class="k">lambda</span> <span class="n">definition</span><span class="p">:</span> <span class="n">RateTrial</span><span class="o">.</span><span class="n">cue</span><span class="p">(</span>
+            <span class="n">definition</span><span class="p">,</span>
+            <span class="n">assets</span><span class="o">=</span><span class="p">{</span>
+                <span class="s2">"audio"</span><span class="p">:</span> <span class="n">asset</span><span class="p">(</span><span class="n">synth_stimulus</span><span class="p">,</span> <span class="n">extension</span><span class="o">=</span><span class="s2">".wav"</span><span class="p">,</span> <span class="n">on_demand</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+            <span class="p">},</span>
+        <span class="p">),</span>
+        <span class="n">time_estimate_per_iteration</span><span class="o">=</span><span class="n">RateTrial</span><span class="o">.</span><span class="n">time_estimate</span><span class="p">,</span>
+    <span class="p">),</span>
+<span class="p">)</span>
+
+
+</pre></div>
+</div>
+<p>To create related database records in the same transaction as the trial, pass
+an <code class="docutils literal notranslate"><span class="pre">on_trial_created</span></code> callback, and pass request-local values for it through
+<code class="docutils literal notranslate"><span class="pre">creation_context</span></code>. Assign relationships in the callback rather than IDs,
+because the trial’s database ID may not exist until the transaction flushes.
+If the callback raises an exception, the trial and the related records are
+both rolled back. Passing <code class="docutils literal notranslate"><span class="pre">creation_context</span></code> without <code class="docutils literal notranslate"><span class="pre">on_trial_created</span></code>
+raises an error. <code class="docutils literal notranslate"><span class="pre">demos/features/trial_cue_adaptive</span></code> uses this for a
+participant-level staircase inside a <a class="reference internal" href="../reference/api/timeline.html#psynet.timeline.while_loop" title="psynet.timeline.while_loop"><code class="xref py py-func docutils literal notranslate"><span class="pre">while_loop()</span></code></a>; the
+<a class="reference internal" href="../skills/make-experiment-adaptive.html"><span class="doc">Make an experiment adaptive</span></a> skill describes the recommended
+approach to adaptive designs.</p>
+<p>In group games, cued trials can be the rounds. Set <code class="docutils literal notranslate"><span class="pre">sync_group_type</span></code> on
+the trial class and cue it inside a <a class="reference internal" href="../reference/api/timeline.html#psynet.timeline.Module" title="psynet.timeline.Module"><code class="xref py py-class docutils literal notranslate"><span class="pre">Module</span></code></a>:
+<code class="docutils literal notranslate"><span class="pre">cue</span></code> numbers each group’s rounds by itself, and the trials that the
+members of a group cue in one round share one
+<a class="reference internal" href="../reference/api/sync.html#psynet.sync.SyncGroupRound" title="psynet.sync.SyncGroupRound"><code class="xref py py-class docutils literal notranslate"><span class="pre">SyncGroupRound</span></code></a>, whose <code class="docutils literal notranslate"><span class="pre">var</span></code> holds the group’s
+results. Each trial records the group, the player’s role and the round.
+<code class="docutils literal notranslate"><span class="pre">definition</span></code> can then be a function of <code class="docutils literal notranslate"><span class="pre">group</span></code> and <code class="docutils literal notranslate"><span class="pre">round</span></code>, called
+once per group and round. <code class="docutils literal notranslate"><span class="pre">round=</span></code> overrides the automatic round in the
+rare cases that need it. See <a class="reference internal" href="multiplayer/synchronization.html#rounds-cued-trials"><span class="std std-ref">Rounds of cued trials</span></a>.</p>
+<p>A trial maker is the better choice when trials should be balanced across
+nodes or participants, when chains develop across participants, or when you
+need performance checks or trial-based recruitment.</p>
+</section>
+<section id="where-the-data-goes">
+<h2>Where the data goes<a class="headerlink" href="#where-the-data-goes" title="Link to this heading">¶</a></h2>
+<p>Nodes and trials are database rows, so you can inspect them in the dashboard’s
+database view while the experiment runs, and query them in code:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">StaticNode</span><span class="o">.</span><span class="n">query</span><span class="o">.</span><span class="n">filter_by</span><span class="p">(</span><span class="n">trial_maker_id</span><span class="o">=</span><span class="s2">"ratings"</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<span class="n">trial</span><span class="o">.</span><span class="n">node</span>
+<span class="n">node</span><span class="o">.</span><span class="n">all_trials</span>
+<span class="n">participant</span><span class="o">.</span><span class="n">all_trials</span>
+</pre></div>
+</div>
+<p><a class="reference internal" href="../reference/api/experiment.html#psynet.experiment.get_trial_maker" title="psynet.experiment.get_trial_maker"><code class="xref py py-func docutils literal notranslate"><span class="pre">psynet.experiment.get_trial_maker()</span></code></a> returns a trial maker by its
+<code class="docutils literal notranslate"><span class="pre">id_</span></code>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="../reference/api/trial/static.html"><span class="doc">Static</span></a> and <a class="reference internal" href="../reference/api/trial/main.html"><span class="doc">Main</span></a> in
+the API reference.</p>
+</div>
+</section>
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="pages/unity_integration.html" rel="prev"><span>Previous</span><b>Unity integration</b></a><a class="next" href="trials/keeping_a_task_on_one_page.html" rel="next"><span>Next</span><b>Keeping a task on one page</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#how-it-works">How it works</a></li>
+<li><a class="reference internal" href="#what-the-trial-adds">What the trial adds</a></li>
+<li><a class="reference internal" href="#choosing-the-next-node">Choosing the next node</a><ul>
+<li><a class="reference internal" href="#trial-order">Trial order</a></li>
+<li><a class="reference internal" href="#keeping-selection-fast">Keeping selection fast</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#pages-between-trials">Pages between trials</a></li>
+<li><a class="reference internal" href="#showing-the-next-trials-without-waiting">Showing the next trials without waiting</a></li>
+<li><a class="reference internal" href="#after-the-response">After the response</a></li>
+<li><a class="reference internal" href="#trials-without-a-trial-maker">Trials without a trial maker</a></li>
+<li><a class="reference internal" href="#where-the-data-goes">Where the data goes</a></li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/code/writing_a_trial_maker.rst">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../introduction/index.html">About</a>
+    <a href="../introduction/team.html">Team</a>
+    <a href="../introduction/citing.html">Cite</a>
+    <a href="../developer/index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

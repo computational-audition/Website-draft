@@ -1,0 +1,75 @@
+/* Styles for particular pages. The theme (docs/_theme/psynet) styles everything else. */
+
+.research-list {
+  list-style: none !important;
+  padding-left: 0 !important;
+}
+
+.research-list li {
+  margin-bottom: 0.8rem;
+  padding-left: 1.5em;
+  text-indent: -1.5em;
+  overflow-wrap: anywhere;
+}
+
+/* Drawings from the illustration directive (_ext/illustration.py). */
+.illustration svg {
+  display: block;
+  width: 100%;
+  max-width: 26rem;
+  height: auto;
+}
+
+/* A drawing as wide as the text stands on a pale ground. Small screens scroll it. */
+.illustration:has(> .wide) {
+  margin-block: 30px;
+  padding: 20px 24px;
+  border-radius: 22px;
+  background: var(--pale);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.illustration > .wide {
+  min-width: 580px;
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.doors > li {
+  display: flex;
+  flex-direction: column;
+}
+
+.doors .illustration {
+  order: -1;
+  margin-bottom: 14px;
+}
+
+.doors .illustration svg {
+  max-width: 300px;
+  margin-inline: auto;
+}
+
+/* The parts of a drawing appear one after another (_static/js/illustrations.js). */
+@media screen and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .illustration :is(.in, .go) {
+    animation: drawing-in 0.45s calc(var(--i) * 0.16s + 0.1s) both;
+  }
+
+  .illustration .go {
+    animation-duration: 0.9s;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1);
+  }
+
+  .illustration:not(.seen) :is(.in, .go) {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes drawing-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--x, 0), var(--y, 0));
+  }
+}

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Testing front-end logic | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=c601f6da" />
+<script src="../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../_static/site.js" defer></script>
+<script src="../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../genindex.html">
+<link rel="search" title="Search" href="../search.html">
+<link rel="next" title="Testing scalability" href="scalability.html">
+<link rel="prev" title="Testing back-end logic" href="backend.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../learn.html">Learn</a>
+    <a href="../build.html" aria-current="true">Build</a>
+    <a href="../run.html">Run</a>
+    <a href="../demos/index.html">Demos</a>
+    <a href="../reference/index.html">Reference</a>
+    <a href="../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="test/frontend.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../learn.html">Learn</a><a href="../build.html">Build</a><a href="../run.html">Run</a><a href="../demos/index.html">Demos</a><a href="../reference/index.html">Reference</a><a href="../whats_new/index.html">What's new</a></div>
+  <div><a href="../developer/index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Build<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Build"><a class="top" href="../build.html">Build</a><ul>
+      <li><a href="../design/index.html">Design</a></li>
+      <li><a href="../code/index.html">Code</a></li>
+      <li class="open"><a href="index.html">Test</a><ul>
+      <li><a href="backend.html">Testing back-end logic</a></li>
+      <li><a href="#" aria-current="page">Testing front-end logic</a></li>
+      <li><a href="scalability.html">Testing scalability</a></li>
+      <li><a href="sqlalchemy_profiling.html">SQLAlchemy profiling</a></li>
+      <li><a href="audits.html">Audits</a></li>
+      <li><a href="audit_reference.html">Audit reference</a></li></ul></li>
+      <li><a href="../skills/index.html">Agent Skills</a></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../build.html">Build</a><span aria-hidden="true">/</span><a href="index.html">Testing experiments</a></nav>
+  <article class="doc" role="main">
+  <section id="testing-front-end-logic">
+<h1>Testing front-end logic<a class="headerlink" href="#testing-front-end-logic" title="Link to this heading">¶</a></h1>
+<p>The front end is what runs in the participant’s browser: how pages are laid
+out, how controls behave, and how media play and record. <a class="reference internal" href="backend.html"><span class="doc">Bots</span></a> don’t display pages, so front-end behavior needs testing in a
+real browser.</p>
+<div class="illustration"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 234" class="wide" role="img" aria-label="A test drives a real browser: it clicks, checks what appears, and tries a phone too" font-family="Inter, system-ui, sans-serif">
+  <g class="in" style="--i:0">
+    <rect x="24" y="16" width="306" height="166" rx="14" fill="var(--raised, #fff)"/>
+    <circle cx="40" cy="31" r="3.4" fill="var(--line, #c9c9cd)"/>
+    <circle cx="51" cy="31" r="3.4" fill="var(--line, #c9c9cd)"/>
+    <circle cx="62" cy="31" r="3.4" fill="var(--line, #c9c9cd)"/>
+    <text x="177" y="70" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink, #1b1b1d)">How pleasant is this sound?</text>
+    <path d="M127 99.1V105M133.2 98.8V105.3M139.5 94.4V109.7M145.8 98.1V106M152 90.3V113.8M158.2 98V106.1M164.5 88.1V116M170.8 94.7V109.4M177 88.2V115.9M183.2 92.1V112M189.5 90.5V113.6M195.8 91.3V112.8M202 94.2V109.9M208.2 92.8V111.3M214.5 98.1V106M220.8 96.4V107.7M227 101V103.1" fill="none" stroke="#009fe3" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="113" cy="142" r="12" fill="var(--button, #ececee)"/>
+    <circle cx="145" cy="142" r="12" fill="var(--button, #ececee)"/>
+    <circle cx="177" cy="142" r="12" fill="var(--button, #ececee)"/>
+    <circle cx="209" cy="142" r="12" fill="var(--ink, #1b1b1d)"/>
+    <circle cx="241" cy="142" r="12" fill="var(--button, #ececee)"/>
+    <path d="M212 146l0 26 7-7 5 11 6-3-5-10 9-1Z" fill="var(--ink, #1b1b1d)" stroke="var(--raised, #fff)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="177" y="212" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink, #1b1b1d)">A real browser</text>
+  <g class="in" style="--i:1">
+    <rect x="356" y="16" width="98" height="166" rx="19" fill="var(--ink, #1b1b1d)"/>
+    <rect x="361" y="21" width="88" height="156" rx="15" fill="var(--raised, #fff)"/>
+    <text x="405" y="62" font-size="11" font-weight="600" text-anchor="middle" fill="var(--ink, #1b1b1d)">How pleasant</text>
+    <text x="405" y="76.3" font-size="11" font-weight="600" text-anchor="middle" fill="var(--ink, #1b1b1d)">is this sound?</text>
+    <path d="M382 95.9V100.2M387.8 94.7V101.4M393.5 89.7V106.4M399.2 94V102.1M405 87V109.1M410.8 94.8V101.3M416.5 89.5V106.6M422.2 95.1V101M428 95.8V100.3" fill="none" stroke="#009fe3" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="377" cy="128" r="5.5" fill="var(--button, #ececee)"/>
+    <circle cx="391" cy="128" r="5.5" fill="var(--button, #ececee)"/>
+    <circle cx="405" cy="128" r="5.5" fill="var(--button, #ececee)"/>
+    <circle cx="419" cy="128" r="5.5" fill="var(--ink, #1b1b1d)"/>
+    <circle cx="433" cy="128" r="5.5" fill="var(--button, #ececee)"/>
+    <rect x="371" y="150" width="68" height="14" rx="7" fill="var(--ink, #1b1b1d)"/>
+  </g>
+  <text x="405" y="212" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink, #1b1b1d)">A phone</text>
+  <g class="in" style="--i:2">
+    <path d="M485 47l3.6 3.8 7 -8" fill="none" stroke="#009640" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="508" y="52" font-size="14" fill="var(--ink, #1b1b1d)">Next waits for an answer</text>
+  </g>
+  <g class="in" style="--i:3">
+    <path d="M485 81l3.6 3.8 7 -8" fill="none" stroke="#009640" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="508" y="86" font-size="14" fill="var(--ink, #1b1b1d)">The sound plays to the end</text>
+  </g>
+  <g class="in" style="--i:4">
+    <path d="M485 115l3.6 3.8 7 -8" fill="none" stroke="#009640" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="508" y="120" font-size="14" fill="var(--ink, #1b1b1d)">Everything fits the screen</text>
+  </g>
+  <g class="in" style="--i:5">
+    <path d="M485 149l3.6 3.8 7 -8" fill="none" stroke="#009640" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="508" y="154" font-size="14" fill="var(--ink, #1b1b1d)">The answer is saved</text>
+  </g>
+</svg>
+</div><section id="taking-the-experiment-yourself">
+<h2>Taking the experiment yourself<a class="headerlink" href="#taking-the-experiment-yourself" title="Link to this heading">¶</a></h2>
+<p>Run <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code> and take the experiment as a participant would,
+on a laptop and, unless the experiment excludes them, on a phone. Read
+every instruction, try each kind of response, and check that the time
+estimate is realistic.</p>
+</section>
+<section id="automated-browser-tests">
+<h2>Automated browser tests<a class="headerlink" href="#automated-browser-tests" title="Link to this heading">¶</a></h2>
+<p>A browser test drives a real browser through the experiment with
+<a class="reference external" href="https://playwright.dev/">Playwright</a>. It is stored with the experiment as
+<code class="docutils literal notranslate"><span class="pre">tests/participant-flow.spec.js</span></code> and runs against a local server started
+with <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span> <span class="pre">--no-browsers</span></code>. A useful test checks what the participant
+experiences, not only that each page can be passed: controls that should be
+enabled or disabled, feedback and validation messages, transitions between
+trials, and the saved responses.</p>
+<p>Coding agents write these tests using the <code class="docutils literal notranslate"><span class="pre">playwright-testing</span></code> skill,
+which <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">setup</span></code> installs in the experiment directory.</p>
+<p>To install Playwright in the experiment directory:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>npm<span class="w"> </span>init<span class="w"> </span>-y
+npm<span class="w"> </span>install<span class="w"> </span>--save-dev<span class="w"> </span>@playwright/test
+npx<span class="w"> </span>playwright<span class="w"> </span>install<span class="w"> </span>chromium
+</pre></div>
+</div>
+<p>Then start <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span> <span class="pre">--no-browsers</span></code> in one terminal and run
+<code class="docutils literal notranslate"><span class="pre">npx</span> <span class="pre">playwright</span> <span class="pre">test</span></code> in another.</p>
+</section>
+<section id="waiting-for-the-next-page">
+<h2>Waiting for the next page<a class="headerlink" href="#waiting-for-the-next-page" title="Link to this heading">¶</a></h2>
+<p>When a timeline page is ready for the participant, PsyNet sets
+<code class="docutils literal notranslate"><span class="pre">data-page-ready=&quot;true&quot;</span></code> on its <code class="docutils literal notranslate"><span class="pre">#main-body</span></code> element. After a click on
+<em>Next</em>, the old page keeps that attribute until the server replies, so a
+test also waits for <code class="docutils literal notranslate"><span class="pre">window.pageUuid</span></code>, which differs on every timeline
+page, to change:</p>
+<div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="kd">const</span><span class="w"> </span><span class="nx">oldUuid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">page</span><span class="p">.</span><span class="nx">evaluate</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nb">window</span><span class="p">.</span><span class="nx">pageUuid</span><span class="p">);</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">page</span><span class="p">.</span><span class="nx">locator</span><span class="p">(</span><span class="s2">"#next-button"</span><span class="p">).</span><span class="nx">click</span><span class="p">();</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">page</span><span class="p">.</span><span class="nx">waitForFunction</span><span class="p">(</span>
+<span class="w">  </span><span class="p">(</span><span class="nx">uuid</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span>
+<span class="w">    </span><span class="nb">window</span><span class="p">.</span><span class="nx">pageUuid</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="nx">uuid</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+<span class="w">    </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s2">"main-body"</span><span class="p">)</span><span class="o">?</span><span class="p">.</span><span class="nx">dataset</span><span class="p">.</span><span class="nx">pageReady</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"true"</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">oldUuid</span><span class="p">,</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="layout-checks">
+<h2>Layout checks<a class="headerlink" href="#layout-checks" title="Link to this heading">¶</a></h2>
+<p>Every participant page provides <code class="docutils literal notranslate"><span class="pre">psynetLayout.check()</span></code>, which returns a
+list of layout problems on the page as displayed. It detects:</p>
+<ul class="simple">
+<li><p>pages rendered in quirks mode instead of standards mode;</p></li>
+<li><p>percentage heights declared against auto-height parents, which don’t
+take effect;</p></li>
+<li><p>content wider than the window;</p></li>
+<li><p>response controls that can only be reached by scrolling, or that overlap
+the footer;</p></li>
+<li><p>pages that scroll although they are meant to fit the window.</p></li>
+</ul>
+<p>A browser test calls it on each page once the page is ready, and expects an
+empty list:</p>
+<div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="kd">const</span><span class="w"> </span><span class="nx">violations</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">page</span><span class="p">.</span><span class="nx">evaluate</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nb">window</span><span class="p">.</span><span class="nx">psynetLayout</span><span class="p">.</span><span class="nx">check</span><span class="p">());</span>
+<span class="nx">expect</span><span class="p">(</span><span class="nx">violations</span><span class="p">).</span><span class="nx">toEqual</span><span class="p">([]);</span>
+</pre></div>
+</div>
+<p>Run the checks at a laptop size (1280×720) and, if the experiment allows
+phones, at a phone size (375×780). Bots don’t render a layout, so only a
+browser test runs these checks.</p>
+<p>Pages that are meant to be taller than the window should declare
+<code class="docutils literal notranslate"><span class="pre">expect_scrolling</span></code>; otherwise a scrollbar counts as a problem. Pass it to
+the page constructor:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">InfoPage</span><span class="p">(</span><span class="n">long_briefing_text</span><span class="p">,</span> <span class="n">time_estimate</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">expect_scrolling</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>or set it on a custom page class:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">MyLongPage</span><span class="p">(</span><span class="n">Page</span><span class="p">):</span>
+    <span class="n">expect_scrolling</span> <span class="o">=</span> <span class="kc">True</span>
+</pre></div>
+</div>
+<p>Passing <code class="docutils literal notranslate"><span class="pre">expect_scrolling=False</span></code> to the constructor overrides a class-level
+<code class="docutils literal notranslate"><span class="pre">True</span></code>, for example when a normally long page is created in a short
+variant. The bundled consent pages already declare it. The attribute only
+affects these checks; it doesn’t change what participants see.</p>
+</section>
+<section id="screenshots-and-video">
+<h2>Screenshots and video<a class="headerlink" href="#screenshots-and-video" title="Link to this heading">¶</a></h2>
+<p>The same browser tests can take screenshots and record a video of a
+participant’s session (the <code class="docutils literal notranslate"><span class="pre">record-participant-video</span></code> skill). An
+<a class="reference internal" href="audits.html"><span class="doc">audit</span></a> includes them in its Screenshots and Participant video
+sections, so that a reviewer can see the experiment without running it.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>The <a class="reference internal" href="../skills/playwright-testing.html"><span class="doc">Playwright testing</span></a> and <a class="reference internal" href="../skills/record-participant-video.html"><span class="doc">Record participant visual evidence</span></a> skills.</p>
+</div>
+</section>
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="backend.html" rel="prev"><span>Previous</span><b>Testing back-end logic</b></a><a class="next" href="scalability.html" rel="next"><span>Next</span><b>Testing scalability</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#taking-the-experiment-yourself">Taking the experiment yourself</a></li>
+<li><a class="reference internal" href="#automated-browser-tests">Automated browser tests</a></li>
+<li><a class="reference internal" href="#waiting-for-the-next-page">Waiting for the next page</a></li>
+<li><a class="reference internal" href="#layout-checks">Layout checks</a></li>
+<li><a class="reference internal" href="#screenshots-and-video">Screenshots and video</a></li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/test/frontend.rst">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../introduction/index.html">About</a>
+    <a href="../introduction/team.html">Team</a>
+    <a href="../introduction/citing.html">Cite</a>
+    <a href="../developer/index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

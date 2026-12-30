@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Prolific &#8212; PsyNet documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/demo_carousel.css?v=9d2f2d60" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=501727f4" />
+  
+  
+  <script defer src="../../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=eef4a3d2"></script>
+    <script src="../../_static/tabs.js?v=3ee01567"></script>
+    <script src="../../_static/js/demo_carousel.js?v=30ba205a"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'deploy/recruiters/prolific';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/js/custom.js?v=ca86d9ac"></script>
+    <link rel="icon" href="../../_static/psynet.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="CINT (Lucid)" href="cint.html" />
+    <link rel="prev" title="Choosing a recruiter" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">PsyNet documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../how_deployment_works.html">How deployment works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../setting_up_a_server.html">Setting up a server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../running_a_study.html">Running a study</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Choosing a recruiter</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Prolific</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cint.html">CINT (Lucid)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lab_recruiter.html">Lab Recruiter</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../reference/index.html">Deployment reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/ssh_server.html">SSH servers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/aws_automatic_provisioning.html">AWS automatic provisioning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/manual_server_setup.html">Manual server setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/deploy_tokens.html">Deploy tokens</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/deploy_from_archive.html">Deploying from archive</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/ad_page.html">The ad page</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/deployment_monitor.html">Deployment monitor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/errors.html">Error logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/setting_up_slack.html">Setting up Slack notifications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/troubleshooting.html">Troubleshooting deployments</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Deploying experiments</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Choosing a recruiter</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Prolific</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="prolific">
+<span id="lab-deployment-prolific"></span><h1>Prolific<a class="headerlink" href="#prolific" title="Link to this heading">#</a></h1>
+<p><a class="reference external" href="https://www.prolific.com/">Prolific</a> is a paid service that sources
+online participants for research studies. PsyNet creates a study on
+Prolific when you deploy, pays participants through it, and completes
+their submissions automatically. Prolific has no sandbox mode; pilot with
+the <code class="docutils literal notranslate"><span class="pre">generic</span></code> recruiter instead (see <a class="reference internal" href="../running_a_study.html"><span class="doc">Running a study</span></a>).</p>
+<section id="account-and-credentials">
+<h2>Account and credentials<a class="headerlink" href="#account-and-credentials" title="Link to this heading">#</a></h2>
+<p>Create an account on the <a class="reference external" href="https://www.prolific.com/">Prolific website</a>
+and add funds. Then create an API token: in Prolific, open
+<strong>Settings</strong>, and under <strong>Developer tools</strong> click <strong>Go to API token
+page</strong>. Add the token, the workspace, and the project to
+<code class="docutils literal notranslate"><span class="pre">~/.dallingerconfig</span></code>:</p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="k">[Prolific]</span>
+<span class="na">prolific_api_token</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">xxxxxxx</span>
+<span class="na">prolific_workspace</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">your-workspace</span>
+<span class="na">prolific_project</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">your-project</span>
+</pre></div>
+</div>
+<p>The workspace must exist already; Dallinger creates the project in it if it
+doesn’t exist.</p>
+<div class="lab-note admonition">
+<p class="admonition-title">In a lab</p>
+<p>A lab usually shares one Prolific workspace. Ask the administrator which
+workspace to use and check its balance. Create a project named after
+you, for example <code class="docutils literal notranslate"><span class="pre">Your</span> <span class="pre">Name</span> <span class="pre">Experiments</span></code>, so lab members can tell whose
+studies are whose.</p>
+<img alt="Choosing a Prolific workspace" src="../../_images/choose-workspace.png" style="width: 8.5in;" />
+<img alt="Creating a Prolific project" src="../../_images/new-project.png" style="width: 8.5in;" />
+</div>
+</section>
+<section id="experiment-configuration">
+<h2>Experiment configuration<a class="headerlink" href="#experiment-configuration" title="Link to this heading">#</a></h2>
+<p>Set these keys in <code class="docutils literal notranslate"><span class="pre">config.txt</span></code> (or on the <code class="docutils literal notranslate"><span class="pre">Experiment</span></code> class; see
+<a class="reference internal" href="../../reference/configuration.html"><span class="doc">Configuration</span></a>):</p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="k">[Prolific]</span>
+<span class="na">recruiter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">prolific</span>
+<span class="na">currency</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">£</span>
+<span class="na">wage_per_hour</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">9</span>
+<span class="na">base_payment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">4.95</span>
+<span class="na">prolific_estimated_completion_minutes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">33</span>
+<span class="na">prolific_screen_out_slots</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">100</span>
+<span class="na">auto_recruit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">false</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">currency</span></code>: Prolific normally pays in British pounds. Contact Prolific
+support for other currencies.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">wage_per_hour</span></code>: in the same currency. At the time of writing (August
+2025), Prolific’s minimum is £6.00/hour and its recommendation is at
+least £9.00/hour. Prolific checks the wage against the median completion
+time of your participants while the study runs.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">base_payment</span></code> and <code class="docutils literal notranslate"><span class="pre">prolific_estimated_completion_minutes</span></code>: copy
+them from <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">estimate</span></code> (see
+<a class="reference internal" href="../running_a_study.html"><span class="doc">Running a study</span></a>). Prolific checks that they combine to an
+acceptable hourly wage.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">prolific_screen_out_slots</span></code>: required while
+<code class="docutils literal notranslate"><span class="pre">prolific_pay_unsuccessful</span></code> is true (the default); deployment fails
+without it. It caps automatic screen-out spending; a common choice is
+10 times <code class="docutils literal notranslate"><span class="pre">initial_recruitment_size</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">auto_recruit</span></code>: <code class="docutils literal notranslate"><span class="pre">false</span></code> means you add places on Prolific yourself.</p></li>
+</ul>
+<p>Put the duration and the hourly wage in the study title, for example
+“Organ chords experiment (headphones required, Chrome browser, 30
+minutes, £10/hour payment)”. General title guidance is in
+<a class="reference internal" href="../running_a_study.html"><span class="doc">Running a study</span></a>.</p>
+<section id="configuring-from-experiment-py">
+<h3>Configuring from <code class="docutils literal notranslate"><span class="pre">experiment.py</span></code><a class="headerlink" href="#configuring-from-experiment-py" title="Link to this heading">#</a></h3>
+<p>Some labs keep the Prolific settings in a helper function at the top of
+<code class="docutils literal notranslate"><span class="pre">experiment.py</span></code>. <code class="docutils literal notranslate"><span class="pre">get_prolific_settings()</span></code> is not part of PsyNet; you
+write it yourself:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">psynet.experiment</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">get_prolific_settings</span><span class="p">():</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"qualification_prolific_en.json"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">qualification</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">f</span><span class="p">))</span>
+
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"recruiter"</span><span class="p">:</span> <span class="s2">"prolific"</span><span class="p">,</span>
+        <span class="s2">"currency"</span><span class="p">:</span> <span class="s2">"£"</span><span class="p">,</span>
+        <span class="s2">"wage_per_hour"</span><span class="p">:</span> <span class="mi">9</span><span class="p">,</span>
+        <span class="s2">"base_payment"</span><span class="p">:</span> <span class="mf">4.95</span><span class="p">,</span>
+        <span class="s2">"prolific_estimated_completion_minutes"</span><span class="p">:</span> <span class="mi">33</span><span class="p">,</span>
+        <span class="s2">"prolific_recruitment_config"</span><span class="p">:</span> <span class="n">qualification</span><span class="p">,</span>
+        <span class="c1"># Required while prolific_pay_unsuccessful is true (the default).</span>
+        <span class="s2">"prolific_screen_out_slots"</span><span class="p">:</span> <span class="mi">50</span><span class="p">,</span>
+        <span class="s2">"auto_recruit"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="p">}</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Exp</span><span class="p">(</span><span class="n">psynet</span><span class="o">.</span><span class="n">experiment</span><span class="o">.</span><span class="n">Experiment</span><span class="p">):</span>
+    <span class="n">config</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="o">**</span><span class="n">get_prolific_settings</span><span class="p">(),</span>
+        <span class="s2">"initial_recruitment_size"</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span>
+        <span class="s2">"title"</span><span class="p">:</span> <span class="s2">"Imitate rhythms (Chrome browser, ~15 mins, £9/hour)"</span><span class="p">,</span>
+        <span class="s2">"description"</span><span class="p">:</span> <span class="p">(</span>
+            <span class="s2">"This is a speaking experiment that needs to be done in a quiet "</span>
+            <span class="s2">"place WITHOUT headphones. You will be asked to imitate rhythms. "</span>
+            <span class="s2">"The task will take about 15 minutes."</span>
+        <span class="p">),</span>
+        <span class="s2">"contact_email_on_error"</span><span class="p">:</span> <span class="s2">"you@example.org"</span><span class="p">,</span>
+        <span class="s2">"show_reward"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="s2">"force_incognito_mode"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="p">}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">force_incognito_mode</span> <span class="pre">=</span> <span class="pre">True</span></code> reduces display differences caused by
+browser add-ons and helps against the red-screen error; it suits most
+experiments.</p>
+</section>
+</section>
+<section id="how-psynet-pays-participants">
+<h2>How PsyNet pays participants<a class="headerlink" href="#how-psynet-pays-participants" title="Link to this heading">#</a></h2>
+<p><strong>Successful participants.</strong> When a participant reaches a
+<a class="reference internal" href="../../reference/api/page.html#psynet.page.SuccessfulEndPage" title="psynet.page.SuccessfulEndPage"><code class="xref py py-class docutils literal notranslate"><span class="pre">SuccessfulEndPage</span></code></a> and clicks <strong>Submit to
+Prolific</strong>, PsyNet completes the submission on Prolific with an
+auto-approve completion code, so Prolific approves it and pays
+<code class="docutils literal notranslate"><span class="pre">base_payment</span></code>. Participants see a confirmation page and do not enter a
+completion code. PsyNet then compares the reward the participant earned
+(from page time estimates and any performance bonuses) with
+<code class="docutils literal notranslate"><span class="pre">base_payment</span></code>:</p>
+<ul class="simple">
+<li><p>If the earned reward is at most <code class="docutils literal notranslate"><span class="pre">base_payment</span></code>, no bonus is paid; the
+participant still receives the full <code class="docutils literal notranslate"><span class="pre">base_payment</span></code>.</p></li>
+<li><p>If it is higher, PsyNet pays the difference as a Prolific bonus.</p></li>
+</ul>
+<p>Set <code class="docutils literal notranslate"><span class="pre">base_payment</span></code> close to the reward expected for a successful
+completion.</p>
+<p>Confirm the automatic approval on your first live study: after the first
+batch, open the study’s submissions on Prolific and check that no
+successful submission is left in <strong>Awaiting review</strong>. Approve any that
+are, so that those participants are paid.</p>
+<p><strong>Unsuccessful participants.</strong> Participants who reach an
+<a class="reference internal" href="../../reference/api/page.html#psynet.page.UnsuccessfulEndPage" title="psynet.page.UnsuccessfulEndPage"><code class="xref py py-class docutils literal notranslate"><span class="pre">UnsuccessfulEndPage</span></code></a> (for example after failing a
+pre-screening task), confirm <strong>Leave</strong> from the timeline footer or error
+page (with <code class="docutils literal notranslate"><span class="pre">show_early_exit_button</span></code>), or hit an error page, are marked
+as failed. By default (<code class="docutils literal notranslate"><span class="pre">prolific_pay_unsuccessful</span> <span class="pre">=</span> <span class="pre">true</span></code>) PsyNet
+registers an extra completion code with a fixed screen-out payment
+(<code class="docutils literal notranslate"><span class="pre">prolific_unsuccessful_base_payment</span></code>, default 0.25). Prolific requires it
+to be less than <code class="docutils literal notranslate"><span class="pre">base_payment</span></code>, and deployment fails otherwise. When the participant clicks
+<strong>Submit to Prolific</strong>, PsyNet completes the submission with that code,
+Prolific pays the fixed amount, and PsyNet tops the participant up to the
+reward they had earned with a bonus. <strong>Leave</strong> pays only once the
+participant’s reward reaches <code class="docutils literal notranslate"><span class="pre">min_reward_for_paid_early_exit</span></code> (default
+0.20); below that, it offers <strong>Leave without payment</strong> (see
+<a class="reference internal" href="../../code/participants/payment.html#payment-leaving-early"><span class="std std-ref">Leaving early</span></a>). Prolific discourages giving many
+participants partial payments, so keep this path for genuine screen-outs
+and errors.</p>
+<p>Screen-out payments rely on a Prolific feature that Prolific enables only
+for selected workspaces. Without it, study creation fails and PsyNet logs
+a hint to set <code class="docutils literal notranslate"><span class="pre">prolific_pay_unsuccessful</span> <span class="pre">=</span> <span class="pre">false</span></code>.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">prolific_pay_unsuccessful</span> <span class="pre">=</span> <span class="pre">false</span></code>, PsyNet uses the older flow.
+If <code class="docutils literal notranslate"><span class="pre">prolific_enable_return_for_bonus</span></code> is true (the default), PsyNet asks
+the participant to return the submission on Prolific, checks through the
+Prolific API that they have done so, and then pays the earned reward as a
+bonus. If it is false, PsyNet asks them to return the submission and
+contact you, and you pay them by hand.</p>
+<p><strong>Payment review.</strong> If PsyNet cannot confirm a bonus payment, it lists the
+participant under <strong>Needs payment review</strong> in the dashboard’s
+<strong>Monitor &gt; Participants</strong> page, where you can pay or dismiss the bonus.</p>
+<p>To customize these behaviors, subclass
+<a class="reference internal" href="../../reference/api/experiment.html#psynet.experiment.Experiment.SuccessfulEndLogic" title="psynet.end.SuccessfulEndLogic"><code class="xref py py-class docutils literal notranslate"><span class="pre">SuccessfulEndLogic</span></code></a> or
+<a class="reference internal" href="../../reference/api/experiment.html#psynet.experiment.Experiment.UnsuccessfulEndLogic" title="psynet.end.UnsuccessfulEndLogic"><code class="xref py py-class docutils literal notranslate"><span class="pre">UnsuccessfulEndLogic</span></code></a>.
+<code class="docutils literal notranslate"><span class="pre">prolific_completion_config</span></code> registers extra completion codes on the
+study; PsyNet still completes submissions with its own researcher-actor
+codes.</p>
+</section>
+<section id="qualifications">
+<h2>Qualifications<a class="headerlink" href="#qualifications" title="Link to this heading">#</a></h2>
+<p>Qualifications (Prolific’s filters) decide which participants can see the
+study: country, language and other demographics. You can edit them in the
+draft study after deploying, or supply them as a JSON file:</p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="k">[Prolific]</span>
+<span class="na">prolific_recruitment_config</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">file:prolific_config.json</span>
+</pre></div>
+</div>
+<p>To reuse the filters of an existing study, set them in the Prolific
+interface (a draft study is enough), then list your studies:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dallinger<span class="w"> </span>hits<span class="w"> </span>--recruiter<span class="w"> </span>prolific
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Found 23 hit[s]:
+Hit ID                    Title                                        Annotation (experiment ID)   Status           ...
+------------------------  -------------------------------------------  ---------------------------  ---------------  ...
+63cd3c0de6a9e2d84d694454  Testen Sie Ihre Sprachkenntnisse! (Chrom...  ...                          AWAITING REVIEW  ...
+</pre></div>
+</div>
+<p>Copy the <code class="docutils literal notranslate"><span class="pre">Hit</span> <span class="pre">ID</span></code> and export its filters:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dallinger<span class="w"> </span>copy-qualifications<span class="w"> </span>--hit_id<span class="w"> </span>&lt;HIT_ID&gt;<span class="w"> </span>--recruiter<span class="w"> </span>prolific
+</pre></div>
+</div>
+<p>This writes <code class="docutils literal notranslate"><span class="pre">prolific_config.json</span></code>. Use <code class="docutils literal notranslate"><span class="pre">--path</span></code> to choose another
+file, for example <code class="docutils literal notranslate"><span class="pre">--path</span> <span class="pre">qualification_prolific_de.json</span></code> for German
+participants.</p>
+<div class="lab-note admonition">
+<p class="admonition-title">In a lab</p>
+<p>Your lab administrator may provide a standard qualification file to
+start from.</p>
+</div>
+</section>
+<section id="the-draft-study">
+<h2>The draft study<a class="headerlink" href="#the-draft-study" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">deploy</span> <span class="pre">ssh</span></code> creates the study as a draft in your project,
+filling in the title, description, reward, completion time, completion
+codes, and qualifications. With <code class="docutils literal notranslate"><span class="pre">publish_experiment</span> <span class="pre">=</span> <span class="pre">true</span></code> it publishes
+the study straight away. Check the draft before you
+<a class="reference internal" href="../running_a_study.html"><span class="doc">publish it</span></a>.</p>
+</section>
+<section id="messages">
+<h2>Messages<a class="headerlink" href="#messages" title="Link to this heading">#</a></h2>
+<p>The chat box on the study page shows messages about that study. The
+<strong>Messages</strong> page at the top of Prolific shows messages for all studies
+and is the only view where you can archive them.</p>
+<img alt="Prolific messages inbox" src="../../_images/messages-inbox.png" style="width: 8.5in;" />
+<p>With Slack notifications set up, PsyNet forwards new messages about the
+study to Slack. Reply promptly; a participant who reports a problem can
+often continue with a
+<a class="reference internal" href="../running_a_study.html"><span class="doc">link for resuming their session</span></a>.</p>
+<div class="lab-note admonition">
+<p class="admonition-title">In a lab</p>
+<p>In a shared inbox, archive each message once you have dealt with it:
+tick its checkbox on the Messages page and click <strong>Archive</strong>.</p>
+<img alt="Archiving a Prolific message" src="../../_images/messages-in-prolific.png" style="width: 460px;" />
+</div>
+</section>
+<section id="ending-the-study">
+<h2>Ending the study<a class="headerlink" href="#ending-the-study" title="Link to this heading">#</a></h2>
+<p>PsyNet never closes a Prolific study; stop it from the study page on
+Prolific. Each deployment creates a
+new Prolific study, so use Prolific’s filters to exclude participants of
+earlier deployments when you redeploy.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Choosing a recruiter</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="cint.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">CINT (Lucid)</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#account-and-credentials">Account and credentials</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#experiment-configuration">Experiment configuration</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#configuring-from-experiment-py">Configuring from <code class="docutils literal notranslate"><span class="pre">experiment.py</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-psynet-pays-participants">How PsyNet pays participants</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#qualifications">Qualifications</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-draft-study">The draft study</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#messages">Messages</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ending-the-study">Ending the study</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/deploy/recruiters/prolific.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitLab
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

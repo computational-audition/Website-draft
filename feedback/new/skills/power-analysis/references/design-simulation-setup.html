@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Design simulation: recommended setup | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../../../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../../../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../../../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../../../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../../../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../../../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=c601f6da" />
+<script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../../../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../../../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../../../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../../../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../../../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../../../_static/site.js" defer></script>
+<script src="../../../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../../../genindex.html">
+<link rel="search" title="Search" href="../../../search.html">
+<link rel="next" title="Precision estimation" href="../../precision-estimation.html">
+<link rel="prev" title="Design simulation: the method" href="design-simulation-method.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../../../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../../../learn.html">Learn</a>
+    <a href="../../../build.html" aria-current="true">Build</a>
+    <a href="../../../run.html">Run</a>
+    <a href="../../../demos/index.html">Demos</a>
+    <a href="../../../reference/index.html">Reference</a>
+    <a href="../../../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../../../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="skills/power-analysis/references/design-simulation-setup.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../../../learn.html">Learn</a><a href="../../../build.html">Build</a><a href="../../../run.html">Run</a><a href="../../../demos/index.html">Demos</a><a href="../../../reference/index.html">Reference</a><a href="../../../whats_new/index.html">What's new</a></div>
+  <div><a href="../../../developer/index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Build<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Build"><a class="top" href="../../../build.html">Build</a><ul>
+      <li><a href="../../../design/index.html">Design</a></li>
+      <li><a href="../../../code/index.html">Code</a></li>
+      <li><a href="../../../test/index.html">Test</a></li>
+      <li class="open"><a href="../../index.html">Agent Skills</a><ul>
+      <li><a href="../../basic-data.html">Basic data</a></li>
+      <li><a href="../../basic-data-group-experiment.html">Process group experiment data</a></li>
+      <li><a href="../../deploy-experiment.html">PsyNet Deployment Ops</a></li>
+      <li><a href="../../develop-experiment-back-end.html">Develop experiment back end</a></li>
+      <li><a href="../../develop-experiment-front-end.html">Develop experiment front end</a></li>
+      <li><a href="../../explore-psynet-repository.html">Explore PsyNet repository</a></li>
+      <li><a href="../../filter-participants.html">Implement task-specific pre-screening</a></li>
+      <li><a href="../../implement-experiment.html">Implement PsyNet experiments</a></li>
+      <li><a href="../../make-experiment-adaptive.html">Make an experiment adaptive</a></li>
+      <li><a href="../../monitor-experiment.html">PsyNet experiment monitoring</a></li>
+      <li><a href="../../participant-quality-telemetry.html">PsyNet participant quality telemetry</a></li>
+      <li><a href="../../participant-response-models.html">Participant response models</a></li>
+      <li><a href="../../plan-server-resources.html">Plan server resources</a></li>
+      <li><a href="../../playwright-testing.html">Playwright testing</a></li>
+      <li class="open"><a href="../../power-analysis.html">Power analysis</a><ul>
+      <li><a href="design-simulation-method.html">Design simulation: the method</a></li>
+      <li><a href="#" aria-current="page">Design simulation: recommended setup</a></li></ul></li>
+      <li><a href="../../precision-estimation.html">Precision estimation</a></li>
+      <li><a href="../../prepare-for-cint.html">Prepare for Cint</a></li>
+      <li><a href="../../prepare-for-translation.html">Prepare for translation</a></li>
+      <li><a href="../../produce-experiment-audit.html">Produce an experiment audit</a></li>
+      <li><a href="../../psychophysics.html">Psychophysics experiments</a></li>
+      <li><a href="../../public-tunnel.html">Public tunnel</a></li>
+      <li><a href="../../realtime-synchronous-experiments.html">Implement real-time synchronous PsyNet experiments</a></li>
+      <li><a href="../../record-participant-video.html">Record participant visual evidence</a></li>
+      <li><a href="../../simulate-participants.html">PsyNet simulated participants</a></li>
+      <li><a href="../../synchronous-experiments.html">Implement synchronous PsyNet experiments</a></li>
+      <li><a href="../../tapping-experiments.html">Tapping experiments</a></li>
+      <li><a href="../../turn-pure-experiment-to-ai-hybrid.html">Turn a pure-human experiment into an AI hybrid</a></li>
+      <li><a href="../../upgrade-to-psynet-14.html">Upgrade to PsyNet 14</a></li>
+      <li><a href="../../verify-ai-model-usability.html">Verify AI model usability</a></li></ul></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../../../build.html">Build</a><span aria-hidden="true">/</span><a href="../../index.html">Agent Skills</a><span aria-hidden="true">/</span><a href="../../power-analysis.html">Power analysis</a></nav>
+  <article class="doc" role="main">
+  <section id="design-simulation-recommended-setup">
+<h1>Design simulation: recommended setup<a class="headerlink" href="#design-simulation-recommended-setup" title="Link to this heading">¶</a></h1>
+<p>This page describes a recommended layout and code for a design simulation: a
+standalone Python program kept in the experiment’s audit that generates many
+complete simulated experiments from a response model, analyzes each one, and
+saves a results table, a run record and an executed notebook for review. The
+terms are explained in <a class="reference internal" href="design-simulation-method.html"><span class="std std-doc">design-simulation-method.md</span></a>.</p>
+<p>Only the three files PsyNet displays in the audit (<code class="docutils literal notranslate"><span class="pre">simulation.ipynb</span></code>,
+<code class="docutils literal notranslate"><span class="pre">run.json</span></code> and <code class="docutils literal notranslate"><span class="pre">results.csv</span></code>) have fixed names; see “Power analysis” in the
+PsyNet audit reference (<code class="docutils literal notranslate"><span class="pre">test/audit_reference</span></code>). The <code class="docutils literal notranslate"><span class="pre">response_model/</span></code> package,
+<code class="docutils literal notranslate"><span class="pre">config.toml</span></code> and <code class="docutils literal notranslate"><span class="pre">core.py</span></code> are recommendations; PsyNet neither requires nor
+runs them. Add files when the method needs them.</p>
+<section id="files">
+<h2>Files<a class="headerlink" href="#files" title="Link to this heading">¶</a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>my_experiment/
+  experiment.py
+  response_model/
+    __init__.py
+    core.py
+  audit/
+    simulate/
+      design/
+        config.toml       # designs, assumptions, simulation settings
+        core.py           # runs the simulation
+        results.csv       # one row per scenario and analysis target
+        run.json          # provenance for the run
+        simulation.ipynb  # executed report
+</pre></div>
+</div>
+<p>The stock <code class="docutils literal notranslate"><span class="pre">deploy.toml</span></code> excludes <code class="docutils literal notranslate"><span class="pre">audit/</span></code> from deployment, so the simulation
+only runs locally. The <code class="docutils literal notranslate"><span class="pre">response_model/</span></code> package sits beside <code class="docutils literal notranslate"><span class="pre">experiment.py</span></code>
+because the experiment’s bots import it too.</p>
+</section>
+<section id="response-model-package">
+<h2>Response model package<a class="headerlink" href="#response-model-package" title="Link to this heading">¶</a></h2>
+<p>Keep the response model in a small package that doesn’t import PsyNet or use
+its database, so that the simulation can call it thousands of times without a
+server. Group the parameters in a dataclass, and write one function that takes
+arrays of trials and an explicit random number generator:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># response_model/core.py</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ResponseParameters</span><span class="p">:</span>
+    <span class="n">intercept</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">condition_effect</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.4</span>
+    <span class="n">participant_sd</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span>
+    <span class="n">trial_noise_sd</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">sample_responses</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">condition</span><span class="p">,</span> <span class="n">participant_bias</span><span class="p">,</span> <span class="n">parameters</span><span class="p">,</span> <span class="n">rng</span><span class="p">):</span>
+    <span class="n">expected</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">parameters</span><span class="o">.</span><span class="n">intercept</span>
+        <span class="o">+</span> <span class="n">participant_bias</span>
+        <span class="o">+</span> <span class="n">parameters</span><span class="o">.</span><span class="n">condition_effect</span> <span class="o">*</span> <span class="n">condition</span>
+    <span class="p">)</span>
+    <span class="n">noise</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">parameters</span><span class="o">.</span><span class="n">trial_noise_sd</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">expected</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">expected</span> <span class="o">+</span> <span class="n">noise</span><span class="p">),</span> <span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Re-export <code class="docutils literal notranslate"><span class="pre">ResponseParameters</span></code> and <code class="docutils literal notranslate"><span class="pre">sample_responses</span></code> from <code class="docutils literal notranslate"><span class="pre">__init__.py</span></code>. The
+model is specific to each experiment; this one is only an example. Apply the
+rounding and limits of the real response control inside the function, so that
+bots and the simulation produce the same values. When several sets of
+assumptions are compared, give each parameter set a stable name.</p>
+<p>Test that a fixed seed reproduces the same responses and that array inputs give
+one response per trial.</p>
+</section>
+<section id="bot-adapter">
+<h2>Bot adapter<a class="headerlink" href="#bot-adapter" title="Link to this heading">¶</a></h2>
+<p>Bots draw their participant-level values once, in <code class="docutils literal notranslate"><span class="pre">Experiment.initialize_bot</span></code>,
+and each trial passes one trial to the same function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.response_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">ResponseParameters</span><span class="p">,</span> <span class="n">sample_responses</span>
+
+<span class="n">PARAMETERS</span> <span class="o">=</span> <span class="n">ResponseParameters</span><span class="p">()</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">RatingTrial</span><span class="p">(</span><span class="n">StaticTrial</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">show_trial</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">experiment</span><span class="p">,</span> <span class="n">participant</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">ModularPage</span><span class="p">(</span>
+            <span class="s2">"rating"</span><span class="p">,</span>
+            <span class="s2">"How pleasant is this sound?"</span><span class="p">,</span>
+            <span class="n">NumberControl</span><span class="p">(</span><span class="n">bot_response</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">get_bot_response</span><span class="p">),</span>
+        <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_bot_response</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bot</span><span class="p">):</span>
+        <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">()</span>
+        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">sample_responses</span><span class="p">(</span>
+            <span class="n">condition</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">definition</span><span class="p">[</span><span class="s2">"condition"</span><span class="p">]]),</span>
+            <span class="n">participant_bias</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">([</span><span class="n">bot</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">bias</span><span class="p">]),</span>
+            <span class="n">parameters</span><span class="o">=</span><span class="n">PARAMETERS</span><span class="p">,</span>
+            <span class="n">rng</span><span class="o">=</span><span class="n">rng</span><span class="p">,</span>
+        <span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Exp</span><span class="p">(</span><span class="n">psynet</span><span class="o">.</span><span class="n">experiment</span><span class="o">.</span><span class="n">Experiment</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">initialize_bot</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bot</span><span class="p">):</span>
+        <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">()</span>
+        <span class="n">bot</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">bias</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">PARAMETERS</span><span class="o">.</span><span class="n">participant_sd</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The adapter only converts the model’s output into the answer the page expects.
+Record the parameter set’s name or values on the bot, for example in <code class="docutils literal notranslate"><span class="pre">bot.var</span></code>,
+so that it appears in the export. Add NumPy to <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code> if the
+experiment doesn’t already depend on it. How bots answer is described in the
+PsyNet docs (<code class="docutils literal notranslate"><span class="pre">test/backend</span></code>).</p>
+</section>
+<section id="configuration">
+<h2>Configuration<a class="headerlink" href="#configuration" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">config.toml</span></code> lists the candidate designs, the assumption sets and the
+simulation settings. Every combination of design and assumption values is one
+scenario:</p>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"precision-estimation"</span>
+
+<span class="k">[decision]</span>
+<span class="n">metric</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"margin_of_error"</span>
+<span class="n">confidence_level</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.95</span>
+<span class="n">threshold</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.20</span>
+<span class="n">unit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"rating points"</span>
+<span class="n">rationale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Condition means should be known as precisely as the published norms (±0.2 points)."</span>
+
+<span class="k">[design]</span>
+<span class="n">n_participants</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">40</span><span class="p">,</span><span class="w"> </span><span class="mi">60</span><span class="p">,</span><span class="w"> </span><span class="mi">80</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">]</span>
+<span class="n">trials_per_participant</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">30</span><span class="p">,</span><span class="w"> </span><span class="mi">60</span><span class="p">]</span>
+
+<span class="k">[assumptions]</span>
+<span class="n">trial_noise_sd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">0.8</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.2</span><span class="p">]</span>
+
+<span class="k">[simulation]</span>
+<span class="n">replicates</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1000</span>
+<span class="n">base_seed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20260824</span>
+<span class="n">n_jobs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-2</span>
+</pre></div>
+</div>
+<p>For a power decision, use <code class="docutils literal notranslate"><span class="pre">metric</span> <span class="pre">=</span> <span class="pre">&quot;power&quot;</span></code>, the planned <code class="docutils literal notranslate"><span class="pre">alpha</span></code>, the
+required power as <code class="docutils literal notranslate"><span class="pre">threshold</span></code> (such as 0.8), <code class="docutils literal notranslate"><span class="pre">unit</span> <span class="pre">=</span> <span class="pre">&quot;share</span> <span class="pre">of</span> <span class="pre">studies&quot;</span></code> and
+the smallest effect as <code class="docutils literal notranslate"><span class="pre">effect_size</span></code>. Record <code class="docutils literal notranslate"><span class="pre">power</span></code> and its Monte Carlo
+interval in <code class="docutils literal notranslate"><span class="pre">results.csv</span></code>, alongside the margin of error. When several tests
+are planned, also record the multiplicity procedure and the rejection event
+the power requirement uses, such as rejection of the primary effect or of all
+primary effects.</p>
+<p>Use the same number of replicates for every scenario, so that Monte Carlo error
+is comparable across results.</p>
+</section>
+<section id="simulation-script">
+<h2>Simulation script<a class="headerlink" href="#simulation-script" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">core.py</span></code> reads <code class="docutils literal notranslate"><span class="pre">config.toml</span></code>, runs every scenario, and writes <code class="docutils literal notranslate"><span class="pre">results.csv</span></code> and
+<code class="docutils literal notranslate"><span class="pre">run.json</span></code>. Run it from the experiment directory, so that <code class="docutils literal notranslate"><span class="pre">response_model</span></code> can
+be imported:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>audit.simulate.design.core
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">psynet[experiment]</span></code> already installs NumPy, pandas and Joblib, but not
+statsmodels, PyArrow (for Parquet) or the notebook tools (Plotly, Jupyter,
+nbconvert). Add the
+packages the simulation and notebook import to <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code> and rerun
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">setup</span></code>; packages installed with <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">pip</span> <span class="pre">install</span></code> alone are removed by
+the next <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">setup</span></code>.</p>
+<p>For each scenario, the script simulates every replicate at the trial level with
+<code class="docutils literal notranslate"><span class="pre">sample_responses</span></code>, fits the planned analysis to each simulated dataset, and
+summarizes the estimates for every analysis target. Use the estimator planned
+for the real data, for example a statsmodels regression or mixed model. Count
+failed fits instead of dropping them. Match the estimator to the design’s
+dependence structure and apply the planned multiplicity procedure in every
+replicate, as described in “What to simulate” and “Precision and power” of the
+method page.</p>
+<p>Keep each analysis target’s question, true value, estimator and resampling rule
+together, for example in one small class per target:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">statsmodels.formula.api</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">smf</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">ConditionEffect</span><span class="p">:</span>
+    <span class="nb">id</span> <span class="o">=</span> <span class="s2">"condition_effect"</span>
+    <span class="n">estimand</span> <span class="o">=</span> <span class="s2">"mean treatment-minus-control response"</span>
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">truth</span><span class="p">(</span><span class="n">parameters</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">parameters</span><span class="o">.</span><span class="n">condition_effect</span>
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">estimate</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="n">smf</span><span class="o">.</span><span class="n">mixedlm</span><span class="p">(</span>
+            <span class="s2">"response ~ condition"</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">data</span><span class="p">,</span> <span class="n">groups</span><span class="o">=</span><span class="n">data</span><span class="p">[</span><span class="s2">"participant"</span><span class="p">]</span>
+        <span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"lbfgs"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"condition"</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>The random intercept per participant matches <code class="docutils literal notranslate"><span class="pre">participant_bias</span></code> in the
+response model; add stimulus terms when the claim generalizes over stimuli.</p>
+<p>Make results reproducible and independent of how the work is split. Derive each
+scenario’s random seed from <code class="docutils literal notranslate"><span class="pre">base_seed</span></code> and a stable scenario identifier, and
+each replicate’s seed from its scenario’s seed:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">seed_for_scenario</span><span class="p">(</span><span class="n">base_seed</span><span class="p">,</span> <span class="n">scenario_id</span><span class="p">):</span>
+    <span class="n">digest</span> <span class="o">=</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="n">scenario_id</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">))</span><span class="o">.</span><span class="n">digest</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">SeedSequence</span><span class="p">([</span><span class="n">base_seed</span><span class="p">,</span> <span class="nb">int</span><span class="o">.</span><span class="n">from_bytes</span><span class="p">(</span><span class="n">digest</span><span class="p">[:</span><span class="mi">8</span><span class="p">],</span> <span class="s2">"big"</span><span class="p">)])</span>
+</pre></div>
+</div>
+<p>Adding or reordering scenarios then leaves the others unchanged. To run
+scenarios in parallel, one job per scenario with Joblib’s <code class="docutils literal notranslate"><span class="pre">loky</span></code> backend works
+well; limit numerical libraries to one thread per worker
+(<code class="docutils literal notranslate"><span class="pre">parallel_config(backend=&quot;loky&quot;,</span> <span class="pre">inner_max_num_threads=1)</span></code>). Run a small
+version with <code class="docutils literal notranslate"><span class="pre">n_jobs</span> <span class="pre">=</span> <span class="pre">1</span></code> first to check that the estimator recovers the true
+values.</p>
+</section>
+<section id="results-table">
+<h2>Results table<a class="headerlink" href="#results-table" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">results.csv</span></code> has one row per scenario and analysis target, and is keyed by:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">result_id</span></code>, unique for the row and derived from the columns below;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scenario_id</span></code>, one combination of design and assumptions;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">analysis_id</span></code>, the analysis target;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">parameter_id</span></code>, only when one target produces several rows, such as one per
+stimulus.</p></li>
+</ul>
+<p>Add the design and assumption values, then the summaries: the number of
+replicates evaluated, bias, sampling standard error, margin of error, its
+Monte Carlo interval, and the number of failed fits. For a profile, also add
+the RMS and largest margins of single values and of differences, the true
+spread, the profile correlation and the smallest spread for the target
+correlation. For the decision, add
+<code class="docutils literal notranslate"><span class="pre">decision_metric</span></code>, <code class="docutils literal notranslate"><span class="pre">decision_value</span></code>, <code class="docutils literal notranslate"><span class="pre">decision_threshold</span></code> and
+<code class="docutils literal notranslate"><span class="pre">meets_requirement</span></code>, and, if participants are paid, <code class="docutils literal notranslate"><span class="pre">total_participant_payment</span></code>
+(for all participants) and <code class="docutils literal notranslate"><span class="pre">currency</span></code>. Keep column names the same across runs
+so the notebook can compare them.</p>
+<p>For one target in one scenario, with <code class="docutils literal notranslate"><span class="pre">estimates</span></code> holding one estimate per
+replicate:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">statistics</span><span class="w"> </span><span class="kn">import</span> <span class="n">NormalDist</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">z</span> <span class="o">=</span> <span class="n">NormalDist</span><span class="p">()</span><span class="o">.</span><span class="n">inv_cdf</span><span class="p">(</span><span class="mf">0.975</span><span class="p">)</span>
+<span class="n">sampling_se</span> <span class="o">=</span> <span class="n">estimates</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">margin_of_error</span> <span class="o">=</span> <span class="n">z</span> <span class="o">*</span> <span class="n">sampling_se</span>
+<span class="n">bias</span> <span class="o">=</span> <span class="p">(</span><span class="n">estimates</span> <span class="o">-</span> <span class="n">true_value</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="n">n_evaluated</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">estimates</span><span class="p">)</span>
+<span class="n">margin_of_error_mcse</span> <span class="o">=</span> <span class="n">margin_of_error</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">n_evaluated</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>For a profile, <code class="docutils literal notranslate"><span class="pre">estimates</span></code> has one row per replicate and one column per value,
+and <code class="docutils literal notranslate"><span class="pre">truth</span></code> holds the true values: one row per replicate when stimuli are
+drawn afresh, or a single row when they are fixed. Working with the errors
+<code class="docutils literal notranslate"><span class="pre">estimates</span> <span class="pre">-</span> <span class="pre">truth</span></code> makes the same code correct in both cases:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">rms</span><span class="p">(</span><span class="n">values</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">square</span><span class="p">(</span><span class="n">values</span><span class="p">)))</span>
+
+
+<span class="n">truth</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">truth</span><span class="p">,</span> <span class="n">estimates</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="n">errors</span> <span class="o">=</span> <span class="n">estimates</span> <span class="o">-</span> <span class="n">truth</span>
+
+<span class="n">margins</span> <span class="o">=</span> <span class="n">z</span> <span class="o">*</span> <span class="n">errors</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">rms_margin_of_error</span><span class="p">,</span> <span class="n">max_margin_of_error</span> <span class="o">=</span> <span class="n">rms</span><span class="p">(</span><span class="n">margins</span><span class="p">),</span> <span class="n">margins</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+
+<span class="n">covariance</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cov</span><span class="p">(</span><span class="n">errors</span><span class="p">,</span> <span class="n">rowvar</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">variances</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">covariance</span><span class="p">)</span>
+<span class="n">difference_variances</span> <span class="o">=</span> <span class="n">variances</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">+</span> <span class="n">variances</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:]</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">covariance</span>
+<span class="n">difference_variances</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">difference_variances</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>  <span class="c1"># roundoff</span>
+<span class="n">pairs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">triu_indices</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">variances</span><span class="p">),</span> <span class="n">k</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">difference_margins</span> <span class="o">=</span> <span class="n">z</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">difference_variances</span><span class="p">[</span><span class="n">pairs</span><span class="p">])</span>
+<span class="n">rms_difference_margin_of_error</span> <span class="o">=</span> <span class="n">rms</span><span class="p">(</span><span class="n">difference_margins</span><span class="p">)</span>
+<span class="n">max_difference_margin_of_error</span> <span class="o">=</span> <span class="n">difference_margins</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+
+<span class="n">true_spread</span> <span class="o">=</span> <span class="n">truth</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="k">if</span> <span class="n">estimates</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Profile correlation needs at least three values."</span><span class="p">)</span>
+<span class="n">correlations</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span>
+    <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">corrcoef</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="n">t</span><span class="p">)[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">e</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">estimates</span><span class="p">,</span> <span class="n">truth</span><span class="p">)]</span>
+<span class="p">)</span>
+<span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">correlations</span><span class="p">)):</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Profile correlation needs varying estimates and truths."</span><span class="p">)</span>
+<span class="n">eps</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">finfo</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">eps</span>
+<span class="n">fisher_z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arctanh</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">correlations</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span> <span class="o">+</span> <span class="n">eps</span><span class="p">,</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">eps</span><span class="p">))</span>
+<span class="n">profile_correlation</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">tanh</span><span class="p">(</span><span class="n">fisher_z</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+<span class="n">centered</span> <span class="o">=</span> <span class="n">errors</span> <span class="o">-</span> <span class="n">errors</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">centered_se</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">centered</span><span class="o">.</span><span class="n">var</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+<span class="n">target_correlation</span> <span class="o">=</span> <span class="mf">0.9</span>
+<span class="n">spread_for_target_correlation</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">centered_se</span> <span class="o">*</span> <span class="n">target_correlation</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">target_correlation</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>The Monte Carlo standard error formula assumes roughly normal estimates.
+Otherwise, and for a summary such as the RMS margin of error across a
+profile, bootstrap over replicates: resample whole replicates and recompute the
+summary each time. The difference margins are pointwise, and the
+smallest-spread formula has assumptions of its own; see “Precision and power”
+and “Choosing the required precision” in the method page before deciding on
+either.</p>
+</section>
+<section id="run-record">
+<h2>Run record<a class="headerlink" href="#run-record" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">run.json</span></code> records how the results were produced. The audit shows <code class="docutils literal notranslate"><span class="pre">method</span></code>,
+<code class="docutils literal notranslate"><span class="pre">command</span></code>, <code class="docutils literal notranslate"><span class="pre">replicates</span></code>, <code class="docutils literal notranslate"><span class="pre">result_row_count</span></code>, <code class="docutils literal notranslate"><span class="pre">created_at</span></code> and <code class="docutils literal notranslate"><span class="pre">note</span></code> when they
+are present. Also record the random seed, number of workers, response-model
+parameters, hashes of <code class="docutils literal notranslate"><span class="pre">config.toml</span></code>, <code class="docutils literal notranslate"><span class="pre">core.py</span></code> and the response model, a hash of
+<code class="docutils literal notranslate"><span class="pre">results.csv</span></code>, the Git commit, the Python and package versions, and the
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">estimate</span></code> output used for costs.</p>
+</section>
+<section id="costs">
+<h2>Costs<a class="headerlink" href="#costs" title="Link to this heading">¶</a></h2>
+<p>Once the timeline represents one candidate design, run:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>estimate<span class="w"> </span>--mode<span class="w"> </span>both
+</pre></div>
+</div>
+<p>It reports the maximum reward per participant and the duration, from the pages’
+<code class="docutils literal notranslate"><span class="pre">time_estimate</span></code> values and <code class="docutils literal notranslate"><span class="pre">wage_per_hour</span></code> (see <code class="docutils literal notranslate"><span class="pre">code/participants/payment</span></code> in
+the PsyNet docs). It doesn’t include performance bonuses. The command imports
+the experiment, so run it once for a reference design, save its output in
+<code class="docutils literal notranslate"><span class="pre">run.json</span></code>, and calculate other designs from it rather than calling it inside
+the design loop:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">reward_per_trial</span> <span class="o">=</span> <span class="n">trial_seconds</span> <span class="o">*</span> <span class="n">wage_per_hour</span> <span class="o">/</span> <span class="mi">3600</span>
+<span class="n">fixed_reward</span> <span class="o">=</span> <span class="n">reference_reward</span> <span class="o">-</span> <span class="n">reference_trials</span> <span class="o">*</span> <span class="n">reward_per_trial</span>
+<span class="n">results</span><span class="p">[</span><span class="s2">"total_participant_payment"</span><span class="p">]</span> <span class="o">=</span> <span class="n">results</span><span class="p">[</span><span class="s2">"n_participants"</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span>
+    <span class="n">fixed_reward</span> <span class="o">+</span> <span class="n">results</span><span class="p">[</span><span class="s2">"trials_per_participant"</span><span class="p">]</span> <span class="o">*</span> <span class="n">reward_per_trial</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Run <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">estimate</span></code> again after material timeline changes. Before the
+timeline exists, use planned durations and label the costs as provisional.</p>
+</section>
+<section id="notebook">
+<h2>Notebook<a class="headerlink" href="#notebook" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">simulation.ipynb</span></code> reads <code class="docutils literal notranslate"><span class="pre">config.toml</span></code>, <code class="docutils literal notranslate"><span class="pre">results.csv</span></code> and <code class="docutils literal notranslate"><span class="pre">run.json</span></code> rather than
+rerunning the simulation. It has a <em>Power analysis</em> section and, for an adaptive
+experiment, an <em>Adaptive procedure</em> section. Order each section as in
+“Reporting the results” of the method page: summary, assumptions, what the
+results would look like, one subsection per question, then details for
+reviewers.</p>
+<p>The audit renders the notebook’s saved outputs, so execute it before adding it.
+Plotly figures stay interactive, offline, if the notebook selects the MIME
+renderer before making figures:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">plotly.io</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pio</span>
+
+<span class="n">pio</span><span class="o">.</span><span class="n">renderers</span><span class="o">.</span><span class="n">default</span> <span class="o">=</span> <span class="s2">"plotly_mimetype"</span>
+<span class="n">pio</span><span class="o">.</span><span class="n">templates</span><span class="o">.</span><span class="n">default</span> <span class="o">=</span> <span class="s2">"plotly_white"</span>
+</pre></div>
+</div>
+<p>For the example dataset, simulate one replicate at the chosen design with
+<code class="docutils literal notranslate"><span class="pre">sample_responses</span></code> and a fixed seed, run the planned estimator, and plot each
+estimate with its interval, sorted by the estimate.</p>
+<p>Plot the decision metric against the number of participants, with other design
+factors as facets or line styles, the threshold as a horizontal line, and the
+Monte Carlo interval as a shaded band. Give band traces <code class="docutils literal notranslate"><span class="pre">mode=&quot;lines&quot;</span></code>;
+otherwise Plotly draws a marker at every corner of the band. Label the axis in
+the response’s units and the legend in plain words with the values, such as
+“Noisier raters (SD 1.3)”. Below it, add a table of
+the smallest design meeting the criterion under each assumption set, with its
+cost.</p>
+<p>For a profile, show how much the ranking depends on the assumed spread: at the
+chosen design, plot the expected profile correlation against the true spread,
+with the assumed spread and the smallest spread for the target correlation
+marked. The expected correlation follows from the smallest spread <code class="docutils literal notranslate"><span class="pre">s_target</span></code>
+for the target correlation <code class="docutils literal notranslate"><span class="pre">r_target</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">spread</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.01</span><span class="p">,</span> <span class="mf">1.5</span> <span class="o">*</span> <span class="n">true_spread</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>
+<span class="n">centered_se</span> <span class="o">=</span> <span class="n">s_target</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">r_target</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="n">r_target</span>
+<span class="n">expected_correlation</span> <span class="o">=</span> <span class="n">spread</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">spread</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">centered_se</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Use this curve only when the formula’s assumptions hold (“Precision and
+power” in the method page). Otherwise, simulate the spread as an assumption
+factor and plot the simulated correlations.</p>
+<p>Put the table of every metric at the chosen design in the details section,
+with readable column names, such as “Difference margin (points)” rather than
+<code class="docutils literal notranslate"><span class="pre">rms_difference_margin_of_error</span></code>. Plotly <code class="docutils literal notranslate"><span class="pre">updatemenus</span></code> buttons can switch a
+figure between metrics; ipywidgets and page-level tabs don’t work in the
+rendered audit. Restyle one set of traces per button instead of adding a set of
+traces per metric, which keeps the notebook small. Executed notebooks may be up
+to 10 MB. The audit collapses code cells behind a “Show code” toggle, so
+readers see the prose, figures and tables first.</p>
+</section>
+<section id="adding-the-simulation-to-the-audit">
+<h2>Adding the simulation to the audit<a class="headerlink" href="#adding-the-simulation-to-the-audit" title="Link to this heading">¶</a></h2>
+<p>Mark the artifacts present, then render and check the section:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>audit<span class="w"> </span>mark-present<span class="w"> </span>simulation_notebook
+psynet<span class="w"> </span>audit<span class="w"> </span>mark-present<span class="w"> </span>simulation_run
+psynet<span class="w"> </span>audit<span class="w"> </span>mark-present<span class="w"> </span>simulation_results
+psynet<span class="w"> </span>audit<span class="w"> </span>serve<span class="w"> </span>--render
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">mark-present</span></code> checks that each file exists and that the notebook is valid.</p>
+</section>
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="design-simulation-method.html" rel="prev"><span>Previous</span><b>Design simulation: the method</b></a><a class="next" href="../../precision-estimation.html" rel="next"><span>Next</span><b>Precision estimation</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#files">Files</a></li>
+<li><a class="reference internal" href="#response-model-package">Response model package</a></li>
+<li><a class="reference internal" href="#bot-adapter">Bot adapter</a></li>
+<li><a class="reference internal" href="#configuration">Configuration</a></li>
+<li><a class="reference internal" href="#simulation-script">Simulation script</a></li>
+<li><a class="reference internal" href="#results-table">Results table</a></li>
+<li><a class="reference internal" href="#run-record">Run record</a></li>
+<li><a class="reference internal" href="#costs">Costs</a></li>
+<li><a class="reference internal" href="#notebook">Notebook</a></li>
+<li><a class="reference internal" href="#adding-the-simulation-to-the-audit">Adding the simulation to the audit</a></li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/skills/power-analysis/references/design-simulation-setup.md">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../../../introduction/index.html">About</a>
+    <a href="../../../introduction/team.html">Team</a>
+    <a href="../../../introduction/citing.html">Cite</a>
+    <a href="../../../developer/index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

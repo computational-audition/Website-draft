@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Playwright testing | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=c601f6da" />
+<script src="../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../_static/site.js" defer></script>
+<script src="../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../genindex.html">
+<link rel="search" title="Search" href="../search.html">
+<link rel="next" title="Power analysis" href="power-analysis.html">
+<link rel="prev" title="Plan server resources" href="plan-server-resources.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../learn.html">Learn</a>
+    <a href="../build.html" aria-current="true">Build</a>
+    <a href="../run.html">Run</a>
+    <a href="../demos/index.html">Demos</a>
+    <a href="../reference/index.html">Reference</a>
+    <a href="../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="skills/playwright-testing.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../learn.html">Learn</a><a href="../build.html">Build</a><a href="../run.html">Run</a><a href="../demos/index.html">Demos</a><a href="../reference/index.html">Reference</a><a href="../whats_new/index.html">What's new</a></div>
+  <div><a href="../developer/index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Build<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Build"><a class="top" href="../build.html">Build</a><ul>
+      <li><a href="../design/index.html">Design</a></li>
+      <li><a href="../code/index.html">Code</a></li>
+      <li><a href="../test/index.html">Test</a></li>
+      <li class="open"><a href="index.html">Agent Skills</a><ul>
+      <li><a href="basic-data.html">Basic data</a></li>
+      <li><a href="basic-data-group-experiment.html">Process group experiment data</a></li>
+      <li><a href="deploy-experiment.html">PsyNet Deployment Ops</a></li>
+      <li><a href="develop-experiment-back-end.html">Develop experiment back end</a></li>
+      <li><a href="develop-experiment-front-end.html">Develop experiment front end</a></li>
+      <li><a href="explore-psynet-repository.html">Explore PsyNet repository</a></li>
+      <li><a href="filter-participants.html">Implement task-specific pre-screening</a></li>
+      <li><a href="implement-experiment.html">Implement PsyNet experiments</a></li>
+      <li><a href="make-experiment-adaptive.html">Make an experiment adaptive</a></li>
+      <li><a href="monitor-experiment.html">PsyNet experiment monitoring</a></li>
+      <li><a href="participant-quality-telemetry.html">PsyNet participant quality telemetry</a></li>
+      <li><a href="participant-response-models.html">Participant response models</a></li>
+      <li><a href="plan-server-resources.html">Plan server resources</a></li>
+      <li><a href="#" aria-current="page">Playwright testing</a></li>
+      <li><a href="power-analysis.html">Power analysis</a></li>
+      <li><a href="precision-estimation.html">Precision estimation</a></li>
+      <li><a href="prepare-for-cint.html">Prepare for Cint</a></li>
+      <li><a href="prepare-for-translation.html">Prepare for translation</a></li>
+      <li><a href="produce-experiment-audit.html">Produce an experiment audit</a></li>
+      <li><a href="psychophysics.html">Psychophysics experiments</a></li>
+      <li><a href="public-tunnel.html">Public tunnel</a></li>
+      <li><a href="realtime-synchronous-experiments.html">Implement real-time synchronous PsyNet experiments</a></li>
+      <li><a href="record-participant-video.html">Record participant visual evidence</a></li>
+      <li><a href="simulate-participants.html">PsyNet simulated participants</a></li>
+      <li><a href="synchronous-experiments.html">Implement synchronous PsyNet experiments</a></li>
+      <li><a href="tapping-experiments.html">Tapping experiments</a></li>
+      <li><a href="turn-pure-experiment-to-ai-hybrid.html">Turn a pure-human experiment into an AI hybrid</a></li>
+      <li><a href="upgrade-to-psynet-14.html">Upgrade to PsyNet 14</a></li>
+      <li><a href="verify-ai-model-usability.html">Verify AI model usability</a></li></ul></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../build.html">Build</a><span aria-hidden="true">/</span><a href="index.html">Agent Skills</a></nav>
+  <article class="doc" role="main">
+  <section id="playwright-testing">
+<h1>Playwright testing<a class="headerlink" href="#playwright-testing" title="Link to this heading">¶</a></h1>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is an Agent Skill: a workflow written mainly for coding agents, and also
+useful as a checklist for people. PsyNet installs it into experiments at
+<code class="docutils literal notranslate"><span class="pre">.cursor/skills/psynet/playwright-testing/SKILL.md</span></code>; in Cursor, run <code class="docutils literal notranslate"><span class="pre">/playwright-testing</span></code>. Edit
+it in the PsyNet repository at <code class="docutils literal notranslate"><span class="pre">.cursor/skills/experiment/playwright-testing/</span></code>.</p>
+</div>
+<p>Bots (<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span> <span class="pre">local</span></code>) walk the timeline and check answers. They never
+render a layout. A Playwright walk is how you check that pages fit the window
+and that participant-facing controls behave in a real browser.</p>
+<p>Store the walk with the experiment as <code class="docutils literal notranslate"><span class="pre">tests/participant-flow.spec.js</span></code>. Prefer
+JavaScript Playwright, and commit <code class="docutils literal notranslate"><span class="pre">package.json</span></code> / the lockfile when the test
+depends on npm packages. Assert enabled and disabled controls, trial
+transitions, validation or feedback, completion, and saved responses — not
+only that the runner can click Next.</p>
+<p>For constructing pages, use <code class="docutils literal notranslate"><span class="pre">develop-experiment-front-end/SKILL.md</span></code>. To record
+the walk as <code class="docutils literal notranslate"><span class="pre">participant.mp4</span></code> with audio, use <code class="docutils literal notranslate"><span class="pre">record-participant-video/SKILL.md</span></code>.</p>
+<section id="read-first">
+<h2>Read first<a class="headerlink" href="#read-first" title="Link to this heading">¶</a></h2>
+<p>Read these pages before acting. The “Documentation” section of the experiment’s <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code> explains how to find and search them.</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../test/frontend.html"><span class="doc">Testing front-end logic</span></a> — Playwright walks and <code class="docutils literal notranslate"><span class="pre">psynetLayout.check()</span></code></p></li>
+<li><p><a class="reference internal" href="../test/backend.html"><span class="doc">Testing back-end logic</span></a> — what bots check and what they miss</p></li>
+</ul>
+</section>
+<section id="setup">
+<h2>Setup<a class="headerlink" href="#setup" title="Link to this heading">¶</a></h2>
+<p>Install Playwright in the experiment directory and commit <code class="docutils literal notranslate"><span class="pre">package.json</span></code> and
+<code class="docutils literal notranslate"><span class="pre">package-lock.json</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>npm<span class="w"> </span>init<span class="w"> </span>-y
+npm<span class="w"> </span>install<span class="w"> </span>--save-dev<span class="w"> </span>@playwright/test
+npx<span class="w"> </span>playwright<span class="w"> </span>install<span class="w"> </span>chromium
+</pre></div>
+</div>
+<p>Add <code class="docutils literal notranslate"><span class="pre">node_modules/</span></code> and <code class="docutils literal notranslate"><span class="pre">test-results/</span></code> to <code class="docutils literal notranslate"><span class="pre">.gitignore</span></code>. The stock <code class="docutils literal notranslate"><span class="pre">deploy.toml</span></code>
+already excludes <code class="docutils literal notranslate"><span class="pre">node_modules</span></code>; add <code class="docutils literal notranslate"><span class="pre">test-results</span></code> to its <code class="docutils literal notranslate"><span class="pre">[exclude].paths</span></code>.</p>
+<p>Set a short action timeout in <code class="docutils literal notranslate"><span class="pre">playwright.config.js</span></code>, so a click that can never
+succeed fails within seconds instead of looking like a hang until the test
+timeout:</p>
+<div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">defineConfig</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">require</span><span class="p">(</span><span class="s2">"@playwright/test"</span><span class="p">);</span>
+
+<span class="nx">module</span><span class="p">.</span><span class="nx">exports</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">defineConfig</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">testDir</span><span class="o">:</span><span class="w"> </span><span class="s2">"tests"</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">use</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">actionTimeout</span><span class="o">:</span><span class="w"> </span><span class="mf">20000</span><span class="w"> </span><span class="p">},</span>
+<span class="p">});</span>
+</pre></div>
+</div>
+<p>Start the experiment with <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span> <span class="pre">--no-browsers</span></code> in one terminal
+and wait for the ad URL in its log. From a non-interactive background shell,
+keep stdin open (<code class="docutils literal notranslate"><span class="pre">tail</span> <span class="pre">-f</span> <span class="pre">/dev/null</span> <span class="pre">|</span> <span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span> <span class="pre">--no-browsers</span></code>), or
+the server can stop silently.
+Set <code class="docutils literal notranslate"><span class="pre">PSYNET_URL</span></code> to the ad URL’s scheme, host and port, and run the walk from
+another terminal:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">PSYNET_URL</span><span class="o">=</span>http://127.0.0.1:5000<span class="w"> </span>npx<span class="w"> </span>playwright<span class="w"> </span><span class="nb">test</span><span class="w"> </span>tests/participant-flow.spec.js
+</pre></div>
+</div>
+<p>PsyNet’s own Playwright tests import helpers from <code class="docutils literal notranslate"><span class="pre">tests/playwright/</span></code> in the
+PsyNet source repository. Those helpers are not installed with PsyNet, so an
+experiment’s tests define the few they need, as below.</p>
+</section>
+<section id="walking-the-pages">
+<h2>Walking the pages<a class="headerlink" href="#walking-the-pages" title="Link to this heading">¶</a></h2>
+<p>Enter the timeline through the ad and consent pages, then wait for the first
+timeline page:</p>
+<div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">test</span><span class="p">,</span><span class="w"> </span><span class="nx">expect</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">require</span><span class="p">(</span><span class="s2">"@playwright/test"</span><span class="p">);</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">BASE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">PSYNET_URL</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s2">"http://127.0.0.1:5000"</span><span class="p">;</span>
+
+<span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">startParticipant</span><span class="p">(</span><span class="nx">page</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="nx">page</span><span class="p">.</span><span class="kr">goto</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">BASE</span><span class="si">}</span><span class="sb">/ad?generate_tokens=true&amp;recruiter=hotair`</span><span class="p">);</span>
+<span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="nx">page</span><span class="p">.</span><span class="nx">locator</span><span class="p">(</span><span class="s2">"#begin-button"</span><span class="p">).</span><span class="nx">click</span><span class="p">();</span>
+<span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="nx">page</span><span class="p">.</span><span class="nx">locator</span><span class="p">(</span><span class="s2">"#consent"</span><span class="p">).</span><span class="nx">waitFor</span><span class="p">();</span>
+<span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="nx">clickAndWaitForNextPage</span><span class="p">(</span><span class="nx">page</span><span class="p">,</span><span class="w"> </span><span class="nx">page</span><span class="p">.</span><span class="nx">locator</span><span class="p">(</span><span class="s2">"#consent"</span><span class="p">));</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>After a click that leaves the page, wait for the <strong>next</strong> page, not for a
+ready page. <code class="docutils literal notranslate"><span class="pre">#main-body[data-page-ready='true']</span></code> is still true on the old page
+until the server answers, so waiting for it alone returns immediately and the
+next check or screenshot runs one page behind. Every timeline page has its own
+<code class="docutils literal notranslate"><span class="pre">window.pageUuid</span></code>; wait until it changes and the new page is ready:</p>
+<div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">clickAndWaitForNextPage</span><span class="p">(</span><span class="nx">page</span><span class="p">,</span><span class="w"> </span><span class="nx">locator</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">oldUuid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">page</span><span class="p">.</span><span class="nx">evaluate</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nb">window</span><span class="p">.</span><span class="nx">pageUuid</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="kc">null</span><span class="p">);</span>
+<span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="nx">locator</span><span class="p">.</span><span class="nx">click</span><span class="p">();</span>
+<span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="nx">page</span><span class="p">.</span><span class="nx">waitForFunction</span><span class="p">(</span>
+<span class="w">    </span><span class="p">(</span><span class="nx">uuid</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span>
+<span class="w">      </span><span class="nb">window</span><span class="p">.</span><span class="nx">pageUuid</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+<span class="w">      </span><span class="nb">window</span><span class="p">.</span><span class="nx">pageUuid</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="nx">uuid</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+<span class="w">      </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s2">"main-body"</span><span class="p">)</span><span class="o">?</span><span class="p">.</span><span class="nx">dataset</span><span class="p">.</span><span class="nx">pageReady</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"true"</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">oldUuid</span><span class="p">,</span>
+<span class="w">  </span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="k">await</span><span class="w"> </span><span class="nx">clickAndWaitForNextPage</span><span class="p">(</span><span class="nx">page</span><span class="p">,</span><span class="w"> </span><span class="nx">page</span><span class="p">.</span><span class="nx">locator</span><span class="p">(</span><span class="s2">"#next-button"</span><span class="p">));</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">expect</span><span class="p">(</span><span class="nx">page</span><span class="p">.</span><span class="nx">locator</span><span class="p">(</span><span class="s2">"#main-body"</span><span class="p">)).</span><span class="nx">toContainText</span><span class="p">(</span><span class="s2">"How pleasant"</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>A barrier or <code class="docutils literal notranslate"><span class="pre">wait_while</span></code> hold keeps the visible page and its
+<code class="docutils literal notranslate"><span class="pre">window.pageUuid</span></code> until the hold ends, so the helper also waits through holds.</p>
+</section>
+<section id="pages-shown-in-advance">
+<h2>Pages shown in advance<a class="headerlink" href="#pages-shown-in-advance" title="Link to this heading">¶</a></h2>
+<p>With <code class="docutils literal notranslate"><span class="pre">prepare_trials_in_advance=True</span></code>, the server builds the next trials’
+pages before the earlier trials are answered. If a trial’s page depends on
+an earlier answer, the browser logs “The page shown in advance no longer
+matches the server’s” and replaces it with the server’s page, so participants
+see the page flicker. Bot tests can’t catch this. Fail the walk on it instead:</p>
+<div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="kd">let</span><span class="w"> </span><span class="nx">stalePages</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[];</span>
+<span class="nx">test</span><span class="p">.</span><span class="nx">beforeEach</span><span class="p">(({</span><span class="w"> </span><span class="nx">context</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">stalePages</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[];</span>
+<span class="w">  </span><span class="nx">context</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s2">"console"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">message</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">message</span><span class="p">.</span><span class="nx">text</span><span class="p">().</span><span class="nx">includes</span><span class="p">(</span><span class="s2">"The page shown in advance no longer matches"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nx">stalePages</span><span class="p">.</span><span class="nx">push</span><span class="p">(</span><span class="nx">message</span><span class="p">.</span><span class="nx">text</span><span class="p">());</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">});</span>
+<span class="p">});</span>
+<span class="nx">test</span><span class="p">.</span><span class="nx">afterEach</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">expect</span><span class="p">(</span><span class="nx">stalePages</span><span class="p">).</span><span class="nx">toEqual</span><span class="p">([]));</span>
+</pre></div>
+</div>
+</section>
+<section id="layout-checks">
+<h2>Layout checks<a class="headerlink" href="#layout-checks" title="Link to this heading">¶</a></h2>
+<p>Every participant page loads <code class="docutils literal notranslate"><span class="pre">psynetLayout</span></code>. After the page is ready, call
+<code class="docutils literal notranslate"><span class="pre">check()</span></code> and expect an empty list:</p>
+<div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">assertPageLayout</span><span class="p">(</span><span class="nx">page</span><span class="p">,</span><span class="w"> </span><span class="nx">label</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="c1">// Playwright's cursor stays where the last click left it, so a control can be</span>
+<span class="w">  </span><span class="c1">// measured in its hover state unless the pointer is parked away from content.</span>
+<span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="nx">page</span><span class="p">.</span><span class="nx">mouse</span><span class="p">.</span><span class="nx">move</span><span class="p">(</span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">).</span><span class="k">catch</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{});</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">violations</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">page</span><span class="p">.</span><span class="nx">evaluate</span><span class="p">(</span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nb">window</span><span class="p">.</span><span class="nx">psynetLayout</span><span class="o">?</span><span class="p">.</span><span class="nx">check</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="s2">"psynetLayout.check is not available on this page"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nb">window</span><span class="p">.</span><span class="nx">psynetLayout</span><span class="p">.</span><span class="nx">check</span><span class="p">();</span>
+<span class="w">  </span><span class="p">});</span>
+<span class="w">  </span><span class="nx">expect</span><span class="p">(</span><span class="nx">violations</span><span class="p">,</span><span class="w"> </span><span class="nx">label</span><span class="p">).</span><span class="nx">toEqual</span><span class="p">([]);</span>
+<span class="p">}</span>
+
+<span class="k">await</span><span class="w"> </span><span class="nx">clickAndWaitForNextPage</span><span class="p">(</span><span class="nx">page</span><span class="p">,</span><span class="w"> </span><span class="nx">page</span><span class="p">.</span><span class="nx">locator</span><span class="p">(</span><span class="s2">"#next-button"</span><span class="p">));</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">assertPageLayout</span><span class="p">(</span><span class="nx">page</span><span class="p">,</span><span class="w"> </span><span class="s2">"radio page"</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>On ad or consent pages, wait for that page’s own durable control (<code class="docutils literal notranslate"><span class="pre">#begin-button</span></code>
+or <code class="docutils literal notranslate"><span class="pre">#consent</span></code>) instead of <code class="docutils literal notranslate"><span class="pre">#main-body</span></code>. Use a 1280×720 viewport. If the
+experiment allows mobile devices (the default), repeat the check at 375×780.
+Pages that are meant to be taller than the window must set
+<code class="docutils literal notranslate"><span class="pre">expect_scrolling=True</span></code>; otherwise a scrollbar is a failure.</p>
+<p>Run this check after each page is ready and before taking a screenshot. Do not
+fold these checks into <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span> <span class="pre">local</span></code>.</p>
+</section>
+<section id="stable-waits">
+<h2>Stable waits<a class="headerlink" href="#stable-waits" title="Link to this heading">¶</a></h2>
+<p>Wait for the effect the last action was supposed to produce: the next page (as
+above), a durable prompt, a control becoming enabled, or a URL change. Do not
+assert countdown text or short-lived status labels.</p>
+<p>Gateway, consent, and timeline pages have different DOM. Do not assume
+<code class="docutils literal notranslate"><span class="pre">#main-body</span></code> exists on the ad page. If the timeline is known in advance, encode
+that sequence; treat a mismatch as a failure rather than hunting for a Next
+button. Click normally; use <code class="docutils literal notranslate"><span class="pre">force:</span> <span class="pre">true</span></code> only for a known overlay that blocks
+actionability.</p>
+<p>For <code class="docutils literal notranslate"><span class="pre">AudioPrompt</span></code>, assert PsyNet sound-state or trial events, not a DOM
+<code class="docutils literal notranslate"><span class="pre">&lt;audio&gt;</span></code> element. For <code class="docutils literal notranslate"><span class="pre">VideoPrompt</span></code>, assert <code class="docutils literal notranslate"><span class="pre">video#prompt</span></code>.</p>
+</section>
+<section id="rating-controls">
+<h2>Rating controls<a class="headerlink" href="#rating-controls" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">RatingControl</span></code> and <code class="docutils literal notranslate"><span class="pre">MultiRatingControl</span></code> show ordinary radio buttons, one
+<code class="docutils literal notranslate"><span class="pre">.psynet-rating</span></code> group per scale:</p>
+<div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="kd">const</span><span class="w"> </span><span class="nx">scale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">page</span><span class="p">.</span><span class="nx">locator</span><span class="p">(</span><span class="s2">".psynet-rating"</span><span class="p">).</span><span class="nx">first</span><span class="p">();</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">scale</span><span class="p">.</span><span class="nx">getByRole</span><span class="p">(</span><span class="s2">"radio"</span><span class="p">).</span><span class="nx">nth</span><span class="p">(</span><span class="nx">rating</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">1</span><span class="p">).</span><span class="nx">check</span><span class="p">();</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">SurveyJSControl</span></code> is rendered by SurveyJS, which hides each radio input behind
+its label. <code class="docutils literal notranslate"><span class="pre">radio.check()</span></code> then retries until the action timeout (“label
+intercepts pointer events”). Click the label and assert the radio:</p>
+<div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="kd">const</span><span class="w"> </span><span class="nx">main</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">page</span><span class="p">.</span><span class="nx">locator</span><span class="p">(</span><span class="s2">"#main-body"</span><span class="p">);</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">main</span><span class="p">.</span><span class="nx">locator</span><span class="p">(</span><span class="s2">"label.sd-rating__item"</span><span class="p">).</span><span class="nx">nth</span><span class="p">(</span><span class="nx">rating</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">1</span><span class="p">).</span><span class="nx">click</span><span class="p">();</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">expect</span><span class="p">(</span><span class="nx">main</span><span class="p">.</span><span class="nx">locator</span><span class="p">(</span><span class="s2">"input[type=radio]"</span><span class="p">).</span><span class="nx">nth</span><span class="p">(</span><span class="nx">rating</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">1</span><span class="p">)).</span><span class="nx">toBeChecked</span><span class="p">();</span>
+</pre></div>
+</div>
+</section>
+<section id="built-in-prescreeners">
+<h2>Built-in prescreeners<a class="headerlink" href="#built-in-prescreeners" title="Link to this heading">¶</a></h2>
+<p>A headphone test can’t be passed by listening in a headless browser. Built-in
+prescreeners store the answer as <code class="docutils literal notranslate"><span class="pre">correct_answer</span></code> in the trial definition, and
+PsyNet has no browser hook that exposes it, so read it from the experiment’s
+local database with <code class="docutils literal notranslate"><span class="pre">psql</span></code>. Point <code class="docutils literal notranslate"><span class="pre">DATABASE_URL</span></code> at the local database of the
+experiment you are walking, never at a deployed experiment’s database:</p>
+<div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">execFileSync</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">require</span><span class="p">(</span><span class="s2">"child_process"</span><span class="p">);</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">DATABASE_URL</span><span class="w"> </span><span class="o">=</span>
+<span class="w">  </span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">DATABASE_URL</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s2">"postgresql://dallinger:dallinger@localhost/dallinger"</span><span class="p">;</span>
+
+<span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">currentTrialDefinition</span><span class="p">(</span><span class="nx">page</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">participantId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">page</span><span class="p">.</span><span class="nx">evaluate</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nb">window</span><span class="p">.</span><span class="nx">psynet</span><span class="p">.</span><span class="nx">participantId</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">query</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="sb">`SELECT definition::text FROM trial WHERE participant_id = </span><span class="si">${</span><span class="nx">participantId</span><span class="si">}</span><span class="sb"> `</span><span class="w"> </span><span class="o">+</span>
+<span class="w">    </span><span class="s2">"ORDER BY id DESC LIMIT 1"</span><span class="p">;</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">parse</span><span class="p">(</span><span class="nx">execFileSync</span><span class="p">(</span><span class="s2">"psql"</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nx">DATABASE_URL</span><span class="p">,</span><span class="w"> </span><span class="s2">"-At"</span><span class="p">,</span><span class="w"> </span><span class="s2">"-c"</span><span class="p">,</span><span class="w"> </span><span class="nx">query</span><span class="p">]).</span><span class="nx">toString</span><span class="p">());</span>
+<span class="p">}</span>
+
+<span class="c1">// Headphone tests show one button per answer, with the answer as its id.</span>
+<span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">correct_answer</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">currentTrialDefinition</span><span class="p">(</span><span class="nx">page</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">answer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">page</span><span class="p">.</span><span class="nx">locator</span><span class="p">(</span><span class="sb">`#main-body button[id="</span><span class="si">${</span><span class="nx">correct_answer</span><span class="si">}</span><span class="sb">"]`</span><span class="p">);</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">expect</span><span class="p">(</span><span class="nx">answer</span><span class="p">).</span><span class="nx">toBeEnabled</span><span class="p">({</span><span class="w"> </span><span class="nx">timeout</span><span class="o">:</span><span class="w"> </span><span class="mf">20000</span><span class="w"> </span><span class="p">});</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">clickAndWaitForNextPage</span><span class="p">(</span><span class="nx">page</span><span class="p">,</span><span class="w"> </span><span class="nx">answer</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Test the failing path with bots rather than in the walk (see <code class="docutils literal notranslate"><span class="pre">test/backend</span></code>,
+“Bots that fail a prescreener”).</p>
+</section>
+<section id="incognito-mode">
+<h2>Incognito mode<a class="headerlink" href="#incognito-mode" title="Link to this heading">¶</a></h2>
+<p>With <code class="docutils literal notranslate"><span class="pre">force_incognito_mode</span> <span class="pre">=</span> <span class="pre">True</span></code>, PsyNet guesses incognito mode from the
+browser’s storage quota, which headless Chromium reports inconsistently, so a
+walk can stop at “You need to use the incognito mode”. Report an
+incognito-sized quota before any page loads:</p>
+<div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="kd">const</span><span class="w"> </span><span class="nx">context</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">browser</span><span class="p">.</span><span class="nx">newContext</span><span class="p">({</span><span class="w"> </span><span class="nx">viewport</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">width</span><span class="o">:</span><span class="w"> </span><span class="mf">1280</span><span class="p">,</span><span class="w"> </span><span class="nx">height</span><span class="o">:</span><span class="w"> </span><span class="mf">720</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">});</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">context</span><span class="p">.</span><span class="nx">addInitScript</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">quota</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1024</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1024</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">storage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">navigator</span><span class="p">.</span><span class="nx">webkitTemporaryStorage</span><span class="p">;</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">storage</span><span class="p">)</span><span class="w"> </span><span class="nx">storage</span><span class="p">.</span><span class="nx">queryUsageAndQuota</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">callback</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">callback</span><span class="p">(</span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="nx">quota</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">navigator</span><span class="p">.</span><span class="nx">storage</span><span class="o">?</span><span class="p">.</span><span class="nx">estimate</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">navigator</span><span class="p">.</span><span class="nx">storage</span><span class="p">.</span><span class="nx">estimate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">({</span><span class="w"> </span><span class="nx">usage</span><span class="o">:</span><span class="w"> </span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="nx">quota</span><span class="w"> </span><span class="p">});</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">});</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">page</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">context</span><span class="p">.</span><span class="nx">newPage</span><span class="p">();</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="plan-server-resources.html" rel="prev"><span>Previous</span><b>Plan server resources</b></a><a class="next" href="power-analysis.html" rel="next"><span>Next</span><b>Power analysis</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#read-first">Read first</a></li>
+<li><a class="reference internal" href="#setup">Setup</a></li>
+<li><a class="reference internal" href="#walking-the-pages">Walking the pages</a></li>
+<li><a class="reference internal" href="#pages-shown-in-advance">Pages shown in advance</a></li>
+<li><a class="reference internal" href="#layout-checks">Layout checks</a></li>
+<li><a class="reference internal" href="#stable-waits">Stable waits</a></li>
+<li><a class="reference internal" href="#rating-controls">Rating controls</a></li>
+<li><a class="reference internal" href="#built-in-prescreeners">Built-in prescreeners</a></li>
+<li><a class="reference internal" href="#incognito-mode">Incognito mode</a></li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/skills/playwright-testing.md">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../introduction/index.html">About</a>
+    <a href="../introduction/team.html">Team</a>
+    <a href="../introduction/citing.html">Cite</a>
+    <a href="../developer/index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

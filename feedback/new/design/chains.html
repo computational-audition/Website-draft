@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Chains | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=c601f6da" />
+<script src="../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../_static/site.js" defer></script>
+<script src="../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../genindex.html">
+<link rel="search" title="Search" href="../search.html">
+<link rel="next" title="Trials and pages" href="presenting_trials.html">
+<link rel="prev" title="Static trial makers" href="trials.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../learn.html">Learn</a>
+    <a href="../build.html" aria-current="true">Build</a>
+    <a href="../run.html">Run</a>
+    <a href="../demos/index.html">Demos</a>
+    <a href="../reference/index.html">Reference</a>
+    <a href="../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="design/chains.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../learn.html">Learn</a><a href="../build.html">Build</a><a href="../run.html">Run</a><a href="../demos/index.html">Demos</a><a href="../reference/index.html">Reference</a><a href="../whats_new/index.html">What's new</a></div>
+  <div><a href="../developer/index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Build<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Build"><a class="top" href="../build.html">Build</a><ul>
+      <li class="open"><a href="index.html">Design</a><ul>
+      <li><a href="timeline.html">The timeline</a></li>
+      <li><a href="pages.html">Pages</a></li>
+      <li><a href="trials.html">Static trial makers</a></li>
+      <li><a href="#" aria-current="page">Chains</a></li>
+      <li><a href="presenting_trials.html">Trials and pages</a></li>
+      <li><a href="stimuli.html">Stimuli and media</a></li>
+      <li><a href="participants.html">Participants</a></li>
+      <li><a href="groups.html">Groups</a></li>
+      <li><a href="rounds.html">Round-based experiments</a></li>
+      <li><a href="live_games.html">Live games</a></li>
+      <li><a href="glossary.html">Glossary</a></li></ul></li>
+      <li><a href="../code/index.html">Code</a></li>
+      <li><a href="../test/index.html">Test</a></li>
+      <li><a href="../skills/index.html">Agent Skills</a></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../build.html">Build</a><span aria-hidden="true">/</span><a href="index.html">Designing experiments</a></nav>
+  <article class="doc" role="main">
+  <section id="chains">
+<span id="concept-chains"></span><h1>Chains<a class="headerlink" href="#chains" title="Link to this heading">¶</a></h1>
+<p>In a chain experiment, participants’ responses change what later participants
+see. One participant retells a story and the next participant reads their
+version; one participant adjusts a slider and the next starts from where they
+left off. PsyNet uses chains for serial reproduction, cultural transmission,
+adaptive procedures such as staircases, and sampling methods such as
+Gibbs Sampling with People.</p>
+<p>Chains use the same pieces as <a class="reference internal" href="trials.html"><span class="doc">Static trial makers</span></a>: a trial maker, nodes, and
+trials, where each trial is one participant’s visit to one node. The
+difference is that in a chain the nodes change during the experiment.</p>
+<div class="illustration"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 156" class="wide" role="img" aria-label="A chain of drawings. Each participant copies what they see, and the copy becomes the next node, so a spiky shape slowly turns into a round one" font-family="Inter, system-ui, sans-serif">
+  <defs><path id="docs-person" d="M0-13.9a5.9 5.9 0 1 0 .01 0ZM0-2.2C4.2-2.2 6-.2 7.2 3 8 5.4 8.6 7.2 8.6 9.2 8.6 11.2 8 12 6.4 12H-6.4C-8 12-8.6 11.2-8.6 9.2-8.6 7.2-8 5.4-7.2 3-6-.2-4.2-2.2 0-2.2Z"/></defs>
+  <g class="in" style="--i:0">
+    <rect x="26" y="20" width="92" height="92" rx="18" fill="var(--raised, #fff)"/>
+    <path d="M69.3 45.3Q72 36 74.7 45.3Q77.5 54.6 86.5 51Q95.5 47.3 89.9 55.2Q84.3 63.2 92.8 67.9Q101.2 72.7 91.5 73.3Q81.9 73.9 83.4 83.4Q85 93 78.5 85.8Q72 78.6 65.5 85.8Q59 93 60.6 83.4Q62.1 73.9 52.5 73.3Q42.8 72.7 51.2 67.9Q59.7 63.2 54.1 55.2Q48.5 47.3 57.5 51Q66.5 54.6 69.3 45.3Z" fill="#009fe3"/>
+    <circle cx="66" cy="64" r="2.6" fill="#fff"/>
+    <circle cx="78" cy="64" r="2.6" fill="#fff"/>
+    <path d="M67 73q5 4 10 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="72" y="142" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink, #1b1b1d)">Start node</text>
+  </g>
+  <g class="in" style="--i:1">
+    <path d="M126 66L162 66M156.4 61.8L162 66L156.4 70.2" fill="none" stroke="var(--faint, #8a8a8f)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <use href="#docs-person" transform="translate(144 127.4) scale(1.6)" fill="#009fe3"/>
+  </g>
+  <g class="in" style="--i:2">
+    <rect x="170" y="20" width="92" height="92" rx="18" fill="var(--raised, #fff)"/>
+    <path d="M212.4 43.6Q216 36 219.6 43.6Q223.2 51.1 231.3 49.2Q239.5 47.3 235.8 54.8Q232.1 62.3 238.7 67.5Q245.2 72.7 237.1 74.5Q228.9 76.3 229 84.7Q229 93 222.5 87.8Q216 82.5 209.5 87.8Q203 93 203 84.7Q203.1 76.3 194.9 74.5Q186.8 72.7 193.3 67.5Q199.9 62.3 196.2 54.8Q192.5 47.3 200.7 49.2Q208.8 51.1 212.4 43.6Z" fill="#009696"/>
+    <circle cx="210" cy="64" r="2.6" fill="#fff"/>
+    <circle cx="222" cy="64" r="2.6" fill="#fff"/>
+    <path d="M211 73q5 4 10 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="216" y="142" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink, #1b1b1d)">Node 1</text>
+  </g>
+  <g class="in" style="--i:3">
+    <path d="M270 66L306 66M300.4 61.8L306 66L300.4 70.2" fill="none" stroke="var(--faint, #8a8a8f)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <use href="#docs-person" transform="translate(288 127.4) scale(1.6)" fill="#f9b233"/>
+  </g>
+  <g class="in" style="--i:4">
+    <rect x="314" y="20" width="92" height="92" rx="18" fill="var(--raised, #fff)"/>
+    <path d="M355.6 41.8Q360 36 364.4 41.8Q368.9 47.6 376.2 47.5Q383.5 47.3 381.7 54.4Q379.9 61.5 384.6 67.1Q389.2 72.7 382.6 75.7Q375.9 78.7 374.5 85.9Q373 93 366.5 89.7Q360 86.4 353.5 89.7Q347 93 345.5 85.9Q344.1 78.7 337.4 75.7Q330.8 72.7 335.4 67.1Q340.1 61.5 338.3 54.4Q336.5 47.3 343.8 47.5Q351.1 47.6 355.6 41.8Z" fill="#3c965a"/>
+    <circle cx="354" cy="64" r="2.6" fill="#fff"/>
+    <circle cx="366" cy="64" r="2.6" fill="#fff"/>
+    <path d="M355 73q5 4 10 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="360" y="142" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink, #1b1b1d)">Node 2</text>
+  </g>
+  <g class="in" style="--i:5">
+    <path d="M414 66L450 66M444.4 61.8L450 66L444.4 70.2" fill="none" stroke="var(--faint, #8a8a8f)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <use href="#docs-person" transform="translate(432 127.4) scale(1.6)" fill="#be1622"/>
+  </g>
+  <g class="in" style="--i:6">
+    <rect x="458" y="20" width="92" height="92" rx="18" fill="var(--raised, #fff)"/>
+    <path d="M498.8 40.2Q504 36 509.2 40.2Q514.4 44.4 520.9 45.8Q527.5 47.3 527.4 54Q527.4 60.7 530.3 66.7Q533.2 72.7 528 76.8Q522.8 81 519.9 87Q517 93 510.5 91.5Q504 90 497.5 91.5Q491 93 488.1 87Q485.2 81 480 76.8Q474.8 72.7 477.7 66.7Q480.6 60.7 480.6 54Q480.5 47.3 487.1 45.8Q493.6 44.4 498.8 40.2Z" fill="#96a53c"/>
+    <circle cx="498" cy="64" r="2.6" fill="#fff"/>
+    <circle cx="510" cy="64" r="2.6" fill="#fff"/>
+    <path d="M499 73q5 4 10 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="504" y="142" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink, #1b1b1d)">Node 3</text>
+  </g>
+  <g class="in" style="--i:7">
+    <path d="M558 66L594 66M588.4 61.8L594 66L588.4 70.2" fill="none" stroke="var(--faint, #8a8a8f)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <use href="#docs-person" transform="translate(576 127.4) scale(1.6)" fill="#009640"/>
+  </g>
+  <g class="in" style="--i:8">
+    <rect x="602" y="20" width="92" height="92" rx="18" fill="var(--raised, #fff)"/>
+    <path d="M641.9 38.4Q648 36 654.1 38.4Q660.1 40.9 665.8 44.1Q671.5 47.3 673.3 53.5Q675.2 59.8 676.2 66.2Q677.2 72.7 673.5 78Q669.8 83.4 665.4 88.2Q661 93 654.5 93.5Q648 93.9 641.5 93.5Q635 93 630.6 88.2Q626.2 83.4 622.5 78Q618.8 72.7 619.8 66.2Q620.8 59.8 622.7 53.5Q624.5 47.3 630.2 44.1Q635.9 40.9 641.9 38.4Z" fill="#f9b233"/>
+    <circle cx="642" cy="64" r="2.6" fill="#fff"/>
+    <circle cx="654" cy="64" r="2.6" fill="#fff"/>
+    <path d="M643 73q5 4 10 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="648" y="142" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink, #1b1b1d)">Node 4</text>
+  </g>
+</svg>
+</div><section id="how-a-chain-grows">
+<h2>How a chain grows<a class="headerlink" href="#how-a-chain-grows" title="Link to this heading">¶</a></h2>
+<p>A <strong>chain</strong> is a sequence of nodes. You write only the first node of each
+chain, its <strong>start node</strong>. Participants visit the chain’s current node,
+exactly as in a static experiment: each visit is a trial that records their
+answer.</p>
+<p>Once the current node has received enough trials, PsyNet makes the next node
+from those responses, and later participants visit that one instead. In a
+chain, a node is therefore the chain’s <strong>current state</strong>: the latest version
+of the story, the current slider settings, the current difficulty level.</p>
+<p>The heart of a chain design is the <strong>rule for making the next node</strong>. It
+looks at the current node and the responses it received, and returns the
+definition of the next node. For example:</p>
+<ul class="simple">
+<li><p><strong>serial reproduction</strong>: the next story is the participant’s retelling,
+unchanged;</p></li>
+<li><p><strong>several responses per node</strong>: the next slider setting is the average of
+the participants’ settings;</p></li>
+<li><p><strong>carrying information forward</strong>: the next node keeps the original question
+and adds the new answer, so each node still knows what it is about;</p></li>
+<li><p><strong>adaptive procedures</strong>: the next difficulty level goes up after a correct
+answer and down after a mistake (the <a class="reference internal" href="../skills/make-experiment-adaptive.html"><span class="doc">Make an experiment adaptive</span></a>
+skill covers other ways to adapt).</p></li>
+</ul>
+<p>Only responses that are complete, fully processed (for example, a recording
+whose analysis has finished), and not failed are passed to the rule.</p>
+</section>
+<section id="within-and-across-participants">
+<h2>Within and across participants<a class="headerlink" href="#within-and-across-participants" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>In <strong>across-participant</strong> chains, chains are shared by everyone. Each
+participant contributes to several chains, typically one node each, so a
+chain passes through many people. This is the usual design for cultural
+transmission.</p></li>
+<li><p>In <strong>within-participant</strong> chains, each participant gets chains of their
+own, created when they arrive, and works through them alone. This is the
+usual design for staircases and for studying an individual’s biases.</p></li>
+</ul>
+<div class="illustration"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 236" class="wide" role="img" aria-label="Across participants, one chain passes through many people. Within participants, each person has a chain of their own" font-family="Inter, system-ui, sans-serif">
+  <defs><path id="docs-person" d="M0-13.9a5.9 5.9 0 1 0 .01 0ZM0-2.2C4.2-2.2 6-.2 7.2 3 8 5.4 8.6 7.2 8.6 9.2 8.6 11.2 8 12 6.4 12H-6.4C-8 12-8.6 11.2-8.6 9.2-8.6 7.2-8 5.4-7.2 3-6-.2-4.2-2.2 0-2.2Z"/></defs>
+  <rect x="20" y="14" width="324" height="160" rx="18" fill="var(--raised, #fff)"/>
+  <text x="182" y="206" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink, #1b1b1d)">Across participants</text>
+  <rect x="376" y="14" width="324" height="160" rx="18" fill="var(--raised, #fff)"/>
+  <text x="538" y="206" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink, #1b1b1d)">Within participants</text>
+  <text x="182" y="226" font-size="13.5" text-anchor="middle" fill="var(--soft, #626266)">Everybody adds to a shared chain</text>
+  <text x="538" y="226" font-size="13.5" text-anchor="middle" fill="var(--soft, #626266)">Everybody has a chain of their own</text>
+  <g class="in" style="--i:0">
+    <path d="M64.6 63.7Q66 59 67.4 63.7Q68.7 68.3 73.2 66.5Q77.7 64.6 74.9 68.6Q72.1 72.6 76.4 75Q80.6 77.3 75.8 77.6Q70.9 77.9 71.7 82.7Q72.5 87.5 69.3 83.9Q66 80.3 62.7 83.9Q59.5 87.5 60.3 82.7Q61.1 77.9 56.2 77.6Q51.4 77.3 55.6 75Q59.9 72.6 57.1 68.6Q54.3 64.6 58.8 66.5Q63.3 68.3 64.6 63.7Z" fill="#009fe3"/>
+  </g>
+  <g class="in" style="--i:0.4"><use href="#docs-person" transform="translate(66 113.4) scale(1.1)" fill="#009fe3"/></g>
+  <g class="in" style="--i:1">
+    <path d="M122.2 62.8Q124 59 125.8 62.8Q127.6 66.6 131.7 65.6Q135.7 64.6 133.9 68.4Q132 72.2 135.3 74.8Q138.6 77.3 134.5 78.2Q130.5 79.1 130.5 83.3Q130.5 87.5 127.3 84.9Q124 82.2 120.7 84.9Q117.5 87.5 117.5 83.3Q117.5 79.1 113.5 78.2Q109.4 77.3 112.7 74.8Q116 72.2 114.1 68.4Q112.3 64.6 116.3 65.6Q120.4 66.6 122.2 62.8Z" fill="#009696"/>
+    <path d="M87 74L103 74M97.4 69.8L103 74L97.4 78.2" fill="none" stroke="var(--faint, #8a8a8f)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g class="in" style="--i:1.4"><use href="#docs-person" transform="translate(124 113.4) scale(1.1)" fill="#f9b233"/></g>
+  <g class="in" style="--i:2">
+    <path d="M179.8 61.9Q182 59 184.2 61.9Q186.4 64.8 190.1 64.7Q193.7 64.6 192.8 68.2Q191.9 71.7 194.3 74.5Q196.6 77.3 193.3 78.8Q190 80.4 189.2 83.9Q188.5 87.5 185.3 85.9Q182 84.2 178.7 85.9Q175.5 87.5 174.8 83.9Q174 80.4 170.7 78.8Q167.4 77.3 169.7 74.5Q172.1 71.7 171.2 68.2Q170.3 64.6 173.9 64.7Q177.6 64.8 179.8 61.9Z" fill="#3c965a"/>
+    <path d="M145 74L161 74M155.4 69.8L161 74L155.4 78.2" fill="none" stroke="var(--faint, #8a8a8f)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g class="in" style="--i:2.4"><use href="#docs-person" transform="translate(182 113.4) scale(1.1)" fill="#be1622"/></g>
+  <g class="in" style="--i:3">
+    <path d="M237.4 61.1Q240 59 242.6 61.1Q245.2 63.2 248.5 63.9Q251.7 64.6 251.7 68Q251.7 71.3 253.2 74.3Q254.6 77.3 252 79.4Q249.4 81.5 247.9 84.5Q246.5 87.5 243.3 86.8Q240 86 236.7 86.8Q233.5 87.5 232.1 84.5Q230.6 81.5 228 79.4Q225.4 77.3 226.8 74.3Q228.3 71.3 228.3 68Q228.3 64.6 231.5 63.9Q234.8 63.2 237.4 61.1Z" fill="#96a53c"/>
+    <path d="M203 74L219 74M213.4 69.8L219 74L213.4 78.2" fill="none" stroke="var(--faint, #8a8a8f)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g class="in" style="--i:3.4"><use href="#docs-person" transform="translate(240 113.4) scale(1.1)" fill="#009640"/></g>
+  <g class="in" style="--i:4">
+    <path d="M295 60.2Q298 59 301 60.2Q304.1 61.4 306.9 63Q309.7 64.6 310.7 67.8Q311.6 70.9 312.1 74.1Q312.6 77.3 310.8 80Q308.9 82.7 306.7 85.1Q304.5 87.5 301.3 87.7Q298 88 294.7 87.7Q291.5 87.5 289.3 85.1Q287.1 82.7 285.2 80Q283.4 77.3 283.9 74.1Q284.4 70.9 285.3 67.8Q286.3 64.6 289.1 63Q291.9 61.4 295 60.2Z" fill="#f9b233"/>
+    <path d="M261 74L277 74M271.4 69.8L277 74L271.4 78.2" fill="none" stroke="var(--faint, #8a8a8f)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g class="in" style="--i:4.4"><use href="#docs-person" transform="translate(298 113.4) scale(1.1)" fill="#7a5bb5"/></g>
+  <g class="in" style="--i:0"><use href="#docs-person" transform="translate(404 55.8) scale(1.4)" fill="#009fe3"/></g>
+  <g class="in" style="--i:1">
+    <path d="M446.6 45.7Q448 41 449.4 45.7Q450.7 50.3 455.2 48.5Q459.7 46.6 456.9 50.6Q454.1 54.6 458.4 57Q462.6 59.3 457.8 59.6Q452.9 59.9 453.7 64.7Q454.5 69.5 451.3 65.9Q448 62.3 444.7 65.9Q441.5 69.5 442.3 64.7Q443.1 59.9 438.2 59.6Q433.4 59.3 437.6 57Q441.9 54.6 439.1 50.6Q436.3 46.6 440.8 48.5Q445.3 50.3 446.6 45.7Z" fill="#009fe3"/>
+  </g>
+  <g class="in" style="--i:2">
+    <path d="M500.2 44.8Q502 41 503.8 44.8Q505.6 48.6 509.7 47.6Q513.7 46.6 511.9 50.4Q510 54.2 513.3 56.8Q516.6 59.3 512.5 60.2Q508.5 61.1 508.5 65.3Q508.5 69.5 505.3 66.9Q502 64.2 498.7 66.9Q495.5 69.5 495.5 65.3Q495.5 61.1 491.5 60.2Q487.4 59.3 490.7 56.8Q494 54.2 492.1 50.4Q490.3 46.6 494.3 47.6Q498.4 48.6 500.2 44.8Z" fill="#009696"/>
+    <path d="M468 56L482 56M476.4 51.8L482 56L476.4 60.2" fill="none" stroke="var(--faint, #8a8a8f)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g class="in" style="--i:3">
+    <path d="M553.8 43.9Q556 41 558.2 43.9Q560.4 46.8 564.1 46.7Q567.7 46.6 566.8 50.2Q565.9 53.7 568.3 56.5Q570.6 59.3 567.3 60.8Q564 62.4 563.2 65.9Q562.5 69.5 559.3 67.9Q556 66.2 552.7 67.9Q549.5 69.5 548.8 65.9Q548 62.4 544.7 60.8Q541.4 59.3 543.7 56.5Q546.1 53.7 545.2 50.2Q544.3 46.6 547.9 46.7Q551.6 46.8 553.8 43.9Z" fill="#3c965a"/>
+    <path d="M522 56L536 56M530.4 51.8L536 56L530.4 60.2" fill="none" stroke="var(--faint, #8a8a8f)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g class="in" style="--i:4">
+    <path d="M607.4 43.1Q610 41 612.6 43.1Q615.2 45.2 618.5 45.9Q621.7 46.6 621.7 50Q621.7 53.3 623.2 56.3Q624.6 59.3 622 61.4Q619.4 63.5 617.9 66.5Q616.5 69.5 613.3 68.8Q610 68 606.7 68.8Q603.5 69.5 602.1 66.5Q600.6 63.5 598 61.4Q595.4 59.3 596.8 56.3Q598.3 53.3 598.3 50Q598.3 46.6 601.5 45.9Q604.8 45.2 607.4 43.1Z" fill="#96a53c"/>
+    <path d="M576 56L590 56M584.4 51.8L590 56L584.4 60.2" fill="none" stroke="var(--faint, #8a8a8f)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g class="in" style="--i:5">
+    <path d="M661 42.2Q664 41 667 42.2Q670.1 43.4 672.9 45Q675.7 46.6 676.7 49.8Q677.6 52.9 678.1 56.1Q678.6 59.3 676.8 62Q674.9 64.7 672.7 67.1Q670.5 69.5 667.3 69.7Q664 70 660.7 69.7Q657.5 69.5 655.3 67.1Q653.1 64.7 651.2 62Q649.4 59.3 649.9 56.1Q650.4 52.9 651.3 49.8Q652.3 46.6 655.1 45Q657.9 43.4 661 42.2Z" fill="#f9b233"/>
+    <path d="M630 56L644 56M638.4 51.8L644 56L638.4 60.2" fill="none" stroke="var(--faint, #8a8a8f)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g class="in" style="--i:0"><use href="#docs-person" transform="translate(404 127.8) scale(1.4)" fill="#f9b233"/></g>
+  <g class="in" style="--i:1.5">
+    <path d="M446.6 117.7Q448 113 449.4 117.7Q450.7 122.3 455.2 120.5Q459.7 118.6 456.9 122.6Q454.1 126.6 458.4 129Q462.6 131.3 457.8 131.6Q452.9 131.9 453.7 136.7Q454.5 141.5 451.3 137.9Q448 134.3 444.7 137.9Q441.5 141.5 442.3 136.7Q443.1 131.9 438.2 131.6Q433.4 131.3 437.6 129Q441.9 126.6 439.1 122.6Q436.3 118.6 440.8 120.5Q445.3 122.3 446.6 117.7Z" fill="#009fe3"/>
+  </g>
+  <g class="in" style="--i:2.5">
+    <path d="M500.2 116.8Q502 113 503.8 116.8Q505.6 120.6 509.7 119.6Q513.7 118.6 511.9 122.4Q510 126.2 513.3 128.8Q516.6 131.3 512.5 132.2Q508.5 133.1 508.5 137.3Q508.5 141.5 505.3 138.9Q502 136.2 498.7 138.9Q495.5 141.5 495.5 137.3Q495.5 133.1 491.5 132.2Q487.4 131.3 490.7 128.8Q494 126.2 492.1 122.4Q490.3 118.6 494.3 119.6Q498.4 120.6 500.2 116.8Z" fill="#009696"/>
+    <path d="M468 128L482 128M476.4 123.8L482 128L476.4 132.2" fill="none" stroke="var(--faint, #8a8a8f)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g class="in" style="--i:3.5">
+    <path d="M553.8 115.9Q556 113 558.2 115.9Q560.4 118.8 564.1 118.7Q567.7 118.6 566.8 122.2Q565.9 125.7 568.3 128.5Q570.6 131.3 567.3 132.8Q564 134.4 563.2 137.9Q562.5 141.5 559.3 139.9Q556 138.2 552.7 139.9Q549.5 141.5 548.8 137.9Q548 134.4 544.7 132.8Q541.4 131.3 543.7 128.5Q546.1 125.7 545.2 122.2Q544.3 118.6 547.9 118.7Q551.6 118.8 553.8 115.9Z" fill="#3c965a"/>
+    <path d="M522 128L536 128M530.4 123.8L536 128L530.4 132.2" fill="none" stroke="var(--faint, #8a8a8f)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g class="in" style="--i:4.5">
+    <path d="M607.4 115.1Q610 113 612.6 115.1Q615.2 117.2 618.5 117.9Q621.7 118.6 621.7 122Q621.7 125.3 623.2 128.3Q624.6 131.3 622 133.4Q619.4 135.5 617.9 138.5Q616.5 141.5 613.3 140.8Q610 140 606.7 140.8Q603.5 141.5 602.1 138.5Q600.6 135.5 598 133.4Q595.4 131.3 596.8 128.3Q598.3 125.3 598.3 122Q598.3 118.6 601.5 117.9Q604.8 117.2 607.4 115.1Z" fill="#96a53c"/>
+    <path d="M576 128L590 128M584.4 123.8L590 128L584.4 132.2" fill="none" stroke="var(--faint, #8a8a8f)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g class="in" style="--i:5.5">
+    <path d="M661 114.2Q664 113 667 114.2Q670.1 115.4 672.9 117Q675.7 118.6 676.7 121.8Q677.6 124.9 678.1 128.1Q678.6 131.3 676.8 134Q674.9 136.7 672.7 139.1Q670.5 141.5 667.3 141.7Q664 141.9 660.7 141.7Q657.5 141.5 655.3 139.1Q653.1 136.7 651.2 134Q649.4 131.3 649.9 128.1Q650.4 124.9 651.3 121.8Q652.3 118.6 655.1 117Q657.9 115.4 661 114.2Z" fill="#f9b233"/>
+    <path d="M630 128L644 128M638.4 123.8L644 128L638.4 132.2" fill="none" stroke="var(--faint, #8a8a8f)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
+</div></section>
+<section id="choosing-the-next-chain">
+<h2>Choosing the next chain<a class="headerlink" href="#choosing-the-next-chain" title="Link to this heading">¶</a></h2>
+<p>When a participant is ready for another trial, PsyNet looks for a chain they
+can contribute to:</p>
+<ul class="simple">
+<li><p>the chain is not yet full and has not been failed (see below);</p></li>
+<li><p>in across-participant chains, the participant has not visited it before;</p></li>
+<li><p>the chain matches the participant’s group, if you use participant groups.</p></li>
+</ul>
+<p>If no chain is available, the participant moves on to the rest of the
+timeline. You can ask PsyNet to make them wait instead when chains are only
+temporarily busy, for example while a new node is being prepared. Chains can
+also be balanced, so that new trials go to the chains with fewest responses.</p>
+</section>
+<section id="chain-length-and-trials-per-node">
+<h2>Chain length and trials per node<a class="headerlink" href="#chain-length-and-trials-per-node" title="Link to this heading">¶</a></h2>
+<p>Two settings decide how much data a chain collects:</p>
+<ul class="simple">
+<li><p><strong>Trials per node</strong>: how many responses a node needs before the next node
+is made. It is usually one; more than one lets each state combine several
+people’s responses, for example by averaging.</p></li>
+<li><p><strong>Maximum nodes per chain</strong>: how long the chain grows before it is full.</p></li>
+</ul>
+<p>The number of chains and the number of trials per participant decide how many
+participants you need. Recruitment can stop once enough participants have
+finished, or once every chain is full.</p>
+</section>
+<section id="built-in-paradigms">
+<h2>Built-in paradigms<a class="headerlink" href="#built-in-paradigms" title="Link to this heading">¶</a></h2>
+<p>PsyNet includes ready-made chain designs, so you often only need to supply
+the stimuli and the page:</p>
+<ul class="simple">
+<li><p><strong>Imitation chains</strong>, where each participant reproduces what they heard or
+saw, including audio and video versions that record the participant;</p></li>
+<li><p><strong>Gibbs Sampling with People</strong>, where participants adjust one dimension of
+a stimulus at a time to match a description;</p></li>
+<li><p><strong>Markov Chain Monte Carlo with People</strong>, where participants choose between
+two stimuli;</p></li>
+<li><p><strong>Staircases</strong>, which make the task harder after a run of correct answers
+and easier after a mistake, stop after a maximum number of trials or of
+<strong>reversals</strong> (points where the difficulty changes direction), and can pass
+or fail participants on the mean difficulty at the reversals;</p></li>
+<li><p><strong>Create and rate</strong>, where some participants create stimuli and others
+rate them;</p></li>
+<li><p><strong>Graph chains</strong>, where each node draws on several neighbors rather than a
+single predecessor.</p></li>
+</ul>
+<p>To run a staircase whose trials look like one page, with only the stimulus
+changing between trials, see <a class="reference internal" href="presenting_trials.html"><span class="doc">Trials and pages</span></a>.</p>
+</section>
+<section id="when-a-trial-fails">
+<h2>When a trial fails<a class="headerlink" href="#when-a-trial-fails" title="Link to this heading">¶</a></h2>
+<p>A failed trial stays in the data but is marked as unusable (see
+<a class="reference internal" href="trials.html"><span class="doc">Static trial makers</span></a>). In a chain, it also does not contribute to the next node.
+Unlike static trial makers, chains keep a participant’s completed trials when
+the participant fails a performance check. Failing a trial that already shaped
+later nodes can also invalidate everything downstream of it, which could
+destroy much of a chain. See
+<a class="reference internal" href="../code/trials/participant_and_trial_failure.html"><span class="doc">Handling failed participants and trials</span></a> for the full rules.</p>
+</section>
+<section id="where-the-data-goes">
+<h2>Where the data goes<a class="headerlink" href="#where-the-data-goes" title="Link to this heading">¶</a></h2>
+<p>The export contains a table of nodes and a table of trials:</p>
+<ul class="simple">
+<li><p>Each <strong>node</strong> row records which chain the node belongs to, its definition,
+and its <strong>degree</strong>: its position in the chain, counting the start node as 0.</p></li>
+<li><p>Each <strong>trial</strong> row records which node the participant saw and what they
+answered.</p></li>
+</ul>
+<p>To see how a chain changed, take its nodes in order of degree. In the story
+example, degree 0 is the original story, degree 1 is the first retelling,
+degree 2 is the retelling of that, and so on. The trials on each node show the
+responses that the next node was made from.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="../code/writing_a_chain_experiment.html"><span class="doc">Writing a chain experiment</span></a> shows how each of these ideas
+appears in <code class="docutils literal notranslate"><span class="pre">experiment.py</span></code>, using the
+<code class="docutils literal notranslate"><span class="pre">demos/experiments/chain_trial_maker</span></code> demo.</p>
+<p>The <a class="reference internal" href="../skills/make-experiment-adaptive.html"><span class="doc">Make an experiment adaptive</span></a> skill describes how to plan,
+simulate and check an adaptive procedure, such as a staircase.</p>
+</div>
+</section>
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="trials.html" rel="prev"><span>Previous</span><b>Static trial makers</b></a><a class="next" href="presenting_trials.html" rel="next"><span>Next</span><b>Trials and pages</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#how-a-chain-grows">How a chain grows</a></li>
+<li><a class="reference internal" href="#within-and-across-participants">Within and across participants</a></li>
+<li><a class="reference internal" href="#choosing-the-next-chain">Choosing the next chain</a></li>
+<li><a class="reference internal" href="#chain-length-and-trials-per-node">Chain length and trials per node</a></li>
+<li><a class="reference internal" href="#built-in-paradigms">Built-in paradigms</a></li>
+<li><a class="reference internal" href="#when-a-trial-fails">When a trial fails</a></li>
+<li><a class="reference internal" href="#where-the-data-goes">Where the data goes</a></li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/design/chains.rst">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../introduction/index.html">About</a>
+    <a href="../introduction/team.html">Team</a>
+    <a href="../introduction/citing.html">Cite</a>
+    <a href="../developer/index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

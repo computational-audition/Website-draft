@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Troubleshooting deployments &#8212; PsyNet documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/demo_carousel.css?v=9d2f2d60" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=501727f4" />
+  
+  
+  <script defer src="../../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=eef4a3d2"></script>
+    <script src="../../_static/tabs.js?v=3ee01567"></script>
+    <script src="../../_static/js/demo_carousel.js?v=30ba205a"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'deploy/reference/troubleshooting';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/js/custom.js?v=ca86d9ac"></script>
+    <link rel="icon" href="../../_static/psynet.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Data" href="../../data/index.html" />
+    <link rel="prev" title="Setting up Slack notifications" href="setting_up_slack.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">PsyNet documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../how_deployment_works.html">How deployment works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../setting_up_a_server.html">Setting up a server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../running_a_study.html">Running a study</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../recruiters/index.html">Choosing a recruiter</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../recruiters/prolific.html">Prolific</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../recruiters/cint.html">CINT (Lucid)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../recruiters/lab_recruiter.html">Lab Recruiter</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Deployment reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="ssh_server.html">SSH servers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aws_automatic_provisioning.html">AWS automatic provisioning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="manual_server_setup.html">Manual server setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deploy_tokens.html">Deploy tokens</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deploy_from_archive.html">Deploying from archive</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ad_page.html">The ad page</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deployment_monitor.html">Deployment monitor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="errors.html">Error logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="setting_up_slack.html">Setting up Slack notifications</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Troubleshooting deployments</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Deploying experiments</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Deployment reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Troubleshooting deployments</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="troubleshooting-deployments">
+<h1>Troubleshooting deployments<a class="headerlink" href="#troubleshooting-deployments" title="Link to this heading">#</a></h1>
+<p>When a deployment fails on the server, the real error is usually in the logs
+of the app’s <code class="docutils literal notranslate"><span class="pre">web</span></code> service. Read them over SSH with the log command that
+the deployment prints (see <a class="reference internal" href="ssh_server.html#ssh-server-working-over-ssh"><span class="std std-ref">Working with an app over SSH</span></a>) or, on servers
+with classic ingress, in Dozzle at <code class="docutils literal notranslate"><span class="pre">https://logs.&lt;server</span> <span class="pre">DNS</span> <span class="pre">name&gt;</span></code>,
+whose link the deployment also prints. Apps with
+Cloudflare ingress have no Dozzle (see <a class="reference internal" href="ssh_server.html#ssh-server-cloudflare"><span class="std std-ref">Cloudflare tunnels (optional)</span></a>).</p>
+<section id="dns-resolution-error">
+<h2>DNS resolution error<a class="headerlink" href="#dns-resolution-error" title="Link to this heading">#</a></h2>
+<p>Before deploying, Dallinger checks that <code class="docutils literal notranslate"><span class="pre">&lt;app&gt;.&lt;dns-host&gt;</span></code> resolves to the
+server’s IP address. If it doesn’t, check that the wildcard record
+<code class="docutils literal notranslate"><span class="pre">*.&lt;dns-host&gt;</span></code> exists and points at the server, and that <code class="docutils literal notranslate"><span class="pre">--server</span></code> and
+<code class="docutils literal notranslate"><span class="pre">--dns-host</span></code> are correct. After <code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">ec2</span> <span class="pre">provision</span> <span class="pre">--dns-host</span></code>, or
+after reusing a name for a new server, wait about five minutes for DNS to
+update (up to 15 if you looked the name up before it existed) and try again.</p>
+</section>
+<section id="server-is-not-set-up-for-this-classic-ingress-deploy">
+<span id="deploy-troubleshooting-not-set-up"></span><h2>Server is not set up for this classic-ingress deploy<a class="headerlink" href="#server-is-not-set-up-for-this-classic-ingress-deploy" title="Link to this heading">#</a></h2>
+<p>Deployments don’t set up the server’s shared services, so Dallinger stops
+before building the image if the deployment needs something they lack. This
+happens on a server that an older Dallinger registered or provisioned but
+never deployed to. It also happens on a server set up by an older Dallinger
+whose last deployment there was at the server’s own DNS name, for example an
+older PsyNet deployment without <code class="docutils literal notranslate"><span class="pre">--app</span></code> (see <a class="reference internal" href="ssh_server.html#ssh-server-addresses"><span class="std std-ref">Server names and experiment addresses</span></a>).
+Run the command that the message names, then deploy again. This is usually
+<code class="docutils literal notranslate"><span class="pre">servers</span> <span class="pre">upgrade</span></code>, which briefly restarts the shared services, so run it
+when no classic experiment on the server is live. On a server set up by
+Dallinger 13.0 or earlier, read <a class="reference internal" href="../setting_up_a_server.html#upgrading-to-postgresql-18"><span class="std std-ref">Moving to PostgreSQL 18</span></a> first:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dallinger<span class="w"> </span>docker-ssh<span class="w"> </span>servers<span class="w"> </span>upgrade<span class="w"> </span>--host<span class="w"> </span>my-server.example.org
+</pre></div>
+</div>
+<p>The same applies if the message says that an older Dallinger version has
+rewritten the shared files. See <a class="reference internal" href="ssh_server.html#ssh-server-shared-services"><span class="std std-ref">Setting up and upgrading the shared services</span></a>.</p>
+<p>If the message says that the server’s <code class="docutils literal notranslate"><span class="pre">Caddyfile</span></code> does not serve the
+expected name, the server may already serve another DNS name, for example a
+server registered by IP address whose earlier deployments used <code class="docutils literal notranslate"><span class="pre">--dns-host</span>
+<span class="pre">nip.io</span></code>. Save that name, which restarts nothing, and deploy again:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dallinger<span class="w"> </span>docker-ssh<span class="w"> </span>servers<span class="w"> </span>add<span class="w"> </span>--host<span class="w"> </span><span class="m">121</span>.101.152.23<span class="w"> </span>--dns-host<span class="w"> </span>nip.io
+</pre></div>
+</div>
+</section>
+<section id="no-let-s-encrypt-contact-email">
+<h2>No Let’s Encrypt contact email<a class="headerlink" href="#no-let-s-encrypt-contact-email" title="Link to this heading">#</a></h2>
+<p>A deployment or server command stops with <code class="docutils literal notranslate"><span class="pre">No</span> <span class="pre">Let's</span> <span class="pre">Encrypt</span> <span class="pre">contact</span> <span class="pre">email</span>
+<span class="pre">for</span> <span class="pre">&lt;server&gt;</span></code> when no email is saved with the server and
+<code class="docutils literal notranslate"><span class="pre">contact_email_on_error</span></code> is missing or a placeholder, such as the
+<code class="docutils literal notranslate"><span class="pre">XXX&#64;gmail.com</span></code> in PsyNet’s experiment template. This often happens on a
+server registered by an older Dallinger. Set a real <code class="docutils literal notranslate"><span class="pre">contact_email_on_error</span></code>
+in <code class="docutils literal notranslate"><span class="pre">~/.dallingerconfig</span></code> (see <a class="reference internal" href="../setting_up_a_server.html"><span class="doc">Setting up a server</span></a>), or save an
+email with the server, which restarts nothing, and deploy again:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dallinger<span class="w"> </span>docker-ssh<span class="w"> </span>servers<span class="w"> </span>add<span class="w"> </span>--host<span class="w"> </span>my-server.example.org<span class="w"> </span>--contact-email<span class="w"> </span>you@example.org
+</pre></div>
+</div>
+</section>
+<section id="deployment-fails-with-permissionerror">
+<h2>Deployment fails with <code class="docutils literal notranslate"><span class="pre">PermissionError</span></code><a class="headerlink" href="#deployment-fails-with-permissionerror" title="Link to this heading">#</a></h2>
+<p>If the traceback ends with <code class="docutils literal notranslate"><span class="pre">PermissionError:</span> <span class="pre">[Errno</span> <span class="pre">13]</span> <span class="pre">Permission</span> <span class="pre">denied</span></code>
+at <code class="docutils literal notranslate"><span class="pre">sftp.putfo(...,</span> <span class="pre">&quot;dallinger/docker-compose.yml&quot;)</span></code>, the server was set up
+or upgraded by a newer Dallinger, which left its shared files read-only (see
+<a class="reference internal" href="../setting_up_a_server.html#upgrading-an-existing-server"><span class="std std-ref">Upgrading an existing server</span></a>), and your Dallinger is too old to deploy
+there. The deployment stopped before changing anything shared. Don’t make the
+files writable. Instead, update the experiment’s PsyNet pin, which brings a
+newer Dallinger (see <a class="reference internal" href="../../code/project/dependencies.html#dependencies-updating-psynet"><span class="std std-ref">Update PsyNet</span></a>), and deploy again.
+An older Dallinger deploying without <code class="docutils literal notranslate"><span class="pre">--app</span></code> may first offer to destroy the
+server’s other experiments.
+Decline: accepting destroys them, and the deployment still fails.</p>
+</section>
+<section id="remote-host-identification-has-changed">
+<span id="deploy-troubleshooting-host-key"></span><h2>Remote host identification has changed<a class="headerlink" href="#remote-host-identification-has-changed" title="Link to this heading">#</a></h2>
+<p>If the server’s name was used before by another machine, SSH refuses to
+connect:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+...
+Host key verification failed.
+</pre></div>
+</div>
+<p>If you know that the name now points at a new server, remove the old key from
+<code class="docutils literal notranslate"><span class="pre">~/.ssh/known_hosts</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh-keygen<span class="w"> </span>-R<span class="w"> </span>my-server.example.org
+</pre></div>
+</div>
+</section>
+<section id="server-pem-cannot-be-loaded">
+<h2><code class="docutils literal notranslate"><span class="pre">server_pem</span></code> cannot be loaded<a class="headerlink" href="#server-pem-cannot-be-loaded" title="Link to this heading">#</a></h2>
+<p>Dallinger checks the key in <code class="docutils literal notranslate"><span class="pre">server_pem</span></code> before connecting. If it is a DSA
+key, Dallinger stops with an error saying that the key <code class="docutils literal notranslate"><span class="pre">is</span> <span class="pre">a</span> <span class="pre">DSA</span> <span class="pre">key,</span> <span class="pre">which</span>
+<span class="pre">Dallinger</span> <span class="pre">can</span> <span class="pre">no</span> <span class="pre">longer</span> <span class="pre">use</span></code>. Replace it as described in
+<a class="reference internal" href="../setting_up_a_server.html#replacing-a-dsa-key"><span class="std std-ref">Replacing a DSA key</span></a>.</p>
+<p>If connecting fails with <code class="docutils literal notranslate"><span class="pre">not</span> <span class="pre">a</span> <span class="pre">valid</span> <span class="pre">OPENSSH</span> <span class="pre">private</span> <span class="pre">key</span> <span class="pre">file</span></code> instead, the
+file may be damaged or may not be a private key. Check it:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh-keygen<span class="w"> </span>-l<span class="w"> </span>-f<span class="w"> </span>~/.ssh/my-server.pem
+</pre></div>
+</div>
+<p>If <code class="docutils literal notranslate"><span class="pre">ssh-keygen</span></code> says the file is not a key file, point <code class="docutils literal notranslate"><span class="pre">server_pem</span></code> at the
+right private key. If the output ends in <code class="docutils literal notranslate"><span class="pre">(DSA)</span></code>, replace the key as
+described in <a class="reference internal" href="../setting_up_a_server.html#replacing-a-dsa-key"><span class="std std-ref">Replacing a DSA key</span></a>.</p>
+</section>
+<section id="i-cannot-access-my-server-anymore">
+<h2>I cannot access my server anymore<a class="headerlink" href="#i-cannot-access-my-server-anymore" title="Link to this heading">#</a></h2>
+<p>Add the key from <code class="docutils literal notranslate"><span class="pre">server_pem</span></code> to your SSH agent again. On macOS:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh-add<span class="w"> </span>--apple-use-keychain<span class="w"> </span>~/.ssh/my-server.pem
+</pre></div>
+</div>
+<p>On Linux:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh-add<span class="w"> </span>~/.ssh/my-server.pem
+</pre></div>
+</div>
+</section>
+<section id="i-am-unable-to-connect-to-my-aws-ec2-instance-via-ssh">
+<h2>I am unable to connect to my AWS EC2 instance via SSH<a class="headerlink" href="#i-am-unable-to-connect-to-my-aws-ec2-instance-via-ssh" title="Link to this heading">#</a></h2>
+<p>A timeout often indicates a networking or internal system issue that a reboot
+resolves. Find the instance name, then reboot the instance:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dallinger<span class="w"> </span>ec2<span class="w"> </span>list<span class="w"> </span>instances<span class="w"> </span>--running
+dallinger<span class="w"> </span>ec2<span class="w"> </span>restart<span class="w"> </span>--name<span class="w"> </span>&lt;server_name&gt;<span class="w"> </span>--region<span class="w"> </span>&lt;region&gt;
+</pre></div>
+</div>
+<p>For an instance you created in the AWS console, also check that its security
+group allows SSH from your IP address.</p>
+</section>
+<section id="error-parsing-launch-response">
+<h2>Error parsing launch response<a class="headerlink" href="#error-parsing-launch-response" title="Link to this heading">#</a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Error parsing response from https://my-study.my-server.example.org/launch, check server logs for details.
+&lt;!DOCTYPE html&gt;
+...
+requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+</pre></div>
+</div>
+<p>The experiment failed while launching on the server. The error is in the logs
+of the <code class="docutils literal notranslate"><span class="pre">web</span></code> service.</p>
+</section>
+<section id="stuck-after-database-initialized">
+<h2>Stuck after “Database initialized”<a class="headerlink" href="#stuck-after-database-initialized" title="Link to this heading">#</a></h2>
+<p>Deployments have been reported to stop after printing:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Experiment my-study started.
+Initializing database...
+Database initialized.
+</pre></div>
+</div>
+<p>Rebooting the server with <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">reboot</span></code> has resolved this. The reboot
+interrupts the other experiments on the server; Docker restarts them
+afterwards.</p>
+</section>
+<section id="stuck-during-launching-experiment">
+<h2>Stuck during “Launching experiment”<a class="headerlink" href="#stuck-during-launching-experiment" title="Link to this heading">#</a></h2>
+<p>Read the logs of the <code class="docutils literal notranslate"><span class="pre">web</span></code> service. Launching retries after errors, so
+later errors may only reflect a retry on top of an earlier partial launch;
+scroll up to the first error. If the command failed early, the logs may
+still be from a previous attempt.</p>
+<p>Common causes are:</p>
+<ul class="simple">
+<li><p>a different PsyNet version (for example branch or commit) locally than in
+<code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code>;</p></li>
+<li><p>a PsyNet pin that omits the <code class="docutils literal notranslate"><span class="pre">[experiment]</span></code> extra, for example
+<code class="docutils literal notranslate"><span class="pre">psynet==14.0.0</span></code> instead of <code class="docutils literal notranslate"><span class="pre">psynet[experiment]==14.0.0</span></code>. Deploying
+refuses that pin: the image would install only the command-line tools, and
+the clock process would fail to start;</p></li>
+<li><p>an invalid server name or incorrect recruiter settings;</p></li>
+<li><p>with <code class="docutils literal notranslate"><span class="pre">--dns-host</span> <span class="pre">nip.io</span></code>, no HTTPS certificate being available for the
+nip.io name.</p></li>
+</ul>
+</section>
+<section id="no-space-left-on-device">
+<h2>No space left on device<a class="headerlink" href="#no-space-left-on-device" title="Link to this heading">#</a></h2>
+<p>If Docker reports <code class="docutils literal notranslate"><span class="pre">No</span> <span class="pre">space</span> <span class="pre">left</span> <span class="pre">on</span> <span class="pre">device</span></code> or <code class="docutils literal notranslate"><span class="pre">You</span> <span class="pre">don't</span> <span class="pre">have</span> <span class="pre">enough</span> <span class="pre">free</span>
+<span class="pre">space</span></code> on the <strong>server</strong>, remove unused images and volumes there:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>system<span class="w"> </span>prune
+docker<span class="w"> </span>system<span class="w"> </span>prune<span class="w"> </span>--volumes
+</pre></div>
+</div>
+<p>If the disk keeps filling up, increase its size (see
+<a class="reference internal" href="aws_automatic_provisioning.html"><span class="doc">AWS automatic provisioning</span></a> for EC2) or move the
+experiment’s assets to S3. For the same error during a <strong>local</strong> Docker build,
+see <a class="reference internal" href="../../troubleshooting.html#develop-troubleshooting-docker-space"><span class="std std-ref">Docker no space left on device</span></a>.</p>
+</section>
+<section id="postgresql-logs-could-not-obtain-lock-on-row">
+<span id="deploy-troubleshooting-lock-errors"></span><h2>PostgreSQL logs <code class="docutils literal notranslate"><span class="pre">could</span> <span class="pre">not</span> <span class="pre">obtain</span> <span class="pre">lock</span> <span class="pre">on</span> <span class="pre">row</span></code><a class="headerlink" href="#postgresql-logs-could-not-obtain-lock-on-row" title="Link to this heading">#</a></h2>
+<p>In group experiments, the logs of the app’s PostgreSQL service can show many
+lines like this, each followed by the statement that caused it:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ERROR:  could not obtain lock on row in relation "participant"
+ERROR:  could not obtain lock on row in relation "sync_group"
+</pre></div>
+</div>
+<p>These errors are expected and need no action. They usually come from a
+barrier check, which locks the waiting participants’ rows, and the rows of
+their groups that accept newcomers (<code class="docutils literal notranslate"><span class="pre">&quot;sync_group&quot;</span></code>), without waiting
+(<code class="docutils literal notranslate"><span class="pre">NOWAIT</span></code>); if another request holds one of them, PostgreSQL reports this
+error (SQLSTATE <code class="docutils literal notranslate"><span class="pre">55P03</span></code>), and PsyNet checks the barrier again a moment later.
+With many participants waiting, there can be several such errors a second. A
+participant’s browser resuming from a wait page also locks that participant’s
+row with <code class="docutils literal notranslate"><span class="pre">NOWAIT</span></code> and can log the same error; the server then answers with
+HTTP 503 and the browser retries. Look instead for errors
+in the <code class="docutils literal notranslate"><span class="pre">web</span></code> service’s logs, such as tracebacks or HTTP 500 responses. See
+<a class="reference internal" href="../../developer/synchronization_internals.html#sync-barrier-poller"><span class="std std-ref">the barrier poller</span></a> for how deferred checks are
+retried.</p>
+</section>
+<section id="my-server-restarted-and-my-experiment-is-no-longer-running">
+<h2>My server restarted and my experiment is no longer running<a class="headerlink" href="#my-server-restarted-and-my-experiment-is-no-longer-running" title="Link to this heading">#</a></h2>
+<p>Docker normally restarts every app when the server starts. If an app is still
+down, start the shared services and then the app:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>~/dallinger/docker-compose.yml<span class="w"> </span>up<span class="w"> </span>-d
+<span class="nb">cd</span><span class="w"> </span>~/dallinger/my-study
+docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
+</pre></div>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="setting_up_slack.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Setting up Slack notifications</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../../data/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Data</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dns-resolution-error">DNS resolution error</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#server-is-not-set-up-for-this-classic-ingress-deploy">Server is not set up for this classic-ingress deploy</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#no-let-s-encrypt-contact-email">No Let’s Encrypt contact email</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deployment-fails-with-permissionerror">Deployment fails with <code class="docutils literal notranslate"><span class="pre">PermissionError</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#remote-host-identification-has-changed">Remote host identification has changed</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#server-pem-cannot-be-loaded"><code class="docutils literal notranslate"><span class="pre">server_pem</span></code> cannot be loaded</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#i-cannot-access-my-server-anymore">I cannot access my server anymore</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#i-am-unable-to-connect-to-my-aws-ec2-instance-via-ssh">I am unable to connect to my AWS EC2 instance via SSH</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#error-parsing-launch-response">Error parsing launch response</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stuck-after-database-initialized">Stuck after “Database initialized”</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stuck-during-launching-experiment">Stuck during “Launching experiment”</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#no-space-left-on-device">No space left on device</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#postgresql-logs-could-not-obtain-lock-on-row">PostgreSQL logs <code class="docutils literal notranslate"><span class="pre">could</span> <span class="pre">not</span> <span class="pre">obtain</span> <span class="pre">lock</span> <span class="pre">on</span> <span class="pre">row</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#my-server-restarted-and-my-experiment-is-no-longer-running">My server restarted and my experiment is no longer running</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/deploy/reference/troubleshooting.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitLab
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

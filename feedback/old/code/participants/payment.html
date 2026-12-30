@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Payment &#8212; PsyNet documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/demo_carousel.css?v=9d2f2d60" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=501727f4" />
+  
+  
+  <script defer src="../../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=eef4a3d2"></script>
+    <script src="../../_static/tabs.js?v=3ee01567"></script>
+    <script src="../../_static/js/demo_carousel.js?v=30ba205a"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'code/participants/payment';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/js/custom.js?v=ca86d9ac"></script>
+    <link rel="icon" href="../../_static/psynet.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Internationalization" href="internationalization.html" />
+    <link rel="prev" title="Creating pre-screening tasks" href="creating_prescreening_tasks.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">PsyNet documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Starting a project</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../project/agentic_programming.html">Working with a coding agent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../project/creating_an_experiment.html">Starting from a demo or an existing experiment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../project/experiment_directory.html">Experiment directory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../project/dependencies.html">Managing dependencies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../project/running_and_debugging.html">Running and debugging locally</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../project/version_control_with_git.html">Using Git with an experiment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../project/using_local_psynet_and_dallinger.html">Using a local copy of PsyNet or Dallinger</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Timeline</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../writing_a_timeline.html">Writing a timeline</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Pages</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../writing_pages.html">Writing pages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pages/control_gallery.html">Control gallery</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pages/recording.html">Recording video and audio, and handling uploads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pages/event_management.html">Event management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pages/theming.html">Theming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pages/graphics.html">Graphics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pages/custom_front_ends.html">Custom front ends</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pages/custom_routes.html">Exchanging data with the server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pages/unity_integration.html">Unity integration</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Trials</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../writing_a_trial_maker.html">Writing a static trial maker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../trials/keeping_a_task_on_one_page.html">Keeping a task on one page</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../writing_a_chain_experiment.html">Writing a chain experiment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../trials/create_and_rate.html">Create and rate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../trials/participant_and_trial_failure.html">Handling failed participants and trials</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Stimuli and media</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../using_stimuli.html">Using stimuli and media</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stimuli_on_s3.html">Hosting stimuli on S3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../trials/assets.html">Managing assets</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Participants</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="consent.html">Consent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="prescreening_and_questionnaires.html">Pre-screening and questionnaires</a></li>
+<li class="toctree-l1"><a class="reference internal" href="creating_prescreening_tasks.html">Creating pre-screening tasks</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Payment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="internationalization.html">Internationalization</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Groups</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../multiplayer/writing_a_round_based_experiment.html">Writing a round-based experiment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../multiplayer/chatroom.html">Chatrooms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../multiplayer/pseudonyms.html">Pseudonyms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../multiplayer/synchronization.html">Groups and barriers in detail</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../multiplayer/late_slow_and_leaving_players.html">Late, slow and leaving players: case studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../multiplayer/live_game_tutorial.html">Building a live game</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../multiplayer/live_games.html">Live games: reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../multiplayer/realtime_interaction.html">Real-time interaction</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Database</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../project/classes_and_sqlalchemy.html">Querying and storing database objects</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Exercises</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../exercises/timeline.html">Timeline exercise</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../exercises/graphics.html">Graphics exercise</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../exercises/js_synth.html">JSSynth exercises</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../exercises/donation_game.html">Donation game exercise</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Writing code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Payment</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="payment">
+<h1>Payment<a class="headerlink" href="#payment" title="Link to this heading">#</a></h1>
+<p>A participant’s reward is the sum of a time reward and an optional
+performance reward.
+<a class="reference internal" href="../../reference/api/participant.html#psynet.participant.Participant.calculate_reward" title="psynet.participant.Participant.calculate_reward"><code class="xref py py-meth docutils literal notranslate"><span class="pre">calculate_reward()</span></code></a> returns the reward
+accumulated so far, in the currency set by the <code class="docutils literal notranslate"><span class="pre">currency</span></code> configuration key
+(default <code class="docutils literal notranslate"><span class="pre">$</span></code>).</p>
+<section id="time-reward">
+<h2>Time reward<a class="headerlink" href="#time-reward" title="Link to this heading">#</a></h2>
+<p>Every page and trial has a <code class="docutils literal notranslate"><span class="pre">time_estimate</span></code> in seconds. When a participant
+completes part of the timeline, PsyNet adds its time estimate to their time
+credit, and pays that credit at <code class="docutils literal notranslate"><span class="pre">wage_per_hour</span></code> (default <code class="docutils literal notranslate"><span class="pre">9.0</span></code>). New
+experiments set it in <code class="docutils literal notranslate"><span class="pre">config.txt</span></code>:</p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="na">currency</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">£</span>
+<span class="na">wage_per_hour</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">12.0</span>
+</pre></div>
+</div>
+<p>A key can be set in <code class="docutils literal notranslate"><span class="pre">config.txt</span></code> or in the experiment class’s <code class="docutils literal notranslate"><span class="pre">config</span></code>
+dictionary, but not both.</p>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">estimate</span></code> reports the maximum time reward and the duration of the
+longest route through the timeline:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">psynet estimate</span>
+</pre></div>
+</div>
+</section>
+<section id="performance-reward">
+<h2>Performance reward<a class="headerlink" href="#performance-reward" title="Link to this heading">#</a></h2>
+<p>A performance reward can be allocated after each trial, at the end of a trial
+maker, or both; the two add up.</p>
+<p><a class="reference internal" href="../../reference/api/trial/main.html#psynet.trial.main.Trial.compute_performance_reward" title="psynet.trial.main.Trial.compute_performance_reward"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Trial.compute_performance_reward</span></code></a>
+runs after each trial. It receives the <code class="docutils literal notranslate"><span class="pre">score</span></code> returned by
+<a class="reference internal" href="../../reference/api/trial/main.html#psynet.trial.main.Trial.score_answer" title="psynet.trial.main.Trial.score_answer"><code class="xref py py-meth docutils literal notranslate"><span class="pre">score_answer()</span></code></a>. The <code class="docutils literal notranslate"><span class="pre">static</span></code> demo pays one
+cent per point:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="k">def</span><span class="w"> </span><span class="nf">compute_performance_reward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">score</span><span class="p">):</span>
+        <span class="c1"># Here we give the participant 1 cent per point immediately after each trial.</span>
+        <span class="k">return</span> <span class="mf">0.01</span> <span class="o">*</span> <span class="n">score</span>
+</pre></div>
+</div>
+<p>The trial maker’s
+<a class="reference internal" href="../../reference/api/trial/main.html#psynet.trial.main.NetworkTrialMaker.compute_performance_reward" title="psynet.trial.main.NetworkTrialMaker.compute_performance_reward"><code class="xref py py-meth docutils literal notranslate"><span class="pre">compute_performance_reward</span></code></a>
+runs once at the end of the trial maker, after the final performance check.
+It receives the check’s <code class="docutils literal notranslate"><span class="pre">score</span></code> and <code class="docutils literal notranslate"><span class="pre">passed</span></code> values, and runs only if the
+trial maker has <code class="docutils literal notranslate"><span class="pre">check_performance_at_end=True</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="k">def</span><span class="w"> </span><span class="nf">compute_performance_reward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">score</span><span class="p">,</span> <span class="n">passed</span><span class="p">):</span>
+        <span class="c1"># At the end of the trial maker, we give the participant 1 dollar for each point.</span>
+        <span class="c1"># This is combined with their trial-level performance reward to give their overall performance reward.</span>
+        <span class="k">return</span> <span class="mf">1.0</span> <span class="o">*</span> <span class="n">score</span>
+</pre></div>
+</div>
+<p>Both methods return <code class="docutils literal notranslate"><span class="pre">0.0</span></code> by default. Code outside a trial maker can add to
+the performance reward with
+<code class="docutils literal notranslate"><span class="pre">participant.inc_performance_reward(amount)</span></code>.</p>
+</section>
+<section id="base-payment-and-bonus">
+<h2>Base payment and bonus<a class="headerlink" href="#base-payment-and-bonus" title="Link to this heading">#</a></h2>
+<p>The recruitment platform pays a fixed <code class="docutils literal notranslate"><span class="pre">base_payment</span></code> (default <code class="docutils literal notranslate"><span class="pre">0.10</span></code>),
+which you set in the configuration and which is advertised with the study.
+When the participant finishes, the recruiter decides the payment and PsyNet
+pays the rest as a bonus:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>bonus = max(0, reward - base_payment)
+</pre></div>
+</div>
+<p>A participant whose reward is at least the base payment receives exactly
+their reward in total. A participant whose reward is below the base payment
+still receives the full base payment and no bonus. Set <code class="docutils literal notranslate"><span class="pre">base_payment</span></code> at or
+below the smallest reward you expect from a successful participant; for a
+timeline without optional parts, that is the reward from
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">estimate</span></code>.</p>
+<p>Prolific requires <code class="docutils literal notranslate"><span class="pre">base_payment</span></code> alone to meet its minimum hourly rate
+(£6 or $8), measured over participants’ median completion time; bonuses
+don’t count. When the recruiter is Prolific, <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">estimate</span></code> warns if
+<code class="docutils literal notranslate"><span class="pre">prolific_estimated_completion_minutes</span></code> is shorter than its estimate, or if
+<code class="docutils literal notranslate"><span class="pre">base_payment</span></code> over the longer of the two durations falls below Prolific’s
+minimum.</p>
+<p>To change how a recruiter computes the payment, subclass it and override
+<a class="reference internal" href="../../reference/api/recruiters.html#psynet.recruiters.PsyNetRecruiterMixin.decide_payment" title="psynet.recruiters.PsyNetRecruiterMixin.decide_payment"><code class="xref py py-meth docutils literal notranslate"><span class="pre">decide_payment()</span></code></a>,
+<a class="reference internal" href="../../reference/api/recruiters.html#psynet.recruiters.PsyNetRecruiterMixin.platform_base_for" title="psynet.recruiters.PsyNetRecruiterMixin.platform_base_for"><code class="xref py py-meth docutils literal notranslate"><span class="pre">platform_base_for()</span></code></a> or
+<a class="reference internal" href="../../reference/api/recruiters.html#psynet.recruiters.PsyNetRecruiterMixin.total_owed" title="psynet.recruiters.PsyNetRecruiterMixin.total_owed"><code class="xref py py-meth docutils literal notranslate"><span class="pre">total_owed()</span></code></a>.</p>
+</section>
+<section id="leaving-early">
+<span id="payment-leaving-early"></span><h2>Leaving early<a class="headerlink" href="#leaving-early" title="Link to this heading">#</a></h2>
+<p>Participants who fail a check, leave with the footer <strong>Leave</strong> button
+(<code class="docutils literal notranslate"><span class="pre">show_early_exit_button</span></code>), or hit an error are paid for the parts they
+completed. Paid Leave is offered only once their reward reaches
+<code class="docutils literal notranslate"><span class="pre">min_reward_for_paid_early_exit</span></code> (default <code class="docutils literal notranslate"><span class="pre">0.20</span></code>). How the payment is
+split depends on the recruiter:</p>
+<ul class="simple">
+<li><p><strong>Prolific</strong> pays a fixed screen-out amount
+(<code class="docutils literal notranslate"><span class="pre">prolific_unsuccessful_base_payment</span></code>, default <code class="docutils literal notranslate"><span class="pre">0.25</span></code>), and PsyNet tops
+the participant up to their reward with a bonus. With
+<code class="docutils literal notranslate"><span class="pre">prolific_unsuccessful_topup</span> <span class="pre">=</span> <span class="pre">false</span></code>, the time reward is forfeited and
+the participant receives only the screen-out amount plus any performance
+reward. With <code class="docutils literal notranslate"><span class="pre">prolific_pay_unsuccessful</span> <span class="pre">=</span> <span class="pre">false</span></code>, the participant is
+asked to return the submission instead, and their whole reward is paid as
+a bonus. See <a class="reference internal" href="../../deploy/recruiters/prolific.html"><span class="doc">Prolific</span></a>.</p></li>
+<li><p><strong>CINT</strong> (Lucid) pays participants through the panel; PsyNet pays no base
+payment or bonus. See <a class="reference internal" href="../../deploy/recruiters/cint.html"><span class="doc">CINT (Lucid)</span></a>.</p></li>
+<li><p><strong>Lab Recruiter</strong> receives the outcome from PsyNet, and payment follows the
+lab’s payment process. See <a class="reference internal" href="../../deploy/recruiters/lab_recruiter.html"><span class="doc">Lab Recruiter</span></a>.</p></li>
+</ul>
+</section>
+<section id="payment-limits">
+<h2>Payment limits<a class="headerlink" href="#payment-limits" title="Link to this heading">#</a></h2>
+<p>Three limits protect the budget. They are experiment variables, not
+configuration keys:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">max_participant_payment</span></code> (default <code class="docutils literal notranslate"><span class="pre">25.0</span></code>)</dt><dd><p>The most one participant can receive, base payment included. A bonus that
+would exceed it is reduced to the remaining amount.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">soft_max_experiment_payment</span></code> (default <code class="docutils literal notranslate"><span class="pre">1000.0</span></code>)</dt><dd><p>Recruitment stops once
+<a class="reference internal" href="../../reference/api/experiment.html#psynet.experiment.Experiment.amount_spent" title="psynet.experiment.Experiment.amount_spent"><code class="xref py py-meth docutils literal notranslate"><span class="pre">amount_spent()</span></code></a> reaches this value.
+Participants already in the experiment can still finish and be paid, so
+the total can go past this limit.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">hard_max_experiment_payment</span></code> (default <code class="docutils literal notranslate"><span class="pre">1100.0</span></code>)</dt><dd><p>No bonus is paid beyond this total. A bonus that would exceed it is
+reduced to the remaining amount, or not paid if less than 0.01 remains,
+and the participant’s bonus status is recorded as <code class="docutils literal notranslate"><span class="pre">capped</span></code>. The
+participant’s <code class="docutils literal notranslate"><span class="pre">planned_bonus</span></code> keeps the amount decided before the cap,
+and <code class="docutils literal notranslate"><span class="pre">bonus</span></code> records what was paid.</p>
+</dd>
+</dl>
+<p><a class="reference internal" href="../../reference/api/experiment.html#psynet.experiment.Experiment.amount_spent" title="psynet.experiment.Experiment.amount_spent"><code class="xref py py-meth docutils literal notranslate"><span class="pre">amount_spent()</span></code></a> adds up the base payments
+and bonuses of all participants, including the base payment reserved for
+participants who have started but not finished. When a limit is reached,
+PsyNet emails the experimenter.</p>
+<p>Set the initial values in the <code class="docutils literal notranslate"><span class="pre">variables</span></code> dictionary of the experiment
+class:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Exp</span><span class="p">(</span><span class="n">psynet</span><span class="o">.</span><span class="n">experiment</span><span class="o">.</span><span class="n">Experiment</span><span class="p">):</span>
+    <span class="n">variables</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"max_participant_payment"</span><span class="p">:</span> <span class="mf">10.0</span><span class="p">,</span>
+        <span class="s2">"soft_max_experiment_payment"</span><span class="p">:</span> <span class="mf">500.0</span><span class="p">,</span>
+        <span class="s2">"hard_max_experiment_payment"</span><span class="p">:</span> <span class="mf">550.0</span><span class="p">,</span>
+    <span class="p">}</span>
+</pre></div>
+</div>
+<p>While the experiment runs, the soft and hard experiment limits can be changed
+on the dashboard’s <strong>Monitor &gt; Timeline</strong> page.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="creating_prescreening_tasks.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Creating pre-screening tasks</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="internationalization.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Internationalization</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#time-reward">Time reward</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#performance-reward">Performance reward</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#base-payment-and-bonus">Base payment and bonus</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#leaving-early">Leaving early</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#payment-limits">Payment limits</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/code/participants/payment.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitLab
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

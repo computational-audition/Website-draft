@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Troubleshooting deployments | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=c601f6da" />
+<script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../../_static/site.js" defer></script>
+<script src="../../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../../genindex.html">
+<link rel="search" title="Search" href="../../search.html">
+<link rel="next" title="Data" href="../../data/index.html">
+<link rel="prev" title="Setting up Slack notifications" href="setting_up_slack.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../../learn.html">Learn</a>
+    <a href="../../build.html">Build</a>
+    <a href="../../run.html" aria-current="true">Run</a>
+    <a href="../../demos/index.html">Demos</a>
+    <a href="../../reference/index.html">Reference</a>
+    <a href="../../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="deploy/reference/troubleshooting.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../../learn.html">Learn</a><a href="../../build.html">Build</a><a href="../../run.html">Run</a><a href="../../demos/index.html">Demos</a><a href="../../reference/index.html">Reference</a><a href="../../whats_new/index.html">What's new</a></div>
+  <div><a href="../../developer/index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Run<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Run"><a class="top" href="../../run.html">Run</a><ul>
+      <li class="open"><a href="../index.html">Deploy</a><ul>
+      <li><a href="../how_deployment_works.html">How deployment works</a></li>
+      <li><a href="../setting_up_a_server.html">Setting up a server</a></li>
+      <li><a href="../running_a_study.html">Running a study</a></li>
+      <li><a href="../recruiters/index.html">Choosing a recruiter</a></li>
+      <li class="open"><a href="index.html">Deployment reference</a><ul>
+      <li><a href="ssh_server.html">SSH servers</a></li>
+      <li><a href="aws_automatic_provisioning.html">AWS automatic provisioning</a></li>
+      <li><a href="manual_server_setup.html">Manual server setup</a></li>
+      <li><a href="deploy_tokens.html">Deploy tokens</a></li>
+      <li><a href="deploy_from_archive.html">Deploying from archive</a></li>
+      <li><a href="ad_page.html">The ad page</a></li>
+      <li><a href="deployment_monitor.html">Deployment monitor</a></li>
+      <li><a href="errors.html">Error logging</a></li>
+      <li><a href="setting_up_slack.html">Setting up Slack notifications</a></li>
+      <li><a href="#" aria-current="page">Troubleshooting deployments</a></li></ul></li></ul></li>
+      <li><a href="../../data/index.html">Data</a></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../../run.html">Run</a><span aria-hidden="true">/</span><a href="../index.html">Deploying experiments</a><span aria-hidden="true">/</span><a href="index.html">Deployment reference</a></nav>
+  <article class="doc" role="main">
+  <section id="troubleshooting-deployments">
+<h1>Troubleshooting deployments<a class="headerlink" href="#troubleshooting-deployments" title="Link to this heading">¶</a></h1>
+<p>When a deployment fails on the server, the real error is usually in the logs
+of the app’s <code class="docutils literal notranslate"><span class="pre">web</span></code> service. Read them over SSH with the log command that
+the deployment prints (see <a class="reference internal" href="ssh_server.html#ssh-server-working-over-ssh"><span class="std std-ref">Working with an app over SSH</span></a>) or, on servers
+with classic ingress, in Dozzle at <code class="docutils literal notranslate"><span class="pre">https://logs.&lt;server</span> <span class="pre">DNS</span> <span class="pre">name&gt;</span></code>,
+whose link the deployment also prints. Apps with
+Cloudflare ingress have no Dozzle (see <a class="reference internal" href="ssh_server.html#ssh-server-cloudflare"><span class="std std-ref">Cloudflare tunnels (optional)</span></a>).</p>
+<section id="dns-resolution-error">
+<h2>DNS resolution error<a class="headerlink" href="#dns-resolution-error" title="Link to this heading">¶</a></h2>
+<p>Before deploying, Dallinger checks that <code class="docutils literal notranslate"><span class="pre">&lt;app&gt;.&lt;dns-host&gt;</span></code> resolves to the
+server’s IP address. If it doesn’t, check that the wildcard record
+<code class="docutils literal notranslate"><span class="pre">*.&lt;dns-host&gt;</span></code> exists and points at the server, and that <code class="docutils literal notranslate"><span class="pre">--server</span></code> and
+<code class="docutils literal notranslate"><span class="pre">--dns-host</span></code> are correct. After <code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">ec2</span> <span class="pre">provision</span> <span class="pre">--dns-host</span></code>, or
+after reusing a name for a new server, wait about five minutes for DNS to
+update (up to 15 if you looked the name up before it existed) and try again.</p>
+</section>
+<section id="server-is-not-set-up-for-this-classic-ingress-deploy">
+<span id="deploy-troubleshooting-not-set-up"></span><h2>Server is not set up for this classic-ingress deploy<a class="headerlink" href="#server-is-not-set-up-for-this-classic-ingress-deploy" title="Link to this heading">¶</a></h2>
+<p>Deployments don’t set up the server’s shared services, so Dallinger stops
+before building the image if the deployment needs something they lack. This
+happens on a server that an older Dallinger registered or provisioned but
+never deployed to. It also happens on a server set up by an older Dallinger
+whose last deployment there was at the server’s own DNS name, for example an
+older PsyNet deployment without <code class="docutils literal notranslate"><span class="pre">--app</span></code> (see <a class="reference internal" href="ssh_server.html#ssh-server-addresses"><span class="std std-ref">Server names and experiment addresses</span></a>).
+Run the command that the message names, then deploy again. This is usually
+<code class="docutils literal notranslate"><span class="pre">servers</span> <span class="pre">upgrade</span></code>, which briefly restarts the shared services, so run it
+when no classic experiment on the server is live. On a server set up by
+Dallinger 13.0 or earlier, read <a class="reference internal" href="../setting_up_a_server.html#upgrading-to-postgresql-18"><span class="std std-ref">Moving to PostgreSQL 18</span></a> first:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dallinger<span class="w"> </span>docker-ssh<span class="w"> </span>servers<span class="w"> </span>upgrade<span class="w"> </span>--host<span class="w"> </span>my-server.example.org
+</pre></div>
+</div>
+<p>The same applies if the message says that an older Dallinger version has
+rewritten the shared files. See <a class="reference internal" href="ssh_server.html#ssh-server-shared-services"><span class="std std-ref">Setting up and upgrading the shared services</span></a>.</p>
+<p>If the message says that the server’s <code class="docutils literal notranslate"><span class="pre">Caddyfile</span></code> does not serve the
+expected name, the server may already serve another DNS name, for example a
+server registered by IP address whose earlier deployments used <code class="docutils literal notranslate"><span class="pre">--dns-host</span>
+<span class="pre">nip.io</span></code>. Save that name, which restarts nothing, and deploy again:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dallinger<span class="w"> </span>docker-ssh<span class="w"> </span>servers<span class="w"> </span>add<span class="w"> </span>--host<span class="w"> </span><span class="m">121</span>.101.152.23<span class="w"> </span>--dns-host<span class="w"> </span>nip.io
+</pre></div>
+</div>
+</section>
+<section id="no-let-s-encrypt-contact-email">
+<h2>No Let’s Encrypt contact email<a class="headerlink" href="#no-let-s-encrypt-contact-email" title="Link to this heading">¶</a></h2>
+<p>A deployment or server command stops with <code class="docutils literal notranslate"><span class="pre">No</span> <span class="pre">Let's</span> <span class="pre">Encrypt</span> <span class="pre">contact</span> <span class="pre">email</span>
+<span class="pre">for</span> <span class="pre">&lt;server&gt;</span></code> when no email is saved with the server and
+<code class="docutils literal notranslate"><span class="pre">contact_email_on_error</span></code> is missing or a placeholder, such as the
+<code class="docutils literal notranslate"><span class="pre">XXX&#64;gmail.com</span></code> in PsyNet’s experiment template. This often happens on a
+server registered by an older Dallinger. Set a real <code class="docutils literal notranslate"><span class="pre">contact_email_on_error</span></code>
+in <code class="docutils literal notranslate"><span class="pre">~/.dallingerconfig</span></code> (see <a class="reference internal" href="../setting_up_a_server.html"><span class="doc">Setting up a server</span></a>), or save an
+email with the server, which restarts nothing, and deploy again:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dallinger<span class="w"> </span>docker-ssh<span class="w"> </span>servers<span class="w"> </span>add<span class="w"> </span>--host<span class="w"> </span>my-server.example.org<span class="w"> </span>--contact-email<span class="w"> </span>you@example.org
+</pre></div>
+</div>
+</section>
+<section id="deployment-fails-with-permissionerror">
+<h2>Deployment fails with <code class="docutils literal notranslate"><span class="pre">PermissionError</span></code><a class="headerlink" href="#deployment-fails-with-permissionerror" title="Link to this heading">¶</a></h2>
+<p>If the traceback ends with <code class="docutils literal notranslate"><span class="pre">PermissionError:</span> <span class="pre">[Errno</span> <span class="pre">13]</span> <span class="pre">Permission</span> <span class="pre">denied</span></code>
+at <code class="docutils literal notranslate"><span class="pre">sftp.putfo(...,</span> <span class="pre">&quot;dallinger/docker-compose.yml&quot;)</span></code>, the server was set up
+or upgraded by a newer Dallinger, which left its shared files read-only (see
+<a class="reference internal" href="../setting_up_a_server.html#upgrading-an-existing-server"><span class="std std-ref">Upgrading an existing server</span></a>), and your Dallinger is too old to deploy
+there. The deployment stopped before changing anything shared. Don’t make the
+files writable. Instead, update the experiment’s PsyNet pin, which brings a
+newer Dallinger (see <a class="reference internal" href="../../code/project/dependencies.html#dependencies-updating-psynet"><span class="std std-ref">Update PsyNet</span></a>), and deploy again.
+An older Dallinger deploying without <code class="docutils literal notranslate"><span class="pre">--app</span></code> may first offer to destroy the
+server’s other experiments.
+Decline: accepting destroys them, and the deployment still fails.</p>
+</section>
+<section id="remote-host-identification-has-changed">
+<span id="deploy-troubleshooting-host-key"></span><h2>Remote host identification has changed<a class="headerlink" href="#remote-host-identification-has-changed" title="Link to this heading">¶</a></h2>
+<p>If the server’s name was used before by another machine, SSH refuses to
+connect:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+...
+Host key verification failed.
+</pre></div>
+</div>
+<p>If you know that the name now points at a new server, remove the old key from
+<code class="docutils literal notranslate"><span class="pre">~/.ssh/known_hosts</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh-keygen<span class="w"> </span>-R<span class="w"> </span>my-server.example.org
+</pre></div>
+</div>
+</section>
+<section id="server-pem-cannot-be-loaded">
+<h2><code class="docutils literal notranslate"><span class="pre">server_pem</span></code> cannot be loaded<a class="headerlink" href="#server-pem-cannot-be-loaded" title="Link to this heading">¶</a></h2>
+<p>Dallinger checks the key in <code class="docutils literal notranslate"><span class="pre">server_pem</span></code> before connecting. If it is a DSA
+key, Dallinger stops with an error saying that the key <code class="docutils literal notranslate"><span class="pre">is</span> <span class="pre">a</span> <span class="pre">DSA</span> <span class="pre">key,</span> <span class="pre">which</span>
+<span class="pre">Dallinger</span> <span class="pre">can</span> <span class="pre">no</span> <span class="pre">longer</span> <span class="pre">use</span></code>. Replace it as described in
+<a class="reference internal" href="../setting_up_a_server.html#replacing-a-dsa-key"><span class="std std-ref">Replacing a DSA key</span></a>.</p>
+<p>If connecting fails with <code class="docutils literal notranslate"><span class="pre">not</span> <span class="pre">a</span> <span class="pre">valid</span> <span class="pre">OPENSSH</span> <span class="pre">private</span> <span class="pre">key</span> <span class="pre">file</span></code> instead, the
+file may be damaged or may not be a private key. Check it:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh-keygen<span class="w"> </span>-l<span class="w"> </span>-f<span class="w"> </span>~/.ssh/my-server.pem
+</pre></div>
+</div>
+<p>If <code class="docutils literal notranslate"><span class="pre">ssh-keygen</span></code> says the file is not a key file, point <code class="docutils literal notranslate"><span class="pre">server_pem</span></code> at the
+right private key. If the output ends in <code class="docutils literal notranslate"><span class="pre">(DSA)</span></code>, replace the key as
+described in <a class="reference internal" href="../setting_up_a_server.html#replacing-a-dsa-key"><span class="std std-ref">Replacing a DSA key</span></a>.</p>
+</section>
+<section id="i-cannot-access-my-server-anymore">
+<h2>I cannot access my server anymore<a class="headerlink" href="#i-cannot-access-my-server-anymore" title="Link to this heading">¶</a></h2>
+<p>Add the key from <code class="docutils literal notranslate"><span class="pre">server_pem</span></code> to your SSH agent again. On macOS:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh-add<span class="w"> </span>--apple-use-keychain<span class="w"> </span>~/.ssh/my-server.pem
+</pre></div>
+</div>
+<p>On Linux:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh-add<span class="w"> </span>~/.ssh/my-server.pem
+</pre></div>
+</div>
+</section>
+<section id="i-am-unable-to-connect-to-my-aws-ec2-instance-via-ssh">
+<h2>I am unable to connect to my AWS EC2 instance via SSH<a class="headerlink" href="#i-am-unable-to-connect-to-my-aws-ec2-instance-via-ssh" title="Link to this heading">¶</a></h2>
+<p>A timeout often indicates a networking or internal system issue that a reboot
+resolves. Find the instance name, then reboot the instance:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dallinger<span class="w"> </span>ec2<span class="w"> </span>list<span class="w"> </span>instances<span class="w"> </span>--running
+dallinger<span class="w"> </span>ec2<span class="w"> </span>restart<span class="w"> </span>--name<span class="w"> </span>&lt;server_name&gt;<span class="w"> </span>--region<span class="w"> </span>&lt;region&gt;
+</pre></div>
+</div>
+<p>For an instance you created in the AWS console, also check that its security
+group allows SSH from your IP address.</p>
+</section>
+<section id="error-parsing-launch-response">
+<h2>Error parsing launch response<a class="headerlink" href="#error-parsing-launch-response" title="Link to this heading">¶</a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Error parsing response from https://my-study.my-server.example.org/launch, check server logs for details.
+&lt;!DOCTYPE html&gt;
+...
+requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+</pre></div>
+</div>
+<p>The experiment failed while launching on the server. The error is in the logs
+of the <code class="docutils literal notranslate"><span class="pre">web</span></code> service.</p>
+</section>
+<section id="stuck-after-database-initialized">
+<h2>Stuck after “Database initialized”<a class="headerlink" href="#stuck-after-database-initialized" title="Link to this heading">¶</a></h2>
+<p>Deployments have been reported to stop after printing:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Experiment my-study started.
+Initializing database...
+Database initialized.
+</pre></div>
+</div>
+<p>Rebooting the server with <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">reboot</span></code> has resolved this. The reboot
+interrupts the other experiments on the server; Docker restarts them
+afterwards.</p>
+</section>
+<section id="stuck-during-launching-experiment">
+<h2>Stuck during “Launching experiment”<a class="headerlink" href="#stuck-during-launching-experiment" title="Link to this heading">¶</a></h2>
+<p>Read the logs of the <code class="docutils literal notranslate"><span class="pre">web</span></code> service. Launching retries after errors, so
+later errors may only reflect a retry on top of an earlier partial launch;
+scroll up to the first error. If the command failed early, the logs may
+still be from a previous attempt.</p>
+<p>Common causes are:</p>
+<ul class="simple">
+<li><p>a different PsyNet version (for example branch or commit) locally than in
+<code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code>;</p></li>
+<li><p>a PsyNet pin that omits the <code class="docutils literal notranslate"><span class="pre">[experiment]</span></code> extra, for example
+<code class="docutils literal notranslate"><span class="pre">psynet==14.0.0</span></code> instead of <code class="docutils literal notranslate"><span class="pre">psynet[experiment]==14.0.0</span></code>. Deploying
+refuses that pin: the image would install only the command-line tools, and
+the clock process would fail to start;</p></li>
+<li><p>an invalid server name or incorrect recruiter settings;</p></li>
+<li><p>with <code class="docutils literal notranslate"><span class="pre">--dns-host</span> <span class="pre">nip.io</span></code>, no HTTPS certificate being available for the
+nip.io name.</p></li>
+</ul>
+</section>
+<section id="no-space-left-on-device">
+<h2>No space left on device<a class="headerlink" href="#no-space-left-on-device" title="Link to this heading">¶</a></h2>
+<p>If Docker reports <code class="docutils literal notranslate"><span class="pre">No</span> <span class="pre">space</span> <span class="pre">left</span> <span class="pre">on</span> <span class="pre">device</span></code> or <code class="docutils literal notranslate"><span class="pre">You</span> <span class="pre">don't</span> <span class="pre">have</span> <span class="pre">enough</span> <span class="pre">free</span>
+<span class="pre">space</span></code> on the <strong>server</strong>, remove unused images and volumes there:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>system<span class="w"> </span>prune
+docker<span class="w"> </span>system<span class="w"> </span>prune<span class="w"> </span>--volumes
+</pre></div>
+</div>
+<p>If the disk keeps filling up, increase its size (see
+<a class="reference internal" href="aws_automatic_provisioning.html"><span class="doc">AWS automatic provisioning</span></a> for EC2) or move the
+experiment’s assets to S3. For the same error during a <strong>local</strong> Docker build,
+see <a class="reference internal" href="../../troubleshooting.html#develop-troubleshooting-docker-space"><span class="std std-ref">Docker no space left on device</span></a>.</p>
+</section>
+<section id="postgresql-logs-could-not-obtain-lock-on-row">
+<span id="deploy-troubleshooting-lock-errors"></span><h2>PostgreSQL logs <code class="docutils literal notranslate"><span class="pre">could</span> <span class="pre">not</span> <span class="pre">obtain</span> <span class="pre">lock</span> <span class="pre">on</span> <span class="pre">row</span></code><a class="headerlink" href="#postgresql-logs-could-not-obtain-lock-on-row" title="Link to this heading">¶</a></h2>
+<p>In group experiments, the logs of the app’s PostgreSQL service can show many
+lines like this, each followed by the statement that caused it:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ERROR:  could not obtain lock on row in relation "participant"
+ERROR:  could not obtain lock on row in relation "sync_group"
+</pre></div>
+</div>
+<p>These errors are expected and need no action. They usually come from a
+barrier check, which locks the waiting participants’ rows, and the rows of
+their groups that accept newcomers (<code class="docutils literal notranslate"><span class="pre">&quot;sync_group&quot;</span></code>), without waiting
+(<code class="docutils literal notranslate"><span class="pre">NOWAIT</span></code>); if another request holds one of them, PostgreSQL reports this
+error (SQLSTATE <code class="docutils literal notranslate"><span class="pre">55P03</span></code>), and PsyNet checks the barrier again a moment later.
+With many participants waiting, there can be several such errors a second. A
+participant’s browser resuming from a wait page also locks that participant’s
+row with <code class="docutils literal notranslate"><span class="pre">NOWAIT</span></code> and can log the same error; the server then answers with
+HTTP 503 and the browser retries. Look instead for errors
+in the <code class="docutils literal notranslate"><span class="pre">web</span></code> service’s logs, such as tracebacks or HTTP 500 responses. See
+<a class="reference internal" href="../../developer/synchronization_internals.html#sync-barrier-poller"><span class="std std-ref">the barrier poller</span></a> for how deferred checks are
+retried.</p>
+</section>
+<section id="my-server-restarted-and-my-experiment-is-no-longer-running">
+<h2>My server restarted and my experiment is no longer running<a class="headerlink" href="#my-server-restarted-and-my-experiment-is-no-longer-running" title="Link to this heading">¶</a></h2>
+<p>Docker normally restarts every app when the server starts. If an app is still
+down, start the shared services and then the app:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>~/dallinger/docker-compose.yml<span class="w"> </span>up<span class="w"> </span>-d
+<span class="nb">cd</span><span class="w"> </span>~/dallinger/my-study
+docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
+</pre></div>
+</div>
+</section>
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="setting_up_slack.html" rel="prev"><span>Previous</span><b>Setting up Slack notifications</b></a><a class="next" href="../../data/index.html" rel="next"><span>Next</span><b>Data</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#dns-resolution-error">DNS resolution error</a></li>
+<li><a class="reference internal" href="#server-is-not-set-up-for-this-classic-ingress-deploy">Server is not set up for this classic-ingress deploy</a></li>
+<li><a class="reference internal" href="#no-let-s-encrypt-contact-email">No Let’s Encrypt contact email</a></li>
+<li><a class="reference internal" href="#deployment-fails-with-permissionerror">Deployment fails with <code class="docutils literal notranslate"><span class="pre">PermissionError</span></code></a></li>
+<li><a class="reference internal" href="#remote-host-identification-has-changed">Remote host identification has changed</a></li>
+<li><a class="reference internal" href="#server-pem-cannot-be-loaded"><code class="docutils literal notranslate"><span class="pre">server_pem</span></code> cannot be loaded</a></li>
+<li><a class="reference internal" href="#i-cannot-access-my-server-anymore">I cannot access my server anymore</a></li>
+<li><a class="reference internal" href="#i-am-unable-to-connect-to-my-aws-ec2-instance-via-ssh">I am unable to connect to my AWS EC2 instance via SSH</a></li>
+<li><a class="reference internal" href="#error-parsing-launch-response">Error parsing launch response</a></li>
+<li><a class="reference internal" href="#stuck-after-database-initialized">Stuck after “Database initialized”</a></li>
+<li><a class="reference internal" href="#stuck-during-launching-experiment">Stuck during “Launching experiment”</a></li>
+<li><a class="reference internal" href="#no-space-left-on-device">No space left on device</a></li>
+<li><a class="reference internal" href="#postgresql-logs-could-not-obtain-lock-on-row">PostgreSQL logs <code class="docutils literal notranslate"><span class="pre">could</span> <span class="pre">not</span> <span class="pre">obtain</span> <span class="pre">lock</span> <span class="pre">on</span> <span class="pre">row</span></code></a></li>
+<li><a class="reference internal" href="#my-server-restarted-and-my-experiment-is-no-longer-running">My server restarted and my experiment is no longer running</a></li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/deploy/reference/troubleshooting.rst">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../../introduction/index.html">About</a>
+    <a href="../../introduction/team.html">Team</a>
+    <a href="../../introduction/citing.html">Cite</a>
+    <a href="../../developer/index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

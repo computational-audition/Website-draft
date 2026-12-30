@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Keeping a task on one page &#8212; PsyNet documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/demo_carousel.css?v=9d2f2d60" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=501727f4" />
+  
+  
+  <script defer src="../../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=eef4a3d2"></script>
+    <script src="../../_static/tabs.js?v=3ee01567"></script>
+    <script src="../../_static/js/demo_carousel.js?v=30ba205a"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'code/trials/keeping_a_task_on_one_page';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/js/custom.js?v=ca86d9ac"></script>
+    <link rel="icon" href="../../_static/psynet.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Writing a chain experiment" href="../writing_a_chain_experiment.html" />
+    <link rel="prev" title="Writing a static trial maker" href="../writing_a_trial_maker.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">PsyNet documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Starting a project</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../project/agentic_programming.html">Working with a coding agent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../project/creating_an_experiment.html">Starting from a demo or an existing experiment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../project/experiment_directory.html">Experiment directory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../project/dependencies.html">Managing dependencies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../project/running_and_debugging.html">Running and debugging locally</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../project/version_control_with_git.html">Using Git with an experiment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../project/using_local_psynet_and_dallinger.html">Using a local copy of PsyNet or Dallinger</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Timeline</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../writing_a_timeline.html">Writing a timeline</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Pages</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../writing_pages.html">Writing pages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pages/control_gallery.html">Control gallery</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pages/recording.html">Recording video and audio, and handling uploads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pages/event_management.html">Event management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pages/theming.html">Theming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pages/graphics.html">Graphics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pages/custom_front_ends.html">Custom front ends</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pages/custom_routes.html">Exchanging data with the server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pages/unity_integration.html">Unity integration</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Trials</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../writing_a_trial_maker.html">Writing a static trial maker</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Keeping a task on one page</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../writing_a_chain_experiment.html">Writing a chain experiment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="create_and_rate.html">Create and rate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="participant_and_trial_failure.html">Handling failed participants and trials</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Stimuli and media</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../using_stimuli.html">Using stimuli and media</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stimuli_on_s3.html">Hosting stimuli on S3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="assets.html">Managing assets</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Participants</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../participants/consent.html">Consent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../participants/prescreening_and_questionnaires.html">Pre-screening and questionnaires</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../participants/creating_prescreening_tasks.html">Creating pre-screening tasks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../participants/payment.html">Payment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../participants/internationalization.html">Internationalization</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Groups</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../multiplayer/writing_a_round_based_experiment.html">Writing a round-based experiment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../multiplayer/chatroom.html">Chatrooms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../multiplayer/pseudonyms.html">Pseudonyms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../multiplayer/synchronization.html">Groups and barriers in detail</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../multiplayer/late_slow_and_leaving_players.html">Late, slow and leaving players: case studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../multiplayer/live_game_tutorial.html">Building a live game</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../multiplayer/live_games.html">Live games: reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../multiplayer/realtime_interaction.html">Real-time interaction</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Database</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../project/classes_and_sqlalchemy.html">Querying and storing database objects</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Exercises</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../exercises/timeline.html">Timeline exercise</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../exercises/graphics.html">Graphics exercise</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../exercises/js_synth.html">JSSynth exercises</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../exercises/donation_game.html">Donation game exercise</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Writing code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Keeping a task on one page</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="keeping-a-task-on-one-page">
+<h1>Keeping a task on one page<a class="headerlink" href="#keeping-a-task-on-one-page" title="Link to this heading">#</a></h1>
+<p>A fast task can keep its interface on screen while the trial maker presents
+one trial after another, still assigning, scoring and saving one trial per
+response. If you’re still deciding whether to do this, see
+<a class="reference internal" href="../../design/presenting_trials.html"><span class="doc">Trials and pages</span></a>.</p>
+<p>This guide walks through
+<a class="reference download internal" download="" href="../../_downloads/97e0896d06df602b6b1f5a358ad4b040/experiment.py"><code class="xref download docutils literal notranslate"><span class="pre">the</span> <span class="pre">adaptive</span> <span class="pre">brightness</span> <span class="pre">demo</span></code></a>,
+and shows its code. The participant sees two
+grey patches and presses the left or right arrow key to say which is
+brighter. A staircase, PsyNet’s
+<a class="reference internal" href="../../reference/api/trial/staircase.html#psynet.trial.staircase.GeometricStaircaseTrialMaker" title="psynet.trial.staircase.GeometricStaircaseTrialMaker"><code class="xref py py-class docutils literal notranslate"><span class="pre">GeometricStaircaseTrialMaker</span></code></a>, makes the next
+pair more similar after each correct answer.</p>
+<p>Such a task is a <a class="reference internal" href="../../reference/api/page.html#psynet.page.JSPage" title="psynet.page.JSPage"><code class="xref py py-class docutils literal notranslate"><span class="pre">JSPage</span></code></a>: you write the page’s HTML and
+one JavaScript module, and the module draws each trial from the data PsyNet
+gives it and answers it. When one trial’s page has the same HTML, module and
+<code class="docutils literal notranslate"><span class="pre">page_config</span></code> as the last, the page stays on screen and only the data
+changes. This works with any trial maker, including
+adaptive ones such as staircases, where each answer decides what comes next.</p>
+<p>Between ordinary pages, PsyNet usually doesn’t reload the browser tab
+either, but it does replace the page’s content and start its JavaScript
+afresh. A <code class="docutils literal notranslate"><span class="pre">JSPage</span></code>
+goes further: its content and module stay as they are, and the module is
+only given the next trial’s data.</p>
+<p>After each answer, the module waits for the server to send the next trial,
+unless the trials are fixed in advance (see
+<a class="reference internal" href="#showing-the-next-trial-without-waiting">Showing the next trial without waiting</a>). Meanwhile the page stays as the
+module left it, so hide the stimulus on answering if it shouldn’t stay
+visible.</p>
+<section id="the-trial-s-page">
+<h2>The trial’s page<a class="headerlink" href="#the-trial-s-page" title="Link to this heading">#</a></h2>
+<p>Write <code class="docutils literal notranslate"><span class="pre">show_trial</span></code> as usual, returning a <a class="reference internal" href="../../reference/api/page.html#psynet.page.JSPage" title="psynet.page.JSPage"><code class="xref py py-class docutils literal notranslate"><span class="pre">JSPage</span></code></a>.
+Give every trial’s page the same HTML, and put the data that changes from
+trial to trial in the page’s <code class="docutils literal notranslate"><span class="pre">contents</span></code>. In the demo, the HTML holds the
+two patches, their labels and a trial counter, and <code class="docutils literal notranslate"><span class="pre">contents</span></code> holds the
+patches’ shades of grey and the trial number:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="k">def</span><span class="w"> </span><span class="nf">show_trial</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">experiment</span><span class="p">,</span> <span class="n">participant</span><span class="p">):</span>
+        <span class="n">pair</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">definition</span>
+        <span class="n">width</span> <span class="o">=</span> <span class="s2">"width:min(30vw, 180px)"</span>
+        <span class="n">row</span> <span class="o">=</span> <span class="s2">"display:flex;justify-content:center;gap:8%"</span>
+        <span class="k">return</span> <span class="n">JSPage</span><span class="p">(</span>
+            <span class="s2">"contrast"</span><span class="p">,</span>
+            <span class="n">tags</span><span class="o">.</span><span class="n">div</span><span class="p">(</span>
+                <span class="n">tags</span><span class="o">.</span><span class="n">p</span><span class="p">(</span>
+                    <span class="nb">id</span><span class="o">=</span><span class="s2">"trial-counter"</span><span class="p">,</span> <span class="bp">cls</span><span class="o">=</span><span class="s2">"text-muted small"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="s2">"min-height:1.5em"</span>
+                <span class="p">),</span>
+                <span class="n">tags</span><span class="o">.</span><span class="n">p</span><span class="p">(</span><span class="s2">"Which patch is brighter?"</span><span class="p">),</span>
+                <span class="n">tags</span><span class="o">.</span><span class="n">div</span><span class="p">(</span>
+                    <span class="o">*</span><span class="p">[</span>
+                        <span class="n">tags</span><span class="o">.</span><span class="n">span</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">side</span><span class="si">}</span><span class="s2">-patch"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">width</span><span class="si">}</span><span class="s2">;aspect-ratio:1"</span><span class="p">)</span>
+                        <span class="k">for</span> <span class="n">side</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"left"</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">)</span>
+                    <span class="p">],</span>
+                    <span class="nb">id</span><span class="o">=</span><span class="s2">"patches"</span><span class="p">,</span>
+                    <span class="n">style</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">row</span><span class="si">}</span><span class="s2">;visibility:hidden"</span><span class="p">,</span>
+                <span class="p">),</span>
+                <span class="n">tags</span><span class="o">.</span><span class="n">div</span><span class="p">(</span>
+                    <span class="n">tags</span><span class="o">.</span><span class="n">span</span><span class="p">(</span><span class="s2">"← Left"</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"left-label"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">width</span><span class="p">),</span>
+                    <span class="n">tags</span><span class="o">.</span><span class="n">span</span><span class="p">(</span><span class="s2">"Right →"</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"right-label"</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">width</span><span class="p">),</span>
+                    <span class="bp">cls</span><span class="o">=</span><span class="s2">"mt-3"</span><span class="p">,</span>
+                    <span class="n">style</span><span class="o">=</span><span class="n">row</span><span class="p">,</span>
+                <span class="p">),</span>
+                <span class="bp">cls</span><span class="o">=</span><span class="s2">"text-center"</span><span class="p">,</span>
+            <span class="p">),</span>
+            <span class="c1"># The page's HTML stays the same from trial to trial, so the</span>
+            <span class="c1"># trial number comes with the pair.</span>
+            <span class="n">contents</span><span class="o">=</span><span class="p">{</span>
+                <span class="s2">"left"</span><span class="p">:</span> <span class="n">pair</span><span class="p">[</span><span class="s2">"left"</span><span class="p">],</span>
+                <span class="s2">"right"</span><span class="p">:</span> <span class="n">pair</span><span class="p">[</span><span class="s2">"right"</span><span class="p">],</span>
+                <span class="s2">"trial"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">position</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span>
+                <span class="s2">"n_trials"</span><span class="p">:</span> <span class="n">N_TRIALS</span><span class="p">,</span>
+            <span class="p">},</span>
+            <span class="n">module</span><span class="o">=</span><span class="s2">"/static/contrast.js"</span><span class="p">,</span>
+            <span class="n">bot_response</span><span class="o">=</span><span class="s2">"left"</span> <span class="k">if</span> <span class="n">pair</span><span class="p">[</span><span class="s2">"left"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">pair</span><span class="p">[</span><span class="s2">"right"</span><span class="p">]</span> <span class="k">else</span> <span class="s2">"right"</span><span class="p">,</span>
+            <span class="n">time_estimate</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">time_estimate</span><span class="p">,</span>
+        <span class="p">)</span>
+</pre></div>
+</div>
+<p>The HTML can be a string, a <code class="docutils literal notranslate"><span class="pre">dominate</span></code> tag or a list of them. Configuration that is the
+same for every trial, such as the task’s timings, goes in <code class="docutils literal notranslate"><span class="pre">page_config</span></code>.
+Both <code class="docutils literal notranslate"><span class="pre">contents</span></code> and <code class="docutils literal notranslate"><span class="pre">page_config</span></code> must be JSON-serialisable, as they are
+sent to the browser.</p>
+<p>When the participant answers, PsyNet completes the trial and the trial maker
+chooses the next one, as on any trial page. Because the next trial’s page has
+the same HTML, module and <code class="docutils literal notranslate"><span class="pre">page_config</span></code>, the page stays on screen and the
+module shows the next trial. If any of the three differs, for example on a
+break page or after the last trial, PsyNet replaces the page as usual.</p>
+</section>
+<section id="the-module">
+<h2>The module<a class="headerlink" href="#the-module" title="Link to this heading">#</a></h2>
+<p>The demo’s module, <code class="docutils literal notranslate"><span class="pre">static/contrast.js</span></code>, answers on an arrow key press
+instead of a Next button. Its <code class="docutils literal notranslate"><span class="pre">activate</span></code> function sets up what stays the
+same from trial to trial, such as listeners, and returns an object with two
+functions:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">update</span></code> shows one trial. It receives the trial’s <code class="docutils literal notranslate"><span class="pre">contents</span></code> and a
+<code class="docutils literal notranslate"><span class="pre">response</span></code> handle for answering it.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cleanup</span></code> removes what <code class="docutils literal notranslate"><span class="pre">activate</span></code> set up outside the page, such as
+listeners on <code class="docutils literal notranslate"><span class="pre">document</span></code>, which would otherwise keep running on the
+pages that follow.</p></li>
+</ul>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="c1">// The screen stays blank for at least this long between trials, with the</span>
+<span class="c1">// chosen side in bold, so that each answer visibly ends its trial.</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">GAP_MS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">200</span><span class="p">;</span>
+
+<span class="k">export</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">activate</span><span class="p">({</span><span class="nx">root</span><span class="p">})</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">patches</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">root</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">"#patches"</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">counter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">root</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">"#trial-counter"</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">labels</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nx">left</span><span class="o">:</span><span class="w"> </span><span class="nx">root</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">"#left-label"</span><span class="p">),</span><span class="w"> </span><span class="nx">right</span><span class="o">:</span><span class="w"> </span><span class="nx">root</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">"#right-label"</span><span class="p">)};</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nx">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nx">answeredAt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="kc">Infinity</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kd">function</span><span class="w"> </span><span class="nx">keydown</span><span class="p">(</span><span class="nx">event</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">event</span><span class="p">.</span><span class="nx">key</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="s2">"ArrowLeft"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">event</span><span class="p">.</span><span class="nx">key</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="s2">"ArrowRight"</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">        </span><span class="nx">event</span><span class="p">.</span><span class="nx">preventDefault</span><span class="p">();</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">response</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">event</span><span class="p">.</span><span class="nx">repeat</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">        </span><span class="kd">const</span><span class="w"> </span><span class="nx">side</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">event</span><span class="p">.</span><span class="nx">key</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"ArrowLeft"</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s2">"left"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s2">"right"</span><span class="p">;</span>
+<span class="w">        </span><span class="nx">response</span><span class="p">.</span><span class="nx">answer</span><span class="p">(</span><span class="nx">side</span><span class="p">);</span>
+<span class="w">        </span><span class="nx">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">        </span><span class="nx">patches</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">visibility</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"hidden"</span><span class="p">;</span>
+<span class="w">        </span><span class="nx">labels</span><span class="p">[</span><span class="nx">side</span><span class="p">].</span><span class="nx">style</span><span class="p">.</span><span class="nx">fontWeight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"bold"</span><span class="p">;</span>
+<span class="w">        </span><span class="nx">answeredAt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">performance</span><span class="p">.</span><span class="nx">now</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nb">document</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">"keydown"</span><span class="p">,</span><span class="w"> </span><span class="nx">keydown</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">async</span><span class="w"> </span><span class="nx">update</span><span class="p">({</span><span class="nx">contents</span><span class="p">,</span><span class="w"> </span><span class="nx">response</span><span class="o">:</span><span class="w"> </span><span class="nx">handle</span><span class="p">,</span><span class="w"> </span><span class="nx">signal</span><span class="p">})</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">const</span><span class="w"> </span><span class="nx">wait</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Math</span><span class="p">.</span><span class="nx">max</span><span class="p">(</span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="nx">answeredAt</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">GAP_MS</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">performance</span><span class="p">.</span><span class="nx">now</span><span class="p">());</span>
+<span class="w">            </span><span class="k">await</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Promise</span><span class="p">((</span><span class="nx">resolve</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">setTimeout</span><span class="p">(</span><span class="nx">resolve</span><span class="p">,</span><span class="w"> </span><span class="nx">wait</span><span class="p">));</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">signal</span><span class="p">.</span><span class="nx">aborted</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span><span class="w">  </span><span class="c1">// a newer trial has started</span>
+<span class="w">            </span><span class="nx">counter</span><span class="p">.</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sb">`Trial </span><span class="si">${</span><span class="nx">contents</span><span class="p">.</span><span class="nx">trial</span><span class="si">}</span><span class="sb"> of </span><span class="si">${</span><span class="nx">contents</span><span class="p">.</span><span class="nx">n_trials</span><span class="si">}</span><span class="sb">`</span><span class="p">;</span>
+<span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">side</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="p">[</span><span class="s2">"left"</span><span class="p">,</span><span class="w"> </span><span class="s2">"right"</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="kd">const</span><span class="w"> </span><span class="nx">grey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">contents</span><span class="p">[</span><span class="nx">side</span><span class="p">];</span>
+<span class="w">                </span><span class="nx">root</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="sb">`#</span><span class="si">${</span><span class="nx">side</span><span class="si">}</span><span class="sb">-patch`</span><span class="p">).</span><span class="nx">style</span><span class="p">.</span><span class="nx">backgroundColor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sb">`rgb(</span><span class="si">${</span><span class="nx">grey</span><span class="si">}</span><span class="sb">, </span><span class="si">${</span><span class="nx">grey</span><span class="si">}</span><span class="sb">, </span><span class="si">${</span><span class="nx">grey</span><span class="si">}</span><span class="sb">)`</span><span class="p">;</span>
+<span class="w">                </span><span class="nx">labels</span><span class="p">[</span><span class="nx">side</span><span class="p">].</span><span class="nx">style</span><span class="p">.</span><span class="nx">fontWeight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">""</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="nx">patches</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">visibility</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"visible"</span><span class="p">;</span>
+<span class="w">            </span><span class="nx">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">handle</span><span class="p">;</span>
+<span class="w">            </span><span class="nx">handle</span><span class="p">.</span><span class="nx">startClock</span><span class="p">();</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nx">cleanup</span><span class="o">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">removeEventListener</span><span class="p">(</span><span class="s2">"keydown"</span><span class="p">,</span><span class="w"> </span><span class="nx">keydown</span><span class="p">),</span>
+<span class="w">    </span><span class="p">};</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Answering hides the patches, puts the chosen side’s label in bold and
+clears <code class="docutils literal notranslate"><span class="pre">response</span></code>, so that further key presses are ignored until
+<code class="docutils literal notranslate"><span class="pre">update</span></code> shows the next pair. The next pair can arrive almost at once, so
+<code class="docutils literal notranslate"><span class="pre">update</span></code> waits until the screen has been blank for at least 200 ms, which
+makes each answer visibly end its trial. It then shows the trial number,
+which comes in <code class="docutils literal notranslate"><span class="pre">contents</span></code> with the pair, since the page’s HTML stays the
+same from trial to trial. <code class="docutils literal notranslate"><span class="pre">update</span></code> checks <code class="docutils literal notranslate"><span class="pre">signal.aborted</span></code> after
+waiting, as described below.</p>
+<p>The module keeps running from trial to trial. PsyNet calls <code class="docutils literal notranslate"><span class="pre">activate</span></code> once,
+when the first trial appears; <code class="docutils literal notranslate"><span class="pre">update</span></code> for each trial, including the
+first; and <code class="docutils literal notranslate"><span class="pre">cleanup</span></code> once, when the participant leaves the page. This is
+the same whether the next trial comes from the server or was prepared in
+advance (see below). A <code class="docutils literal notranslate"><span class="pre">JSPage</span></code> whose module doesn’t return <code class="docutils literal notranslate"><span class="pre">update</span></code>
+fails with an error. If <code class="docutils literal notranslate"><span class="pre">update</span></code> throws, or returns a promise that
+rejects, while its trial is still the latest, the participant has nothing
+to answer, so PsyNet asks them to reload the page.</p>
+<p>So put anything specific to one trial in <code class="docutils literal notranslate"><span class="pre">update</span></code>. State kept in the
+module, such as a running score, carries over from trial to trial, and so
+does whatever stays on the page: focus on the last button clicked, a sound
+still playing, a pressed-looking button. Reset these in <code class="docutils literal notranslate"><span class="pre">update</span></code> or when
+answering.</p>
+<p><code class="docutils literal notranslate"><span class="pre">update</span></code> also receives a <code class="docutils literal notranslate"><span class="pre">signal</span></code>, a standard
+<a class="reference external" href="https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal">AbortSignal</a>
+that PsyNet aborts when it calls <code class="docutils literal notranslate"><span class="pre">update</span></code> again or the participant leaves
+the page. PsyNet doesn’t wait for an asynchronous <code class="docutils literal notranslate"><span class="pre">update</span></code> to finish first,
+so an <code class="docutils literal notranslate"><span class="pre">update</span></code> that awaits something, such as an image loading, should
+return without drawing if <code class="docutils literal notranslate"><span class="pre">signal.aborted</span></code> is then true; otherwise it could
+draw its trial over the next one:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">async</span> <span class="n">update</span><span class="p">({</span><span class="n">contents</span><span class="p">,</span> <span class="n">response</span><span class="p">,</span> <span class="n">signal</span><span class="p">})</span> <span class="p">{</span>
+    <span class="n">const</span> <span class="n">image</span> <span class="o">=</span> <span class="n">new</span> <span class="n">Image</span><span class="p">();</span>
+    <span class="n">image</span><span class="o">.</span><span class="n">src</span> <span class="o">=</span> <span class="n">contents</span><span class="o">.</span><span class="n">image_url</span><span class="p">;</span>
+    <span class="k">await</span> <span class="n">image</span><span class="o">.</span><span class="n">decode</span><span class="p">();</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">signal</span><span class="o">.</span><span class="n">aborted</span><span class="p">)</span> <span class="k">return</span><span class="p">;</span>  <span class="o">//</span> <span class="n">a</span> <span class="n">newer</span> <span class="n">trial</span> <span class="n">has</span> <span class="n">started</span>
+    <span class="o">//</span> <span class="n">Show</span> <span class="n">the</span> <span class="n">image</span><span class="p">,</span> <span class="n">then</span><span class="p">:</span>
+    <span class="n">response</span><span class="o">.</span><span class="n">startClock</span><span class="p">();</span>
+<span class="p">},</span>
+</pre></div>
+</div>
+<p>The signal can also be passed on, for example as <code class="docutils literal notranslate"><span class="pre">fetch(url,</span> <span class="pre">{signal})</span></code>,
+to cancel a download that is no longer needed. The <code class="docutils literal notranslate"><span class="pre">AbortError</span></code> this
+raises in an <code class="docutils literal notranslate"><span class="pre">update</span></code> that has been superseded is ignored.</p>
+<p>The next trial’s <code class="docutils literal notranslate"><span class="pre">update</span></code> can follow an answer at once, so play any
+feedback on the answer before answering. Pass the time of the input as
+<code class="docutils literal notranslate"><span class="pre">at</span></code>, so that the feedback doesn’t count towards <code class="docutils literal notranslate"><span class="pre">time_taken</span></code>. (The demo
+instead marks the answer at once and makes the next <code class="docutils literal notranslate"><span class="pre">update</span></code> wait before
+showing its pair; that wait doesn’t count either, because <code class="docutils literal notranslate"><span class="pre">startClock</span></code>
+comes after it.)</p>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">choose</span><span class="p">(</span><span class="nx">choice</span><span class="p">,</span><span class="w"> </span><span class="nx">event</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">response</span><span class="p">;</span>
+<span class="w">    </span><span class="nx">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span><span class="w">  </span><span class="c1">// ignore further input until the next update</span>
+<span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="nx">showFeedback</span><span class="p">(</span><span class="nx">choice</span><span class="p">);</span><span class="w">  </span><span class="c1">// for example a card leaving the screen</span>
+<span class="w">    </span><span class="nx">handle</span><span class="p">.</span><span class="nx">answer</span><span class="p">(</span><span class="nx">choice</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="nx">at</span><span class="o">:</span><span class="w"> </span><span class="nx">event</span><span class="p">.</span><span class="nx">timeStamp</span><span class="p">});</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">response</span></code> handle has three methods:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">response.startClock(at)</span></code></dt><dd><p>Starts the clock for the trial’s <code class="docutils literal notranslate"><span class="pre">time_taken</span></code>. Call it when the stimulus
+is shown or starts playing; calling it again restarts the clock. Without
+it, <code class="docutils literal notranslate"><span class="pre">time_taken</span></code> runs from when <code class="docutils literal notranslate"><span class="pre">update</span></code> was called. <code class="docutils literal notranslate"><span class="pre">at</span></code> is an
+optional <code class="docutils literal notranslate"><span class="pre">performance.now()</span></code> timestamp to start from instead of now,
+such as the time a <code class="docutils literal notranslate"><span class="pre">requestAnimationFrame</span></code> callback receives.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">response.mark(name,</span> <span class="pre">{at})</span></code></dt><dd><p>Records when a step of the trial happened, in seconds since the clock
+started, for trials answered in several steps, such as a choice followed
+by a confidence rating. The times are saved with the answer as
+<code class="docutils literal notranslate"><span class="pre">metadata[&quot;marks&quot;]</span></code>, which
+<a class="reference internal" href="../../reference/api/timeline.html#psynet.timeline.Page.format_answer" title="psynet.timeline.Page.format_answer"><code class="xref py py-meth docutils literal notranslate"><span class="pre">format_answer()</span></code></a> receives and which is stored
+on the trial’s <code class="docutils literal notranslate"><span class="pre">response</span></code>. <code class="docutils literal notranslate"><span class="pre">at</span></code> works as for <code class="docutils literal notranslate"><span class="pre">answer</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">response.answer(value,</span> <span class="pre">{at})</span></code></dt><dd><p>Submits <code class="docutils literal notranslate"><span class="pre">value</span></code> as the trial’s answer, with <code class="docutils literal notranslate"><span class="pre">time_taken</span></code> up to now or
+to the optional <code class="docutils literal notranslate"><span class="pre">performance.now()</span></code> timestamp <code class="docutils literal notranslate"><span class="pre">at</span></code>. Passing the key
+press’s <code class="docutils literal notranslate"><span class="pre">event.timeStamp</span></code> measures the reaction time to the press itself
+rather than to when the code ran. Each handle answers once: it
+returns <code class="docutils literal notranslate"><span class="pre">true</span></code> the first time, and <code class="docutils literal notranslate"><span class="pre">false</span></code> afterwards or once its
+trial is no longer shown. PsyNet sends the
+answer in the background, so the page should stop accepting input until
+<code class="docutils literal notranslate"><span class="pre">update</span></code> is called with the next trial. If the server rejects the
+answer, for example because the page’s <code class="docutils literal notranslate"><span class="pre">validate</span></code> returns an error,
+PsyNet shows the error message and calls <code class="docutils literal notranslate"><span class="pre">update</span></code> again with the same
+trial.</p>
+</dd>
+</dl>
+<p>To measure reaction times, start the clock in a <code class="docutils literal notranslate"><span class="pre">requestAnimationFrame</span></code>
+callback with the time it receives, after putting the stimulus on the page,
+and answer with the key press’s <code class="docutils literal notranslate"><span class="pre">event.timeStamp</span></code>. The trial’s
+<code class="docutils literal notranslate"><span class="pre">time_taken</span></code> is then the time from the frame that shows the stimulus to the
+press. <a class="reference download internal" download="" href="../../_downloads/dc657b4ba32a65fe888adacc1480e53d/experiment.py"><code class="xref download docutils literal notranslate"><span class="pre">The</span> <span class="pre">flanker</span> <span class="pre">demo</span></code></a>
+measures reaction times this way.</p>
+</section>
+<section id="showing-the-next-trial-without-waiting">
+<h2>Showing the next trial without waiting<a class="headerlink" href="#showing-the-next-trial-without-waiting" title="Link to this heading">#</a></h2>
+<p>When nothing the participant answers changes which trials come next, the
+browser can show the next trial straight away instead of waiting for the
+server. Other trial pages, such as an
+<a class="reference internal" href="../../reference/api/modular_page.html#psynet.modular_page.ImagePrompt" title="psynet.modular_page.ImagePrompt"><code class="xref py py-class docutils literal notranslate"><span class="pre">ImagePrompt</span></code></a> with a
+<a class="reference internal" href="../../reference/api/modular_page.html#psynet.modular_page.PushButtonControl" title="psynet.modular_page.PushButtonControl"><code class="xref py py-class docutils literal notranslate"><span class="pre">PushButtonControl</span></code></a>, do this too (see
+<a class="reference internal" href="../writing_a_trial_maker.html#showing-the-next-trials-without-waiting"><span class="std std-ref">Showing the next trials without waiting</span></a>), but they rebuild the page for
+each trial. A <code class="docutils literal notranslate"><span class="pre">JSPage</span></code> stays on screen, along with anything it holds, such
+as a game’s state. Pass <code class="docutils literal notranslate"><span class="pre">prepare_trials_in_advance=True</span></code> to a
+<a class="reference internal" href="../../reference/api/trial/static.html#psynet.trial.static.StaticTrialMaker" title="psynet.trial.static.StaticTrialMaker"><code class="xref py py-class docutils literal notranslate"><span class="pre">StaticTrialMaker</span></code></a>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">trial_maker</span> <span class="o">=</span> <span class="n">StaticTrialMaker</span><span class="p">(</span>
+    <span class="n">id_</span><span class="o">=</span><span class="s2">"ratings"</span><span class="p">,</span>
+    <span class="n">trial_class</span><span class="o">=</span><span class="n">RatingTrial</span><span class="p">,</span>
+    <span class="n">nodes</span><span class="o">=</span><span class="n">nodes</span><span class="p">,</span>
+    <span class="n">expected_trials_per_participant</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">nodes</span><span class="p">),</span>
+    <span class="n">prepare_trials_in_advance</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Only <a class="reference internal" href="../../reference/api/trial/static.html#psynet.trial.static.StaticTrialMaker" title="psynet.trial.static.StaticTrialMaker"><code class="xref py py-class docutils literal notranslate"><span class="pre">StaticTrialMaker</span></code></a> can do this. Adaptive
+trial makers, such as chains and staircases, choose each trial from the
+answers before it, so their pages always wait for the server.</p>
+<p>The trial maker then keeps the participant’s next few trials
+(<code class="docutils literal notranslate"><span class="pre">StaticTrialMaker(n_upcoming_trials=...)</span></code>, 2 by default) created, in order,
+ahead of the one they are on, and each trial page also carries their
+<code class="docutils literal notranslate"><span class="pre">contents</span></code>. The module needs no changes. When the participant answers,
+PsyNet calls <code class="docutils literal notranslate"><span class="pre">update</span></code> with the next trial’s <code class="docutils literal notranslate"><span class="pre">contents</span></code> at once, and sends
+the answers to the server in the background, one at a time and in order.
+<code class="docutils literal notranslate"><span class="pre">update</span></code> also receives <code class="docutils literal notranslate"><span class="pre">upcomingContents</span></code>, the contents of the known
+trials after the one it shows, for example to preload their images:</p>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="nx">update</span><span class="p">({</span><span class="nx">contents</span><span class="p">,</span><span class="w"> </span><span class="nx">upcomingContents</span><span class="p">,</span><span class="w"> </span><span class="nx">response</span><span class="o">:</span><span class="w"> </span><span class="nx">handle</span><span class="p">})</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">next</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">upcomingContents</span><span class="p">)</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">Image</span><span class="p">().</span><span class="nx">src</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">next</span><span class="p">.</span><span class="nx">image_url</span><span class="p">;</span>
+<span class="w">    </span><span class="c1">// Show contents as before.</span>
+<span class="p">},</span>
+</pre></div>
+</div>
+<p>Without <code class="docutils literal notranslate"><span class="pre">prepare_trials_in_advance</span></code>, <code class="docutils literal notranslate"><span class="pre">upcomingContents</span></code> is empty.</p>
+<p>Sounds work the same way: <code class="docutils literal notranslate"><span class="pre">psynet.media.loadAudio(url)</span></code> downloads and
+decodes a sound once per URL and resolves with an object whose <code class="docutils literal notranslate"><span class="pre">play()</span></code>
+plays it, so <code class="docutils literal notranslate"><span class="pre">update</span></code> can start the next trial’s sound at once:</p>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="k">async</span><span class="w"> </span><span class="nx">update</span><span class="p">({</span><span class="nx">contents</span><span class="p">,</span><span class="w"> </span><span class="nx">upcomingContents</span><span class="p">,</span><span class="w"> </span><span class="nx">response</span><span class="o">:</span><span class="w"> </span><span class="nx">handle</span><span class="p">,</span><span class="w"> </span><span class="nx">signal</span><span class="p">})</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">next</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">upcomingContents</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// A failed download shows up when that trial loads its sound.</span>
+<span class="w">        </span><span class="nx">psynet</span><span class="p">.</span><span class="nx">media</span><span class="p">.</span><span class="nx">loadAudio</span><span class="p">(</span><span class="nx">next</span><span class="p">.</span><span class="nx">sound_url</span><span class="p">).</span><span class="k">catch</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{});</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">sound</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">psynet</span><span class="p">.</span><span class="nx">media</span><span class="p">.</span><span class="nx">loadAudio</span><span class="p">(</span><span class="nx">contents</span><span class="p">.</span><span class="nx">sound_url</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">signal</span><span class="p">.</span><span class="nx">aborted</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span><span class="w">  </span><span class="c1">// a newer trial has started</span>
+<span class="w">    </span><span class="nx">sound</span><span class="p">.</span><span class="nx">play</span><span class="p">();</span>
+<span class="w">    </span><span class="nx">handle</span><span class="p">.</span><span class="nx">startClock</span><span class="p">();</span>
+<span class="p">},</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">play()</span></code> returns the playing sound, whose <code class="docutils literal notranslate"><span class="pre">finished</span></code> promise resolves once
+it has ended or been stopped, for example to accept answers only after the
+sound: <code class="docutils literal notranslate"><span class="pre">sound.play().finished.then(enableButtons)</span></code>. The promise from
+<code class="docutils literal notranslate"><span class="pre">loadAudio</span></code> rejects if the file can’t be downloaded or decoded, so the page
+can offer to try again. Call <code class="docutils literal notranslate"><span class="pre">psynet.media.requireAudio()</span></code> in <code class="docutils literal notranslate"><span class="pre">activate</span></code>
+so that PsyNet asks the participant to enable sound before the first trial.</p>
+<p><a class="reference download internal" download="" href="../../_downloads/4ca838c07a78faaa076ecfc89c005bf4/experiment.py"><code class="xref download docutils literal notranslate"><span class="pre">The</span> <span class="pre">rapid</span> <span class="pre">ratings</span> <span class="pre">demo</span></code></a>
+rates pictures this way, with a break halfway through.
+<a class="reference internal" href="../../reference/api/prescreen.html#psynet.prescreen.vocabtest.VocabTest" title="psynet.prescreen.vocabtest.VocabTest"><code class="xref py py-class docutils literal notranslate"><span class="pre">VocabTest</span></code></a> works the same way, with its page
+script in <code class="docutils literal notranslate"><span class="pre">psynet/resources/scripts/vocabtest.js</span></code>.</p>
+<p>Each answer is still checked and saved as usual. If the server rejects one,
+PsyNet also drops the answers given after it. The browser stops running ahead
+after a trial with feedback or with pages from
+<a class="reference internal" href="../../reference/api/trial/main.html#psynet.trial.main.TrialMaker.show_after_trial" title="psynet.trial.main.TrialMaker.show_after_trial"><code class="xref py py-meth docutils literal notranslate"><span class="pre">show_after_trial()</span></code></a>, and at the end of the
+trials. With a feedback
+page after every trial, it never runs ahead, and the participant waits for
+the server twice per trial. To give feedback straight away, show it from the
+module instead, which needs the correct answer in <code class="docutils literal notranslate"><span class="pre">contents</span></code>.</p>
+<p>Answers are sent one at a time, as soon as each earlier one is saved, so
+they only pile up in the browser while the server is slow to reply. While
+any are waiting, the browser asks the participant to confirm before the page
+reloads or closes. If they leave anyway, the waiting answers are lost, and
+when they come back they continue from the first trial the server hasn’t
+saved, with its clock started again.</p>
+<p>For this to work:</p>
+<ul class="simple">
+<li><p>Every trial page must be a <code class="docutils literal notranslate"><span class="pre">JSPage</span></code> with the same HTML, module and
+<code class="docutils literal notranslate"><span class="pre">page_config</span></code>, as above. PsyNet renders each upcoming trial’s page once
+to compare them; a trial whose page differs isn’t shown in advance, but
+waits for the server, and PsyNet logs a warning. If no trial at all could
+be shown in advance, bot tests such as <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span> <span class="pre">local</span></code> fail. A
+stimulus written into the HTML makes every trial’s HTML differ, so pass it
+in <code class="docutils literal notranslate"><span class="pre">contents</span></code> instead.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">show_trial</span></code> and <code class="docutils literal notranslate"><span class="pre">show_after_trial</span></code> must not change anything or
+choose at random, because PsyNet also calls them for upcoming trials,
+before they are answered.
+Choose random values in
+<a class="reference internal" href="../../reference/api/trial/main.html#psynet.trial.main.Trial.finalize_definition" title="psynet.trial.main.Trial.finalize_definition"><code class="xref py py-meth docutils literal notranslate"><span class="pre">finalize_definition()</span></code></a> instead.</p></li>
+<li><p>The trial maker picks each trial’s node <code class="docutils literal notranslate"><span class="pre">n_upcoming_trials</span></code> answers
+early, so <code class="docutils literal notranslate"><span class="pre">custom_node_filter</span></code> and <code class="docutils literal notranslate"><span class="pre">select_node</span></code> can’t adapt to the
+participant’s last few answers.</p></li>
+<li><p>Pages with a <code class="docutils literal notranslate"><span class="pre">time_limit</span></code> or background recording work, but PsyNet sets
+these up for each page, so such a page isn’t shown in advance and replaces
+the last one: the module starts afresh for each trial.</p></li>
+<li><p>A <code class="docutils literal notranslate"><span class="pre">JSPage</span></code> doesn’t need the page’s <code class="docutils literal notranslate"><span class="pre">media</span></code>. Put the files’ URLs in
+<code class="docutils literal notranslate"><span class="pre">contents</span></code> and load them with <code class="docutils literal notranslate"><span class="pre">psynet.media.loadAudio</span></code> or
+<code class="docutils literal notranslate"><span class="pre">new</span> <span class="pre">Image()</span></code>, as above, so that the page can stay on screen and show
+trials in advance. A page with <code class="docutils literal notranslate"><span class="pre">media</span></code> is replaced by the next trial’s
+page, rendered in advance, so the module starts afresh for each trial.</p></li>
+<li><p>The browser doesn’t run ahead after a trial whose class overrides
+<a class="reference internal" href="../../reference/api/trial/main.html#psynet.trial.main.Trial.show_feedback" title="psynet.trial.main.Trial.show_feedback"><code class="xref py py-meth docutils literal notranslate"><span class="pre">show_feedback()</span></code></a>, even if it sometimes
+returns <code class="docutils literal notranslate"><span class="pre">None</span></code>, as whether it does depends on the answer.</p></li>
+</ul>
+<p>Also keep in mind:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">contents</span></code>, including that of upcoming trials, is visible to anyone who
+inspects the page. Only put the correct answer there if seeing it doesn’t
+matter, for example because the participant could work it out anyway.</p></li>
+<li><p>Bots answer each page through <code class="docutils literal notranslate"><span class="pre">bot_response</span></code> and don’t run the module,
+so <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span> <span class="pre">local</span></code> doesn’t test it. Test the module with a
+Playwright spec; see <a class="reference internal" href="../../test/frontend.html"><span class="doc">Testing front-end logic</span></a>.</p></li>
+</ul>
+<p>Trials prepared in advance can’t use sync groups. Repeat trials are prepared
+once every main trial is answered, so the first repeat waits for the server.
+With <code class="docutils literal notranslate"><span class="pre">check_performance_every_trial</span></code>, the next trials’ files still download
+early, but the trial after a checked trial waits for the server’s check.
+<a class="reference internal" href="../../reference/api/trial/main.html#psynet.trial.main.TrialMaker.should_check_performance_after" title="psynet.trial.main.TrialMaker.should_check_performance_after"><code class="xref py py-meth docutils literal notranslate"><span class="pre">should_check_performance_after()</span></code></a> chooses
+which trials are checked, for example only the last of each block, so that the
+browser runs ahead over the others. The browser asks it before the trial is
+answered, so it should decide from fixed trial attributes such as <code class="docutils literal notranslate"><span class="pre">position</span></code>.
+The browser only runs
+ahead with in-place timeline transitions, which are on by default. The response
+timeout of each trial counts from when the server first sends its page; once
+one times out, the participant’s trials waiting their turn fail with it.
+The participant can be one more answer ahead than <code class="docutils literal notranslate"><span class="pre">n_upcoming_trials</span></code>.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../writing_a_trial_maker.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Writing a static trial maker</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../writing_a_chain_experiment.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Writing a chain experiment</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-trial-s-page">The trial’s page</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-module">The module</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#showing-the-next-trial-without-waiting">Showing the next trial without waiting</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/code/trials/keeping_a_task_on_one_page.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitLab
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

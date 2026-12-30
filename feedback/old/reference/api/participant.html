@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Participant &#8212; PsyNet documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/demo_carousel.css?v=9d2f2d60" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=501727f4" />
+  
+  
+  <script defer src="../../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=eef4a3d2"></script>
+    <script src="../../_static/tabs.js?v=3ee01567"></script>
+    <script src="../../_static/js/demo_carousel.js?v=30ba205a"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/api/participant';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/js/custom.js?v=ca86d9ac"></script>
+    <link rel="icon" href="../../_static/psynet.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Participant exit" href="exit.html" />
+    <link rel="prev" title="Media" href="media.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">PsyNet documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../configuration.html">Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../command_line.html">Command line</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">API reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="experiment.html">Experiment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="command_line.html">Command-line implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils.html">Utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="error.html">Error</a></li>
+<li class="toctree-l2"><a class="reference internal" href="version.html">Version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="artifact.html">Artifact storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="timeline.html">Timeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="end.html">End logic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="consent.html">Consent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="page.html">Page</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modular_page.html">ModularPage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="graphics.html">Graphics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="js_synth.html">JSSynth</a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio_mixer.html">AudioMixer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="static_resources.html">Static resources</a></li>
+<li class="toctree-l2"><a class="reference internal" href="equipment.html">Equipment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="server_api.html">Server API</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="trial/index.html">Trial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="trial/audio.html">Audio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/chain.html">Chain</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/create_and_rate.html">Create and rate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/dense.html">Dense</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/generic.html">Generic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/gibbs.html">Gibbs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/audio_gibbs.html">AudioGibbs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/graph.html">Graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/imitation_chain.html">ImitationChain</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/main.html">Main</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/media_gibbs.html">MediaGibbs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/mcmcp.html">MCMCP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/record.html">Record</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/staircase.html">Staircase paradigms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/static.html">Static</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/video.html">Video</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="asset.html">Asset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="media.html">Media</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Participant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="exit.html">Participant exit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="prescreen.html">Prescreen</a></li>
+<li class="toctree-l2"><a class="reference internal" href="demography.html">Demography</a></li>
+<li class="toctree-l2"><a class="reference internal" href="recruiters.html">Recruiters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lucid.html">Cint/Lucid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="capacity.html">Capacity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sync.html">Sync</a></li>
+<li class="toctree-l2"><a class="reference internal" href="live_game.html">Live games</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chatroom.html">Chatroom</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pseudonym.html">Pseudonyms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group_prompt.html">Group prompt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="data.html">Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="field.html">Field</a></li>
+<li class="toctree-l2"><a class="reference internal" href="serialize.html">Serialize</a></li>
+<li class="toctree-l2"><a class="reference internal" href="redis.html">Redis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="async_job.html">Async jobs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bot.html">Bot</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">API reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Participant</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="participant">
+<h1>Participant<a class="headerlink" href="#participant" title="Link to this heading">#</a></h1>
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.participant.get_participant">
+<span class="sig-prename descclassname"><span class="pre">psynet.participant.</span></span><span class="sig-name descname"><span class="pre">get_participant</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">participant_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">for_update</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/participant.html#get_participant"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.participant.get_participant" title="Link to this definition">#</a></dt>
+<dd><p>Returns the participant with a given ID.
+For loads that don’t lock, we recommend just using SQLAlchemy directly
+instead of this function. If you plan to update this Participant object,
+use <code class="docutils literal notranslate"><span class="pre">for_update=True</span></code> here rather than a plain <code class="docutils literal notranslate"><span class="pre">with_for_update()</span></code>
+query: one that waits for the lock can join the participant’s current
+trial as it was before the wait.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>participant_id</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></span>) – ID of the participant to get.</p></li>
+<li><p><strong>for_update</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></span>) – Set to <code class="docutils literal notranslate"><span class="pre">True</span></code> if you plan to update this Participant object.
+The Participant object will be locked for update in the database
+and only released at the end of the transaction.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#psynet.participant.Participant" title="psynet.participant.Participant"><code class="xref py py-class docutils literal notranslate"><span class="pre">Participant</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li></li>
+<li><p><a class="reference internal" href="#psynet.participant.Participant" title="psynet.participant.Participant"><code class="xref py py-class docutils literal notranslate"><span class="pre">psynet.participant.Participant</span></code></a> – The requested participant.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.participant.Participant">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.participant.</span></span><span class="sig-name descname"><span class="pre">Participant</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/participant.html#Participant"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.participant.Participant" title="Link to this definition">#</a></dt>
+<dd><p>Represents an individual participant taking the experiment.
+The object is linked to the database - when you make changes to the
+object, it should be mirrored in the database.</p>
+<p>Users should not have to instantiate these objects directly.</p>
+<p>The class extends the <code class="docutils literal notranslate"><span class="pre">Participant</span></code> class from base Dallinger
+(<code class="xref py py-class docutils literal notranslate"><span class="pre">dallinger.models.Participant</span></code>) to add some useful features,
+in particular the ability to store arbitrary variables.</p>
+<p>The following attributes are recommended for external use:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#psynet.participant.Participant.answer" title="psynet.participant.Participant.answer"><code class="xref py py-attr docutils literal notranslate"><span class="pre">answer</span></code></a></p></li>
+<li><p><a class="reference internal" href="#psynet.participant.Participant.var" title="psynet.participant.Participant.var"><code class="xref py py-attr docutils literal notranslate"><span class="pre">var</span></code></a></p></li>
+<li><p><a class="reference internal" href="#psynet.participant.Participant.failure_tags" title="psynet.participant.Participant.failure_tags"><code class="xref py py-attr docutils literal notranslate"><span class="pre">failure_tags</span></code></a></p></li>
+</ul>
+<p>The following method is recommended for external use:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#psynet.participant.Participant.append_failure_tags" title="psynet.participant.Participant.append_failure_tags"><code class="xref py py-meth docutils literal notranslate"><span class="pre">append_failure_tags()</span></code></a></p></li>
+</ul>
+<p>See below for more details.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.participant.Participant.id">
+<span class="sig-name descname"><span class="pre">id</span></span><a class="headerlink" href="#psynet.participant.Participant.id" title="Link to this definition">#</a></dt>
+<dd><p>The participant’s unique ID.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.participant.Participant.elt_id">
+<span class="sig-name descname"><span class="pre">elt_id</span></span><a class="headerlink" href="#psynet.participant.Participant.elt_id" title="Link to this definition">#</a></dt>
+<dd><p>Represents the participant’s position in the timeline.
+Should not be modified directly.
+The position is represented as a list, where the first element corresponds
+to the index of the participant within the timeline’s underlying
+list representation, and successive elements (if any) represent
+the participant’s position within (potentially nested) page makers.
+For example, <code class="docutils literal notranslate"><span class="pre">[10,</span> <span class="pre">3,</span> <span class="pre">2]</span></code> would mean go to
+element 10 in the timeline (0-indexing),
+which must be a page maker;
+go to element 3 within that page maker, which must also be a page maker;
+go to element 2 within that page maker.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.participant.Participant.elt_bounds">
+<span class="sig-name descname"><span class="pre">elt_bounds</span></span><a class="headerlink" href="#psynet.participant.Participant.elt_bounds" title="Link to this definition">#</a></dt>
+<dd><p>Represents the number of elements at each level of the current
+<code class="docutils literal notranslate"><span class="pre">elt_id</span></code> hierarchy; used to work out when to leave a page maker
+and go up to the next level.
+Should not be modified directly.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.participant.Participant.page_uuid">
+<span class="sig-name descname"><span class="pre">page_uuid</span></span><a class="headerlink" href="#psynet.participant.Participant.page_uuid" title="Link to this definition">#</a></dt>
+<dd><p>A long unique string that is randomly generated when the participant advances
+to a new page, used as a passphrase to guarantee the security of
+data transmission from front-end to back-end.
+Should not be modified directly.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.participant.Participant.page_count">
+<span class="sig-name descname"><span class="pre">page_count</span></span><a class="headerlink" href="#psynet.participant.Participant.page_count" title="Link to this definition">#</a></dt>
+<dd><p>The number of pages that the participant has advanced through.
+Should not be modified directly.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.participant.Participant.live_game_data">
+<span class="sig-name descname"><span class="pre">live_game_data</span></span><a class="headerlink" href="#psynet.participant.Participant.live_game_data" title="Link to this definition">#</a></dt>
+<dd><p>What PsyNet stores about the participant’s live games, keyed by the
+id of the <a class="reference internal" href="live_game.html#psynet.live_game.PlayLiveGame" title="psynet.live_game.PlayLiveGame"><code class="xref py py-class docutils literal notranslate"><span class="pre">PlayLiveGame</span></code></a> that started each
+one. Read it through <a class="reference internal" href="#psynet.participant.Participant.live_games" title="psynet.participant.Participant.live_games"><code class="xref py py-attr docutils literal notranslate"><span class="pre">live_games</span></code></a> and
+<a class="reference internal" href="#psynet.participant.Participant.live_game_history" title="psynet.participant.Participant.live_game_history"><code class="xref py py-attr docutils literal notranslate"><span class="pre">live_game_history</span></code></a>. Should not be modified directly.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict or None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.participant.Participant.complete">
+<span class="sig-name descname"><span class="pre">complete</span></span><a class="headerlink" href="#psynet.participant.Participant.complete" title="Link to this definition">#</a></dt>
+<dd><p>Whether the participant has successfully completed the experiment.
+A participant is considered to have successfully completed the experiment
+once they hit a <code class="xref py py-class docutils literal notranslate"><span class="pre">SuccessfulEndPage</span></code>.
+Should not be modified directly.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.participant.Participant.early_exited">
+<span class="sig-name descname"><span class="pre">early_exited</span></span><a class="headerlink" href="#psynet.participant.Participant.early_exited" title="Link to this definition">#</a></dt>
+<dd><p>Whether the participant’s session ended through an early-exit plan,
+either after they confirmed Leave or during automatic error recovery.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.participant.Participant.exit_plan">
+<span class="sig-name descname"><span class="pre">exit_plan</span></span><a class="headerlink" href="#psynet.participant.Participant.exit_plan" title="Link to this definition">#</a></dt>
+<dd><p>The server-owned <a class="reference internal" href="exit.html#psynet.exit.ExitPlan" title="psynet.exit.ExitPlan"><code class="xref py py-class docutils literal notranslate"><span class="pre">ExitPlan</span></code></a> snapshot for this
+participant’s terminal outcome.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict or None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.participant.Participant.answer">
+<span class="sig-name descname"><span class="pre">answer</span></span><a class="headerlink" href="#psynet.participant.Participant.answer" title="Link to this definition">#</a></dt>
+<dd><p>The most recent answer submitted by the participant.
+Can take any form that can be automatically serialized to JSON.
+Should not be modified directly.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>object</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.participant.Participant.response">
+<span class="sig-name descname"><span class="pre">response</span></span><a class="headerlink" href="#psynet.participant.Participant.response" title="Link to this definition">#</a></dt>
+<dd><p>An object of class <a class="reference internal" href="timeline.html#psynet.timeline.Response" title="psynet.timeline.Response"><code class="xref py py-class docutils literal notranslate"><span class="pre">Response</span></code></a>
+providing detailed information about the last response submitted
+by the participant. This is a more detailed version of <code class="docutils literal notranslate"><span class="pre">answer</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="timeline.html#psynet.timeline.Response" title="psynet.timeline.Response">Response</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.participant.Participant.failure_tags">
+<span class="sig-name descname"><span class="pre">failure_tags</span></span><a class="headerlink" href="#psynet.participant.Participant.failure_tags" title="Link to this definition">#</a></dt>
+<dd><p>Stores tags that identify the reason that the participant has failed
+the experiment (if any). For example, if a participant fails
+a microphone pre-screening test, one might add “failed_mic_test”
+to this tag list.
+Should be modified using the method <a class="reference internal" href="#psynet.participant.Participant.append_failure_tags" title="psynet.participant.Participant.append_failure_tags"><code class="xref py py-meth docutils literal notranslate"><span class="pre">append_failure_tags()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.participant.Participant.var">
+<span class="sig-name descname"><span class="pre">var</span></span><a class="headerlink" href="#psynet.participant.Participant.var" title="Link to this definition">#</a></dt>
+<dd><p>A repository for arbitrary variables; see <a class="reference internal" href="field.html#psynet.field.VarStore" title="psynet.field.VarStore"><code class="xref py py-class docutils literal notranslate"><span class="pre">VarStore</span></code></a> for details.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="field.html#psynet.field.VarStore" title="psynet.field.VarStore"><code class="xref py py-class docutils literal notranslate"><span class="pre">VarStore</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.participant.Participant.progress">
+<span class="sig-name descname"><span class="pre">progress</span></span><a class="headerlink" href="#psynet.participant.Participant.progress" title="Link to this definition">#</a></dt>
+<dd><p>The participant’s estimated progress through the experiment.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float [0 &lt;= x &lt;= 1]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.participant.Participant.client_ip_address">
+<span class="sig-name descname"><span class="pre">client_ip_address</span></span><a class="headerlink" href="#psynet.participant.Participant.client_ip_address" title="Link to this definition">#</a></dt>
+<dd><p>The participant’s IP address as reported by Flask.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.participant.Participant.answer_is_fresh">
+<span class="sig-name descname"><span class="pre">answer_is_fresh</span></span><a class="headerlink" href="#psynet.participant.Participant.answer_is_fresh" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if the current value of <code class="docutils literal notranslate"><span class="pre">participant.answer</span></code> (and similarly <code class="docutils literal notranslate"><span class="pre">participant.last_response_id</span></code> and
+<code class="docutils literal notranslate"><span class="pre">participant.last_response</span></code>) comes from the last page that the participant saw, <code class="docutils literal notranslate"><span class="pre">False</span></code> otherwise.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.participant.Participant.browser_platform">
+<span class="sig-name descname"><span class="pre">browser_platform</span></span><a class="headerlink" href="#psynet.participant.Participant.browser_platform" title="Link to this definition">#</a></dt>
+<dd><p>Information about the participant’s browser version and OS platform.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.participant.Participant.all_trials">
+<span class="sig-name descname"><span class="pre">all_trials</span></span><a class="headerlink" href="#psynet.participant.Participant.all_trials" title="Link to this definition">#</a></dt>
+<dd><p>A list of all trials for that participant.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.participant.Participant.alive_trials">
+<span class="sig-name descname"><span class="pre">alive_trials</span></span><a class="headerlink" href="#psynet.participant.Participant.alive_trials" title="Link to this definition">#</a></dt>
+<dd><p>A list of all non-failed trials for that participant.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.participant.Participant.failed_trials">
+<span class="sig-name descname"><span class="pre">failed_trials</span></span><a class="headerlink" href="#psynet.participant.Participant.failed_trials" title="Link to this definition">#</a></dt>
+<dd><p>A list of all failed trials for that participant.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.participant.Participant.append_failure_tags">
+<span class="sig-name descname"><span class="pre">append_failure_tags</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">tags</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/participant.html#Participant.append_failure_tags"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.participant.Participant.append_failure_tags" title="Link to this definition">#</a></dt>
+<dd><p>Appends tags to the participant’s list of failure tags.
+Duplicate tags are ignored.
+See <a class="reference internal" href="#psynet.participant.Participant.failure_tags" title="psynet.participant.Participant.failure_tags"><code class="xref py py-attr docutils literal notranslate"><span class="pre">failure_tags</span></code></a> for details.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>*tags</strong> – Tags to append.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li></li>
+<li><p><a class="reference internal" href="#psynet.participant.Participant" title="psynet.participant.Participant"><code class="xref py py-class docutils literal notranslate"><span class="pre">psynet.participant.Participant</span></code></a> – The updated <code class="docutils literal notranslate"><span class="pre">Participant</span></code> object.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.participant.Participant.assignment_id">
+<span class="sig-name descname"><span class="pre">assignment_id</span></span><a class="headerlink" href="#psynet.participant.Participant.assignment_id" title="Link to this definition">#</a></dt>
+<dd><p>A String, the assignment id of the participant.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="psynet.participant.Participant.async_processes">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">async_processes</span></span><a class="headerlink" href="#psynet.participant.Participant.async_processes" title="Link to this definition">#</a></dt>
+<dd><p>Deprecated alias of <code class="docutils literal notranslate"><span class="pre">async_jobs</span></code>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.participant.Participant.base_pay">
+<span class="sig-name descname"><span class="pre">base_pay</span></span><a class="headerlink" href="#psynet.participant.Participant.base_pay" title="Link to this definition">#</a></dt>
+<dd><p>The amount the participant was paid for finishing the
+experiment.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.participant.Participant.bonus">
+<span class="sig-name descname"><span class="pre">bonus</span></span><a class="headerlink" href="#psynet.participant.Participant.bonus" title="Link to this definition">#</a></dt>
+<dd><p>the amount the participant was paid as a bonus.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="psynet.participant.Participant.bonus_needs_review">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">bonus_needs_review</span></span><a class="headerlink" href="#psynet.participant.Participant.bonus_needs_review" title="Link to this definition">#</a></dt>
+<dd><p>True when the automatic bonus POST is unconfirmed on an external recruiter.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="psynet.participant.Participant.bonus_status_label">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">bonus_status_label</span></span><a class="headerlink" href="#psynet.participant.Participant.bonus_status_label" title="Link to this definition">#</a></dt>
+<dd><p>Experimenter-facing bonus outcome. See <code class="docutils literal notranslate"><span class="pre">display_bonus_status</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.participant.Participant.calculate_reward">
+<span class="sig-name descname"><span class="pre">calculate_reward</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/participant.html#Participant.calculate_reward"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.participant.Participant.calculate_reward" title="Link to this definition">#</a></dt>
+<dd><p>Calculates and returns the currently accumulated reward for the given participant.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The reward as a <code class="docutils literal notranslate"><span class="pre">float</span></code>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.participant.Participant.creation_time">
+<span class="sig-name descname"><span class="pre">creation_time</span></span><a class="headerlink" href="#psynet.participant.Participant.creation_time" title="Link to this definition">#</a></dt>
+<dd><p>the time at which the Network was created.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="psynet.participant.Participant.current_trial">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">current_trial</span></span><a class="headerlink" href="#psynet.participant.Participant.current_trial" title="Link to this definition">#</a></dt>
+<dd><p>This property is used to deal with some flakiness we’ve seen in the
+underlying SQLAlchemy relationship. For some unclear reason, we sometimes
+end up in a situation where the foreign key current_trial_id is not None,
+but the _current_trial attribute is (incorrectly) None. The following code
+detects this situation and retries loading the attribute a few times.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.participant.Participant.details">
+<span class="sig-name descname"><span class="pre">details</span></span><a class="headerlink" href="#psynet.participant.Participant.details" title="Link to this definition">#</a></dt>
+<dd><p>a generic column for storing structured JSON data</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.participant.Participant.end_time">
+<span class="sig-name descname"><span class="pre">end_time</span></span><a class="headerlink" href="#psynet.participant.Participant.end_time" title="Link to this definition">#</a></dt>
+<dd><p>The time at which the participant finished.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.participant.Participant.entry_information">
+<span class="sig-name descname"><span class="pre">entry_information</span></span><a class="headerlink" href="#psynet.participant.Participant.entry_information" title="Link to this definition">#</a></dt>
+<dd><p>column containing structured data from the recruiter</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.participant.Participant.fail">
+<span class="sig-name descname"><span class="pre">fail</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reason</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">redirect_to_end</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/participant.html#Participant.fail"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.participant.Participant.fail" title="Link to this definition">#</a></dt>
+<dd><p>Mark this participant as failed.</p>
+<p>Incomplete trials are failed here. Completed trials stay unless a
+TrialMaker performance-check policy treats them as unusable. A
+completed participant can still be failed; they are not redirected
+off the successful-end page. Already-failed calls are a no-op.</p>
+<p>If they are still on the main timeline, they are redirected to
+<code class="docutils literal notranslate"><span class="pre">unsuccessful_end</span></code>. They are also removed from active sync groups.
+Whether that dissolves a group left below its <code class="docutils literal notranslate"><span class="pre">quorum</span></code> is described
+in <a class="reference internal" href="../../code/multiplayer/synchronization.html#groups-below-quorum"><span class="std std-ref">Groups below quorum</span></a>. See
+<a class="reference internal" href="../../code/trials/participant_and_trial_failure.html"><span class="doc">Handling failed participants and trials</span></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>reason</strong> (<em>str</em><em>, </em><em>optional</em>) – Failure tag to append, for example <code class="docutils literal notranslate"><span class="pre">&quot;premature_exit&quot;</span></code>.</p></li>
+<li><p><strong>redirect_to_end</strong> (<em>bool</em><em>, </em><em>optional</em>) – Whether to enter the unsuccessful-end timeline branch. Error
+recovery sets this to <code class="docutils literal notranslate"><span class="pre">False</span></code> because its exit plan owns the
+terminal handoff.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.participant.Participant.failed">
+<span class="sig-name descname"><span class="pre">failed</span></span><a class="headerlink" href="#psynet.participant.Participant.failed" title="Link to this definition">#</a></dt>
+<dd><p>boolean indicating whether the Network has failed which
+prompts Dallinger to ignore it unless specified otherwise. Objects are
+usually failed to indicate something has gone wrong.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.participant.Participant.failed_reason">
+<span class="sig-name descname"><span class="pre">failed_reason</span></span><a class="headerlink" href="#psynet.participant.Participant.failed_reason" title="Link to this definition">#</a></dt>
+<dd><p>an optional reason the object was failed. If the object is failed as
+part of a cascading failure triggered from another object, the chain
+of objects will be captured in this field.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="psynet.participant.Participant.failure_cascade">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">failure_cascade</span></span><a class="headerlink" href="#psynet.participant.Participant.failure_cascade" title="Link to this definition">#</a></dt>
+<dd><p>Return no owned objects. <code class="docutils literal notranslate"><span class="pre">failed</span></code> is not an ownership marker.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.participant.Participant.fingerprint_hash">
+<span class="sig-name descname"><span class="pre">fingerprint_hash</span></span><a class="headerlink" href="#psynet.participant.Participant.fingerprint_hash" title="Link to this definition">#</a></dt>
+<dd><p>A String, the fingerprint hash of the participant.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.participant.Participant.hit_id">
+<span class="sig-name descname"><span class="pre">hit_id</span></span><a class="headerlink" href="#psynet.participant.Participant.hit_id" title="Link to this definition">#</a></dt>
+<dd><p>A String, the id of the hit the participant is working on</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.participant.Participant.in_sync_group">
+<span class="sig-name descname"><span class="pre">in_sync_group</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">group_type</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/participant.html#Participant.in_sync_group"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.participant.Participant.in_sync_group" title="Link to this definition">#</a></dt>
+<dd><p>Return whether the participant is in an active group of <code class="docutils literal notranslate"><span class="pre">group_type</span></code>.</p>
+<p>This becomes <code class="docutils literal notranslate"><span class="pre">False</span></code> once they leave the group, for example after a
+barrier removes them for being late (with any <code class="docutils literal notranslate"><span class="pre">late_action</span></code>), or when
+their group is dissolved.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.participant.Participant.latest_sync_group">
+<span class="sig-name descname"><span class="pre">latest_sync_group</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">group_type</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/participant.html#Participant.latest_sync_group"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.participant.Participant.latest_sync_group" title="Link to this definition">#</a></dt>
+<dd><p>Return the participant’s latest group of <code class="docutils literal notranslate"><span class="pre">group_type</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code> if they had none.</p>
+<p>Unlike <code class="docutils literal notranslate"><span class="pre">active_sync_groups</span></code>, this includes a group they have left
+or that has ended, so a page can still show that group’s history,
+for example with <a class="reference internal" href="sync.html#psynet.sync.SyncGroup.rounds" title="psynet.sync.SyncGroup.rounds"><code class="xref py py-meth docutils literal notranslate"><span class="pre">rounds()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<a class="reference internal" href="sync.html#psynet.sync.SyncGroup" title="psynet.sync.SyncGroup"><code class="xref py py-class docutils literal notranslate"><span class="pre">SyncGroup</span></code></a>]</span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="psynet.participant.Participant.live_game_history">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">live_game_history</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="live_game.html#psynet.live_game.LiveGameRecord" title="psynet.live_game.record.LiveGameRecord"><span class="pre">LiveGameRecord</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#psynet.participant.Participant.live_game_history" title="Link to this definition">#</a></dt>
+<dd><p>every game the participant played at
+each <a class="reference internal" href="live_game.html#psynet.live_game.PlayLiveGame" title="psynet.live_game.PlayLiveGame"><code class="xref py py-class docutils literal notranslate"><span class="pre">PlayLiveGame</span></code></a>, oldest first, as
+<a class="reference internal" href="live_game.html#psynet.live_game.LiveGameRecord" title="psynet.live_game.LiveGameRecord"><code class="xref py py-class docutils literal notranslate"><span class="pre">LiveGameRecord</span></code></a> objects, such as a game
+played in each round of a loop. Each has the participant’s answer
+in that game.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">{play_id:</span> <span class="pre">[game,</span> <span class="pre">...]}</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="psynet.participant.Participant.live_games">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">live_games</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="live_game.html#psynet.live_game.LiveGameRecord" title="psynet.live_game.record.LiveGameRecord"><span class="pre">LiveGameRecord</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#psynet.participant.Participant.live_games" title="Link to this definition">#</a></dt>
+<dd><p>the participant’s latest game at each
+<a class="reference internal" href="live_game.html#psynet.live_game.PlayLiveGame" title="psynet.live_game.PlayLiveGame"><code class="xref py py-class docutils literal notranslate"><span class="pre">PlayLiveGame</span></code></a> they have reached, as a
+<a class="reference internal" href="live_game.html#psynet.live_game.LiveGameRecord" title="psynet.live_game.LiveGameRecord"><code class="xref py py-class docutils literal notranslate"><span class="pre">LiveGameRecord</span></code></a>, keyed by the step’s
+<code class="docutils literal notranslate"><span class="pre">id_</span></code>, which is the game’s <code class="docutils literal notranslate"><span class="pre">name</span></code> unless it was given one:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">game</span> <span class="o">=</span> <span class="n">participant</span><span class="o">.</span><span class="n">live_games</span><span class="p">[</span><span class="s2">"rock_paper_scissors"</span><span class="p">]</span>
+<span class="n">game</span><span class="o">.</span><span class="n">answer</span><span class="p">,</span> <span class="n">game</span><span class="o">.</span><span class="n">outcome</span><span class="p">,</span> <span class="n">game</span><span class="o">.</span><span class="n">messages</span>
+</pre></div>
+</div>
+<p>If their group didn’t start a game there, for example because it
+broke up while it waited, the record’s <code class="docutils literal notranslate"><span class="pre">status</span></code> is
+<a class="reference internal" href="live_game.html#psynet.live_game.LiveGameStatus.NOT_STARTED" title="psynet.live_game.LiveGameStatus.NOT_STARTED"><code class="xref py py-attr docutils literal notranslate"><span class="pre">LiveGameStatus.NOT_STARTED</span></code></a> and its <code class="docutils literal notranslate"><span class="pre">answer</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code>. A step they never
+reached isn’t in it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">{play_id:</span> <span class="pre">game}</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.participant.Participant.mode">
+<span class="sig-name descname"><span class="pre">mode</span></span><a class="headerlink" href="#psynet.participant.Participant.mode" title="Link to this definition">#</a></dt>
+<dd><p>live,
+sandbox or debug.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A String, the mode in which Dallinger is running</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.participant.Participant.needing_payment_review">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">needing_payment_review</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/participant.html#Participant.needing_payment_review"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.participant.Participant.needing_payment_review" title="Link to this definition">#</a></dt>
+<dd><p>Participants whose automatic bonus transfer is unconfirmed.</p>
+<p>PsyNet already used its one automatic platform bonus POST (or was
+interrupted while doing so). Local recruiters such as HotAir are
+omitted: they have no external platform to review. Open the
+participant on the Participants dashboard to compare with the
+platform, then pay or dismiss.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.participant.Participant.needing_platform_base_retry">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">needing_platform_base_retry</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_attempts</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/participant.html#Participant.needing_platform_base_retry"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.participant.Participant.needing_platform_base_retry" title="Link to this definition">#</a></dt>
+<dd><p>Participants whose unpaid study base the next check should retry.</p>
+<p><code class="docutils literal notranslate"><span class="pre">platform_base_unpaid</span></code> plus fewer than <code class="docutils literal notranslate"><span class="pre">max_attempts</span></code> failed
+retries. The bound exists so a permanently refused row (wrong
+code, returned, rejected) eventually stops consuming platform
+requests and the researcher is asked to take over.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.participant.Participant.property1">
+<span class="sig-name descname"><span class="pre">property1</span></span><a class="headerlink" href="#psynet.participant.Participant.property1" title="Link to this definition">#</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.participant.Participant.property2">
+<span class="sig-name descname"><span class="pre">property2</span></span><a class="headerlink" href="#psynet.participant.Participant.property2" title="Link to this definition">#</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.participant.Participant.property3">
+<span class="sig-name descname"><span class="pre">property3</span></span><a class="headerlink" href="#psynet.participant.Participant.property3" title="Link to this definition">#</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.participant.Participant.property4">
+<span class="sig-name descname"><span class="pre">property4</span></span><a class="headerlink" href="#psynet.participant.Participant.property4" title="Link to this definition">#</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.participant.Participant.property5">
+<span class="sig-name descname"><span class="pre">property5</span></span><a class="headerlink" href="#psynet.participant.Participant.property5" title="Link to this definition">#</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="psynet.participant.Participant.pseudonym">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">pseudonym</span></span><a class="headerlink" href="#psynet.participant.Participant.pseudonym" title="Link to this definition">#</a></dt>
+<dd><p>Return the name, colour and icon that other participants see, for example “Blue fox”.</p>
+<p>See <a class="reference internal" href="pseudonym.html#psynet.pseudonym.PseudonymScheme" title="psynet.pseudonym.PseudonymScheme"><code class="xref py py-class docutils literal notranslate"><span class="pre">PseudonymScheme</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.participant.Participant.recruiter_id">
+<span class="sig-name descname"><span class="pre">recruiter_id</span></span><a class="headerlink" href="#psynet.participant.Participant.recruiter_id" title="Link to this definition">#</a></dt>
+<dd><p>A String, the nickname of the recruiter used by this participant.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.participant.Participant.set_pseudonym">
+<span class="sig-name descname"><span class="pre">set_pseudonym</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">color</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">animal</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/participant.html#Participant.set_pseudonym"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.participant.Participant.set_pseudonym" title="Link to this definition">#</a></dt>
+<dd><p>Give this participant a particular pseudonym, by colour and animal key.</p>
+<p>The keys must exist in the experiment’s
+<a class="reference internal" href="pseudonym.html#psynet.pseudonym.PseudonymScheme" title="psynet.pseudonym.PseudonymScheme"><code class="xref py py-class docutils literal notranslate"><span class="pre">PseudonymScheme</span></code></a>. A pseudonym set here is
+kept, even if another member of a group has it too; only derived
+pseudonyms are made unique, in the participant’s first
+<a class="reference internal" href="sync.html#psynet.sync.SyncGroup" title="psynet.sync.SyncGroup"><code class="xref py py-class docutils literal notranslate"><span class="pre">SyncGroup</span></code></a> (see <a class="reference internal" href="../../code/multiplayer/pseudonyms.html"><span class="doc">Pseudonyms</span></a>).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.participant.Participant.status">
+<span class="sig-name descname"><span class="pre">status</span></span><a class="headerlink" href="#psynet.participant.Participant.status" title="Link to this definition">#</a></dt>
+<dd><p>String representing the current status of the participant, can be:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">abandoned</span></code> - they ran out of time</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">approved</span></code> - their work has been approved and they have been paid</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bad_data</span></code> - the participant finished, but their data was
+malformed</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">did_not_attend</span></code> - the participant finished, but failed the
+attention check</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">missing_notification</span></code> - this indicates that Dallinger has
+inferred that a Mechanical Turk notification corresponding to this
+participant failed to arrive. This is an uncommon, but potentially
+serious issue.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">overrecruited</span></code> - number of recruited participants exceed number required for the experiment, so this participant will not be used</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">recruiter_submission_started</span></code> - participant has submitted their assignment to their recruiter, but the recruiter is still processing it</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rejected</span></code> - their work has been rejected</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">replaced</span></code> - they have been replaced by another participant</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">returned</span></code> - they returned the hit before finishing</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">screened_out</span></code> - they were screened out (Prolific only)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">submitted</span></code> - participant’s assignment submission processing has been completed by their recruiter</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">working</span></code> - participant is working</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.participant.Participant.sync_group_link">
+<span class="sig-name descname"><span class="pre">sync_group_link</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">group_type</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/participant.html#Participant.sync_group_link"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.participant.Participant.sync_group_link" title="Link to this definition">#</a></dt>
+<dd><p>Return the participant’s link to their latest group of <code class="docutils literal notranslate"><span class="pre">group_type</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+<p>The link records their membership, including <code class="docutils literal notranslate"><span class="pre">admitted_at</span></code> (when
+the group admitted them, <code class="docutils literal notranslate"><span class="pre">None</span></code> while pending) and
+<code class="docutils literal notranslate"><span class="pre">admission_points_passed</span></code> (how many of the group’s admission points
+released them once admitted), for example to work out how long a
+member has been in a society. It stays readable after they leave.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<a class="reference internal" href="sync.html#psynet.sync.ParticipantLinkSyncGroup" title="psynet.sync.ParticipantLinkSyncGroup"><code class="xref py py-class docutils literal notranslate"><span class="pre">ParticipantLinkSyncGroup</span></code></a>]</span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.participant.Participant.sync_group_removal_reason">
+<span class="sig-name descname"><span class="pre">sync_group_removal_reason</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">group_type</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/participant.html#Participant.sync_group_removal_reason"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.participant.Participant.sync_group_removal_reason" title="Link to this definition">#</a></dt>
+<dd><p>Return why the participant is not in a group of <code class="docutils literal notranslate"><span class="pre">group_type</span></code>.</p>
+<p>Returns <code class="docutils literal notranslate"><span class="pre">None</span></code> if they are in such a group, or if they were never
+in one and no grouper of that type let them continue without one.
+Returns <code class="docutils literal notranslate"><span class="pre">&quot;no_group_formed&quot;</span></code> if the last grouper of that type that
+they reached, with <code class="docutils literal notranslate"><span class="pre">max_wait_action=&quot;continue_without_group&quot;</span></code>,
+found them no group in time, even if they were in a group of that
+type before. Otherwise returns why they left their latest group of
+that type: <code class="docutils literal notranslate"><span class="pre">&quot;late&quot;</span></code> (removed by a barrier’s
+<code class="docutils literal notranslate"><span class="pre">late_after</span></code>, with any <code class="docutils literal notranslate"><span class="pre">late_action</span></code>, from its group or a group
+listed in its <code class="docutils literal notranslate"><span class="pre">also_leave</span></code>), <code class="docutils literal notranslate"><span class="pre">&quot;no_show&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;left_game&quot;</span></code>
+(didn’t play a <a class="reference internal" href="live_game.html#psynet.live_game.PlayLiveGame" title="psynet.live_game.PlayLiveGame"><code class="xref py py-class docutils literal notranslate"><span class="pre">PlayLiveGame</span></code></a>’s game, or
+left it for good, with its <code class="docutils literal notranslate"><span class="pre">absent_action</span></code>),
+<code class="docutils literal notranslate"><span class="pre">&quot;waited_too_long&quot;</span></code> (waited at a
+barrier for longer than its <code class="docutils literal notranslate"><span class="pre">max_wait_time</span></code>, with any
+<code class="docutils literal notranslate"><span class="pre">max_wait_action</span></code>), <code class="docutils literal notranslate"><span class="pre">&quot;group_dissolved&quot;</span></code> (still in the group when it was
+dissolved below its quorum, with any <code class="docutils literal notranslate"><span class="pre">below_quorum</span></code>), <code class="docutils literal notranslate"><span class="pre">&quot;moved_on&quot;</span></code> (a
+<a class="reference internal" href="sync.html#psynet.sync.Regrouper" title="psynet.sync.Regrouper"><code class="xref py py-class docutils literal notranslate"><span class="pre">Regrouper</span></code></a> took them out of their previous group:
+seen while they wait at the regrouper, and after they sit a round out,
+even if they then fail there; once they are in the next group this
+returns <code class="docutils literal notranslate"><span class="pre">None</span></code>), <code class="docutils literal notranslate"><span class="pre">&quot;finished&quot;</span></code> (left after playing
+their part), <code class="docutils literal notranslate"><span class="pre">&quot;not_admitted&quot;</span></code> (joined as a pending member but was
+turned away before an admission point admitted them, for example after
+its <code class="docutils literal notranslate"><span class="pre">newcomer_max_wait</span></code> or because top-ups stopped; never failed),
+<code class="docutils literal notranslate"><span class="pre">&quot;left_experiment&quot;</span></code> (failed,
+including returning the study, and for a member’s other groups
+when a barrier’s <code class="docutils literal notranslate"><span class="pre">late_action=&quot;fail&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">max_wait_action=&quot;fail&quot;</span></code>,
+a PlayLiveGame’s <code class="docutils literal notranslate"><span class="pre">absent_action=&quot;fail&quot;</span></code>, or a dissolving group’s
+<code class="docutils literal notranslate"><span class="pre">below_quorum=&quot;fail&quot;</span></code>, fails them), or
+<code class="docutils literal notranslate"><span class="pre">&quot;removed_by_experimenter&quot;</span></code> (removed by your own code calling
+<a class="reference internal" href="sync.html#psynet.sync.SyncGroup.remove_participant" title="psynet.sync.SyncGroup.remove_participant"><code class="xref py py-meth docutils literal notranslate"><span class="pre">remove_participant()</span></code></a> with that reason).
+A player sat out of their first round was never in a group, so this
+returns <code class="docutils literal notranslate"><span class="pre">None</span></code> for them; check <a class="reference internal" href="sync.html#psynet.sync.Regrouper.sat_out" title="psynet.sync.Regrouper.sat_out"><code class="xref py py-meth docutils literal notranslate"><span class="pre">sat_out()</span></code></a>
+or <code class="docutils literal notranslate"><span class="pre">in_sync_group</span></code> instead.</p>
+<p>To explain an early end, map the reasons your game can meet to your
+own text. A missing reason raises <code class="docutils literal notranslate"><span class="pre">KeyError</span></code>, so list every reason
+your timeline can produce:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ENDED_EARLY_TEXTS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"late"</span><span class="p">:</span> <span class="s2">"You were away for too long, so the game ended early for you."</span><span class="p">,</span>
+    <span class="s2">"group_dissolved"</span><span class="p">:</span> <span class="s2">"Too few players stayed, so the game ended early."</span><span class="p">,</span>
+<span class="p">}</span>
+<span class="n">text</span> <span class="o">=</span> <span class="n">ENDED_EARLY_TEXTS</span><span class="p">[</span><span class="n">participant</span><span class="o">.</span><span class="n">sync_group_removal_reason</span><span class="p">(</span><span class="s2">"team"</span><span class="p">)]</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>]</span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.participant.Participant.time_of_death">
+<span class="sig-name descname"><span class="pre">time_of_death</span></span><a class="headerlink" href="#psynet.participant.Participant.time_of_death" title="Link to this definition">#</a></dt>
+<dd><p>the time at which failing occurred</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.participant.Participant.timed_out_since_barrier">
+<span class="sig-name descname"><span class="pre">timed_out_since_barrier</span></span><a class="headerlink" href="#psynet.participant.Participant.timed_out_since_barrier" title="Link to this definition">#</a></dt>
+<dd><p>whether the latest timed page answered outside waiting logic
+and outside a trial’s feedback since the last barrier ended on its time
+limit. The next barrier copies it onto the visit
+(<code class="docutils literal notranslate"><span class="pre">ParticipantLinkBarrier.ran_out_of_time</span></code>) and clears it. To find
+answers given when a time limit ran out, read <a class="reference internal" href="trial/main.html#psynet.trial.main.Trial.time_limit_reached" title="psynet.trial.main.Trial.time_limit_reached"><code class="xref py py-attr docutils literal notranslate"><span class="pre">psynet.trial.main.Trial.time_limit_reached</span></code></a>
+or <a class="reference internal" href="timeline.html#psynet.timeline.Response.time_limit_reached" title="psynet.timeline.Response.time_limit_reached"><code class="xref py py-attr docutils literal notranslate"><span class="pre">psynet.timeline.Response.time_limit_reached</span></code></a> instead.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Internal</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.participant.Participant.to_dict">
+<span class="sig-name descname"><span class="pre">to_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/participant.html#Participant.to_dict"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.participant.Participant.to_dict" title="Link to this definition">#</a></dt>
+<dd><p>Return the participant’s fields without the raw pseudonym keys.</p>
+<p>The Database tab adds the pseudonym itself (see
+<a class="reference internal" href="experiment.html#psynet.experiment.Experiment.table_data" title="psynet.experiment.Experiment.table_data"><code class="xref py py-meth docutils literal notranslate"><span class="pre">psynet.experiment.Experiment.table_data()</span></code></a>), so participant JSON
+responses don’t depend on translations.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.participant.Participant.type">
+<span class="sig-name descname"><span class="pre">type</span></span><a class="headerlink" href="#psynet.participant.Participant.type" title="Link to this definition">#</a></dt>
+<dd><p>a String giving the name of the class. Defaults to
+“participant”. This allows subclassing.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.participant.Participant.unique_id">
+<span class="sig-name descname"><span class="pre">unique_id</span></span><a class="headerlink" href="#psynet.participant.Participant.unique_id" title="Link to this definition">#</a></dt>
+<dd><p>A String, a concatenation of <code class="xref py py-attr docutils literal notranslate"><span class="pre">worker_id</span></code>
+and <code class="xref py py-attr docutils literal notranslate"><span class="pre">assignment_id</span></code></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.participant.Participant.vars">
+<span class="sig-name descname"><span class="pre">vars</span></span><a class="headerlink" href="#psynet.participant.Participant.vars" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="psynet.participant.Participant.websocket_scope">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">websocket_scope</span></span><a class="headerlink" href="#psynet.participant.Participant.websocket_scope" title="Link to this definition">#</a></dt>
+<dd><p>Return the token that this participant’s pages open websockets with.</p>
+<p><a class="reference internal" href="experiment.html#psynet.experiment.Experiment.accept_websocket_connection" title="psynet.experiment.Experiment.accept_websocket_connection"><code class="xref py py-meth docutils literal notranslate"><span class="pre">accept_websocket_connection()</span></code></a>
+checks it. It is derived from <code class="docutils literal notranslate"><span class="pre">unique_id</span></code> by HMAC, so Dallinger can
+log and store it without revealing the <code class="docutils literal notranslate"><span class="pre">unique_id</span></code>. Treat it as a
+secret all the same: anyone holding it can open checked websockets as
+this participant.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.participant.Participant.worker_id">
+<span class="sig-name descname"><span class="pre">worker_id</span></span><a class="headerlink" href="#psynet.participant.Participant.worker_id" title="Link to this definition">#</a></dt>
+<dd><p>A String, the worker id of the participant.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="media.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Media</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="exit.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Participant exit</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.get_participant"><code class="docutils literal notranslate"><span class="pre">get_participant()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant"><code class="docutils literal notranslate"><span class="pre">Participant</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.id"><code class="docutils literal notranslate"><span class="pre">Participant.id</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.elt_id"><code class="docutils literal notranslate"><span class="pre">Participant.elt_id</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.elt_bounds"><code class="docutils literal notranslate"><span class="pre">Participant.elt_bounds</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.page_uuid"><code class="docutils literal notranslate"><span class="pre">Participant.page_uuid</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.page_count"><code class="docutils literal notranslate"><span class="pre">Participant.page_count</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.live_game_data"><code class="docutils literal notranslate"><span class="pre">Participant.live_game_data</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.complete"><code class="docutils literal notranslate"><span class="pre">Participant.complete</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.early_exited"><code class="docutils literal notranslate"><span class="pre">Participant.early_exited</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.exit_plan"><code class="docutils literal notranslate"><span class="pre">Participant.exit_plan</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.answer"><code class="docutils literal notranslate"><span class="pre">Participant.answer</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.response"><code class="docutils literal notranslate"><span class="pre">Participant.response</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.failure_tags"><code class="docutils literal notranslate"><span class="pre">Participant.failure_tags</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.var"><code class="docutils literal notranslate"><span class="pre">Participant.var</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.progress"><code class="docutils literal notranslate"><span class="pre">Participant.progress</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.client_ip_address"><code class="docutils literal notranslate"><span class="pre">Participant.client_ip_address</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.answer_is_fresh"><code class="docutils literal notranslate"><span class="pre">Participant.answer_is_fresh</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.browser_platform"><code class="docutils literal notranslate"><span class="pre">Participant.browser_platform</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.all_trials"><code class="docutils literal notranslate"><span class="pre">Participant.all_trials</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.alive_trials"><code class="docutils literal notranslate"><span class="pre">Participant.alive_trials</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.failed_trials"><code class="docutils literal notranslate"><span class="pre">Participant.failed_trials</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.append_failure_tags"><code class="docutils literal notranslate"><span class="pre">Participant.append_failure_tags()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.assignment_id"><code class="docutils literal notranslate"><span class="pre">Participant.assignment_id</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.async_processes"><code class="docutils literal notranslate"><span class="pre">Participant.async_processes</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.base_pay"><code class="docutils literal notranslate"><span class="pre">Participant.base_pay</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.bonus"><code class="docutils literal notranslate"><span class="pre">Participant.bonus</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.bonus_needs_review"><code class="docutils literal notranslate"><span class="pre">Participant.bonus_needs_review</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.bonus_status_label"><code class="docutils literal notranslate"><span class="pre">Participant.bonus_status_label</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.calculate_reward"><code class="docutils literal notranslate"><span class="pre">Participant.calculate_reward()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.creation_time"><code class="docutils literal notranslate"><span class="pre">Participant.creation_time</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.current_trial"><code class="docutils literal notranslate"><span class="pre">Participant.current_trial</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.details"><code class="docutils literal notranslate"><span class="pre">Participant.details</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.end_time"><code class="docutils literal notranslate"><span class="pre">Participant.end_time</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.entry_information"><code class="docutils literal notranslate"><span class="pre">Participant.entry_information</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.fail"><code class="docutils literal notranslate"><span class="pre">Participant.fail()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.failed"><code class="docutils literal notranslate"><span class="pre">Participant.failed</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.failed_reason"><code class="docutils literal notranslate"><span class="pre">Participant.failed_reason</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.failure_cascade"><code class="docutils literal notranslate"><span class="pre">Participant.failure_cascade</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.fingerprint_hash"><code class="docutils literal notranslate"><span class="pre">Participant.fingerprint_hash</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.hit_id"><code class="docutils literal notranslate"><span class="pre">Participant.hit_id</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.in_sync_group"><code class="docutils literal notranslate"><span class="pre">Participant.in_sync_group()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.latest_sync_group"><code class="docutils literal notranslate"><span class="pre">Participant.latest_sync_group()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.live_game_history"><code class="docutils literal notranslate"><span class="pre">Participant.live_game_history</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.live_games"><code class="docutils literal notranslate"><span class="pre">Participant.live_games</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.mode"><code class="docutils literal notranslate"><span class="pre">Participant.mode</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.needing_payment_review"><code class="docutils literal notranslate"><span class="pre">Participant.needing_payment_review()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.needing_platform_base_retry"><code class="docutils literal notranslate"><span class="pre">Participant.needing_platform_base_retry()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.property1"><code class="docutils literal notranslate"><span class="pre">Participant.property1</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.property2"><code class="docutils literal notranslate"><span class="pre">Participant.property2</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.property3"><code class="docutils literal notranslate"><span class="pre">Participant.property3</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.property4"><code class="docutils literal notranslate"><span class="pre">Participant.property4</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.property5"><code class="docutils literal notranslate"><span class="pre">Participant.property5</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.pseudonym"><code class="docutils literal notranslate"><span class="pre">Participant.pseudonym</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.recruiter_id"><code class="docutils literal notranslate"><span class="pre">Participant.recruiter_id</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.set_pseudonym"><code class="docutils literal notranslate"><span class="pre">Participant.set_pseudonym()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.status"><code class="docutils literal notranslate"><span class="pre">Participant.status</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.sync_group_link"><code class="docutils literal notranslate"><span class="pre">Participant.sync_group_link()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.sync_group_removal_reason"><code class="docutils literal notranslate"><span class="pre">Participant.sync_group_removal_reason()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.time_of_death"><code class="docutils literal notranslate"><span class="pre">Participant.time_of_death</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.timed_out_since_barrier"><code class="docutils literal notranslate"><span class="pre">Participant.timed_out_since_barrier</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.to_dict"><code class="docutils literal notranslate"><span class="pre">Participant.to_dict()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.type"><code class="docutils literal notranslate"><span class="pre">Participant.type</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.unique_id"><code class="docutils literal notranslate"><span class="pre">Participant.unique_id</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.vars"><code class="docutils literal notranslate"><span class="pre">Participant.vars</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.websocket_scope"><code class="docutils literal notranslate"><span class="pre">Participant.websocket_scope</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.participant.Participant.worker_id"><code class="docutils literal notranslate"><span class="pre">Participant.worker_id</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/reference/api/participant.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitLab
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

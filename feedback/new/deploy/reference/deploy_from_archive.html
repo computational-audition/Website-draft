@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Deploying from archive | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=c601f6da" />
+<script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../../_static/site.js" defer></script>
+<script src="../../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../../genindex.html">
+<link rel="search" title="Search" href="../../search.html">
+<link rel="next" title="The ad page" href="ad_page.html">
+<link rel="prev" title="Deploy tokens" href="deploy_tokens.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../../learn.html">Learn</a>
+    <a href="../../build.html">Build</a>
+    <a href="../../run.html" aria-current="true">Run</a>
+    <a href="../../demos/index.html">Demos</a>
+    <a href="../../reference/index.html">Reference</a>
+    <a href="../../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="deploy/reference/deploy_from_archive.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../../learn.html">Learn</a><a href="../../build.html">Build</a><a href="../../run.html">Run</a><a href="../../demos/index.html">Demos</a><a href="../../reference/index.html">Reference</a><a href="../../whats_new/index.html">What's new</a></div>
+  <div><a href="../../developer/index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Run<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Run"><a class="top" href="../../run.html">Run</a><ul>
+      <li class="open"><a href="../index.html">Deploy</a><ul>
+      <li><a href="../how_deployment_works.html">How deployment works</a></li>
+      <li><a href="../setting_up_a_server.html">Setting up a server</a></li>
+      <li><a href="../running_a_study.html">Running a study</a></li>
+      <li><a href="../recruiters/index.html">Choosing a recruiter</a></li>
+      <li class="open"><a href="index.html">Deployment reference</a><ul>
+      <li><a href="ssh_server.html">SSH servers</a></li>
+      <li><a href="aws_automatic_provisioning.html">AWS automatic provisioning</a></li>
+      <li><a href="manual_server_setup.html">Manual server setup</a></li>
+      <li><a href="deploy_tokens.html">Deploy tokens</a></li>
+      <li><a href="#" aria-current="page">Deploying from archive</a></li>
+      <li><a href="ad_page.html">The ad page</a></li>
+      <li><a href="deployment_monitor.html">Deployment monitor</a></li>
+      <li><a href="errors.html">Error logging</a></li>
+      <li><a href="setting_up_slack.html">Setting up Slack notifications</a></li>
+      <li><a href="troubleshooting.html">Troubleshooting deployments</a></li></ul></li></ul></li>
+      <li><a href="../../data/index.html">Data</a></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../../run.html">Run</a><span aria-hidden="true">/</span><a href="../index.html">Deploying experiments</a><span aria-hidden="true">/</span><a href="index.html">Deployment reference</a></nav>
+  <article class="doc" role="main">
+  <section id="deploying-from-archive">
+<h1>Deploying from archive<a class="headerlink" href="#deploying-from-archive" title="Link to this heading">¶</a></h1>
+<p>A PsyNet experiment can be redeployed with the data from an earlier export,
+for example after the server was shut down because of a problem that you have
+since fixed. Pass the export to the usual deploy command with <code class="docutils literal notranslate"><span class="pre">--archive</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>deploy<span class="w"> </span>ssh<span class="w"> </span>--app<span class="w"> </span>my-experiment<span class="w"> </span>--archive<span class="w"> </span>exports/latest
+<span class="c1"># or: --archive export.zip</span>
+<span class="c1"># or: --archive path/to/database</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">export</span></code> writes the export to <code class="docutils literal notranslate"><span class="pre">exports/latest/</span></code> in the experiment
+directory, and the dashboard’s Export tab downloads it as <code class="docutils literal notranslate"><span class="pre">&lt;deployment</span> <span class="pre">ID&gt;__export.zip</span></code>.
+<code class="docutils literal notranslate"><span class="pre">--archive</span></code> also accepts the <code class="docutils literal notranslate"><span class="pre">database/</span></code> directory itself.</p>
+<p>Only the table CSVs under <code class="docutils literal notranslate"><span class="pre">database/</span></code> are sent to the server. PsyNet re-packs
+whatever you pass to <code class="docutils literal notranslate"><span class="pre">--archive</span></code> before deploying it, so the recruiter
+identifier sidecars and any exported asset files in an <code class="docutils literal notranslate"><span class="pre">export.zip</span></code> stay on
+your computer.</p>
+<p>The deployment uses the code currently in your experiment directory, so you
+can fix small bugs before redeploying. The database structure depends on the
+PsyNet version, so don’t upgrade PsyNet between exporting and redeploying
+unless you know that the structure hasn’t changed. The deployment reuses the
+assets uploaded previously; changing the asset generation code and
+redeploying does not create new assets.</p>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span></code> accepts <code class="docutils literal notranslate"><span class="pre">--archive</span></code> in the same way, for example:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>debug<span class="w"> </span><span class="nb">local</span><span class="w"> </span>--archive<span class="w"> </span>export.zip
+</pre></div>
+</div>
+<section id="recruitment">
+<h2>Recruitment<a class="headerlink" href="#recruitment" title="Link to this heading">¶</a></h2>
+<p>Redeploying from an archive restores only the database tables into the new
+deployment’s database; it does not restore Redis recruiter state such as a
+previous Prolific study ID or Lucid survey number. As a result, redeploying
+from an archive cannot resume an existing study or survey on an external
+recruitment platform. If more participants are still needed, the redeployed
+experiment opens a <strong>new</strong> study or survey, so pause or close any previous
+study or survey before redeploying to avoid recruiting into both at once.</p>
+<p>PsyNet decides how many places to request from the restored database:</p>
+<ul class="simple">
+<li><p><strong>Nobody is needed</strong>, because all recruitment targets are met or the
+experiment has reached <code class="docutils literal notranslate"><span class="pre">soft_max_experiment_payment</span></code>: PsyNet does not
+create a study or survey, and it does not open one later.</p></li>
+<li><p><strong>The number still needed is certain</strong>: PsyNet requests that many places, up
+to <code class="docutils literal notranslate"><span class="pre">initial_recruitment_size</span></code>. For example, it requests one place if 9 of
+10 participants had finished. This applies to trial makers with
+<code class="docutils literal notranslate"><span class="pre">recruit_mode=&quot;n_participants&quot;</span></code> that count participants when they finish
+the whole experiment.</p></li>
+<li><p><strong>Otherwise</strong> PsyNet requests <code class="docutils literal notranslate"><span class="pre">initial_recruitment_size</span></code> places, as for a
+new deployment. This applies to trial targets (<code class="docutils literal notranslate"><span class="pre">recruit_mode=&quot;n_trials&quot;</span></code>),
+<code class="docutils literal notranslate"><span class="pre">n_participants_completion=&quot;trial_maker&quot;</span></code>, custom recruitment criteria, and
+timelines with groups or other barriers. To request fewer, lower
+<code class="docutils literal notranslate"><span class="pre">initial_recruitment_size</span></code>, or the platform quota if you set one, before
+redeploying.</p></li>
+</ul>
+<p>An explicit platform quota
+(<code class="docutils literal notranslate"><span class="pre">prolific_recruitment_config[&quot;total_available_places&quot;]</span></code> on Prolific or
+<code class="docutils literal notranslate"><span class="pre">lucid_recruitment_config[&quot;survey&quot;][&quot;Quota&quot;]</span></code> on Lucid) replaces
+<code class="docutils literal notranslate"><span class="pre">initial_recruitment_size</span></code>, even if it is larger. PsyNet lowers it to the
+number still needed if that is certain, and otherwise leaves it unchanged. If
+<code class="docutils literal notranslate"><span class="pre">initial_recruitment_size</span></code> is 0 or less, PsyNet opens no study or survey, even
+with an explicit quota.</p>
+<p>PsyNet cannot tell when your own code makes participants depend on each other
+or counts them differently, for example if
+<a class="reference internal" href="../../reference/api/trial/chain.html#psynet.trial.chain.ChainTrialMaker.before_selection" title="psynet.trial.chain.ChainTrialMaker.before_selection"><code class="xref py py-meth docutils literal notranslate"><span class="pre">before_selection()</span></code></a> waits for a
+partner, or a trial maker overrides <code class="docutils literal notranslate"><span class="pre">n_complete_participants</span></code> to count only
+one condition. The first batch can then be too small. Check the number of
+places after launch and add more on the platform if needed.</p>
+<p>Participants who were still <code class="docutils literal notranslate"><span class="pre">working</span></code> when you exported are not counted when
+PsyNet sizes the first batch, because they typically cannot continue on the new
+deployment. They do count afterwards, when PsyNet decides whether to recruit
+more people, so each of them takes up a place that nobody will fill. With
+<code class="docutils literal notranslate"><span class="pre">auto_recruit</span></code> on, recruitment can therefore stop short of the target by up to
+that many people, if the first batch was smaller than the number still needed or
+if new participants fail or leave. In that case, add places on the platform
+yourself. A custom recruitment criterion that counts <code class="docutils literal notranslate"><span class="pre">working</span></code> participants
+can also conclude that nobody is needed, so that no study or survey is opened.</p>
+<p>To recruit more people than the exported experiment needed, change the target
+before redeploying:</p>
+<ul class="simple">
+<li><p>Raise <code class="docutils literal notranslate"><span class="pre">target_n_participants</span></code> in your experiment code.</p></li>
+<li><p>Raise <code class="docutils literal notranslate"><span class="pre">soft_max_experiment_payment</span></code> on the dashboard before you export. The
+database stores this limit, so the archive restores the exported value. This
+is only possible while the original server is still running.</p></li>
+<li><p>Trial targets, such as <code class="docutils literal notranslate"><span class="pre">target_trials_per_node</span></code>, are stored with each
+network in the database. Changing them in your code does not affect restored
+networks.</p></li>
+</ul>
+</section>
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="deploy_tokens.html" rel="prev"><span>Previous</span><b>Deploy tokens</b></a><a class="next" href="ad_page.html" rel="next"><span>Next</span><b>The ad page</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#recruitment">Recruitment</a></li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/deploy/reference/deploy_from_archive.rst">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../../introduction/index.html">About</a>
+    <a href="../../introduction/team.html">Team</a>
+    <a href="../../introduction/citing.html">Cite</a>
+    <a href="../../developer/index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

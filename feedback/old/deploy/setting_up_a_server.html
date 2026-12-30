@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Setting up a server &#8212; PsyNet documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/demo_carousel.css?v=9d2f2d60" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=501727f4" />
+  
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=eef4a3d2"></script>
+    <script src="../_static/tabs.js?v=3ee01567"></script>
+    <script src="../_static/js/demo_carousel.js?v=30ba205a"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'deploy/setting_up_a_server';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/js/custom.js?v=ca86d9ac"></script>
+    <link rel="icon" href="../_static/psynet.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Running a study" href="running_a_study.html" />
+    <link rel="prev" title="How deployment works" href="how_deployment_works.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">PsyNet documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="how_deployment_works.html">How deployment works</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Setting up a server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="running_a_study.html">Running a study</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="recruiters/index.html">Choosing a recruiter</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="recruiters/prolific.html">Prolific</a></li>
+<li class="toctree-l2"><a class="reference internal" href="recruiters/cint.html">CINT (Lucid)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="recruiters/lab_recruiter.html">Lab Recruiter</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="reference/index.html">Deployment reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference/ssh_server.html">SSH servers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/aws_automatic_provisioning.html">AWS automatic provisioning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/manual_server_setup.html">Manual server setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/deploy_tokens.html">Deploy tokens</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/deploy_from_archive.html">Deploying from archive</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/ad_page.html">The ad page</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/deployment_monitor.html">Deployment monitor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/errors.html">Error logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/setting_up_slack.html">Setting up Slack notifications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/troubleshooting.html">Troubleshooting deployments</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Deploying experiments</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Setting up a server</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="setting-up-a-server">
+<h1>Setting up a server<a class="headerlink" href="#setting-up-a-server" title="Link to this heading">#</a></h1>
+<p>You set up a server once and then deploy any number of experiments to it.</p>
+<section id="choosing-a-server">
+<h2>Choosing a server<a class="headerlink" href="#choosing-a-server" title="Link to this heading">#</a></h2>
+<p>A PsyNet server is a Linux machine (Ubuntu is recommended) that meets these
+requirements:</p>
+<ul class="simple">
+<li><p>You can log in over SSH with a key file, without a password.</p></li>
+<li><p>The account you log in with can run Docker: either it is in the <code class="docutils literal notranslate"><span class="pre">docker</span></code>
+group, or it has passwordless <code class="docutils literal notranslate"><span class="pre">sudo</span></code> so that Dallinger can install Docker
+and add it to the group when you register the server.</p></li>
+<li><p>Ports 80 and 443 are free and reachable from the internet.</p></li>
+<li><p>It has a DNS name, and every subdomain of that name resolves to the server
+as well (a wildcard record such as <code class="docutils literal notranslate"><span class="pre">*.my-server.example.org</span></code>). Each
+experiment is served at a subdomain.</p></li>
+</ul>
+<p>A pilot runs on a machine with 2 CPU cores and 8 GB of RAM, such as an AWS
+<code class="docutils literal notranslate"><span class="pre">m7i.large</span></code> instance. A live study usually needs at least 4 cores and 16 GB,
+such as an <code class="docutils literal notranslate"><span class="pre">m7i.xlarge</span></code>; to size the server for your study, see
+<a class="reference internal" href="#choosing-server-size"><span class="std std-ref">Choosing a server size</span></a>. Allow 5 GB of RAM for each experiment that runs
+on the server at the same time.</p>
+<p>The usual choices are:</p>
+<ul class="simple">
+<li><p><strong>An AWS EC2 instance provisioned by Dallinger.</strong> One command creates the
+machine, its DNS records and its registration. You pay for the instance
+while it exists; at the time of writing (October 2026) an <code class="docutils literal notranslate"><span class="pre">m7i.xlarge</span></code>
+costs around $0.23 an hour, so a five-hour study costs around $1.</p></li>
+<li><p><strong>A virtual machine from any cloud provider</strong>, such as Hetzner, Contabo, or
+AWS configured by hand in the console.</p></li>
+<li><p><strong>A physical machine</strong> run by you or your institution.</p></li>
+</ul>
+<p>A server that Dallinger doesn’t provision needs key-based SSH login and DNS
+records before you register it; see
+<a class="reference internal" href="reference/manual_server_setup.html"><span class="doc">Manual server setup</span></a>.</p>
+<div class="lab-note admonition">
+<p class="admonition-title">In a lab</p>
+<p>Your lab may already run a shared server or a shared AWS account. Ask your
+lab administrator which server to use before you set up a new one, and to
+confirm that:</p>
+<ul class="simple">
+<li><p>you have access to the lab’s GitLab group;</p></li>
+<li><p>you can push to the lab’s Docker registry, if the lab pushes images to
+one;</p></li>
+<li><p>your SSH key is registered wherever the lab requires it, for example
+on GitLab or on the lab’s servers;</p></li>
+<li><p>you have received the lab’s credential files (see below).</p></li>
+</ul>
+</div>
+<section id="choosing-a-server-size">
+<span id="choosing-server-size"></span><h3>Choosing a server size<a class="headerlink" href="#choosing-a-server-size" title="Link to this heading">#</a></h3>
+<p>How many participants a server can serve at the same time depends mostly on
+its CPU. What matters is the number taking part at the same moment, not the
+total: recruitment platforms can send many participants within minutes of a
+study opening, so plan for that peak rather than for the average.</p>
+<p>In one test, a simple rating experiment (ten static trials and one async
+process) ran on a desktop server with 8 cores, 16 CPU threads and 32 GB of
+RAM (AMD Ryzen 7 5800X). With bots working at a realistic pace, it served up
+to about 640 at once, with a 95th-percentile response time of about 180 ms
+and no errors. That is about 40 participants per CPU thread. At 640 the CPU
+was the limit: the web workers used about 9 threads and the database about
+3, and with more bots the server handled fewer requests a second. Memory
+was not the limit: the experiment used under 5 GB.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The figures in this section apply to apps deployed with Cloudflare
+ingress, which have their own database server and a larger database
+connection pool. Classic-ingress apps share one database server, whose
+smaller pool caps each app at about 200 participants at a time, whatever
+the server’s size: in the same test, the response time rose to over
+400 ms at 320 bots while most of the CPU sat idle. Dallinger 12.4 and
+earlier have the smaller pool for every app.</p>
+</div>
+<p>A cloud vCPU is one CPU thread, often on a slower core, and most experiments
+do more work per page than this one, so as a starting point plan on 20 to 30
+participants at a time per vCPU:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>AWS instance</p></th>
+<th class="head"><p>vCPUs</p></th>
+<th class="head"><p>RAM</p></th>
+<th class="head"><p>Participants at a time</p></th>
+<th class="head"><p>Price per hour</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">m7i.large</span></code></p></td>
+<td><p>2</p></td>
+<td><p>8 GB</p></td>
+<td><p>40–60</p></td>
+<td><p>$0.12</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">m7i.xlarge</span></code></p></td>
+<td><p>4</p></td>
+<td><p>16 GB</p></td>
+<td><p>80–120</p></td>
+<td><p>$0.23</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">m7i.2xlarge</span></code></p></td>
+<td><p>8</p></td>
+<td><p>32 GB</p></td>
+<td><p>160–240</p></td>
+<td><p>$0.47</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">m7i.4xlarge</span></code></p></td>
+<td><p>16</p></td>
+<td><p>64 GB</p></td>
+<td><p>320–480</p></td>
+<td><p>$0.93</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Prices are on-demand Linux prices in the London region (<code class="docutils literal notranslate"><span class="pre">eu-west-2</span></code>) in
+October 2026; US regions are about 15% cheaper. See AWS’s lists of
+<a class="reference external" href="https://aws.amazon.com/ec2/instance-types/">instance types</a> and
+<a class="reference external" href="https://aws.amazon.com/ec2/pricing/on-demand/">on-demand prices</a>.
+These figures are only a starting point. Before a large study, measure your
+own experiment on the server you will use (see
+<a class="reference internal" href="../test/scalability.html#performance-testing-server"><span class="std std-ref">Testing on a server</span></a>), and keep the number of participants
+taking part at once below the capacity it reports.</p>
+<p>Experiments with CPU-heavy async jobs, such as tapping experiments
+that analyse recordings with REPP, need extra cores for their worker
+processes, about one core for each. One worker process keeps up with about
+(session length) / (CPU time per job × jobs per participant) participants
+at once; <a class="reference internal" href="../test/scalability.html#performance-testing-async-workers"><span class="std std-ref">Async workers</span></a> explains how to estimate
+this and how to set <code class="docutils literal notranslate"><span class="pre">worker_processes</span></code>.</p>
+<p>In experiments where participants wait for each other (see
+<a class="reference internal" href="../code/multiplayer/synchronization.html"><span class="doc">Groups and barriers in detail</span></a>), each barrier adds requests, so
+capacity depends on how often participants reach one. On the same server,
+the <code class="docutils literal notranslate"><span class="pre">rock_paper_scissors</span></code> demo, whose pairs choose a move, wait for each
+other and then chat for 30 seconds, served about 560 participants at once.
+The same game in groups of eight served about 400. The <code class="docutils literal notranslate"><span class="pre">create_rate_sync</span></code>
+demo, whose groups of three pass a barrier after every five-second page,
+served about 140.</p>
+<p>The server is a small part of a study’s cost. 100 participants at once, paid
+£9 an hour, cost about £900 an hour, while an <code class="docutils literal notranslate"><span class="pre">m7i.4xlarge</span></code> that can serve
+several times as many costs under $1 an hour. A server that is too small
+makes pages slow or fail for everyone taking part, which wastes their time
+and your payments, so choose a size with room to spare. Remember to tear the
+server down afterwards: a forgotten <code class="docutils literal notranslate"><span class="pre">m7i.4xlarge</span></code> costs about $22 a day.</p>
+</section>
+</section>
+<section id="configuring-your-computer">
+<h2>Configuring your computer<a class="headerlink" href="#configuring-your-computer" title="Link to this heading">#</a></h2>
+<p>Deployment settings that apply to all your experiments go in
+<code class="docutils literal notranslate"><span class="pre">~/.dallingerconfig</span></code> in your home directory. Create it if it does not exist:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>touch<span class="w"> </span>~/.dallingerconfig
+</pre></div>
+</div>
+<p>The file uses INI syntax. Every setting must be inside a section; the section
+names (<code class="docutils literal notranslate"><span class="pre">[SSH]</span></code>, <code class="docutils literal notranslate"><span class="pre">[Docker]</span></code> and so on) are free to choose. Write comments
+on their own lines, because a comment written after a value becomes part of
+the value.</p>
+<section id="ssh-key">
+<h3>SSH key<a class="headerlink" href="#ssh-key" title="Link to this heading">#</a></h3>
+<p>Dallinger connects to the server with a single private key file, set as
+<code class="docutils literal notranslate"><span class="pre">server_pem</span></code>. It uses only this key, even if your SSH client has others,
+and adds it to your SSH agent while it builds images on the server, so an
+<code class="docutils literal notranslate"><span class="pre">ssh-agent</span></code> must be running. If none is, <code class="docutils literal notranslate"><span class="pre">ssh-add</span> <span class="pre">-l</span></code> reports that it
+cannot connect to the agent; start one with <code class="docutils literal notranslate"><span class="pre">eval</span> <span class="pre">&quot;$(ssh-agent)&quot;</span></code>. The key
+might be your personal key (<code class="docutils literal notranslate"><span class="pre">~/.ssh/id_ed25519</span></code> or <code class="docutils literal notranslate"><span class="pre">~/.ssh/id_rsa</span></code>) or a
+PEM file you received with the server; keep PEM files in <code class="docutils literal notranslate"><span class="pre">~/.ssh</span></code> and make
+them readable only by you:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span>~/.ssh/my-server.pem
+</pre></div>
+</div>
+<p>Then add the path to <code class="docutils literal notranslate"><span class="pre">~/.dallingerconfig</span></code>:</p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="k">[SSH]</span>
+<span class="na">server_pem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">~/.ssh/my-server.pem</span>
+</pre></div>
+</div>
+<p>Dallinger accepts an Ed25519, RSA, or ECDSA key. A DSA key has to be replaced;
+see <a class="reference internal" href="#replacing-a-dsa-key"><span class="std std-ref">Replacing a DSA key</span></a>.</p>
+</section>
+<section id="replacing-a-dsa-key">
+<span id="id1"></span><h3>Replacing a DSA key<a class="headerlink" href="#replacing-a-dsa-key" title="Link to this heading">#</a></h3>
+<p>A DSA (DSS) private key cannot be converted to Ed25519, RSA, or ECDSA.
+Check the file named by <code class="docutils literal notranslate"><span class="pre">server_pem</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh-keygen<span class="w"> </span>-l<span class="w"> </span>-f<span class="w"> </span>~/.ssh/my-server.pem
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">(DSA)</span></code> in that output means the key has to be replaced. Generate a new
+key, and do not overwrite the old file yet:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh-keygen<span class="w"> </span>-t<span class="w"> </span>ed25519<span class="w"> </span>-f<span class="w"> </span>~/.ssh/my-new-server.pem
+chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span>~/.ssh/my-new-server.pem
+</pre></div>
+</div>
+<p>Install <code class="docutils literal notranslate"><span class="pre">~/.ssh/my-new-server.pem.pub</span></code> on the server while a login still
+works. Another authorized key can append it to <code class="docutils literal notranslate"><span class="pre">~/.ssh/authorized_keys</span></code> for
+the deploy user:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh<span class="w"> </span>-i<span class="w"> </span>~/.ssh/other-key.pem<span class="w"> </span>ubuntu@my-server.example.org<span class="w"> </span><span class="s1">'mkdir -p ~/.ssh &amp;&amp; chmod 700 ~/.ssh &amp;&amp; cat &gt;&gt; ~/.ssh/authorized_keys &amp;&amp; chmod 600 ~/.ssh/authorized_keys'</span><span class="w"> </span>&lt;<span class="w"> </span>~/.ssh/my-new-server.pem.pub
+</pre></div>
+</div>
+<p>A current OpenSSH client cannot log in with the DSA key, because it no longer
+offers <code class="docutils literal notranslate"><span class="pre">ssh-dss</span></code>. If that key is the only login, paste the new public key
+in through the server provider’s console. Then point <code class="docutils literal notranslate"><span class="pre">server_pem</span></code> at
+<code class="docutils literal notranslate"><span class="pre">~/.ssh/my-new-server.pem</span></code> and confirm it:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh<span class="w"> </span>-i<span class="w"> </span>~/.ssh/my-new-server.pem<span class="w"> </span>ubuntu@my-server.example.org
+</pre></div>
+</div>
+<p>If you provision servers with <code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">ec2</span> <span class="pre">provision</span></code>, set
+<code class="docutils literal notranslate"><span class="pre">ec2_default_pem</span></code> to the new key pair’s name as well. The file name must
+still match that name, as <code class="docutils literal notranslate"><span class="pre">~/.ssh/&lt;ec2_default_pem&gt;.pem</span></code>. Dallinger imports
+the key pair into a region when it is missing. An instance that is already
+running still needs the public key in its <code class="docutils literal notranslate"><span class="pre">authorized_keys</span></code>.</p>
+</section>
+<section id="docker-image-name">
+<h3>Docker image name<a class="headerlink" href="#docker-image-name" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">ssh</span></code>, <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">deploy</span> <span class="pre">ssh</span></code> and <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">performance-test</span>
+<span class="pre">ssh</span></code> build the image on the server and do not push it, so you need neither
+<code class="docutils literal notranslate"><span class="pre">docker_image_base_name</span></code> nor a Docker registry account. The image is named
+after the app (<code class="docutils literal notranslate"><span class="pre">--app</span></code>). If you do set <code class="docutils literal notranslate"><span class="pre">docker_image_base_name</span></code>, it names
+the image instead.</p>
+<p>A registry is needed only if you push images, for example with
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">deploy</span> <span class="pre">heroku</span> <span class="pre">--docker</span></code>; see <a class="reference internal" href="reference/ssh_server.html#docker-registry"><span class="std std-ref">Docker registries</span></a>.</p>
+</section>
+<section id="dashboard-credentials-and-contact-email">
+<h3>Dashboard credentials and contact email<a class="headerlink" href="#dashboard-credentials-and-contact-email" title="Link to this heading">#</a></h3>
+<p>Each experiment’s dashboard is protected by <code class="docutils literal notranslate"><span class="pre">dashboard_user</span></code> and
+<code class="docutils literal notranslate"><span class="pre">dashboard_password</span></code>. If you leave the password out, a new random one is
+generated for each deployment and saved in its <code class="docutils literal notranslate"><span class="pre">launch-info.json</span></code> (see
+<a class="reference internal" href="reference/ssh_server.html#ssh-server-launch-info"><span class="std std-ref">Launch information</span></a>); <code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">ec2</span>
+<span class="pre">provision</span></code> requires <code class="docutils literal notranslate"><span class="pre">dashboard_password</span></code> to be set (<code class="docutils literal notranslate"><span class="pre">dashboard_user</span></code>
+defaults to <code class="docutils literal notranslate"><span class="pre">admin</span></code>).</p>
+<p>Set <code class="docutils literal notranslate"><span class="pre">contact_email_on_error</span></code> to a real address in <code class="docutils literal notranslate"><span class="pre">~/.dallingerconfig</span></code>:
+participants see it on error pages, and the server uses it to obtain HTTPS
+certificates from Let’s Encrypt. Server commands (<code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">docker-ssh</span>
+<span class="pre">servers</span> <span class="pre">add</span></code>, <code class="docutils literal notranslate"><span class="pre">servers</span> <span class="pre">upgrade</span></code> and <code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">ec2</span> <span class="pre">provision</span></code>) read it
+only from <code class="docutils literal notranslate"><span class="pre">~/.dallingerconfig</span></code> or the environment, never from an
+experiment’s <code class="docutils literal notranslate"><span class="pre">config.txt</span></code>, because a server isn’t tied to one experiment.
+They reject placeholders such as <code class="docutils literal notranslate"><span class="pre">XXX&#64;gmail.com</span></code>, the value in PsyNet’s
+experiment template, and <code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">ec2</span> <span class="pre">provision</span></code> refuses to start
+without a real address. <code class="docutils literal notranslate"><span class="pre">servers</span> <span class="pre">add</span></code> and <code class="docutils literal notranslate"><span class="pre">servers</span> <span class="pre">upgrade</span></code> save an
+address with the server and print it with where it came from: the one you
+pass with <code class="docutils literal notranslate"><span class="pre">--contact-email</span></code>, else one already saved, else
+<code class="docutils literal notranslate"><span class="pre">contact_email_on_error</span></code>.</p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="k">[Dashboard]</span>
+<span class="na">dashboard_user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">admin</span>
+<span class="na">dashboard_password</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">choose-a-strong-password</span>
+
+<span class="k">[Email]</span>
+<span class="na">contact_email_on_error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">you@example.org</span>
+</pre></div>
+</div>
+<div class="lab-note admonition">
+<p class="admonition-title">In a lab</p>
+<p>Your lab administrator may provide a ready-made <code class="docutils literal notranslate"><span class="pre">.dallingerconfig</span></code> and
+PEM key, for example in an encrypted archive in a private credentials
+repository. Place <code class="docutils literal notranslate"><span class="pre">.dallingerconfig</span></code> in your home directory and the PEM
+file in <code class="docutils literal notranslate"><span class="pre">~/.ssh</span></code>, run <code class="docutils literal notranslate"><span class="pre">chmod</span> <span class="pre">600</span></code> on the PEM file, and check that
+<code class="docutils literal notranslate"><span class="pre">server_pem</span></code> points to it. The lab’s file may already set
+<code class="docutils literal notranslate"><span class="pre">docker_image_base_name</span></code>, the AWS settings and a shared security group.</p>
+</div>
+</section>
+</section>
+<section id="registering-the-server">
+<h2>Registering the server<a class="headerlink" href="#registering-the-server" title="Link to this heading">#</a></h2>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-0-content" class="sd-tab-label" data-sync-group="server" data-sync-id="existing" for="sd-tab-item-0">
+Existing server</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
+<p>Check that you can log in with the key from <code class="docutils literal notranslate"><span class="pre">server_pem</span></code> (replace
+<code class="docutils literal notranslate"><span class="pre">ubuntu</span></code> with your username on the server):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh<span class="w"> </span>-i<span class="w"> </span>~/.ssh/my-server.pem<span class="w"> </span>ubuntu@my-server.example.org
+</pre></div>
+</div>
+<p>Close the connection with <code class="docutils literal notranslate"><span class="pre">exit</span></code>, then register the server:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dallinger<span class="w"> </span>docker-ssh<span class="w"> </span>servers<span class="w"> </span>add<span class="w"> </span>--host<span class="w"> </span>my-server.example.org<span class="w"> </span>--user<span class="w"> </span>ubuntu
+</pre></div>
+</div>
+<p>This takes a few minutes. If Docker is not installed, Dallinger installs
+it, including the Docker Compose plugin, and adds your user to the
+<code class="docutils literal notranslate"><span class="pre">docker</span></code> group. With classic ingress (the default), on a server that
+Dallinger hasn’t set up yet, it then starts the shared services that
+experiments use (see <a class="reference internal" href="reference/ssh_server.html#ssh-server-shared-services"><span class="std std-ref">Setting up and upgrading the shared services</span></a>) and prints the
+log viewer’s password once; note it. The <code class="docutils literal notranslate"><span class="pre">--host</span></code> value is the name
+you pass as <code class="docutils literal notranslate"><span class="pre">--server</span></code> in later commands, and experiments are served at
+<code class="docutils literal notranslate"><span class="pre">https://&lt;app&gt;.my-server.example.org</span></code>.</p>
+<p>You can register a server by IP address instead of a name. Then also
+pass its public DNS name, for example <code class="docutils literal notranslate"><span class="pre">--dns-host</span>
+<span class="pre">my-server.example.org</span></code>; see <a class="reference internal" href="reference/ssh_server.html#ssh-server-addresses"><span class="std std-ref">Server names and experiment addresses</span></a>.</p>
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-1-content" class="sd-tab-label" data-sync-group="server" data-sync-id="aws" for="sd-tab-item-1">
+AWS (automatic)</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
+<p><code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">ec2</span> <span class="pre">provision</span></code> creates an EC2 instance, points a subdomain
+of your domain at it and registers it. The instance costs money until
+you tear it down. Check the AWS console after each study for instances
+you have forgotten.</p>
+<p><strong>AWS credentials.</strong> Create an IAM user with these permissions:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">AmazonEC2FullAccess</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">AmazonRoute53FullAccess</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">AmazonS3FullAccess</span></code>, only if experiments store data or assets in S3</p></li>
+</ul>
+<p>Anyone who obtains these keys can run up charges on your account, so
+keep the permissions this narrow and delete keys you no longer use. Add
+the keys to <code class="docutils literal notranslate"><span class="pre">~/.dallingerconfig</span></code>. <code class="docutils literal notranslate"><span class="pre">aws_region</span></code> sets the default
+region (<code class="docutils literal notranslate"><span class="pre">us-east-1</span></code> if omitted):</p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="k">[AWS]</span>
+<span class="na">aws_access_key_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">your-access-key-id</span>
+<span class="na">aws_secret_access_key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">your-secret-access-key</span>
+<span class="na">aws_region</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">us-east-1</span>
+</pre></div>
+</div>
+<p><strong>Domain.</strong> Register a domain in Route 53, or host an existing domain’s
+DNS there, and wait until the registration is complete. Each server
+gets a subdomain of it, such as <code class="docutils literal notranslate"><span class="pre">memory-lab.cool-psychology.org</span></code>.
+Dallinger uses the hosted zone that the name ends with, choosing the
+longest match.</p>
+<p><strong>Key pair.</strong> In the EC2 console, create a key pair and download its PEM
+file to <code class="docutils literal notranslate"><span class="pre">~/.ssh</span></code> (for example <code class="docutils literal notranslate"><span class="pre">~/.ssh/cool-psychology.pem</span></code>). Set
+<code class="docutils literal notranslate"><span class="pre">ec2_default_pem</span></code> to the key pair’s name, without path or extension,
+and <code class="docutils literal notranslate"><span class="pre">server_pem</span></code> to the file. Dallinger finds the file by this name,
+as <code class="docutils literal notranslate"><span class="pre">~/.ssh/&lt;ec2_default_pem&gt;.pem</span></code>, so the file name must match the
+key pair name. A new instance accepts only this key pair, so
+<code class="docutils literal notranslate"><span class="pre">server_pem</span></code> must hold the same private key as that file, without a
+passphrase; <code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">ec2</span> <span class="pre">provision</span></code> checks this before it
+boots an instance. Keep only one <code class="docutils literal notranslate"><span class="pre">server_pem</span></code> line in
+<code class="docutils literal notranslate"><span class="pre">~/.dallingerconfig</span></code>.</p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="k">[EC2]</span>
+<span class="na">ec2_default_pem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">cool-psychology</span>
+<span class="na">server_pem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">~/.ssh/cool-psychology.pem</span>
+</pre></div>
+</div>
+<p>If the key pair does not exist in the region you provision in, Dallinger
+imports it there from the local file. AWS does not issue DSA keys. If
+<code class="docutils literal notranslate"><span class="pre">server_pem</span></code> is a DSA key you created yourself, replace it as
+described in <a class="reference internal" href="#replacing-a-dsa-key"><span class="std std-ref">Replacing a DSA key</span></a>.</p>
+<p><strong>Provision.</strong> List the regions with <code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">ec2</span> <span class="pre">list</span> <span class="pre">regions</span></code> and
+choose the one closest to your participants. Then run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dallinger<span class="w"> </span>ec2<span class="w"> </span>provision<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--name<span class="w"> </span>memory-lab<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--region<span class="w"> </span>us-east-1<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--dns-host<span class="w"> </span>memory-lab.cool-psychology.org<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--type<span class="w"> </span>m7i.xlarge
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">--name</span></code> labels the instance in AWS and may contain only lowercase
+letters, digits and hyphens. <code class="docutils literal notranslate"><span class="pre">--type</span></code> defaults to <code class="docutils literal notranslate"><span class="pre">m5.xlarge</span></code>;
+<code class="docutils literal notranslate"><span class="pre">m7i.large</span></code> suits a pilot and <code class="docutils literal notranslate"><span class="pre">m7i.xlarge</span></code> a live study.
+<code class="docutils literal notranslate"><span class="pre">--storage</span></code> sets the disk size in GB (default 32); increase it if the
+experiment keeps many participant uploads on the server with
+<code class="docutils literal notranslate"><span class="pre">LocalStorage</span></code>.</p>
+<p>Provisioning takes a few minutes. It also starts the shared services
+that experiments use (see <a class="reference internal" href="reference/ssh_server.html#ssh-server-shared-services"><span class="std std-ref">Setting up and upgrading the shared services</span></a>) and prints
+the log viewer’s password once; note it. The server is registered
+twice, under its AWS hostname and under the <code class="docutils literal notranslate"><span class="pre">--dns-host</span></code> name (here
+<code class="docutils literal notranslate"><span class="pre">memory-lab.cool-psychology.org</span></code>); pass the <code class="docutils literal notranslate"><span class="pre">--dns-host</span></code> name as
+<code class="docutils literal notranslate"><span class="pre">--server</span></code>. You can deploy once your computer resolves the new DNS
+records, which can take up to about five minutes (15 if you looked a
+name up before it existed). Experiments are
+served at <code class="docutils literal notranslate"><span class="pre">https://&lt;app&gt;.memory-lab.cool-psychology.org</span></code>. If
+anything fails after the instance is launched, it keeps running and
+costs money: provisioning prints the <code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">ec2</span> <span class="pre">teardown</span></code> command
+that removes it and, if the setup had started, the commands that finish
+it instead.
+For the other <code class="docutils literal notranslate"><span class="pre">ec2</span></code> commands and what provisioning does, see
+<a class="reference internal" href="reference/aws_automatic_provisioning.html"><span class="doc">AWS automatic provisioning</span></a>.</p>
+<div class="lab-note admonition">
+<p class="admonition-title">In a lab</p>
+<p>Your lab administrator creates the IAM credentials and tells you the
+lab’s shared domain, key pair and security group
+(<code class="docutils literal notranslate"><span class="pre">ec2_default_security_group</span></code>). Name servers so that others can
+tell who owns them, in the form <code class="docutils literal notranslate"><span class="pre">name-experiment-version</span></code>, for
+example <code class="docutils literal notranslate"><span class="pre">--name</span> <span class="pre">alice-melody-batch2</span></code>, and use your own subdomain
+of the lab domain, for example <code class="docutils literal notranslate"><span class="pre">--dns-host</span> <span class="pre">alice.&lt;lab-domain&gt;</span></code>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="checking-the-server">
+<h2>Checking the server<a class="headerlink" href="#checking-the-server" title="Link to this heading">#</a></h2>
+<p>List the registered servers, then connect to yours:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dallinger<span class="w"> </span>docker-ssh<span class="w"> </span>servers<span class="w"> </span>list
+psynet<span class="w"> </span>apps<span class="w"> </span>ssh<span class="w"> </span>--server<span class="w"> </span>my-server.example.org
+</pre></div>
+</div>
+<p>A new server reports <code class="docutils literal notranslate"><span class="pre">No</span> <span class="pre">apps</span> <span class="pre">found.</span></code> To check the whole path, deploy a
+pilot of any experiment and open <code class="docutils literal notranslate"><span class="pre">https://&lt;app&gt;.&lt;server</span> <span class="pre">DNS</span> <span class="pre">name&gt;</span></code> as
+described in <a class="reference internal" href="running_a_study.html"><span class="doc">Running a study</span></a>. On a server with classic ingress,
+the log viewer is at <code class="docutils literal notranslate"><span class="pre">https://logs.&lt;server</span> <span class="pre">DNS</span> <span class="pre">name&gt;</span></code>. Its username is
+<code class="docutils literal notranslate"><span class="pre">dallinger</span></code>, and its password is the random one printed when the shared
+services were set up. On a server set up by an older Dallinger, it is the
+dashboard password of the server’s first deployment, and <code class="docutils literal notranslate"><span class="pre">servers</span> <span class="pre">upgrade</span></code>
+keeps it. The server keeps it as <code class="docutils literal notranslate"><span class="pre">DOZZLE_PASSWORD</span></code> in
+<code class="docutils literal notranslate"><span class="pre">~/dallinger/.env.json</span></code>, and each deployment also saves it as
+<code class="docutils literal notranslate"><span class="pre">logs_password</span></code> in its <code class="docutils literal notranslate"><span class="pre">launch-info.json</span></code>. To change it, run
+<code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">docker-ssh</span> <span class="pre">set-dozzle-password</span> <span class="pre">--server</span> <span class="pre">&lt;server&gt;</span></code>. Servers with
+Cloudflare ingress have no log viewer (see <a class="reference internal" href="reference/ssh_server.html#ssh-server-cloudflare"><span class="std std-ref">Cloudflare tunnels (optional)</span></a>).</p>
+</section>
+<section id="upgrading-an-existing-server">
+<span id="id2"></span><h2>Upgrading an existing server<a class="headerlink" href="#upgrading-an-existing-server" title="Link to this heading">#</a></h2>
+<p>On a server set up by a Dallinger version without <code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">docker-ssh</span>
+<span class="pre">servers</span> <span class="pre">upgrade</span></code>, run that command once, after you update Dallinger (for an
+experiment, by updating its PsyNet pin; see <a class="reference internal" href="../code/project/dependencies.html#dependencies-updating-psynet"><span class="std std-ref">Update PsyNet</span></a>).
+Deployments usually keep working without it (see
+<a class="reference internal" href="reference/troubleshooting.html#deploy-troubleshooting-not-set-up"><span class="std std-ref">Server is not set up for this classic-ingress deploy</span></a> for when they don’t), but the upgrade
+makes the server’s HTTPS certificates persist and applies current database
+settings. It also protects the server from older Dallinger versions. Run it
+when no classic experiment on the server is live, because it briefly restarts
+the shared services:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dallinger<span class="w"> </span>docker-ssh<span class="w"> </span>servers<span class="w"> </span>upgrade<span class="w"> </span>--host<span class="w"> </span>my-server.example.org
+</pre></div>
+</div>
+<p id="upgrading-to-postgresql-18">On a server set up by Dallinger 13.0 or earlier, the upgrade also moves the
+shared database from PostgreSQL 12 to 18. While it copies the databases, it
+stops every classic app on the server, so run it when no app has participants.
+The move normally runs without problems, but as a precaution, first export
+the data of the apps you still need with <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">export</span> <span class="pre">ssh</span> <span class="pre">--app</span> <span class="pre">&lt;app&gt;</span></code>
+(see <a class="reference internal" href="../data/exporting_data.html"><span class="doc">Exporting data</span></a>). On a server that runs PostgreSQL 18, new
+or moved, no one may deploy with PsyNet 13 or earlier or with PsyNet
+14.0.0rc1 to rc3, which use Dallinger 12 or earlier. Nor may anyone run
+<code class="docutils literal notranslate"><span class="pre">servers</span> <span class="pre">upgrade</span></code> on it with Dallinger 13.0. Any of these can take every
+classic app on the server offline. Notify everyone who deploys to the server.</p>
+<p>A Cloudflare-ingress app runs its own database, which <code class="docutils literal notranslate"><span class="pre">servers</span> <span class="pre">upgrade</span></code>
+doesn’t move. An app deployed with Dallinger 13.0 or earlier keeps PostgreSQL
+12 when you update it with <code class="docutils literal notranslate"><span class="pre">--update</span></code>. To move it, export its data with
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">export</span> <span class="pre">ssh</span> <span class="pre">--app</span> <span class="pre">&lt;app&gt;</span></code>, destroy it with <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">destroy</span> <span class="pre">ssh</span></code>, and
+deploy it again under the same name with <code class="docutils literal notranslate"><span class="pre">--archive</span></code> (see
+<a class="reference internal" href="reference/deploy_from_archive.html"><span class="doc">Deploying from archive</span></a>).</p>
+<p><a class="reference external" href="https://dallinger.readthedocs.io/latest/docker_support.html#moving-to-postgresql-18">Moving to PostgreSQL 18</a>
+in the Dallinger documentation gives the details, including how to remove the
+old database volume afterwards.</p>
+<p>The upgrade writes the Let’s Encrypt contact email into the server’s
+<code class="docutils literal notranslate"><span class="pre">Caddyfile</span></code>: the one you pass with <code class="docutils literal notranslate"><span class="pre">--contact-email</span></code>, else the one saved
+with the server, else <code class="docutils literal notranslate"><span class="pre">contact_email_on_error</span></code> from <code class="docutils literal notranslate"><span class="pre">~/.dallingerconfig</span></code>
+or the environment.
+A server registered by an older Dallinger has no saved email, so a deployment
+there stops if the only <code class="docutils literal notranslate"><span class="pre">contact_email_on_error</span></code> it finds is a placeholder
+such as <code class="docutils literal notranslate"><span class="pre">XXX&#64;gmail.com</span></code>. To save an email without restarting anything,
+run <code class="docutils literal notranslate"><span class="pre">servers</span> <span class="pre">add</span></code> again; it keeps the server’s other saved settings:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dallinger<span class="w"> </span>docker-ssh<span class="w"> </span>servers<span class="w"> </span>add<span class="w"> </span>--host<span class="w"> </span>my-server.example.org<span class="w"> </span>--contact-email<span class="w"> </span>you@example.org
+</pre></div>
+</div>
+<p>Make sure that everyone who deploys to that server updates Dallinger too.
+Older versions can no longer deploy there: unless the SSH user is <code class="docutils literal notranslate"><span class="pre">root</span></code>,
+their deployments fail with <code class="docutils literal notranslate"><span class="pre">PermissionError:</span> <span class="pre">[Errno</span> <span class="pre">13]</span> <span class="pre">Permission</span>
+<span class="pre">denied</span></code> before they change the shared files. An older deployment without
+<code class="docutils literal notranslate"><span class="pre">--app</span></code> may first offer to destroy the server’s other experiments. Decline:
+accepting destroys them, and the deployment still fails. See
+<a class="reference internal" href="reference/ssh_server.html#ssh-server-shared-services"><span class="std std-ref">Setting up and upgrading the shared services</span></a> for what the upgrade changes.</p>
+</section>
+<section id="stopping-and-removing-the-server">
+<h2>Stopping and removing the server<a class="headerlink" href="#stopping-and-removing-the-server" title="Link to this heading">#</a></h2>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-2" name="sd-tab-set-1" type="radio">
+<label aria-controls="sd-tab-item-2-content" class="sd-tab-label" data-sync-group="server" data-sync-id="existing" for="sd-tab-item-2">
+Existing server</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content">
+<p>Destroy the apps on the server with <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">destroy</span> <span class="pre">ssh</span></code> once you
+have exported their data. To forget the server on your computer, run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dallinger<span class="w"> </span>docker-ssh<span class="w"> </span>servers<span class="w"> </span>remove<span class="w"> </span>--host<span class="w"> </span>my-server.example.org
+</pre></div>
+</div>
+<p>This changes nothing on the server itself.</p>
+</div>
+<input id="sd-tab-item-3" name="sd-tab-set-1" type="radio">
+<label aria-controls="sd-tab-item-3-content" class="sd-tab-label" data-sync-group="server" data-sync-id="aws" for="sd-tab-item-3">
+AWS (automatic)</label><div class="sd-tab-content docutils" id="sd-tab-item-3-content">
+<p>To pause a multi-day study overnight, stop the instance and start it
+again the next day. A stopped instance still incurs a small storage
+charge.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dallinger<span class="w"> </span>ec2<span class="w"> </span>stop<span class="w"> </span>--name<span class="w"> </span>memory-lab<span class="w"> </span>--region<span class="w"> </span>us-east-1
+dallinger<span class="w"> </span>ec2<span class="w"> </span>start<span class="w"> </span>--name<span class="w"> </span>memory-lab<span class="w"> </span>--region<span class="w"> </span>us-east-1
+</pre></div>
+</div>
+<p>Stopping removes the DNS records and starting recreates them, for the
+<code class="docutils literal notranslate"><span class="pre">--dns-host</span></code> name saved at provisioning. The AWS hostname changes
+when the instance restarts, so keep using the <code class="docutils literal notranslate"><span class="pre">--dns-host</span></code> name as
+<code class="docutils literal notranslate"><span class="pre">--server</span></code>. The experiments restart with the
+instance; check that they work before recruiting again.</p>
+<p>When the study is over, export all data, then terminate the instance:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dallinger<span class="w"> </span>ec2<span class="w"> </span>teardown<span class="w"> </span>--name<span class="w"> </span>memory-lab<span class="w"> </span>--region<span class="w"> </span>us-east-1
+</pre></div>
+</div>
+<p>Teardown deletes the instance with every database on it, removes the
+DNS records and removes both server registrations. On another
+computer, after a provision you finished with the printed <code class="docutils literal notranslate"><span class="pre">servers</span>
+<span class="pre">add</span></code> commands, or for an instance provisioned by an older Dallinger, add
+<code class="docutils literal notranslate"><span class="pre">--dns-host</span></code> with its name to <code class="docutils literal notranslate"><span class="pre">stop</span></code>, <code class="docutils literal notranslate"><span class="pre">start</span></code> and <code class="docutils literal notranslate"><span class="pre">teardown</span></code>
+(see <a class="reference internal" href="reference/aws_automatic_provisioning.html#aws-automatic-provisioning"><span class="std std-ref">AWS automatic provisioning</span></a>). Data you have not exported is
+lost. Teardown only finds a running instance, so start a
+stopped server first with <code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">ec2</span> <span class="pre">start</span></code>. <code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">ec2</span> <span class="pre">list</span>
+<span class="pre">instances</span> <span class="pre">--running</span></code> shows the instances that are still running.</p>
+</div>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="how_deployment_works.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">How deployment works</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="running_a_study.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Running a study</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choosing-a-server">Choosing a server</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#choosing-a-server-size">Choosing a server size</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuring-your-computer">Configuring your computer</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ssh-key">SSH key</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#replacing-a-dsa-key">Replacing a DSA key</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#docker-image-name">Docker image name</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dashboard-credentials-and-contact-email">Dashboard credentials and contact email</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#registering-the-server">Registering the server</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checking-the-server">Checking the server</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#upgrading-an-existing-server">Upgrading an existing server</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stopping-and-removing-the-server">Stopping and removing the server</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/deploy/setting_up_a_server.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitLab
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

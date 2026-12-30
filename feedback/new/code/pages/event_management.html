@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Event management | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=c601f6da" />
+<script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../../_static/site.js" defer></script>
+<script src="../../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../../genindex.html">
+<link rel="search" title="Search" href="../../search.html">
+<link rel="next" title="Theming" href="theming.html">
+<link rel="prev" title="Recording video and audio, and handling uploads" href="recording.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../../learn.html">Learn</a>
+    <a href="../../build.html" aria-current="true">Build</a>
+    <a href="../../run.html">Run</a>
+    <a href="../../demos/index.html">Demos</a>
+    <a href="../../reference/index.html">Reference</a>
+    <a href="../../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="code/pages/event_management.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../../learn.html">Learn</a><a href="../../build.html">Build</a><a href="../../run.html">Run</a><a href="../../demos/index.html">Demos</a><a href="../../reference/index.html">Reference</a><a href="../../whats_new/index.html">What's new</a></div>
+  <div><a href="../../developer/index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Build<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Build"><a class="top" href="../../build.html">Build</a><ul>
+      <li><a href="../../design/index.html">Design</a></li>
+      <li class="open"><a href="../index.html">Code</a><p class="caption">Starting a project</p><ul>
+      <li><a href="../project/agentic_programming.html">Working with a coding agent</a></li>
+      <li><a href="../project/creating_an_experiment.html">Starting from a demo or an existing experiment</a></li>
+      <li><a href="../project/experiment_directory.html">Experiment directory</a></li>
+      <li><a href="../project/dependencies.html">Managing dependencies</a></li>
+      <li><a href="../project/running_and_debugging.html">Running and debugging locally</a></li>
+      <li><a href="../project/version_control_with_git.html">Using Git with an experiment</a></li>
+      <li><a href="../project/using_local_psynet_and_dallinger.html">Using a local copy of PsyNet or Dallinger</a></li></ul><p class="caption">Timeline</p><ul>
+      <li><a href="../writing_a_timeline.html">Writing a timeline</a></li></ul><p class="caption">Pages</p><ul>
+      <li><a href="../writing_pages.html">Writing pages</a></li>
+      <li><a href="control_gallery.html">Control gallery</a></li>
+      <li><a href="recording.html">Recording video and audio, and handling uploads</a></li>
+      <li><a href="#" aria-current="page">Event management</a></li>
+      <li><a href="theming.html">Theming</a></li>
+      <li><a href="graphics.html">Graphics</a></li>
+      <li><a href="custom_front_ends.html">Custom front ends</a></li>
+      <li><a href="custom_routes.html">Exchanging data with the server</a></li>
+      <li><a href="unity_integration.html">Unity integration</a></li></ul><p class="caption">Trials</p><ul>
+      <li><a href="../writing_a_trial_maker.html">Writing a static trial maker</a></li>
+      <li><a href="../trials/keeping_a_task_on_one_page.html">Keeping a task on one page</a></li>
+      <li><a href="../writing_a_chain_experiment.html">Writing a chain experiment</a></li>
+      <li><a href="../trials/create_and_rate.html">Create and rate</a></li>
+      <li><a href="../trials/participant_and_trial_failure.html">Handling failed participants and trials</a></li></ul><p class="caption">Stimuli and media</p><ul>
+      <li><a href="../using_stimuli.html">Using stimuli and media</a></li>
+      <li><a href="../stimuli_on_s3.html">Hosting stimuli on S3</a></li>
+      <li><a href="../trials/assets.html">Managing assets</a></li></ul><p class="caption">Participants</p><ul>
+      <li><a href="../participants/consent.html">Consent</a></li>
+      <li><a href="../participants/prescreening_and_questionnaires.html">Pre-screening and questionnaires</a></li>
+      <li><a href="../participants/creating_prescreening_tasks.html">Creating pre-screening tasks</a></li>
+      <li><a href="../participants/payment.html">Payment</a></li>
+      <li><a href="../participants/internationalization.html">Internationalization</a></li></ul><p class="caption">Groups</p><ul>
+      <li><a href="../multiplayer/writing_a_round_based_experiment.html">Writing a round-based experiment</a></li>
+      <li><a href="../multiplayer/chatroom.html">Chatrooms</a></li>
+      <li><a href="../multiplayer/pseudonyms.html">Pseudonyms</a></li>
+      <li><a href="../multiplayer/synchronization.html">Groups and barriers in detail</a></li>
+      <li><a href="../multiplayer/late_slow_and_leaving_players.html">Late, slow and leaving players: case studies</a></li>
+      <li><a href="../multiplayer/live_game_tutorial.html">Building a live game</a></li>
+      <li><a href="../multiplayer/live_games.html">Live games: reference</a></li>
+      <li><a href="../multiplayer/realtime_interaction.html">Real-time interaction</a></li></ul><p class="caption">Database</p><ul>
+      <li><a href="../project/classes_and_sqlalchemy.html">Querying and storing database objects</a></li></ul><p class="caption">Exercises</p><ul>
+      <li><a href="../exercises/timeline.html">Timeline exercise</a></li>
+      <li><a href="../exercises/graphics.html">Graphics exercise</a></li>
+      <li><a href="../exercises/js_synth.html">JSSynth exercises</a></li>
+      <li><a href="../exercises/donation_game.html">Donation game exercise</a></li></ul></li>
+      <li><a href="../../test/index.html">Test</a></li>
+      <li><a href="../../skills/index.html">Agent Skills</a></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../../build.html">Build</a><span aria-hidden="true">/</span><a href="../index.html">Writing code</a></nav>
+  <article class="doc" role="main">
+  <section id="event-management">
+<h1>Event management<a class="headerlink" href="#event-management" title="Link to this heading">¶</a></h1>
+<p>Events schedule what happens within a page, such as when a stimulus starts
+playing or when the participant may respond. Each page has a set of named
+events. An event is triggered by other events, optionally after a delay, or
+directly from JavaScript. Because triggers are events rather than fixed
+times, the schedule adapts to delays such as media downloads or the
+participant’s response time.</p>
+<section id="delaying-or-gating-responses">
+<h2>Delaying or gating responses<a class="headerlink" href="#delaying-or-gating-responses" title="Link to this heading">¶</a></h2>
+<p>The page’s <code class="docutils literal notranslate"><span class="pre">events</span></code> argument replaces the definition of an event. By
+default, <code class="docutils literal notranslate"><span class="pre">responseEnable</span></code> and <code class="docutils literal notranslate"><span class="pre">submitEnable</span></code> are triggered as soon as the
+trial starts. To let the participant respond only after three seconds, give
+<code class="docutils literal notranslate"><span class="pre">responseEnable</span></code> a delay:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ModularPage</span><span class="p">(</span>
+    <span class="o">...</span><span class="p">,</span>
+    <span class="n">events</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">"responseEnable"</span><span class="p">:</span> <span class="n">Event</span><span class="p">(</span><span class="n">is_triggered_by</span><span class="o">=</span><span class="s2">"trialStart"</span><span class="p">,</span> <span class="n">delay</span><span class="o">=</span><span class="mf">3.0</span><span class="p">,</span> <span class="n">once</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+    <span class="p">},</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>To prevent submitting before a sound or video has finished, trigger
+<code class="docutils literal notranslate"><span class="pre">submitEnable</span></code> from <code class="docutils literal notranslate"><span class="pre">promptEnd</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">events</span><span class="o">=</span><span class="p">{</span><span class="s2">"submitEnable"</span><span class="p">:</span> <span class="n">Event</span><span class="p">(</span><span class="n">is_triggered_by</span><span class="o">=</span><span class="s2">"promptEnd"</span><span class="p">)}</span>
+</pre></div>
+</div>
+</section>
+<section id="adding-an-event">
+<h2>Adding an event<a class="headerlink" href="#adding-an-event" title="Link to this heading">¶</a></h2>
+<p>A new event is added in the same way, under a name of your choice. This page
+from <code class="docutils literal notranslate"><span class="pre">demos/features/video</span></code> plays a soundtrack when a muted video starts
+(the demo builds it inside a <code class="docutils literal notranslate"><span class="pre">PageMaker</span></code>, omitted here):</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ModularPage</span><span class="p">(</span>
+    <span class="s2">"video_plus_audio"</span><span class="p">,</span>
+    <span class="n">VideoPrompt</span><span class="p">(</span>
+        <span class="n">assets</span><span class="p">[</span><span class="s2">"birds"</span><span class="p">],</span>
+        <span class="s2">"Here we play a video, muted, alongside an audio file."</span><span class="p">,</span>
+        <span class="n">mirrored</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">muted</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="n">media</span><span class="o">=</span><span class="n">MediaSpec</span><span class="p">(</span><span class="n">audio</span><span class="o">=</span><span class="p">{</span><span class="s2">"soundtrack"</span><span class="p">:</span> <span class="n">assets</span><span class="p">[</span><span class="s2">"funk-game-loop"</span><span class="p">]}),</span>
+    <span class="n">events</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">"playSoundtrack"</span><span class="p">:</span> <span class="n">Event</span><span class="p">(</span>
+            <span class="n">is_triggered_by</span><span class="o">=</span><span class="s2">"promptStart"</span><span class="p">,</span>
+            <span class="n">delay</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+            <span class="n">js</span><span class="o">=</span><span class="s2">"psynet.audio.soundtrack.play()"</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="p">},</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><a class="reference internal" href="../../reference/api/timeline.html#psynet.timeline.Event" title="psynet.timeline.Event"><code class="xref py py-class docutils literal notranslate"><span class="pre">Event</span></code></a> takes these arguments:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">is_triggered_by</span></code></dt><dd><p>The name of the triggering event, a <code class="xref py py-class docutils literal notranslate"><span class="pre">Trigger</span></code>
+(which adds a per-trigger delay), or a list of these. <code class="docutils literal notranslate"><span class="pre">None</span></code> means that
+the event is only triggered from JavaScript.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">trigger_condition</span></code></dt><dd><p>With <code class="docutils literal notranslate"><span class="pre">&quot;all&quot;</span></code> (the default), the event is triggered once all of its
+triggers have occurred. With <code class="docutils literal notranslate"><span class="pre">&quot;any&quot;</span></code>, any one trigger is enough.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">delay</span></code></dt><dd><p>Seconds between the trigger condition being met and the event (default
+<code class="docutils literal notranslate"><span class="pre">0.0</span></code>).</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">once</span></code></dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">True</span></code>, the event is triggered only the first time its trigger
+condition is met. If <code class="docutils literal notranslate"><span class="pre">False</span></code> (the default), it is triggered again each
+time a trigger recurs.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">message</span></code> and <code class="docutils literal notranslate"><span class="pre">message_color</span></code></dt><dd><p>Optional text to show in the progress area when the event occurs, and its
+color (default <code class="docutils literal notranslate"><span class="pre">&quot;black&quot;</span></code>). Named colors such as <code class="docutils literal notranslate"><span class="pre">red</span></code> follow the
+<a class="reference internal" href="theming.html"><span class="doc">theme</span></a>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">js</span></code></dt><dd><p>Optional JavaScript to run when the event occurs.</p>
+</dd>
+</dl>
+</section>
+<section id="triggering-an-event-from-javascript">
+<h2>Triggering an event from JavaScript<a class="headerlink" href="#triggering-an-event-from-javascript" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">psynet.trial.registerEvent</span></code> triggers an event from page JavaScript. It
+accepts an optional <code class="docutils literal notranslate"><span class="pre">info</span></code> object, which is saved with the event in the
+response’s <code class="docutils literal notranslate"><span class="pre">metadata[&quot;event_log&quot;]</span></code>. This page module triggers a
+<code class="docutils literal notranslate"><span class="pre">choiceClicked</span></code> event when any button on the page is clicked:</p>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="k">export</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">activate</span><span class="p">({</span><span class="nx">root</span><span class="p">,</span><span class="w"> </span><span class="nx">psynet</span><span class="p">})</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">button</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">root</span><span class="p">.</span><span class="nx">querySelectorAll</span><span class="p">(</span><span class="s2">"button.choice"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nx">psynet</span><span class="p">.</span><span class="nx">addPageEventListener</span><span class="p">(</span><span class="nx">button</span><span class="p">,</span><span class="w"> </span><span class="s2">"click"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nx">psynet</span><span class="p">.</span><span class="nx">trial</span><span class="p">.</span><span class="nx">registerEvent</span><span class="p">(</span><span class="s2">"choiceClicked"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nx">info</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="nx">buttonId</span><span class="o">:</span><span class="w"> </span><span class="nx">button</span><span class="p">.</span><span class="nx">id</span><span class="p">},</span>
+<span class="w">            </span><span class="p">});</span>
+<span class="w">        </span><span class="p">});</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">js</span></code> argument of an event can read <code class="docutils literal notranslate"><span class="pre">info</span></code>. Define the event with
+<code class="docutils literal notranslate"><span class="pre">is_triggered_by=None</span></code>, because JavaScript triggers it:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">events</span><span class="o">=</span><span class="p">{</span>
+    <span class="s2">"choiceClicked"</span><span class="p">:</span> <span class="n">Event</span><span class="p">(</span>
+        <span class="n">is_triggered_by</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">js</span><span class="o">=</span><span class="s2">"console.log('Clicked ' + info.buttonId);"</span><span class="p">,</span>
+    <span class="p">),</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Built-in controls trigger their own events in the same way.
+<a class="reference internal" href="../../reference/api/modular_page.html#psynet.modular_page.PushButtonControl" title="psynet.modular_page.PushButtonControl"><code class="xref py py-class docutils literal notranslate"><span class="pre">PushButtonControl</span></code></a>, for example, triggers
+<code class="docutils literal notranslate"><span class="pre">pushButtonClicked</span></code> with the button’s ID as <code class="docutils literal notranslate"><span class="pre">info.buttonId</span></code>.</p>
+</section>
+<section id="running-javascript-on-an-event">
+<h2>Running JavaScript on an event<a class="headerlink" href="#running-javascript-on-an-event" title="Link to this heading">¶</a></h2>
+<p>Besides the <code class="docutils literal notranslate"><span class="pre">js</span></code> argument, page JavaScript can register handlers with
+<code class="docutils literal notranslate"><span class="pre">psynet.trial.onEvent</span></code>. PsyNet’s image prompt shows and hides its image
+this way:</p>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="nx">psynet</span><span class="p">.</span><span class="nx">trial</span><span class="p">.</span><span class="nx">onEvent</span><span class="p">(</span><span class="s2">"promptStart"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">promptImage</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">opacity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1</span><span class="p">);</span>
+<span class="nx">psynet</span><span class="p">.</span><span class="nx">trial</span><span class="p">.</span><span class="nx">onEvent</span><span class="p">(</span><span class="s2">"promptEnd"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">promptImage</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">opacity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Handlers run in the order they were registered. Pass a <code class="docutils literal notranslate"><span class="pre">priority</span></code> to change
+this; higher values run first:</p>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="nx">psynet</span><span class="p">.</span><span class="nx">trial</span><span class="p">.</span><span class="nx">onEvent</span><span class="p">(</span>
+<span class="w">    </span><span class="s2">"recordEnd"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">psynet</span><span class="p">.</span><span class="nx">log</span><span class="p">.</span><span class="nx">info</span><span class="p">(</span><span class="s2">"Recording ended"</span><span class="p">),</span>
+<span class="w">    </span><span class="p">{</span><span class="nx">priority</span><span class="o">:</span><span class="w"> </span><span class="mf">1000</span><span class="p">},</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>If a handler is an <code class="docutils literal notranslate"><span class="pre">async</span></code> function, PsyNet waits for it to finish before
+running the next handler and triggering later events. The audio recorder uses
+this to stop recording and stage the recording before it is uploaded:</p>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="nx">psynet</span><span class="p">.</span><span class="nx">trial</span><span class="p">.</span><span class="nx">onEvent</span><span class="p">(</span><span class="s2">"recordEnd"</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">recorderState</span><span class="p">.</span><span class="nx">replayMode</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">await</span><span class="w"> </span><span class="nx">recorder</span><span class="p">.</span><span class="nx">stop</span><span class="p">();</span>
+<span class="w">        </span><span class="nx">recordingBlob</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">getAudioRecording</span><span class="p">();</span>
+<span class="w">        </span><span class="nx">psynet</span><span class="p">.</span><span class="nx">response</span><span class="p">.</span><span class="nx">staged</span><span class="p">.</span><span class="nx">blobs</span><span class="p">[</span><span class="s2">"audioRecording"</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">recordingBlob</span><span class="p">;</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="nx">buffer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">psynet</span><span class="p">.</span><span class="nx">media</span><span class="p">.</span><span class="nx">blobToArrayBuffer</span><span class="p">(</span><span class="nx">recordingBlob</span><span class="p">);</span>
+<span class="w">        </span><span class="k">await</span><span class="w"> </span><span class="nx">psynet</span><span class="p">.</span><span class="nx">media</span><span class="p">.</span><span class="nx">addExtraAudioStimulus</span><span class="p">(</span><span class="nx">buffer</span><span class="p">,</span><span class="w"> </span><span class="s2">"recording"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">});</span>
+</pre></div>
+</div>
+</section>
+<section id="events-in-custom-components">
+<h2>Events in custom components<a class="headerlink" href="#events-in-custom-components" title="Link to this heading">¶</a></h2>
+<p>A custom prompt or control changes the page’s events by overriding
+<code class="docutils literal notranslate"><span class="pre">update_events</span></code>, which receives the page’s events and modifies them in
+place. <code class="docutils literal notranslate"><span class="pre">Event.add_trigger</span></code> adds a trigger without
+removing existing ones, so the prompt and the control can both contribute
+triggers to the same event. <a class="reference internal" href="../../reference/api/modular_page.html#psynet.modular_page.AudioPrompt" title="psynet.modular_page.AudioPrompt"><code class="xref py py-class docutils literal notranslate"><span class="pre">AudioPrompt</span></code></a> makes
+<code class="docutils literal notranslate"><span class="pre">trialFinish</span></code> wait for the end of the audio:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">update_events</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">events</span><span class="p">):</span>
+    <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">update_events</span><span class="p">(</span><span class="n">events</span><span class="p">)</span>
+
+    <span class="n">events</span><span class="p">[</span><span class="s2">"promptStart"</span><span class="p">]</span> <span class="o">=</span> <span class="n">Event</span><span class="p">(</span>
+        <span class="n">is_triggered_by</span><span class="o">=</span><span class="p">[</span>
+            <span class="n">Trigger</span><span class="p">(</span>
+                <span class="n">triggering_event</span><span class="o">=</span><span class="s2">"trialStart"</span><span class="p">,</span>
+                <span class="n">delay</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">]</span>
+    <span class="p">)</span>
+
+    <span class="n">events</span><span class="p">[</span><span class="s2">"promptEnd"</span><span class="p">]</span> <span class="o">=</span> <span class="n">Event</span><span class="p">(</span><span class="n">is_triggered_by</span><span class="o">=</span><span class="p">[],</span> <span class="n">once</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">events</span><span class="p">[</span><span class="s2">"trialFinish"</span><span class="p">]</span><span class="o">.</span><span class="n">add_trigger</span><span class="p">(</span><span class="s2">"promptEnd"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Browsers keep audio suspended until the participant clicks on the page. On a
+page that preloads audio as a media request, PsyNet asks the participant to
+turn on sound when needed. A custom component that plays or records sound in
+another way, for example through <code class="docutils literal notranslate"><span class="pre">psynet.media.audioContext</span></code>, Tone.js or an
+unmuted <code class="docutils literal notranslate"><span class="pre">&lt;video&gt;</span></code>, should declare it in its page script, before
+<code class="docutils literal notranslate"><span class="pre">trialConstruct</span></code>:</p>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="nx">psynet</span><span class="p">.</span><span class="nx">media</span><span class="p">.</span><span class="nx">requireAudio</span><span class="p">();</span>
+</pre></div>
+</div>
+<p>Code that plays through an <code class="docutils literal notranslate"><span class="pre">AudioContext</span></code> of its own passes it, so that the
+participant’s click starts it too:</p>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="nx">psynet</span><span class="p">.</span><span class="nx">media</span><span class="p">.</span><span class="nx">requireAudio</span><span class="p">(</span><span class="nx">myAudioContext</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="measuring-reaction-time">
+<h2>Measuring reaction time<a class="headerlink" href="#measuring-reaction-time" title="Link to this heading">¶</a></h2>
+<p>The event log records a browser timestamp (<code class="docutils literal notranslate"><span class="pre">localTime</span></code>) for every event, so
+reaction times need no timing code of their own. In this page, the
+<a class="reference internal" href="../../reference/api/graphics.html#psynet.graphics.GraphicPrompt" title="psynet.graphics.GraphicPrompt"><code class="xref py py-class docutils literal notranslate"><span class="pre">GraphicPrompt</span></code></a> holds back <code class="docutils literal notranslate"><span class="pre">responseEnable</span></code> until
+its stimulus frame starts (see <a class="reference internal" href="graphics.html"><span class="doc">Graphics</span></a>), and each key press logs
+<code class="docutils literal notranslate"><span class="pre">pushButtonClicked</span></code>. The control’s <code class="docutils literal notranslate"><span class="pre">format_answer</span></code> saves the time between
+the two:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">psynet.graphics</span><span class="w"> </span><span class="kn">import</span> <span class="n">Circle</span><span class="p">,</span> <span class="n">Frame</span><span class="p">,</span> <span class="n">GraphicPrompt</span><span class="p">,</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">psynet.modular_page</span><span class="w"> </span><span class="kn">import</span> <span class="n">KeyboardPushButtonControl</span><span class="p">,</span> <span class="n">ModularPage</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">reaction_time_ms</span><span class="p">(</span><span class="n">event_log</span><span class="p">):</span>
+    <span class="n">onset</span> <span class="o">=</span> <span class="nb">next</span><span class="p">((</span><span class="n">e</span><span class="p">[</span><span class="s2">"localTime"</span><span class="p">]</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">event_log</span> <span class="k">if</span> <span class="n">e</span><span class="p">[</span><span class="s2">"eventType"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"responseEnable"</span><span class="p">),</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="n">press</span> <span class="o">=</span> <span class="nb">next</span><span class="p">((</span><span class="n">e</span><span class="p">[</span><span class="s2">"localTime"</span><span class="p">]</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="nb">reversed</span><span class="p">(</span><span class="n">event_log</span><span class="p">)</span> <span class="k">if</span> <span class="n">e</span><span class="p">[</span><span class="s2">"eventType"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"pushButtonClicked"</span><span class="p">),</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">onset</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">press</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">parse</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">t</span><span class="p">:</span> <span class="n">datetime</span><span class="o">.</span><span class="n">fromisoformat</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"Z"</span><span class="p">,</span> <span class="s2">"+00:00"</span><span class="p">))</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">parse</span><span class="p">(</span><span class="n">press</span><span class="p">)</span> <span class="o">-</span> <span class="n">parse</span><span class="p">(</span><span class="n">onset</span><span class="p">))</span><span class="o">.</span><span class="n">total_seconds</span><span class="p">()</span> <span class="o">*</span> <span class="mi">1000</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">TimedRatingControl</span><span class="p">(</span><span class="n">KeyboardPushButtonControl</span><span class="p">):</span>
+    <span class="c1"># The saved answer is a dictionary, not one of the choices.</span>
+    <span class="n">restrict_to_choices</span> <span class="o">=</span> <span class="kc">False</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">format_answer</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">raw_answer</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="n">event_log</span> <span class="o">=</span> <span class="n">kwargs</span><span class="p">[</span><span class="s2">"metadata"</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"event_log"</span><span class="p">,</span> <span class="p">[])</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"rating"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">raw_answer</span><span class="p">),</span> <span class="s2">"rt_ms"</span><span class="p">:</span> <span class="n">reaction_time_ms</span><span class="p">(</span><span class="n">event_log</span><span class="p">)}</span>
+
+
+<span class="n">ModularPage</span><span class="p">(</span>
+    <span class="s2">"trial"</span><span class="p">,</span>
+    <span class="n">prompt</span><span class="o">=</span><span class="n">GraphicPrompt</span><span class="p">(</span>
+        <span class="n">dimensions</span><span class="o">=</span><span class="p">[</span><span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">],</span>
+        <span class="n">frames</span><span class="o">=</span><span class="p">[</span>
+            <span class="n">Frame</span><span class="p">([</span><span class="n">Path</span><span class="p">(</span><span class="s2">"fixation"</span><span class="p">,</span> <span class="s2">"M93,50 L107,50 M100,43 L100,57"</span><span class="p">)],</span> <span class="n">duration</span><span class="o">=</span><span class="mf">0.8</span><span class="p">),</span>
+            <span class="n">Frame</span><span class="p">(</span>
+                <span class="p">[</span><span class="n">Circle</span><span class="p">(</span><span class="s2">"left"</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mi">26</span><span class="p">),</span> <span class="n">Circle</span><span class="p">(</span><span class="s2">"right"</span><span class="p">,</span> <span class="mi">140</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mi">26</span><span class="p">)],</span>
+                <span class="n">activate_control_response</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="n">activate_control_submit</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="p">),</span>
+        <span class="p">],</span>
+        <span class="n">prevent_control_response</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">prevent_control_submit</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="n">control</span><span class="o">=</span><span class="n">TimedRatingControl</span><span class="p">(</span>
+        <span class="n">choices</span><span class="o">=</span><span class="p">[</span><span class="s2">"1"</span><span class="p">,</span> <span class="s2">"2"</span><span class="p">,</span> <span class="s2">"3"</span><span class="p">],</span> <span class="n">keys</span><span class="o">=</span><span class="p">[</span><span class="s2">"Digit1"</span><span class="p">,</span> <span class="s2">"Digit2"</span><span class="p">,</span> <span class="s2">"Digit3"</span><span class="p">]</span>
+    <span class="p">),</span>
+    <span class="n">time_estimate</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>This suits occasional timed responses. For a run of fast reaction time
+trials, such as a flanker or lexical decision task, keep the trials on one
+page so that each follows the last without waiting for the server, and
+measure each reaction time with the page module’s response clock; see
+<a class="reference internal" href="../trials/keeping_a_task_on_one_page.html"><span class="doc">Keeping a task on one page</span></a> and the <code class="docutils literal notranslate"><span class="pre">flanker</span></code> demo.</p>
+<p>A bot’s default push-button answer has no event log, so <code class="docutils literal notranslate"><span class="pre">rt_ms</span></code> is
+<code class="docutils literal notranslate"><span class="pre">None</span></code>. To test the timing path, return
+<code class="docutils literal notranslate"><span class="pre">BotResponse(raw_answer=...,</span> <span class="pre">metadata={&quot;event_log&quot;:</span> <span class="pre">[...]})</span></code> from
+<code class="docutils literal notranslate"><span class="pre">get_bot_response</span></code> with synthetic <code class="docutils literal notranslate"><span class="pre">responseEnable</span></code> and
+<code class="docutils literal notranslate"><span class="pre">pushButtonClicked</span></code> entries, and leave <code class="docutils literal notranslate"><span class="pre">bot_response</span></code> unset so that
+<code class="docutils literal notranslate"><span class="pre">get_bot_response</span></code> is called (see <a class="reference internal" href="../../test/backend.html"><span class="doc">Testing back-end logic</span></a>).</p>
+</section>
+<section id="built-in-events">
+<h2>Built-in events<a class="headerlink" href="#built-in-events" title="Link to this heading">¶</a></h2>
+<p>Every page defines these events:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Event</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">trialConstruct</span></code></p></td>
+<td><p>First-time setup for the page, such as loading
+media. It happens once per page, even if the trial
+restarts.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pageReady</span></code></p></td>
+<td><p>The page has been activated and may navigate.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">trialManualRequest</span></code></p></td>
+<td><p>The participant clicked Start, on pages created
+with <code class="docutils literal notranslate"><span class="pre">start_trial_automatically=False</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">trialPrepare</span></code></p></td>
+<td><p>Preparation of the trial. It reruns each time the
+trial restarts.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">trialStart</span></code></p></td>
+<td><p>The trial starts.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">responseEnable</span></code></p></td>
+<td><p>The participant may start responding.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">submitEnable</span></code></p></td>
+<td><p>The participant may submit, for example by
+clicking Next.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">trialFinish</span></code></p></td>
+<td><p>The trial has come to its natural end, which cues
+clean-up.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">trialFinished</span></code></p></td>
+<td><p>Clean-up after <code class="docutils literal notranslate"><span class="pre">trialFinish</span></code> is complete.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">trialStop</span></code></p></td>
+<td><p>The trial was stopped early, which cues clean-up.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">trialStopped</span></code></p></td>
+<td><p>Clean-up after <code class="docutils literal notranslate"><span class="pre">trialStop</span></code> is complete.</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">trialFinish</span></code> is only triggered on pages whose prompt or control has a
+natural end: audio, video and <a class="reference internal" href="../../reference/api/js_synth.html#psynet.js_synth.JSSynth" title="psynet.js_synth.JSSynth"><code class="xref py py-class docutils literal notranslate"><span class="pre">JSSynth</span></code></a> prompts end on
+<code class="docutils literal notranslate"><span class="pre">promptEnd</span></code>, and recording controls end on <code class="docutils literal notranslate"><span class="pre">recordEnd</span></code>.</p>
+<p>Prompts and controls add further events:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Event</p></th>
+<th class="head"><p>Defined in</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">promptStart</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">AudioPrompt</span></code>, <code class="docutils literal notranslate"><span class="pre">VideoPrompt</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ImagePrompt</span></code>, <code class="docutils literal notranslate"><span class="pre">JSSynth</span></code>,
+<code class="docutils literal notranslate"><span class="pre">MusicNotationPrompt</span></code></p></td>
+<td><p>The prompt starts playing or is shown.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">promptEnd</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">AudioPrompt</span></code>, <code class="docutils literal notranslate"><span class="pre">VideoPrompt</span></code>,
+<code class="docutils literal notranslate"><span class="pre">JSSynth</span></code>, <code class="docutils literal notranslate"><span class="pre">ImagePrompt</span></code>
+(with <code class="docutils literal notranslate"><span class="pre">hide_after</span></code>)</p></td>
+<td><p>The prompt stops playing or is hidden.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pushButtonClicked</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PushButtonControl</span></code> and its
+subclasses</p></td>
+<td><p>A button is clicked.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sliderChange</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SliderControl</span></code> and its
+subclasses</p></td>
+<td><p>The slider moves.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sliderMinimalInteractions</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SliderControl</span></code> and its
+subclasses</p></td>
+<td><p>The participant has moved the slider
+the minimum number of times.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sliderMinimalTime</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SliderControl</span></code> and its
+subclasses, <code class="docutils literal notranslate"><span class="pre">FrameSliderControl</span></code></p></td>
+<td><p>The minimum time on the slider has
+passed.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">recordStart</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">AudioRecordControl</span></code>,
+<code class="docutils literal notranslate"><span class="pre">VideoRecordControl</span></code></p></td>
+<td><p>Recording starts.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">recordEnd</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">AudioRecordControl</span></code>,
+<code class="docutils literal notranslate"><span class="pre">VideoRecordControl</span></code></p></td>
+<td><p>Recording ends.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">autoSubmit</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">AudioRecordControl</span></code>,
+<code class="docutils literal notranslate"><span class="pre">VideoRecordControl</span></code></p></td>
+<td><p>The page submits itself, when the
+control has <code class="docutils literal notranslate"><span class="pre">auto_advance=True</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">audioMeterMinimalTime</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">AudioMeterControl</span></code></p></td>
+<td><p>The minimum time on the meter has
+passed.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">showNextButton</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SurveyJSControl</span></code> and its
+subclasses</p></td>
+<td><p>PsyNet’s Next button is shown.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">graphicPromptEnableResponse</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GraphicPrompt</span></code></p></td>
+<td><p>A frame with
+<code class="docutils literal notranslate"><span class="pre">activate_control_response=True</span></code> is
+reached.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">graphicPromptEnableSubmit</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GraphicPrompt</span></code></p></td>
+<td><p>A frame with
+<code class="docutils literal notranslate"><span class="pre">activate_control_submit=True</span></code> is
+reached.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The browser console logs each event as it occurs:</p>
+<figure class="align-center">
+<img alt="../../_images/console_log.png" src="../../_images/console_log.png" width="600" />
+</figure>
+</section>
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="recording.html" rel="prev"><span>Previous</span><b>Recording video and audio, and handling uploads</b></a><a class="next" href="theming.html" rel="next"><span>Next</span><b>Theming</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#delaying-or-gating-responses">Delaying or gating responses</a></li>
+<li><a class="reference internal" href="#adding-an-event">Adding an event</a></li>
+<li><a class="reference internal" href="#triggering-an-event-from-javascript">Triggering an event from JavaScript</a></li>
+<li><a class="reference internal" href="#running-javascript-on-an-event">Running JavaScript on an event</a></li>
+<li><a class="reference internal" href="#events-in-custom-components">Events in custom components</a></li>
+<li><a class="reference internal" href="#measuring-reaction-time">Measuring reaction time</a></li>
+<li><a class="reference internal" href="#built-in-events">Built-in events</a></li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/code/pages/event_management.rst">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../../introduction/index.html">About</a>
+    <a href="../../introduction/team.html">Team</a>
+    <a href="../../introduction/citing.html">Cite</a>
+    <a href="../../developer/index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

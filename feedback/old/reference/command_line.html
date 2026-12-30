@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Command line &#8212; PsyNet documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/demo_carousel.css?v=9d2f2d60" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=501727f4" />
+  
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=eef4a3d2"></script>
+    <script src="../_static/tabs.js?v=3ee01567"></script>
+    <script src="../_static/js/demo_carousel.js?v=30ba205a"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/command_line';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/js/custom.js?v=ca86d9ac"></script>
+    <link rel="icon" href="../_static/psynet.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="API reference" href="api/index.html" />
+    <link rel="prev" title="Configuration" href="configuration.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">PsyNet documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Command line</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="api/index.html">API reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="api/experiment.html">Experiment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/command_line.html">Command-line implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/utils.html">Utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/error.html">Error</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/version.html">Version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/artifact.html">Artifact storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/timeline.html">Timeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/end.html">End logic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/consent.html">Consent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/page.html">Page</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/modular_page.html">ModularPage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/graphics.html">Graphics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/js_synth.html">JSSynth</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/audio_mixer.html">AudioMixer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/static_resources.html">Static resources</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/equipment.html">Equipment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/server_api.html">Server API</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="api/trial/index.html">Trial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/trial/audio.html">Audio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trial/chain.html">Chain</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trial/create_and_rate.html">Create and rate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trial/dense.html">Dense</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trial/generic.html">Generic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trial/gibbs.html">Gibbs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trial/audio_gibbs.html">AudioGibbs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trial/graph.html">Graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trial/imitation_chain.html">ImitationChain</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trial/main.html">Main</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trial/media_gibbs.html">MediaGibbs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trial/mcmcp.html">MCMCP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trial/record.html">Record</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trial/staircase.html">Staircase paradigms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trial/static.html">Static</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/trial/video.html">Video</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="api/asset.html">Asset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/media.html">Media</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/participant.html">Participant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/exit.html">Participant exit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/prescreen.html">Prescreen</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/demography.html">Demography</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/recruiters.html">Recruiters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/lucid.html">Cint/Lucid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/capacity.html">Capacity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/sync.html">Sync</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/live_game.html">Live games</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/chatroom.html">Chatroom</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/pseudonym.html">Pseudonyms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/group_prompt.html">Group prompt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/data.html">Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/field.html">Field</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/serialize.html">Serialize</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/redis.html">Redis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/async_job.html">Async jobs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/bot.html">Bot</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Command line</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="command-line">
+<span id="id1"></span><h1>Command line<a class="headerlink" href="#command-line" title="Link to this heading">#</a></h1>
+<p>Run <code class="docutils literal notranslate"><span class="pre">psynet</span></code> commands in the experiment directory, with the experiment’s
+virtual environment active. <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">&lt;command&gt;</span> <span class="pre">--help</span></code> lists every option.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>What it does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">setup</span></code></p></td>
+<td><p>Prepare a standalone experiment: files, <code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code>,
+packages and Git (see <a class="reference internal" href="#set-up-an-experiment-setup">Set up an experiment (setup)</a>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">services</span> <span class="pre">check</span></code> / <code class="docutils literal notranslate"><span class="pre">ensure</span></code> / <code class="docutils literal notranslate"><span class="pre">list</span></code></p></td>
+<td><p>Check, or start in Docker, the local PostgreSQL and Redis, or list
+which local sessions use them
+(see <a class="reference internal" href="#local-postgresql-and-redis-services">Local PostgreSQL and Redis (services)</a>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">scripts</span> <span class="pre">scaffold</span></code> / <code class="docutils literal notranslate"><span class="pre">update</span></code> / <code class="docutils literal notranslate"><span class="pre">prune</span></code></p></td>
+<td><p>Create, refresh or remove boilerplate files
+(see <a class="reference internal" href="#manage-experiment-boilerplate-scripts">Manage experiment boilerplate (scripts)</a>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">generate-constraints</span></code></p></td>
+<td><p>Refresh <code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code> after changing <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">check-constraints</span></code></p></td>
+<td><p>Check that <code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code> is up to date with
+<code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code>; see <a class="reference internal" href="../code/project/dependencies.html"><span class="doc">Managing dependencies</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">prepare</span></code></p></td>
+<td><p>Rebuild the local database that a launch starts from, by running
+the experiment’s pre-deploy steps (for example creating assets). It
+replaces the local database. The debug and deploy commands run it
+themselves; <code class="docutils literal notranslate"><span class="pre">--archive</span></code> starts from a previous export.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code></p></td>
+<td><p>Run the experiment on your computer; see
+<a class="reference internal" href="../code/project/running_and_debugging.html"><span class="doc">Running and debugging locally</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">deploy</span> <span class="pre">local</span></code></p></td>
+<td><p>Run the experiment on your computer for data collection, for
+example in the lab or in the field. Only the generic recruiter is
+supported; see <a class="reference internal" href="../deploy/how_deployment_works.html"><span class="doc">How deployment works</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">ssh</span> <span class="pre">--app</span> <span class="pre">NAME</span></code></p></td>
+<td><p>Run a debug deployment on a server. It uses the configured
+recruiter, so pilot with <code class="docutils literal notranslate"><span class="pre">recruiter</span> <span class="pre">=</span> <span class="pre">generic</span></code>; see
+<a class="reference internal" href="../deploy/running_a_study.html"><span class="doc">Running a study</span></a>. Without <code class="docutils literal notranslate"><span class="pre">--app</span></code>, the app is named
+after the experiment directory.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">deploy</span> <span class="pre">ssh</span> <span class="pre">--app</span> <span class="pre">NAME</span></code></p></td>
+<td><p>Deploy the experiment for data collection; see
+<a class="reference internal" href="../deploy/running_a_study.html"><span class="doc">Running a study</span></a>. Without <code class="docutils literal notranslate"><span class="pre">--app</span></code>, the app is named
+after the experiment directory. <code class="docutils literal notranslate"><span class="pre">--archive</span></code> redeploys from a
+previous export; see <a class="reference internal" href="../deploy/reference/deploy_from_archive.html"><span class="doc">Deploying from archive</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">apps</span> <span class="pre">ssh</span></code></p></td>
+<td><p>List the apps on a server; see <a class="reference internal" href="../deploy/setting_up_a_server.html"><span class="doc">Setting up a server</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">hibernate</span> <span class="pre">ssh</span></code> / <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">awaken</span> <span class="pre">ssh</span></code></p></td>
+<td><p>Put a deployed app to sleep or wake it; see
+<a class="reference internal" href="../deploy/reference/ssh_server.html"><span class="doc">SSH servers</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">destroy</span> <span class="pre">ssh</span></code></p></td>
+<td><p>Remove one or more apps from a server; see
+<a class="reference internal" href="../deploy/running_a_study.html"><span class="doc">Running a study</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">stats</span> <span class="pre">ssh</span></code></p></td>
+<td><p>Show the CPU and memory use of each container on a server
+(<code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">stats</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">heroku</span></code> / <code class="docutils literal notranslate"><span class="pre">deploy</span> <span class="pre">heroku</span></code> / <code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">heroku</span></code> /
+<code class="docutils literal notranslate"><span class="pre">destroy</span> <span class="pre">heroku</span></code></p></td>
+<td><p>The same commands for Heroku apps. They need the Heroku CLI (see
+<a class="reference internal" href="../install.html"><span class="doc">Install</span></a>); app sizes and the region are set with the
+<a class="reference internal" href="configuration.html#configuration-heroku"><span class="std std-ref">Heroku configuration variables</span></a>.
+<code class="docutils literal notranslate"><span class="pre">deploy</span> <span class="pre">heroku</span></code>, <code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">heroku</span></code> and <code class="docutils literal notranslate"><span class="pre">destroy</span> <span class="pre">heroku</span></code> require
+<code class="docutils literal notranslate"><span class="pre">--app</span></code>. <code class="docutils literal notranslate"><span class="pre">debug</span> <span class="pre">heroku</span></code> can omit it.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">export</span> <span class="pre">local</span></code> / <code class="docutils literal notranslate"><span class="pre">ssh</span></code></p></td>
+<td><p>Export the data to <code class="docutils literal notranslate"><span class="pre">exports/latest/</span></code>; see
+<a class="reference internal" href="../data/exporting_data.html"><span class="doc">Exporting data</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">load</span> <span class="pre">PATH</span></code></p></td>
+<td><p>Replace the local database with an export folder, such as
+<code class="docutils literal notranslate"><span class="pre">exports/latest</span></code>, or a zip file. Stop <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span></code> first; see
+<a class="reference internal" href="../data/analyzing_data.html"><span class="doc">Analyzing data</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">db</span></code> / <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">db</span> <span class="pre">heroku</span> <span class="pre">--app</span> <span class="pre">NAME</span></code></p></td>
+<td><p>Print the connection URI of the local database or of a Heroku app’s
+database.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">experiment-variables</span></code></p></td>
+<td><p>Print the experiment variables stored in the local database. With
+<code class="docutils literal notranslate"><span class="pre">heroku</span> <span class="pre">--app</span> <span class="pre">NAME</span></code> or <code class="docutils literal notranslate"><span class="pre">ssh</span> <span class="pre">--app</span> <span class="pre">NAME</span></code>, read them from a
+deployed app.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">assets</span> <span class="pre">cache</span> <span class="pre">info</span></code> / <code class="docutils literal notranslate"><span class="pre">list</span></code> / <code class="docutils literal notranslate"><span class="pre">prune</span></code></p></td>
+<td><p>Inspect or clear the local cache of exported asset files; see
+<a class="reference internal" href="../data/exporting_data.html"><span class="doc">Exporting data</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span> <span class="pre">local</span></code></p></td>
+<td><p>Run the experiment’s automated tests with bots; see
+<a class="reference internal" href="../test/backend.html"><span class="doc">Testing back-end logic</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span> <span class="pre">ssh</span></code></p></td>
+<td><p>Run bots against a debug deployment (experimental); it refuses an app
+deployed with <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">deploy</span> <span class="pre">ssh</span></code> unless given <code class="docutils literal notranslate"><span class="pre">--allow-live</span></code>. See
+<a class="reference internal" href="../test/backend.html"><span class="doc">Testing back-end logic</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">run-bot</span></code></p></td>
+<td><p>Send one bot through an experiment that is already running locally,
+for example under <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code>. Run it again to add more
+bots. By default the bot goes as fast as it can; <code class="docutils literal notranslate"><span class="pre">--time-factor</span> <span class="pre">F</span></code>
+makes it stay on each page for <code class="docutils literal notranslate"><span class="pre">F</span></code> times the page’s
+<code class="docutils literal notranslate"><span class="pre">time_estimate</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">rpdb</span></code></p></td>
+<td><p>Connect to an <code class="docutils literal notranslate"><span class="pre">rpdb</span></code> breakpoint (<code class="docutils literal notranslate"><span class="pre">nc</span> <span class="pre">127.0.0.1</span> <span class="pre">4444</span></code> by
+default); see <a class="reference internal" href="../code/project/running_and_debugging.html"><span class="doc">Running and debugging locally</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">performance-test</span> <span class="pre">local</span></code> / <code class="docutils literal notranslate"><span class="pre">ssh</span></code></p></td>
+<td><p>Measure how the server copes with many participants; see
+<a class="reference internal" href="../test/scalability.html"><span class="doc">Testing scalability</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">audit</span> <span class="pre">...</span></code></p></td>
+<td><p>Create, validate and render the experiment audit; see
+<a class="reference internal" href="../test/audit_reference.html"><span class="doc">Audit reference</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">translate</span></code> / <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">locales</span></code></p></td>
+<td><p>Machine-translate the experiment’s text, or list the locales PsyNet
+supports; see <a class="reference internal" href="../code/participants/internationalization.html"><span class="doc">Internationalization</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">lucid</span> <span class="pre">...</span></code></p></td>
+<td><p>Manage Cint (Lucid) surveys, costs and compensation; see
+<a class="reference internal" href="../deploy/recruiters/cint.html"><span class="doc">CINT (Lucid)</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">estimate</span></code></p></td>
+<td><p>Estimate the completion time and maximum reward
+(see <a class="reference internal" href="#estimate-maximum-reward-and-completion-time-estimate">Estimate maximum reward and completion time (estimate)</a>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">installation</span> <span class="pre">update</span></code></p></td>
+<td><p>Update the installed PsyNet and Dallinger packages
+(see <a class="reference internal" href="#update-the-psynet-dallinger-installation-installation-update">Update the PsyNet/Dallinger installation (installation update)</a>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">generate-config</span> <span class="pre">--KEY</span> <span class="pre">VALUE</span> <span class="pre">...</span></code></p></td>
+<td><p>Write <code class="docutils literal notranslate"><span class="pre">~/.dallingerconfig</span></code> with the given configuration variables,
+replacing the whole file. It asks first if the file exists.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">install</span> <span class="pre">autocomplete</span></code></p></td>
+<td><p>Install shell tab completion (see <a class="reference internal" href="#shell-completion"><span class="std std-ref">Install shell completion (install autocomplete)</span></a>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">docs</span> <span class="pre">show</span> <span class="pre">PAGE</span></code> / <code class="docutils literal notranslate"><span class="pre">path</span></code></p></td>
+<td><p>Print a documentation page for the installed PsyNet version, or the
+folder that holds every page, for searching (for example with
+<code class="docutils literal notranslate"><span class="pre">rg</span> <span class="pre">-n</span> <span class="pre">-i</span> <span class="pre">--no-ignore</span> <span class="pre">&quot;&lt;term&gt;&quot;</span> <span class="pre">&quot;$(psynet</span> <span class="pre">docs</span> <span class="pre">path)&quot;</span></code>). Page names are the
+website paths without <code class="docutils literal notranslate"><span class="pre">.html</span></code>, such as
+<code class="docutils literal notranslate"><span class="pre">code/participants/payment</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">docs</span> <span class="pre">demos</span></code></p></td>
+<td><p>Print the folder that holds the demos’ code for the installed PsyNet
+version (see <a class="reference internal" href="../demos/index.html"><span class="doc">Demos</span></a>). Release installs include the demos’
+code and text files, but not their media.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">dev</span> <span class="pre">...</span></code>, <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">list-experiment-dirs</span></code>,
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">list-isolated-tests</span></code></p></td>
+<td><p>Commands for developing PsyNet itself and for its CI; see
+<a class="reference internal" href="../developer/index.html"><span class="doc">Contributing</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">update</span></code>, <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">update-scripts</span></code></p></td>
+<td><p>Deprecated aliases for <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">installation</span> <span class="pre">update</span></code> and
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">scripts</span> <span class="pre">update</span></code>. <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">sandbox</span></code> only says to use
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">heroku</span></code> instead.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Bundled demos in the PsyNet repository use the repository’s development
+<code class="docutils literal notranslate"><span class="pre">.venv</span></code>; <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span></code> and <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span></code> prepare their boilerplate
+automatically. Standalone experiments have their own <code class="docutils literal notranslate"><span class="pre">.venv</span></code>, prepared with
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">setup</span></code>.</p>
+<section id="estimate-maximum-reward-and-completion-time-estimate">
+<span id="estimate"></span><h2>Estimate maximum reward and completion time (<code class="docutils literal notranslate"><span class="pre">estimate</span></code>)<a class="headerlink" href="#estimate-maximum-reward-and-completion-time-estimate" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">estimate</span></code> examines the timeline and estimates how long a participant
+takes and how much they are paid as a result. It is experimental and can be
+inaccurate for some timelines, so check the estimates by piloting.</p>
+</section>
+<section id="experiment-setup-and-boilerplate">
+<span id="experiment-setup-commands"></span><h2>Experiment setup and boilerplate<a class="headerlink" href="#experiment-setup-and-boilerplate" title="Link to this heading">#</a></h2>
+<section id="set-up-an-experiment-setup">
+<span id="setup"></span><h3>Set up an experiment (<code class="docutils literal notranslate"><span class="pre">setup</span></code>)<a class="headerlink" href="#set-up-an-experiment-setup" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">setup</span></code> is the main path for a <strong>standalone</strong> experiment. Install the
+thin PsyNet bootstrap package first (<code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">psynet</span></code>), then run
+setup inside the experiment’s dedicated active virtual environment. In order
+it:</p>
+<ol class="arabic simple">
+<li><p>Scaffolds any missing standard experiment files and pins PsyNet. An
+existing bare <code class="docutils literal notranslate"><span class="pre">psynet</span></code> line in <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code> is pinned to
+<code class="docutils literal notranslate"><span class="pre">psynet[experiment]</span></code> at the active PsyNet installation <em>before</em> templates
+are written, so a failed pin never leaves a half-written scaffold; a
+<code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code> created by the scaffold is pinned afterwards. (The
+<code class="docutils literal notranslate"><span class="pre">[experiment]</span></code> extra is the full runtime; a “bare” requirement is just
+the word <code class="docutils literal notranslate"><span class="pre">psynet</span></code> with no version, URL, or extras.)</p></li>
+<li><p>Ensures <code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code> (the locked dependency list): reuses it when it
+is already up to date with <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code> or was written by hand,
+otherwise regenerates it (same freshness rule as
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">check-constraints</span></code>).</p></li>
+<li><p>Installs from <code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code> with <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">pip</span> <span class="pre">sync</span></code> and verifies with
+<code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">pip</span> <span class="pre">check</span></code>.</p></li>
+<li><p>Ensures the experiment has a Git repository for deployment. An experiment
+that already sits inside a repository uses it as-is; one that is not in a
+repository (or that its surrounding repository ignores) gets a dedicated
+repository via <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">init</span></code>. If Git is not installed, setup continues and
+asks you to install Git and run <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">init</span></code> before debugging or deploying.</p></li>
+<li><p>Softly checks local PostgreSQL/Redis (and may offer to start them with
+Docker). Missing services do not fail setup; use
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">services</span> <span class="pre">ensure</span></code> if you want a hard guarantee before debugging.</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"psynet @ git+https://gitlab.com/PsyNetDev/PsyNet@1872a7144760753c09a43111ed78de6a9ccfce73"</span>
+psynet<span class="w"> </span>setup
+</pre></div>
+</div>
+<p>Useful flags:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--no-install</span></code> — skip step 3: write files, pin PsyNet, ensure
+constraints and the Git repository, but do not install packages. After a
+full <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">setup</span></code>, use <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span> <span class="pre">--docker</span></code> or a Docker
+deploy command when you want Docker.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--force-shared-env</span></code> — allow installing into the PsyNet repository’s
+development <code class="docutils literal notranslate"><span class="pre">.venv</span></code> (rarely what you want; can remove packages other
+PsyNet work depends on).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--force-foreign-env</span></code> — allow installing into a virtual environment that
+is not this experiment’s <code class="docutils literal notranslate"><span class="pre">./.venv</span></code> (for example another project’s
+environment). Prefer creating and activating <code class="docutils literal notranslate"><span class="pre">./.venv</span></code> instead.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--yes</span></code> / <code class="docutils literal notranslate"><span class="pre">-y</span></code> — set up the folder even if it contains files that
+don’t belong to a PsyNet experiment.</p></li>
+</ul>
+<p>If PsyNet is installed editable, setup asks how to record it in
+<code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code>: keep the editable checkout, pin a specific pushed Git
+commit URL, or retain an existing explicit requirement. The same choice can be
+supplied non-interactively with <code class="docutils literal notranslate"><span class="pre">--psynet-source</span> <span class="pre">editable</span></code>, <code class="docutils literal notranslate"><span class="pre">commit</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">existing</span></code>.</p>
+<p>If Dallinger is installed editable, setup keeps it, except with
+<code class="docutils literal notranslate"><span class="pre">--psynet-source</span> <span class="pre">commit</span></code>; see
+<a class="reference internal" href="../code/project/using_local_psynet_and_dallinger.html"><span class="doc">Using a local copy of PsyNet or Dallinger</span></a>.</p>
+<p>If the folder has no <code class="docutils literal notranslate"><span class="pre">experiment.py</span></code> and contains files that don’t belong
+to a PsyNet experiment, setup asks before adding experiment files there.
+Without a terminal to ask in, it stops unless you pass <code class="docutils literal notranslate"><span class="pre">--yes</span></code>.</p>
+<p>If the active virtual environment is the PsyNet repository’s development
+<code class="docutils literal notranslate"><span class="pre">.venv</span></code>, setup refuses to install packages by default. Interactively it
+offers a numeric menu: create a dedicated <code class="docutils literal notranslate"><span class="pre">.venv</span></code> here (recommended),
+cancel, write files only, or install into the repository <code class="docutils literal notranslate"><span class="pre">.venv</span></code> anyway.</p>
+<p>If the active environment is some other foreign virtualenv (not this
+experiment’s <code class="docutils literal notranslate"><span class="pre">./.venv</span></code>), setup still scaffolds, writes constraints and
+ensures the Git repository, but refuses to <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">pip</span> <span class="pre">sync</span></code> into that
+environment unless you confirm interactively or pass <code class="docutils literal notranslate"><span class="pre">--force-foreign-env</span></code>.
+If you decline, setup prints the commands that create and use a dedicated
+<code class="docutils literal notranslate"><span class="pre">./.venv</span></code> instead. Without a terminal to ask, it does the same and exits
+with status 1.</p>
+<p>In a demo inside a PsyNet source checkout, <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">setup</span></code> only adds the
+boilerplate files; it never installs packages or rewrites requirements, so
+<code class="docutils literal notranslate"><span class="pre">--no-install</span></code> isn’t needed. It then checks the local services but doesn’t
+offer to start them in Docker.</p>
+</section>
+<section id="local-postgresql-and-redis-services">
+<span id="services"></span><h3>Local PostgreSQL and Redis (<code class="docutils literal notranslate"><span class="pre">services</span></code>)<a class="headerlink" href="#local-postgresql-and-redis-services" title="Link to this heading">#</a></h3>
+<p>Virtualenv <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code> expects PostgreSQL and Redis on localhost
+(Dallinger defaults: ports 5432 and 6379).</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>services<span class="w"> </span>check
+psynet<span class="w"> </span>services<span class="w"> </span>ensure
+psynet<span class="w"> </span>services<span class="w"> </span>ensure<span class="w"> </span>--yes
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">check</span></code> only verifies connectivity and exits with an error if either service
+is down. <code class="docutils literal notranslate"><span class="pre">ensure</span></code> does the same check, then offers to start Docker containers
+that publish those host ports (<code class="docutils literal notranslate"><span class="pre">--yes</span></code> skips the prompt). <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span></code>,
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">deploy</span></code>, and <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span> <span class="pre">local</span></code> call <code class="docutils literal notranslate"><span class="pre">ensure</span></code> automatically
+before launch or packaging, including SSH deployments that still prepare the
+experiment against local Postgres/Redis on this machine.</p>
+<p>When several experiments or test runs share a machine, <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">services</span> <span class="pre">list</span></code>
+shows the port, database, Redis server and directory of each of your running
+sessions, read from your PsyNet, Dallinger and pytest processes and the port
+locks they hold, followed by every local Redis server and database and the
+session that uses it. Use it to pick free settings before starting another
+session.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>services<span class="w"> </span>list
+</pre></div>
+</div>
+<p>Isolated test and debug sessions drop their own databases when they end, so
+a <code class="docutils literal notranslate"><span class="pre">&lt;database&gt;_test_&lt;port&gt;</span></code> database (such as <code class="docutils literal notranslate"><span class="pre">dallinger_test_5100</span></code>) with
+no session is left over from a killed session. Drop it with:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">PGPASSWORD</span><span class="o">=</span>dallinger<span class="w"> </span>dropdb<span class="w"> </span>-h<span class="w"> </span>localhost<span class="w"> </span>-U<span class="w"> </span>dallinger<span class="w"> </span>dallinger_test_5100
+</pre></div>
+</div>
+</section>
+<section id="manage-experiment-boilerplate-scripts">
+<span id="scripts"></span><h3>Manage experiment boilerplate (<code class="docutils literal notranslate"><span class="pre">scripts</span></code>)<a class="headerlink" href="#manage-experiment-boilerplate-scripts" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">scripts</span></code> group is for <strong>file-level</strong> control of standard
+boilerplate (Dockerfile, <code class="docutils literal notranslate"><span class="pre">deploy.toml</span></code>, <code class="docutils literal notranslate"><span class="pre">pytest.ini</span></code>,
+<code class="docutils literal notranslate"><span class="pre">test.py</span></code>, and related templates). Prefer <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">setup</span></code> when you also need
+a dedicated constrained environment.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>scripts<span class="w"> </span>--help
+</pre></div>
+</div>
+<section id="scaffold">
+<h4><code class="docutils literal notranslate"><span class="pre">scaffold</span></code><a class="headerlink" href="#scaffold" title="Link to this heading">#</a></h4>
+<p>Create any missing PsyNet boilerplate files. Existing authored files are left
+alone. For standalone experiments, also pins a bare <code class="docutils literal notranslate"><span class="pre">psynet</span></code> requirement and
+generates <code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code> when needed (unless <code class="docutils literal notranslate"><span class="pre">--skip-constraints</span></code>).</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>scripts<span class="w"> </span>scaffold
+psynet<span class="w"> </span>scripts<span class="w"> </span>scaffold<span class="w"> </span>--skip-constraints
+</pre></div>
+</div>
+<p>After <code class="docutils literal notranslate"><span class="pre">--skip-constraints</span></code>, run <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">generate-constraints</span></code> before
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code> or <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span> <span class="pre">local</span></code>: both stop when a standalone
+experiment has no <code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code>.</p>
+</section>
+<section id="update">
+<h4><code class="docutils literal notranslate"><span class="pre">update</span></code><a class="headerlink" href="#update" title="Link to this heading">#</a></h4>
+<p>Overwrite scaffold-managed boilerplate with the latest templates from the
+installed PsyNet version. Existing <code class="docutils literal notranslate"><span class="pre">config.txt</span></code>, <code class="docutils literal notranslate"><span class="pre">README.md</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">deploy.toml</span></code> files are preserved. PsyNet-managed Agent Skills under
+<code class="docutils literal notranslate"><span class="pre">.cursor/skills/psynet</span></code> are refreshed; other skill directories under
+<code class="docutils literal notranslate"><span class="pre">.cursor/skills/</span></code> are preserved. Recognized generated <code class="docutils literal notranslate"><span class="pre">docker/</span></code> helper
+scripts (<code class="docutils literal notranslate"><span class="pre">docker/psynet</span></code>, <code class="docutils literal notranslate"><span class="pre">docker/run</span></code>, and related files) are deleted;
+customized helpers and other files under <code class="docutils literal notranslate"><span class="pre">docker/</span></code> are kept. This is <strong>not</strong>
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">installation</span> <span class="pre">update</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>scripts<span class="w"> </span>update
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">update-scripts</span></code> remains as a deprecated alias for this command.</p>
+</section>
+<section id="prune">
+<h4><code class="docutils literal notranslate"><span class="pre">prune</span></code><a class="headerlink" href="#prune" title="Link to this heading">#</a></h4>
+<p>Remove scaffold-managed boilerplate and generated leftovers (a
+<code class="docutils literal notranslate"><span class="pre">static/assets</span></code> link left by older PsyNet versions, untracked
+<code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code>), leaving authored files such as <code class="docutils literal notranslate"><span class="pre">experiment.py</span></code> and
+<code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code>. A real <code class="docutils literal notranslate"><span class="pre">static/assets</span></code> file or directory is kept,
+but the stock <code class="docutils literal notranslate"><span class="pre">.gitignore</span></code> and <code class="docutils literal notranslate"><span class="pre">deploy.toml</span></code> exclude it, so it is not
+tracked or deployed.</p>
+<p>By default only unmodified, untracked scaffold paths are removed. Git-tracked
+managed paths are kept. <code class="docutils literal notranslate"><span class="pre">--include-modified</span></code> also removes divergent untracked
+scaffold paths. <code class="docutils literal notranslate"><span class="pre">--include-tracked</span></code> also removes git-tracked managed paths.
+If this directory is a git work tree but tracked files cannot be listed, the
+command errors unless <code class="docutils literal notranslate"><span class="pre">--include-tracked</span></code> is passed.
+Recognized generated <code class="docutils literal notranslate"><span class="pre">docker/</span></code> helper scripts are deleted even if they are
+git-tracked. Customized copies are preserved.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>scripts<span class="w"> </span>prune
+psynet<span class="w"> </span>scripts<span class="w"> </span>prune<span class="w"> </span>--include-modified
+psynet<span class="w"> </span>scripts<span class="w"> </span>prune<span class="w"> </span>--include-modified<span class="w"> </span>--include-tracked
+</pre></div>
+</div>
+</section>
+</section>
+<section id="generate-the-constraints-txt-file-generate-constraints">
+<span id="generate-constraints"></span><h3>Generate the constraints.txt file (<code class="docutils literal notranslate"><span class="pre">generate-constraints</span></code>)<a class="headerlink" href="#generate-the-constraints-txt-file-generate-constraints" title="Link to this heading">#</a></h3>
+<p>Standalone experiments need a <code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code> lockfile so installs and
+deploys are reproducible. Prefer <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">setup</span></code> when bootstrapping an
+experiment; that command creates the lockfile for you.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">generate-constraints</span></code> when you only need to refresh an existing
+lockfile after changing <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code> (for example after bumping the
+PsyNet version pin):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>generate-constraints
+</pre></div>
+</div>
+<p>This runs Dallinger’s standalone constraints script via <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span></code> (the same
+lock policy as <code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">constraints</span> <span class="pre">generate</span></code>). An installed Dallinger,
+such as an editable checkout, supplies its local script; otherwise PsyNet runs
+the canonical script from Dallinger’s GitHub repository. Either way, the
+Dallinger version in <code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code> comes from <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code> or
+PsyNet’s Dallinger pin, not from the installed copy.</p>
+</section>
+</section>
+<section id="install-psynet-components-install">
+<span id="install"></span><h2>Install PsyNet components (<code class="docutils literal notranslate"><span class="pre">install</span></code>)<a class="headerlink" href="#install-psynet-components-install" title="Link to this heading">#</a></h2>
+<p>Install additional PsyNet components and utilities.</p>
+<section id="install-shell-completion-install-autocomplete">
+<span id="shell-completion"></span><span id="install-autocomplete"></span><h3>Install shell completion (<code class="docutils literal notranslate"><span class="pre">install</span> <span class="pre">autocomplete</span></code>)<a class="headerlink" href="#install-shell-completion-install-autocomplete" title="Link to this heading">#</a></h3>
+<p>Shell completion lets you press Tab to complete <code class="docutils literal notranslate"><span class="pre">psynet</span></code> commands,
+subcommands and options, for example <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">l&lt;TAB&gt;</span></code> becomes
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code>. This command detects your shell (bash or zsh), writes
+a completion script to <code class="docutils literal notranslate"><span class="pre">~/.local/bin/</span></code>, and adds a line that loads it to
+<code class="docutils literal notranslate"><span class="pre">~/.bashrc</span></code> or <code class="docutils literal notranslate"><span class="pre">~/.zshrc</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>install<span class="w"> </span>autocomplete
+</pre></div>
+</div>
+<p>In an editable PsyNet installation, running
+<code class="docutils literal notranslate"><span class="pre">./psynet/resources/scripts/install-completion.sh</span></code> from the PsyNet
+directory does the same. Restart the terminal, or load the script directly:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>~/.local/bin/.psynet-completion.bash<span class="w">  </span><span class="c1"># for bash</span>
+<span class="nb">source</span><span class="w"> </span>~/.local/bin/.psynet-completion.zsh<span class="w">   </span><span class="c1"># for zsh</span>
+</pre></div>
+</div>
+<p>If completion doesn’t work, check that the script exists
+(<code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">~/.local/bin/.psynet-completion.*</span></code>), that <code class="docutils literal notranslate"><span class="pre">~/.local/bin</span></code> and
+<code class="docutils literal notranslate"><span class="pre">psynet</span></code> are on your <code class="docutils literal notranslate"><span class="pre">PATH</span></code>, and that your shell configuration file
+contains the <code class="docutils literal notranslate"><span class="pre">source</span></code> line above.</p>
+</section>
+</section>
+<section id="update-the-psynet-dallinger-installation-installation-update">
+<span id="id2"></span><h2>Update the PsyNet/Dallinger installation (<code class="docutils literal notranslate"><span class="pre">installation</span> <span class="pre">update</span></code>)<a class="headerlink" href="#update-the-psynet-dallinger-installation-installation-update" title="Link to this heading">#</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The following command only applies if you have installed PsyNet in a local
+environment, rather than using Docker.</p>
+</div>
+<p>This command updates the local <strong>installations</strong> of PsyNet and Dallinger
+(the packages in your environment). It does <strong>not</strong> refresh experiment
+boilerplate files; use <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">scripts</span> <span class="pre">update</span></code> for that.</p>
+<p>While the default is to update both packages, they can also be set to specific
+versions (e.g. downgraded) using the <code class="docutils literal notranslate"><span class="pre">--psynet-version</span></code> and
+<code class="docutils literal notranslate"><span class="pre">--dallinger-version</span></code> command line options.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>installation<span class="w"> </span>update
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">update</span></code> remains as a deprecated alias for this command.</p>
+<p><strong>Usage</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>installation<span class="w"> </span>update<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+
+Options:
+<span class="w">  </span>--dallinger-version<span class="w"> </span>TEXT<span class="w">  </span>The<span class="w"> </span>git<span class="w"> </span>branch,<span class="w"> </span>commit<span class="w"> </span>or<span class="w"> </span>tag<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>Dallinger
+<span class="w">                            </span>version<span class="w"> </span>to<span class="w"> </span>install.
+<span class="w">  </span>--psynet-version<span class="w"> </span>TEXT<span class="w">     </span>The<span class="w"> </span>git<span class="w"> </span>branch,<span class="w"> </span>commit<span class="w"> </span>or<span class="w"> </span>tag<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>psynet
+<span class="w">                            </span>version<span class="w"> </span>to<span class="w"> </span>install.
+<span class="w">  </span>--verbose<span class="w">                 </span>Verbose<span class="w"> </span>mode
+<span class="w">  </span>--help<span class="w">                    </span>Show<span class="w"> </span>this<span class="w"> </span>message<span class="w"> </span>and<span class="w"> </span>exit.
+</pre></div>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="configuration.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Configuration</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="api/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">API reference</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#estimate-maximum-reward-and-completion-time-estimate">Estimate maximum reward and completion time (<code class="docutils literal notranslate"><span class="pre">estimate</span></code>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#experiment-setup-and-boilerplate">Experiment setup and boilerplate</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#set-up-an-experiment-setup">Set up an experiment (<code class="docutils literal notranslate"><span class="pre">setup</span></code>)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#local-postgresql-and-redis-services">Local PostgreSQL and Redis (<code class="docutils literal notranslate"><span class="pre">services</span></code>)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#manage-experiment-boilerplate-scripts">Manage experiment boilerplate (<code class="docutils literal notranslate"><span class="pre">scripts</span></code>)</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#scaffold"><code class="docutils literal notranslate"><span class="pre">scaffold</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#update"><code class="docutils literal notranslate"><span class="pre">update</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#prune"><code class="docutils literal notranslate"><span class="pre">prune</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#generate-the-constraints-txt-file-generate-constraints">Generate the constraints.txt file (<code class="docutils literal notranslate"><span class="pre">generate-constraints</span></code>)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#install-psynet-components-install">Install PsyNet components (<code class="docutils literal notranslate"><span class="pre">install</span></code>)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#install-shell-completion-install-autocomplete">Install shell completion (<code class="docutils literal notranslate"><span class="pre">install</span> <span class="pre">autocomplete</span></code>)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#update-the-psynet-dallinger-installation-installation-update">Update the PsyNet/Dallinger installation (<code class="docutils literal notranslate"><span class="pre">installation</span> <span class="pre">update</span></code>)</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/reference/command_line.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitLab
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

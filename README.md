@@ -17,6 +17,7 @@ To run it locally, start `python3 -m http.server` in this folder and open <http:
 - `js/world.js`, `js/island.js`: the island game, a browser-only concept and not yet a PsyNet demo
 - `img/`: photos of the two example audits
 - `games/`: four playable games and a page that lists them; `games/shared/` holds their common code. The other players are simulated, the harmony landscape comes from a model, and the lake follows the rules of PsyNet's `microsociety_live` demo
+- `feedback/`: a page where collaborators comment on PsyNet's new website; `feedback/README.md` explains it
 
 To add a paper, add a line to `PAPERS` in `js/data.js`. The filters update themselves; the number in the text above them is in `index.html`.
 

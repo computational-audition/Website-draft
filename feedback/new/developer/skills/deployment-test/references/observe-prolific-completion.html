@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../../../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Observe until Prolific completion | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../../../../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../../../../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../../../../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../../../../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../../../../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../../../../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=c601f6da" />
+<script src="../../../../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../../../../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../../../../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../../../../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../../../../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../../../../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../../../../_static/site.js" defer></script>
+<script src="../../../../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../../../../genindex.html">
+<link rel="search" title="Search" href="../../../../search.html">
+<link rel="next" title="Prepare recruiter variants" href="recruiter-variants.html">
+<link rel="prev" title="Log review checklist" href="log-review-checklist.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../../../../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../../../../learn.html">Learn</a>
+    <a href="../../../../build.html">Build</a>
+    <a href="../../../../run.html">Run</a>
+    <a href="../../../../demos/index.html">Demos</a>
+    <a href="../../../../reference/index.html">Reference</a>
+    <a href="../../../../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../../../../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="developer/skills/deployment-test/references/observe-prolific-completion.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../../../../learn.html">Learn</a><a href="../../../../build.html">Build</a><a href="../../../../run.html">Run</a><a href="../../../../demos/index.html">Demos</a><a href="../../../../reference/index.html">Reference</a><a href="../../../../whats_new/index.html">What's new</a></div>
+  <div><a href="../../../index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../../../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Contributing<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Contributing"><a class="top" href="../../../index.html">Contributing</a><p class="caption">Getting set up</p><ul>
+      <li><a href="../../../additional_developer_installation.html">Setting up a development checkout</a></li></ul><p class="caption">Making changes</p><ul>
+      <li><a href="../../../contributing_a_feature_or_bugfix.html">Contributing a feature/bugfix</a></li>
+      <li><a href="../../../branch_review.html">Branch review in Cursor</a></li>
+      <li class="open"><a href="../../index.html">Maintainer skills</a><ul>
+      <li><a href="../../announce-release.html">Announce a release</a></li>
+      <li><a href="../../branch-review.html">Branch Review</a></li>
+      <li><a href="../../branch-review-loop.html">Branch review loop</a></li>
+      <li><a href="../../create-skill.html">Create a skill</a></li>
+      <li class="open"><a href="../../deployment-test.html">Deployment test</a><ul>
+      <li><a href="browser-and-dashboard.html">Browser workflow and dashboard shortcuts</a></li>
+      <li><a href="deploy-from-test-branch.html">Deploy test experiments from the test branch</a></li>
+      <li><a href="dozzle-log-download.html">Dozzle full log download</a></li>
+      <li><a href="log-review-checklist.html">Log review checklist</a></li>
+      <li><a href="#" aria-current="page">Observe until Prolific completion</a></li>
+      <li><a href="recruiter-variants.html">Prepare recruiter variants</a></li>
+      <li><a href="reporting.html">Reporting</a></li></ul></li>
+      <li><a href="../../refactor.html">Refactor</a></li>
+      <li><a href="../../release.html">PsyNet release process</a></li>
+      <li><a href="../../update-onto-target.html">Update Onto Target</a></li></ul></li>
+      <li><a href="../../../running_tests.html">Running tests</a></li>
+      <li><a href="../../../asv_performance_tests.html">ASV performance tests</a></li>
+      <li><a href="https://psynetdev.gitlab.io/PsyNet/benchmarks/">Benchmarks</a></li></ul><p class="caption">How PsyNet works</p><ul>
+      <li><a href="../../../page_lifecycle.html">Page rendering and lifecycle</a></li>
+      <li><a href="../../../failure_semantics.html">Failure semantics</a></li>
+      <li><a href="../../../synchronization_internals.html">Synchronization internals</a></li>
+      <li><a href="../../../timeline_hold_traces.html">Timeline-hold traces and invariants</a></li>
+      <li><a href="../../../sqlalchemy_performance.html">SQLAlchemy performance investigation notes</a></li></ul><p class="caption">Documentation and translation</p><ul>
+      <li><a href="../../../updating_documentation.html">Updating documentation</a></li>
+      <li><a href="../../../page_blocks.html">Page blocks</a></li>
+      <li><a href="../../../translating_psynet.html">Translating PsyNet</a></li>
+      <li><a href="../../../../dashboards/translation.html">Translation dashboard</a></li></ul><p class="caption">Releases</p><ul>
+      <li><a href="../../../making_a_release.html">Making a release</a></li></ul><p class="caption">Extending PsyNet</p><ul>
+      <li><a href="../../../package_static_resources.html">Package-owned static resources</a></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../../../index.html">Contributing</a><span aria-hidden="true">/</span><a href="../../index.html">Maintainer skills</a><span aria-hidden="true">/</span><a href="../../deployment-test.html">Deployment test</a></nav>
+  <article class="doc" role="main">
+  <section id="observe-until-prolific-completion">
+<h1>Observe until Prolific completion<a class="headerlink" href="#observe-until-prolific-completion" title="Link to this heading">¶</a></h1>
+<p>After deployment, observe the ongoing experiment until it completed on Prolific
+instead of stopping at launch success. Poll the dashboard participant table,
+recruiter state, and logs until the Prolific participant is complete, failed,
+returned, or otherwise reaches a terminal state. Record the participant status,
+completion flag, failure fields, payment fields, and any recruiter-state changes
+seen during the wait.</p>
+<p>Also check the Prolific study state directly from the deployed app/container.
+Do not print environment variables or config values, because they may include
+the Prolific API token. Instead, call <code class="docutils literal notranslate"><span class="pre">prolific_service_from_config()</span></code> inside
+the web container and print only the study status and submission status counts.
+The experiment is not complete while the Prolific study status is still
+<code class="docutils literal notranslate"><span class="pre">ACTIVE</span></code>, even if there are no currently <code class="docutils literal notranslate"><span class="pre">ACTIVE</span></code> submissions and even if all
+visible PsyNet participant rows are terminal. The study as a whole must be in
+state <code class="docutils literal notranslate"><span class="pre">COMPLETED</span></code>, not <code class="docutils literal notranslate"><span class="pre">ACTIVE</span></code>.</p>
+<p>Use the study id from the deployment output, Prolific study URL, or participant
+<code class="docutils literal notranslate"><span class="pre">hit_id</span></code>. If you need to read the <code class="docutils literal notranslate"><span class="pre">hit_id</span></code> from the database inside the
+container, use raw SQL (e.g.
+<code class="docutils literal notranslate"><span class="pre">SELECT</span> <span class="pre">DISTINCT</span> <span class="pre">hit_id</span> <span class="pre">FROM</span> <span class="pre">participant</span> <span class="pre">WHERE</span> <span class="pre">hit_id</span> <span class="pre">IS</span> <span class="pre">NOT</span> <span class="pre">NULL</span></code>) rather
+than the Dallinger ORM: querying <code class="docutils literal notranslate"><span class="pre">Participant</span></code> via the ORM from a plain
+container Python shell fails with
+<code class="docutils literal notranslate"><span class="pre">No</span> <span class="pre">such</span> <span class="pre">polymorphic_identity</span> <span class="pre">'psynet.participant.Participant'</span></code> because the
+PsyNet models are not imported in that context. Then query Prolific like this:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh<span class="w"> </span>-i<span class="w"> </span>&lt;ssh-key&gt;<span class="w"> </span>&lt;ssh-user&gt;@&lt;ssh-host&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"docker compose -f ~/dallinger/&lt;app-name&gt;/docker-compose.yml exec -T web python - &lt;&lt;'PY'</span>
+<span class="s2">import json</span>
+<span class="s2">from collections import Counter</span>
+
+<span class="s2">from dallinger.prolific import prolific_service_from_config</span>
+
+<span class="s2">study_id = '&lt;prolific-study-id&gt;'</span>
+<span class="s2">service = prolific_service_from_config(strict=False)</span>
+<span class="s2">study = service.get_study(study_id)</span>
+<span class="s2">submissions = service.get_submissions(study_id)</span>
+<span class="s2">counts = Counter(s.get('status') for s in submissions)</span>
+<span class="s2">active = [s.get('id') for s in submissions if s.get('status') == 'ACTIVE']</span>
+<span class="s2">print(json.dumps({</span>
+<span class="s2">    'study_status': study.get('status'),</span>
+<span class="s2">    'places_taken': study.get('places_taken'),</span>
+<span class="s2">    'total_available_places': study.get('total_available_places'),</span>
+<span class="s2">    'number_of_submissions': study.get('number_of_submissions'),</span>
+<span class="s2">    'submission_status_counts': dict(sorted(counts.items())),</span>
+<span class="s2">    'active_submission_count': len(active),</span>
+<span class="s2">}, sort_keys=True, indent=2))</span>
+<span class="s2">PY"</span>
+</pre></div>
+</div>
+<p>Do not declare completion from a single poll with <code class="docutils literal notranslate"><span class="pre">active_submission_count</span> <span class="pre">==</span> <span class="pre">0</span></code>.
+If the study is still <code class="docutils literal notranslate"><span class="pre">ACTIVE</span></code>, Prolific can still recruit replacement
+participants after returns or time-outs. Continue observing until
+<code class="docutils literal notranslate"><span class="pre">study_status</span> <span class="pre">==</span> <span class="pre">&quot;COMPLETED&quot;</span></code>. Treat all other study states as not completed
+unless the user explicitly asks to stop watching.</p>
+<section id="regular-polls-and-chat-news">
+<h2>Regular polls and chat news<a class="headerlink" href="#regular-polls-and-chat-news" title="Link to this heading">¶</a></h2>
+<p>Silent background polling is not enough. The user should see progress without
+asking.</p>
+<ul class="simple">
+<li><p>Poll all watched apps every <strong>3 minutes</strong> (dashboard participant counts,
+Prolific study/submission counts, Lucid summary). Write each snapshot to a
+temp file (e.g. <code class="docutils literal notranslate"><span class="pre">/tmp/&lt;base-name&gt;-observe.jsonl</span></code>) so a later turn can resume.</p></li>
+<li><p>Post a short chat status at least every <strong>10 minutes</strong>, and <strong>immediately</strong>
+when any of these change: study/survey status, places taken / available
+places, submission-status counts, PsyNet approved/screened-out/complete
+counts, Lucid <code class="docutils literal notranslate"><span class="pre">total_completes</span></code>, or a new error class in logs.</p></li>
+<li><p>Each update is a few lines: app name, recruiter status, places or
+completes vs target, PsyNet row counts, and one sentence on what changed
+since the last post. Do not dump raw JSON or identifiers.</p></li>
+<li><p>Keep polling after a no-change interval. A quiet 10-minute window still
+gets a “no change” line so the user knows the watch is alive.</p></li>
+<li><p>When several apps are in flight, one combined status block is fine; do
+not skip an app because another did not move.</p></li>
+</ul>
+<p>Once the Prolific run reaches a terminal state, perform the post-completion
+Dozzle log download and review described below. Compare these logs against the
+initial deployment-time scan and call out errors that only appeared after
+completion.</p>
+<p>When several apps were deployed, observe them in parallel and apply this
+whole completion/audit workflow to each app independently: each has its own
+recruiter run, its own dashboard, and its own audit folder keyed by app name
+(the Lucid app follows the adapted observation described in “Deploy The
+Lucid Variant”). Do not stop observing one app because another completed
+first.</p>
+<p>After the study status is <code class="docutils literal notranslate"><span class="pre">COMPLETED</span></code>, record the deployment’s audit trail in
+a per-deployment folder under <code class="docutils literal notranslate"><span class="pre">&lt;psynet-root&gt;/deployment-tests/</span></code>.
+Do <strong>not</strong> commit <code class="docutils literal notranslate"><span class="pre">analysis.md</span></code>, <code class="docutils literal notranslate"><span class="pre">local/</span></code>, or any other audit artifacts to the
+deployment branch (or to <code class="docutils literal notranslate"><span class="pre">master</span></code>). The whole <code class="docutils literal notranslate"><span class="pre">deployment-tests/</span></code> tree is
+gitignored in the PsyNet repository; deployment branches remain for
+deploy-code provenance only. Instead, archive the finished audit folders in
+the dedicated private repository (see “Archive the audit trail” below).</p>
+<p>Each deployment gets one folder named after the study-completion date/time and
+app name:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>deployment-tests/&lt;YYYYMMDD-HHMMSS&gt;-&lt;app-name&gt;/
+  analysis.md                            # local-only Markdown analysis
+  local/                                 # raw data, never committed
+    logs.zip                             # full Dozzle logs download
+    logs/                                # extracted per-container logs
+    export/                              # psynet export output
+    prolific-study-and-submissions.json  # raw Prolific data
+</pre></div>
+</div>
+<p>Use local time for the timestamp unless the user requests UTC.</p>
+<p><strong>Keep sensitive data out of chat summaries.</strong> Prefer putting identifiers and
+raw excerpts in <code class="docutils literal notranslate"><span class="pre">local/</span></code> artifacts and the local <code class="docutils literal notranslate"><span class="pre">analysis.md</span></code>. When quoting
+in chat, avoid:</p>
+<ul class="simple">
+<li><p>Prolific worker/participant IDs (<code class="docutils literal notranslate"><span class="pre">worker_id</span></code> / <code class="docutils literal notranslate"><span class="pre">PROLIFIC_PID</span></code> values) or any
+other platform account identifiers.</p></li>
+<li><p>Participant personal data: names, demographics, free-text responses, or
+quoted answer content.</p></li>
+<li><p>Credentials, API tokens, or secret config values (including anything the
+user supplied for dashboard/Dozzle/SSH login).</p></li>
+</ul>
+<p>Referring to participants by their PsyNet row id (<code class="docutils literal notranslate"><span class="pre">participant</span> <span class="pre">16</span></code>) and to
+submissions by Prolific submission/assignment id is fine for cross-referencing.
+When log excerpts are quoted in chat, strip any worker IDs they contain. If in
+doubt, describe the evidence and point to the <code class="docutils literal notranslate"><span class="pre">local/</span></code> artifact instead of
+quoting it.</p>
+<p>Collect the <code class="docutils literal notranslate"><span class="pre">local/</span></code> artifacts as follows:</p>
+<ol class="arabic simple">
+<li><p><strong>Full Dozzle logs</strong>: save the downloaded ZIP as <code class="docutils literal notranslate"><span class="pre">local/logs.zip</span></code> and
+extract it to <code class="docutils literal notranslate"><span class="pre">local/logs/</span></code> (see the Dozzle section below).</p></li>
+<li><p><strong>Database/data export</strong>: run <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">export</span> <span class="pre">ssh</span></code> from the experiment
+directory into <code class="docutils literal notranslate"><span class="pre">local/export/</span></code>:</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>&lt;psynet-root&gt;/tests/deployment/&lt;experiment&gt;<span class="w">  </span><span class="c1"># the app's experiment dir</span>
+psynet<span class="w"> </span><span class="nb">export</span><span class="w"> </span>ssh<span class="w"> </span>--app<span class="w"> </span>&lt;app-name&gt;<span class="w"> </span>--server<span class="w"> </span>&lt;ssh-host&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--path<span class="w"> </span>&lt;psynet-root&gt;/deployment-tests/&lt;YYYYMMDD-HHMMSS&gt;-&lt;app-name&gt;/local/export
+</pre></div>
+</div>
+<p>This writes <code class="docutils literal notranslate"><span class="pre">export.zip</span></code> (or an extracted tree under <code class="docutils literal notranslate"><span class="pre">exports/latest/</span></code> when
+using the default path) containing <code class="docutils literal notranslate"><span class="pre">database/*.csv</span></code>, identifier sidecars,
+<code class="docutils literal notranslate"><span class="pre">manifest.json</span></code>, and optional <code class="docutils literal notranslate"><span class="pre">assets/</span></code>. Deployment provenance, including the
+Git commit and working-tree state, is recorded in <code class="docutils literal notranslate"><span class="pre">manifest.json</span></code>.</p>
+<ol class="arabic simple" start="3">
+<li><p><strong>Raw Prolific data</strong>: save the full study object and all submissions as
+JSON (run the <code class="docutils literal notranslate"><span class="pre">prolific_service_from_config()</span></code> snippet above with
+<code class="docutils literal notranslate"><span class="pre">print(json.dumps({'study':</span> <span class="pre">study,</span> <span class="pre">'submissions':</span> <span class="pre">submissions},</span> <span class="pre">...))</span></code>
+and redirect to <code class="docutils literal notranslate"><span class="pre">local/prolific-study-and-submissions.json</span></code>).</p></li>
+</ol>
+</section>
+<section id="post-completion-checklist">
+<h2>Post-completion checklist<a class="headerlink" href="#post-completion-checklist" title="Link to this heading">¶</a></h2>
+<p>Work through all of these once <code class="docutils literal notranslate"><span class="pre">study_status</span> <span class="pre">==</span> <span class="pre">&quot;COMPLETED&quot;</span></code>:</p>
+<ol class="arabic simple">
+<li><p>Download the full Dozzle logs ZIP again and re-run the log review,
+comparing against the deployment-time scan; store it in <code class="docutils literal notranslate"><span class="pre">local/</span></code>.</p></li>
+<li><p>Export the database and data with <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">export</span> <span class="pre">ssh</span></code> into <code class="docutils literal notranslate"><span class="pre">local/export/</span></code>.</p></li>
+<li><p>Save the raw Prolific study and submissions JSON into <code class="docutils literal notranslate"><span class="pre">local/</span></code>.</p></li>
+<li><p>Review the previous comparable deployment’s <code class="docutils literal notranslate"><span class="pre">analysis.md</span></code> (e.g. the
+<code class="docutils literal notranslate"><span class="pre">*-1</span></code> run when auditing <code class="docutils literal notranslate"><span class="pre">*-2</span></code>, or the previous RC’s run for the same
+app) and check whether each issue found there is resolved, still
+present, or changed in the current deployment. Fetch it from the
+<code class="docutils literal notranslate"><span class="pre">psynet-deployment-tests</span></code> archive repository if it is not on disk.</p></li>
+<li><p>Write <code class="docutils literal notranslate"><span class="pre">analysis.md</span></code> locally, referencing the <code class="docutils literal notranslate"><span class="pre">local/</span></code> artifacts. Do not
+<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span></code>, commit, or push anything under <code class="docutils literal notranslate"><span class="pre">deployment-tests/</span></code> in the
+PsyNet repository.</p></li>
+<li><p>Offer to tear down the deployed app once the data is captured. Do not
+destroy it without explicit user confirmation:</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>&lt;psynet-root&gt;/tests/deployment/&lt;experiment&gt;<span class="w">  </span><span class="c1"># the app's experiment dir</span>
+psynet<span class="w"> </span>destroy<span class="w"> </span>ssh<span class="w"> </span>--server<span class="w"> </span>&lt;ssh-host&gt;<span class="w"> </span>--app<span class="w"> </span>&lt;app-name&gt;
+</pre></div>
+</div>
+<ol class="arabic simple" start="7">
+<li><p>Archive the audit trail (see below) once the <code class="docutils literal notranslate"><span class="pre">analysis.md</span></code> verdict is
+settled.</p></li>
+</ol>
+</section>
+<section id="archive-the-audit-trail">
+<h2>Archive the audit trail<a class="headerlink" href="#archive-the-audit-trail" title="Link to this heading">¶</a></h2>
+<p>Finished audit folders are archived in the dedicated <strong>private</strong> repository
+<a class="reference external" href="https://gitlab.com/computational-audition-lab/psynet-deployment-tests">https://gitlab.com/computational-audition-lab/psynet-deployment-tests</a>
+(<code class="docutils literal notranslate"><span class="pre">git&#64;gitlab.com:computational-audition-lab/psynet-deployment-tests.git</span></code>).
+It holds only artifacts; the deployment-test experiments themselves stay in
+the PsyNet repository under <code class="docutils literal notranslate"><span class="pre">tests/deployment/</span></code>.</p>
+<p>Its structure groups deployments by the base they were cut from:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>releases/&lt;base-name&gt;/&lt;YYYYMMDD-HHMMSS&gt;-&lt;app-name&gt;/
+# tag base:    releases/v13.3.0rc0/...
+# commit base: releases/v13.4.0a0-7e0c52c31/...   (version tag before hash)
+practice/&lt;...&gt;/                                 # workflow shakedown runs
+</pre></div>
+</div>
+<p>Each archived folder keeps the layout described above (<code class="docutils literal notranslate"><span class="pre">analysis.md</span></code> plus
+<code class="docutils literal notranslate"><span class="pre">local/</span></code>). To archive, clone the repository (or pull an existing clone),
+copy the finished per-deployment folder(s) into the matching
+<code class="docutils literal notranslate"><span class="pre">releases/&lt;base-name&gt;/</span></code> directory, and commit and push with a message
+naming the base and app(s). Ask the user before pushing.
+The repository must stay private: exports contain participant data. Large
+raw archives (e.g. <code class="docutils literal notranslate"><span class="pre">data.zip</span></code>) may be pruned after the corresponding release
+has shipped and the analysis conclusions are settled.</p>
+<p>This report should be more detailed than the chat summary. Include:</p>
+<ul class="simple">
+<li><p>Deployment metadata: app name, experiment URL, dashboard URL, PsyNet commit,
+Dallinger commit, Prolific study id, and final Prolific study status.</p></li>
+<li><p>Final Prolific counts by submission status, including <code class="docutils literal notranslate"><span class="pre">APPROVED</span></code>, <code class="docutils literal notranslate"><span class="pre">RETURNED</span></code>,
+<code class="docutils literal notranslate"><span class="pre">TIMED-OUT</span></code>, <code class="docutils literal notranslate"><span class="pre">AWAITING</span> <span class="pre">REVIEW</span></code>, and any unexpected statuses.</p></li>
+<li><p>The total cost of the run as reported by the recruiting platform itself.
+Fetch it inside the app’s web container: for Prolific apps use
+<code class="docutils literal notranslate"><span class="pre">ProlificService.get_total_cost(study_id)</span></code> (via
+<code class="docutils literal notranslate"><span class="pre">prolific_service_from_config()</span></code>); for Lucid apps use
+<code class="docutils literal notranslate"><span class="pre">LucidService.get_cost(survey_number)</span></code> (via <code class="docutils literal notranslate"><span class="pre">get_lucid_service()</span></code>). Report
+the amount with its currency and state which platform figure it is.</p></li>
+<li><p>Dashboard-vs-Prolific reconciliation: compare participant rows against
+Prolific submissions using assignment/submission id, worker id, status,
+completion flag, failure fields, payment fields, reward/bonus fields, and
+branch/failure logs. Highlight mismatches or explain why they are expected.</p></li>
+<li><p>Detailed log findings by container (<code class="docutils literal notranslate"><span class="pre">web</span></code>, <code class="docutils literal notranslate"><span class="pre">worker</span></code>, <code class="docutils literal notranslate"><span class="pre">clock</span></code>, <code class="docutils literal notranslate"><span class="pre">redis</span></code>,
+<code class="docutils literal notranslate"><span class="pre">pgbouncer</span></code>), including tracebacks, errors, warnings, repeated warning loops,
+unusual status transitions, and suspicious but non-fatal events.</p></li>
+<li><p>A concise timeline of important events: launch, study creation, recruitment,
+participant completions/returns/time-outs, approval attempts, bonus payments,
+study completion, and post-completion log download.</p></li>
+<li><p>A follow-up on the previous comparable deployment: list each issue from
+that run’s <code class="docutils literal notranslate"><span class="pre">analysis.md</span></code> and state whether it is resolved, still present,
+or superseded in this deployment, with evidence. If this is the first
+deployment of its kind, say so.</p></li>
+<li><p>Interpretation and severity for each finding, distinguishing confirmed bugs,
+likely harmless noise, expected Prolific edge cases, and unresolved questions.</p></li>
+</ul>
+<p>Reference the exact downloaded log directory and file names used for the
+analysis so the evidence can be rechecked later from the local ZIP.</p>
+</section>
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="log-review-checklist.html" rel="prev"><span>Previous</span><b>Log review checklist</b></a><a class="next" href="recruiter-variants.html" rel="next"><span>Next</span><b>Prepare recruiter variants</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#regular-polls-and-chat-news">Regular polls and chat news</a></li>
+<li><a class="reference internal" href="#post-completion-checklist">Post-completion checklist</a></li>
+<li><a class="reference internal" href="#archive-the-audit-trail">Archive the audit trail</a></li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/developer/skills/deployment-test/references/observe-prolific-completion.md">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../../../../introduction/index.html">About</a>
+    <a href="../../../../introduction/team.html">Team</a>
+    <a href="../../../../introduction/citing.html">Cite</a>
+    <a href="../../../index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

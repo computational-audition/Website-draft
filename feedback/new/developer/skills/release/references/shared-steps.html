@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../../../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Shared release steps | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../../../../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../../../../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../../../../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../../../../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../../../../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../../../../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=c601f6da" />
+<script src="../../../../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../../../../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../../../../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../../../../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../../../../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../../../../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../../../../_static/site.js" defer></script>
+<script src="../../../../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../../../../genindex.html">
+<link rel="search" title="Search" href="../../../../search.html">
+<link rel="next" title="Version and naming reference" href="version-reference.html">
+<link rel="prev" title="Release candidates" href="release-candidates.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../../../../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../../../../learn.html">Learn</a>
+    <a href="../../../../build.html">Build</a>
+    <a href="../../../../run.html">Run</a>
+    <a href="../../../../demos/index.html">Demos</a>
+    <a href="../../../../reference/index.html">Reference</a>
+    <a href="../../../../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../../../../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="developer/skills/release/references/shared-steps.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../../../../learn.html">Learn</a><a href="../../../../build.html">Build</a><a href="../../../../run.html">Run</a><a href="../../../../demos/index.html">Demos</a><a href="../../../../reference/index.html">Reference</a><a href="../../../../whats_new/index.html">What's new</a></div>
+  <div><a href="../../../index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../../../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Contributing<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Contributing"><a class="top" href="../../../index.html">Contributing</a><p class="caption">Getting set up</p><ul>
+      <li><a href="../../../additional_developer_installation.html">Setting up a development checkout</a></li></ul><p class="caption">Making changes</p><ul>
+      <li><a href="../../../contributing_a_feature_or_bugfix.html">Contributing a feature/bugfix</a></li>
+      <li><a href="../../../branch_review.html">Branch review in Cursor</a></li>
+      <li class="open"><a href="../../index.html">Maintainer skills</a><ul>
+      <li><a href="../../announce-release.html">Announce a release</a></li>
+      <li><a href="../../branch-review.html">Branch Review</a></li>
+      <li><a href="../../branch-review-loop.html">Branch review loop</a></li>
+      <li><a href="../../create-skill.html">Create a skill</a></li>
+      <li><a href="../../deployment-test.html">Deployment test</a></li>
+      <li><a href="../../refactor.html">Refactor</a></li>
+      <li class="open"><a href="../../release.html">PsyNet release process</a><ul>
+      <li><a href="major-minor-release.html">Major and minor release path</a></li>
+      <li><a href="patch-release.html">Patch release path</a></li>
+      <li><a href="release-candidates.html">Release candidates</a></li>
+      <li><a href="#" aria-current="page">Shared release steps</a></li>
+      <li><a href="version-reference.html">Version and naming reference</a></li></ul></li>
+      <li><a href="../../update-onto-target.html">Update Onto Target</a></li></ul></li>
+      <li><a href="../../../running_tests.html">Running tests</a></li>
+      <li><a href="../../../asv_performance_tests.html">ASV performance tests</a></li>
+      <li><a href="https://psynetdev.gitlab.io/PsyNet/benchmarks/">Benchmarks</a></li></ul><p class="caption">How PsyNet works</p><ul>
+      <li><a href="../../../page_lifecycle.html">Page rendering and lifecycle</a></li>
+      <li><a href="../../../failure_semantics.html">Failure semantics</a></li>
+      <li><a href="../../../synchronization_internals.html">Synchronization internals</a></li>
+      <li><a href="../../../timeline_hold_traces.html">Timeline-hold traces and invariants</a></li>
+      <li><a href="../../../sqlalchemy_performance.html">SQLAlchemy performance investigation notes</a></li></ul><p class="caption">Documentation and translation</p><ul>
+      <li><a href="../../../updating_documentation.html">Updating documentation</a></li>
+      <li><a href="../../../page_blocks.html">Page blocks</a></li>
+      <li><a href="../../../translating_psynet.html">Translating PsyNet</a></li>
+      <li><a href="../../../../dashboards/translation.html">Translation dashboard</a></li></ul><p class="caption">Releases</p><ul>
+      <li><a href="../../../making_a_release.html">Making a release</a></li></ul><p class="caption">Extending PsyNet</p><ul>
+      <li><a href="../../../package_static_resources.html">Package-owned static resources</a></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../../../index.html">Contributing</a><span aria-hidden="true">/</span><a href="../../index.html">Maintainer skills</a><span aria-hidden="true">/</span><a href="../../release.html">PsyNet release process</a></nav>
+  <article class="doc" role="main">
+  <section id="shared-release-steps">
+<h1>Shared release steps<a class="headerlink" href="#shared-release-steps" title="Link to this heading">¶</a></h1>
+<p>These steps are referenced from both release paths (and the RC flow). Perform
+them in the order given by the path you are following.</p>
+<section id="update-the-changelog">
+<h2>Update the CHANGELOG<a class="headerlink" href="#update-the-changelog" title="Link to this heading">¶</a></h2>
+<p>Before folding fragments, check for missing highlights, even on a patch.
+Compare the release branch with the previous <strong>final</strong> PsyNet tag in the
+upgrade path (not the last RC). For example:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> </span>v14.0.0..HEAD
+git<span class="w"> </span>diff<span class="w"> </span>v14.0.0..HEAD<span class="w"> </span>--<span class="w"> </span>pyproject.toml<span class="w"> </span>ci/dallinger-dev-requirements.txt
+</pre></div>
+</div>
+<p>For Dallinger and any other direct runtime dependency whose minimum or
+pinned version changed, read the release and migration notes from the old
+version (exclusive) through the new one (inclusive). Check what actually
+applies to PsyNet deployments. A version bump alone can hide both a major
+benefit and a required upgrade. For example, Dallinger 13.2.0 improved RAM
+sharing between web workers and required newer Docker Engine and Compose.</p>
+<p>Compare what you found with the fragments and any earlier RC sections.
+Add missing entries before folding. Look specifically for changes in RAM,
+idle CPU, database traffic and disk I/O. Say who benefits, which versions
+are required and whether existing deployments need a redeploy or server
+upgrade. Only quote savings supported by measurements.</p>
+<p>Generate the release section from committed changelog fragments:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>dev<span class="w"> </span>changelog<span class="w"> </span>release<span class="w"> </span>X.Y.Z<span class="w"> </span>YYYY-MM-DD
+</pre></div>
+</div>
+<p>This folds all fragments in <code class="docutils literal notranslate"><span class="pre">changelog.d/</span></code> into a
+<code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">[X.Y.Z](https://gitlab.com/PsyNetDev/PsyNet/-/releases/vX.Y.Z)</span> <span class="pre">Release</span> <span class="pre">-</span> <span class="pre">YYYY-MM-DD</span></code>
+section in <code class="docutils literal notranslate"><span class="pre">CHANGELOG.md</span></code> and removes the consumed fragments. Future changes
+should add new fragment files with <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">dev</span> <span class="pre">changelog</span> <span class="pre">new</span></code>.</p>
+<p>Review the generated section under the appropriate categories (<code class="docutils literal notranslate"><span class="pre">##</span> <span class="pre">Added</span></code>,
+<code class="docutils literal notranslate"><span class="pre">##</span> <span class="pre">Changed</span></code>, <code class="docutils literal notranslate"><span class="pre">##</span> <span class="pre">Fixed</span></code>, <code class="docutils literal notranslate"><span class="pre">##</span> <span class="pre">Removed</span></code>, <code class="docutils literal notranslate"><span class="pre">##</span> <span class="pre">Documentation</span></code>, etc.). Each entry
+should be a user-facing sentence, without author/reviewer metadata, and should
+end with a period.</p>
+<p>Then commit. Note that <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">changelog.d</span></code> stages untracked fragments
+too, so make sure any fragments belonging to unmerged work have been moved
+aside first (see <a class="reference internal" href="../../release.html#pre-existing-local-changes"><span class="std std-ref">Pre-existing local changes</span></a>):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>CHANGELOG.md<span class="w"> </span>changelog.d
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Update CHANGELOG for version X.Y.Z"</span>
+</pre></div>
+</div>
+</section>
+<section id="bump-the-version">
+<h2>Bump the version<a class="headerlink" href="#bump-the-version" title="Link to this heading">¶</a></h2>
+<p>Update the version string in two files:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>File</p></th>
+<th class="head"><p>Field</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">psynet/version.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">psynet_version</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">version</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>Change all occurrences from the old version to the new version. Then commit:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>psynet/version.py<span class="w"> </span>pyproject.toml
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Bump version to X.Y.Z"</span>
+</pre></div>
+</div>
+</section>
+<section id="update-what-s-new">
+<span id="update-whats-new"></span><h2>Update What’s new<a class="headerlink" href="#update-what-s-new" title="Link to this heading">¶</a></h2>
+<p>Visit <code class="docutils literal notranslate"><span class="pre">docs/whats_new/</span></code> whenever the release includes experimenter-facing
+highlights or breaking changes. Add or revise the matching version page
+(for example <code class="docutils literal notranslate"><span class="pre">docs/whats_new/psynet_14.rst</span></code>) and link it from
+<code class="docutils literal notranslate"><span class="pre">docs/whats_new/index.rst</span></code>.</p>
+<p>Write these pages for experiment authors: lead with what is exciting or
+useful, then point clearly at any upgrade path (docs and/or
+<code class="docutils literal notranslate"><span class="pre">/upgrade-to-psynet-*</span></code> skill). Do not turn them into full technical
+migration manuals.</p>
+<p>Include significant performance improvements and deployment requirements
+from the <a class="reference internal" href="#update-the-changelog">changelog review</a>, even on a patch.
+Skip this step only for patch-only releases with nothing meaningful to say
+there. A major release always updates What’s new. Commit What’s new changes
+with the other release-preparation commits or as their own commit on the
+release branch.</p>
+</section>
+<section id="update-package-translations">
+<h2>Update package translations<a class="headerlink" href="#update-package-translations" title="Link to this heading">¶</a></h2>
+<p>Feature merge requests do not update <code class="docutils literal notranslate"><span class="pre">psynet/locales</span></code>. On the release
+branch, refresh the catalogs so <code class="docutils literal notranslate"><span class="pre">test_psynet_translations_up_to_date</span></code>
+can pass:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>translate
+</pre></div>
+</div>
+<p>This requires <code class="docutils literal notranslate"><span class="pre">openai_api_key</span></code> in <code class="docutils literal notranslate"><span class="pre">~/.dallingerconfig</span></code>. Then:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">CI_COMMIT_REF_NAME</span><span class="o">=</span>release-test<span class="w"> </span>pytest<span class="w"> </span>tests/isolated/translation/test_translations.py::test_psynet_translations_up_to_date
+</pre></div>
+</div>
+<p>Commit the resulting <code class="docutils literal notranslate"><span class="pre">psynet/locales</span></code> changes before tagging.</p>
+</section>
+<section id="update-experiment-templates-no-longer-required">
+<h2>Update experiment templates (no longer required)<a class="headerlink" href="#update-experiment-templates-no-longer-required" title="Link to this heading">¶</a></h2>
+<p>PsyNet demos used to contain boilerplate that needed to be updated as part
+of a release, but this has been removed now, so this step is no longer necessary.</p>
+</section>
+<section id="tag-the-release">
+<h2>Tag the release<a class="headerlink" href="#tag-the-release" title="Link to this heading">¶</a></h2>
+<blockquote>
+<div><p><strong>Human checkpoint:</strong> confirm with the release manager that the current
+release-branch commit is the intended commit to tag. Pushed tags trigger
+downstream pipelines and are awkward to revoke.</p>
+</div></blockquote>
+<p>Tag the release branch commit, not <code class="docutils literal notranslate"><span class="pre">master</span></code>. This ensures the release
+contains exactly the commits prepared on the release branch, even if
+<code class="docutils literal notranslate"><span class="pre">master</span></code> has moved since the branch was created.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>checkout<span class="w"> </span>release-X.Y
+git<span class="w"> </span>pull<span class="w"> </span>origin<span class="w"> </span>release-X.Y
+git<span class="w"> </span>tag<span class="w"> </span>vX.Y.Z
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>vX.Y.Z
+</pre></div>
+</div>
+<p>Pushing the tag triggers the CI test pipeline for the tagged commit. The
+tag pipeline also includes the <code class="docutils literal notranslate"><span class="pre">pages</span></code> job, which builds and deploys the
+documentation for the tag (see
+<a class="reference internal" href="#verify-the-documentation-deployment">Verify the documentation deployment</a>).</p>
+</section>
+<section id="wait-for-ci-to-pass">
+<h2>Wait for CI to pass<a class="headerlink" href="#wait-for-ci-to-pass" title="Link to this heading">¶</a></h2>
+<p>Monitor the GitLab CI pipeline for the release branch/MR/tag. <strong>Do not
+proceed until CI is green.</strong></p>
+<p>Check the pipeline at:
+<code class="docutils literal notranslate"><span class="pre">https://gitlab.com/PsyNetDev/PsyNet/-/pipelines</span></code></p>
+</section>
+<section id="verify-the-documentation-deployment">
+<h2>Verify the documentation deployment<a class="headerlink" href="#verify-the-documentation-deployment" title="Link to this heading">¶</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">pages</span></code> job in the tag pipeline builds the documentation for the
+tagged version and publishes it to GitLab Pages:</p>
+<ul class="simple">
+<li><p><strong>Stable tags</strong> (<code class="docutils literal notranslate"><span class="pre">vX.Y.Z</span></code>) are published to
+<code class="docutils literal notranslate"><span class="pre">https://psynetdev.gitlab.io/PsyNet/vX.Y.Z/</span></code>, and additionally to the
+docs root when the tag is the highest stable release.</p></li>
+<li><p><strong>Prerelease tags</strong> (<code class="docutils literal notranslate"><span class="pre">vX.Y.ZrcN</span></code>, <code class="docutils literal notranslate"><span class="pre">vX.Y.ZaN</span></code>) are published to
+<code class="docutils literal notranslate"><span class="pre">https://psynetdev.gitlab.io/PsyNet/rc/vX.Y.ZrcN/</span></code>.</p></li>
+</ul>
+<p>After the <code class="docutils literal notranslate"><span class="pre">pages</span></code> job has finished (Pages deployment can take a few extra
+minutes after the job succeeds), verify:</p>
+<ol class="arabic">
+<li><p>The tag’s docs URL above loads and shows the correct version number in
+the page header.</p></li>
+<li><p>The new version is accessible from the version dropdown menu at
+<a class="reference external" href="https://psynetdev.gitlab.io/PsyNet/">https://psynetdev.gitlab.io/PsyNet/</a>. The dropdown is driven by
+<code class="docutils literal notranslate"><span class="pre">https://psynetdev.gitlab.io/PsyNet/_static/version_switcher.json</span></code>, so
+you can also check programmatically that the JSON contains an entry
+for the tag:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-s<span class="w"> </span>https://psynetdev.gitlab.io/PsyNet/_static/version_switcher.json<span class="w"> </span><span class="p">|</span><span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>json.tool
+</pre></div>
+</div>
+</li>
+</ol>
+<p>If the tag is missing from the dropdown or its docs URL 404s, inspect the
+<code class="docutils literal notranslate"><span class="pre">pages</span></code> job log in the tag pipeline before proceeding to the announcement
+steps.</p>
+</section>
+<section id="build-and-upload-to-pypi">
+<h2>Build and upload to PyPI<a class="headerlink" href="#build-and-upload-to-pypi" title="Link to this heading">¶</a></h2>
+<blockquote>
+<div><p><strong>Human checkpoint:</strong> PyPI uploads are <strong>permanent</strong>. A version can be
+yanked but never overwritten or deleted. The release manager must
+approve both the build and the upload before either command runs.</p>
+</div></blockquote>
+<p>Once CI passes, build the package and upload it to PyPI:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>checkout<span class="w"> </span>vX.Y.Z
+rm<span class="w"> </span>-rf<span class="w"> </span>dist/<span class="w"> </span>build/<span class="w"> </span>*.egg-info
+psynet<span class="w"> </span>dev<span class="w"> </span>docs<span class="w"> </span>bundle
+python<span class="w"> </span>-m<span class="w"> </span>build
+unzip<span class="w"> </span>-p<span class="w"> </span>dist/psynet-X.Y.Z-*.whl<span class="w"> </span>psynet/resources/docs_text/VERSION
+twine<span class="w"> </span>upload<span class="w"> </span>dist/psynet-X.Y.Z.tar.gz<span class="w"> </span>dist/psynet-X.Y.Z-*.whl
+rm<span class="w"> </span>-rf<span class="w"> </span>dist/<span class="w"> </span>build/<span class="w"> </span>*.egg-info
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">dev</span> <span class="pre">docs</span> <span class="pre">bundle</span></code> builds the plain-text documentation that
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">docs</span></code> reads in release installs; the <code class="docutils literal notranslate"><span class="pre">unzip</span></code> check must print
+<code class="docutils literal notranslate"><span class="pre">X.Y.Z</span></code> and the tagged commit. The build then puts both the sdist (<code class="docutils literal notranslate"><span class="pre">.tar.gz</span></code>) and wheel (<code class="docutils literal notranslate"><span class="pre">.whl</span></code>)
+into the <code class="docutils literal notranslate"><span class="pre">dist/</span></code> directory, and <code class="docutils literal notranslate"><span class="pre">twine</span></code> uploads them to PyPI. The pre-build <code class="docutils literal notranslate"><span class="pre">rm</span> <span class="pre">-rf</span></code> ensures we
+start from a clean slate; the upload glob is intentionally narrow because
+<code class="docutils literal notranslate"><span class="pre">dist/psynet-X.Y.Z*</span></code> would also match leftover RC artifacts such as
+<code class="docutils literal notranslate"><span class="pre">psynet-X.Y.Zrc1*</span></code>. The post-upload <code class="docutils literal notranslate"><span class="pre">rm</span> <span class="pre">-rf</span></code> removes generated files.</p>
+<p>You will be prompted for PyPI credentials unless you have a <code class="docutils literal notranslate"><span class="pre">~/.pypirc</span></code>
+file or a <code class="docutils literal notranslate"><span class="pre">TWINE_USERNAME</span></code> / <code class="docutils literal notranslate"><span class="pre">TWINE_PASSWORD</span></code> / <code class="docutils literal notranslate"><span class="pre">TWINE_API_KEY</span></code>
+environment variable configured.</p>
+<p>Verify the release is live at <code class="docutils literal notranslate"><span class="pre">https://pypi.org/project/psynet/X.Y.Z/</span></code>.</p>
+</section>
+<section id="create-the-gitlab-release">
+<h2>Create the GitLab release<a class="headerlink" href="#create-the-gitlab-release" title="Link to this heading">¶</a></h2>
+<blockquote>
+<div><p><strong>Human checkpoint:</strong> the GitLab release is the public announcement
+for this version. The release manager must approve the release notes
+before publishing.</p>
+</div></blockquote>
+<p>This step applies to <strong>final releases only</strong>. Release candidates and
+other prereleases are tag-only on GitLab — see
+<a class="reference internal" href="release-candidates.html"><span class="std std-doc">Release candidates</span></a> for why.</p>
+<p>Compose a release-notes file (e.g. <code class="docutils literal notranslate"><span class="pre">release-notes-X.Y.Z.md</span></code>) that
+mirrors the corresponding section of <code class="docutils literal notranslate"><span class="pre">CHANGELOG.md</span></code> and points at the
+freshly published artifacts. The body should be short — it is meant to
+re-state the CHANGELOG, not duplicate it:</p>
+<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span><span class="gu">## What's new in PsyNet X.Y.Z</span>
+
+&lt;paste the body of the <span class="sb">`# [X.Y.Z] Release - YYYY-MM-DD`</span> section from
+CHANGELOG.md verbatim, keeping the <span class="sb">`## Added`</span> / <span class="sb">`## Changed`</span> /
+<span class="sb">`## Fixed`</span> / <span class="sb">`## Removed`</span> / <span class="sb">`## Documentation`</span> subheadings&gt;
+
+<span class="gu">## Links</span>
+
+<span class="k">-</span><span class="w"> </span>PyPI: &lt;https://pypi.org/project/psynet/X.Y.Z/&gt;
+<span class="k">-</span><span class="w"> </span>Documentation: &lt;https://psynetdev.gitlab.io/PsyNet/&gt;
+<span class="k">-</span><span class="w"> </span>Full CHANGELOG: &lt;https://gitlab.com/PsyNetDev/PsyNet/-/blob/vX.Y.Z/CHANGELOG.md&gt;
+</pre></div>
+</div>
+<p>The “Documentation” link points at the docs root because the highest
+stable release is always served from there. Once the next release ships,
+the vX.Y.Z docs will additionally be archived at
+<code class="docutils literal notranslate"><span class="pre">https://psynetdev.gitlab.io/PsyNet/vX.Y.Z/</span></code> — at which point you can
+update older release entries to point at that permanent URL.</p>
+<section id="option-a-gitlab-ui">
+<h3>Option A: GitLab UI<a class="headerlink" href="#option-a-gitlab-ui" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p>Open <a class="reference external" href="https://gitlab.com/PsyNetDev/PsyNet/-/releases/new">https://gitlab.com/PsyNetDev/PsyNet/-/releases/new</a>.</p></li>
+<li><p>Select the <code class="docutils literal notranslate"><span class="pre">vX.Y.Z</span></code> tag.</p></li>
+<li><p>Set the release title to <code class="docutils literal notranslate"><span class="pre">X.Y.Z</span></code> (the version number without the
+tag’s <code class="docutils literal notranslate"><span class="pre">v</span></code> prefix).</p></li>
+<li><p>Paste the contents of <code class="docutils literal notranslate"><span class="pre">release-notes-X.Y.Z.md</span></code> into the
+description box.</p></li>
+<li><p>Leave the <strong>pre-release</strong> flag <strong>unticked</strong> for final releases.
+(Tick it only for release candidates; see the RC flow.)</p></li>
+<li><p>Click <strong>Create release</strong>.</p></li>
+</ol>
+</section>
+<section id="option-b-glab-cli">
+<h3>Option B: <code class="docutils literal notranslate"><span class="pre">glab</span></code> CLI<a class="headerlink" href="#option-b-glab-cli" title="Link to this heading">¶</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>glab<span class="w"> </span>release<span class="w"> </span>create<span class="w"> </span>vX.Y.Z<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--name<span class="w"> </span><span class="s2">"X.Y.Z"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--notes-file<span class="w"> </span>release-notes-X.Y.Z.md<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--ref<span class="w"> </span>vX.Y.Z
+</pre></div>
+</div>
+<p>Verify the release is live at
+<code class="docutils literal notranslate"><span class="pre">https://gitlab.com/PsyNetDev/PsyNet/-/releases/vX.Y.Z</span></code>.</p>
+</section>
+</section>
+<section id="announce-the-release-on-slack">
+<h2>Announce the release on Slack<a class="headerlink" href="#announce-the-release-on-slack" title="Link to this heading">¶</a></h2>
+<blockquote>
+<div><p><strong>Human checkpoint:</strong> the Slack post is broadcast to
+<code class="docutils literal notranslate"><span class="pre">#psynet-support</span></code> and cannot be unsent. The release manager must
+approve the message body before posting.</p>
+</div></blockquote>
+<p>Use the <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">dev</span> <span class="pre">release</span> <span class="pre">announce</span></code> command. It composes the message
+envelope (title, RC notice, upgrade instructions, links) from the
+version argument and posts using <code class="docutils literal notranslate"><span class="pre">slack_sdk</span></code> from the <code class="docutils literal notranslate"><span class="pre">[dev]</span></code> extra
+(already installed via the prerequisites). Set <code class="docutils literal notranslate"><span class="pre">SLACK_BOT_TOKEN</span></code> to a bot token that has
+<code class="docutils literal notranslate"><span class="pre">chat:write</span></code> access to the channel. If the token is not set in the
+environment and not present in the user’s <code class="docutils literal notranslate"><span class="pre">~/.zshrc</span></code> or <code class="docutils literal notranslate"><span class="pre">~/.bashrc</span></code>
+(check for the variable name only; never print the value), ask the user
+to paste the token.</p>
+<p><strong>Write the experimenter-facing summary yourself.</strong> The command does
+not generate the changes summary; you supply it via <code class="docutils literal notranslate"><span class="pre">--summary-file</span></code>.
+Read the release’s section in <code class="docutils literal notranslate"><span class="pre">CHANGELOG.md</span></code> (for tagged versions:
+<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">show</span> <span class="pre">vX.Y.Z:CHANGELOG.md</span></code>) and write a Slack-mrkdwn highlights
+file, e.g. <code class="docutils literal notranslate"><span class="pre">/tmp/release-highlights-X.Y.Z.md</span></code>.</p>
+<p>Release candidate announcements are cumulative, so that nobody has to
+read the earlier ones: the announcement for <code class="docutils literal notranslate"><span class="pre">X.Y.ZrcN</span></code> covers the
+sections of every earlier release candidate of <code class="docutils literal notranslate"><span class="pre">X.Y.Z</span></code> as well as its
+own. Where a later release candidate renamed or replaced something,
+describe only the current behavior.</p>
+<p>Write the file as follows:</p>
+<ul>
+<li><p>For a major release and its release candidates, open with a bold line
+of its own that links the upgrade guide, before anything else:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>:compass: *Upgrading an experiment? Work through the &lt;https://psynetdev.gitlab.io/PsyNet/rc/v14.0.0rc4/whats_new/upgrading_to_psynet_14.html|PsyNet 14 upgrade guide&gt;.* It lists, step by step, what to search for and what to change.
+</pre></div>
+</div>
+</li>
+<li><p>Add a short <strong>must-know section</strong> just above the first category
+header, for changes that every experimenter has to know about: changes
+that break most experiments or silently change their behavior, data or
+payments. Give one bullet per topic, starting with a bold label and
+saying what to do:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>:pushpin: *What every experimenter needs to know*
+• *HTML is escaped:* plain strings in prompts, labels and templates show as text. Wrap your own HTML in `markupsafe.Markup`, but never participant text.
+• *Group experiments:* `SimpleGrouper(min_group_size=...)` is now `quorum=` ...
+</pre></div>
+</div>
+<p>Go through every step of the upgrade guide (for a major release,
+<code class="docutils literal notranslate"><span class="pre">docs/whats_new/upgrading_to_psynet_&lt;major&gt;.rst</span></code>) and every Breaking
+entry: add each change that most experimenters must act on, and drop
+each one that most can ignore. Typical topics are setup, page
+rendering, who can take part, recruitment and payment defaults, answer
+and export formats, and deployment. Put synchronous and group
+experiment changes under a label that names who they apply to. Leave out changes
+that only affect a rarely used feature (keep those under Breaking) and
+renames that the old names still handle. If nothing qualifies, omit the
+section.</p>
+</li>
+<li><p>Then use <code class="docutils literal notranslate"><span class="pre">*Category*</span></code> headers in this order, keeping only non-empty
+ones: Breaking, Added, Changed, Deprecated, Removed, Fixed.</p></li>
+<li><p>Give one <code class="docutils literal notranslate"><span class="pre">•</span></code> bullet per entry, condensed to its essential point (drop
+leading “Added”/”Fixed”, trailing rationale clauses, and author
+metadata). Use single <code class="docutils literal notranslate"><span class="pre">*</span></code> for bold and single backticks for code. When
+a release has too many entries to read in Slack, group related entries
+into one bullet and summarize Fixed as a count with a link to the
+CHANGELOG at the tag.</p></li>
+<li><p><strong>Include</strong> what affects people building or running experiments:
+experiment API changes (timeline, trials, trial makers, assets,
+sync groups, modular pages), recruiter changes (Prolific/Lucid),
+anything under Breaking/Deprecated/Removed, deploy/export/debug
+command changes, translation and demo changes.</p></li>
+<li><p><strong>Exclude</strong> maintainer-facing items: CI, tests, benchmarks, docs
+scripts, release tooling (<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">dev</span></code> commands), Cursor skills, and
+internal refactors with no observable behavior change.</p></li>
+<li><p><strong>Add references to high-value bullets</strong> using inline Slack links
+(<code class="docutils literal notranslate"><span class="pre">&lt;URL|label&gt;</span></code>):</p>
+<ul class="simple">
+<li><p>Link major new features and Breaking/Deprecated/Removed items to
+the relevant documentation section. For release candidates, use
+the RC docs site (<code class="docutils literal notranslate"><span class="pre">https://psynetdev.gitlab.io/PsyNet/rc/vX.Y.ZrcN/...</span></code>)
+so links show the new behavior.</p></li>
+<li><p>Link concrete class/API names to their API reference anchor whenever
+one exists, including names mentioned inside Documentation or Fixed
+bullets (e.g. <code class="docutils literal notranslate"><span class="pre">AsyncCodeBlock</span></code>, <code class="docutils literal notranslate"><span class="pre">AudioForcedChoiceTest</span></code>,
+<code class="docutils literal notranslate"><span class="pre">SyncGroup</span></code>). Check the defining module against <code class="docutils literal notranslate"><span class="pre">docs/reference/api/</span></code> and
+confirm the anchor is present on the rendered page before linking.</p></li>
+<li><p>Link new or moved demos to their directory in the repo at the tag
+(<code class="docutils literal notranslate"><span class="pre">https://gitlab.com/PsyNetDev/PsyNet/-/tree/vX.Y.Z/demos/...</span></code>),
+and also to the demo catalog (<code class="docutils literal notranslate"><span class="pre">docs/demos/index.rst</span></code>) if the
+demo is new, after adding it to the catalog.</p></li>
+<li><p>Link to external sources when a change is driven by a third-party
+platform — e.g. a Prolific or Lucid announcement or documentation
+page explaining an API change that motivated a removal or new
+behavior.</p></li>
+<li><p>Do not link every bullet — small fixes need no reference.</p></li>
+<li><p><strong>Verify each URL resolves</strong> (e.g. <code class="docutils literal notranslate"><span class="pre">curl</span> <span class="pre">-sI</span> <span class="pre">-o</span> <span class="pre">/dev/null</span> <span class="pre">-w</span> <span class="pre">'%{http_code}'</span> <span class="pre">&lt;url&gt;</span></code>) before posting; a 404 in an announcement
+is worse than no link.</p></li>
+</ul>
+</li>
+</ul>
+<p>Before previewing, cross-check the summary against What’s new and the
+<a class="reference internal" href="#update-the-changelog">changelog review</a>. Keep major resource savings and
+required upgrades explicit, even when summarizing fixes as a count.</p>
+<p>Then preview and post:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>dev<span class="w"> </span>release<span class="w"> </span>announce<span class="w"> </span>X.Y.Z<span class="w"> </span>--summary-file<span class="w"> </span>/tmp/release-highlights-X.Y.Z.md<span class="w"> </span>--dry-run
+psynet<span class="w"> </span>dev<span class="w"> </span>release<span class="w"> </span>announce<span class="w"> </span>X.Y.Z<span class="w"> </span>--summary-file<span class="w"> </span>/tmp/release-highlights-X.Y.Z.md<span class="w"> </span>--channel<span class="w"> </span>testing-bot-messages
+psynet<span class="w"> </span>dev<span class="w"> </span>release<span class="w"> </span>announce<span class="w"> </span>X.Y.Z<span class="w"> </span>--summary-file<span class="w"> </span>/tmp/release-highlights-X.Y.Z.md
+</pre></div>
+</div>
+<p>The dry run prints the exact body that would be posted; have the
+release manager check the summary against the CHANGELOG section for
+missing or superfluous bullets. Then post to the
+<code class="docutils literal notranslate"><span class="pre">#testing-bot-messages</span></code> channel, so the release manager can review the
+actual Slack rendering (mrkdwn formatting, block layout)
+before the real announcement; only after that review post to
+<code class="docutils literal notranslate"><span class="pre">#psynet-support</span></code>. The message uses Slack <code class="docutils literal notranslate"><span class="pre">mrkdwn</span></code> syntax (single <code class="docutils literal notranslate"><span class="pre">*</span></code>
+for bold, <code class="docutils literal notranslate"><span class="pre">&lt;URL|label&gt;</span></code> for inline links); the final-release template
+looks like:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*:tada: PsyNet X.Y.Z is out*
+
+• &lt;https://gitlab.com/PsyNetDev/PsyNet/-/releases/vX.Y.Z|Release notes&gt;
+• &lt;https://pypi.org/project/psynet/X.Y.Z/|PyPI&gt;
+• &lt;https://psynetdev.gitlab.io/PsyNet/|Documentation&gt;
+
+Upgrade with `pip install --upgrade psynet`.
+</pre></div>
+</div>
+<p>If you would rather post manually, copy the dry-run output verbatim
+into a message in <code class="docutils literal notranslate"><span class="pre">#psynet-support</span></code>.</p>
+</section>
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="release-candidates.html" rel="prev"><span>Previous</span><b>Release candidates</b></a><a class="next" href="version-reference.html" rel="next"><span>Next</span><b>Version and naming reference</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#update-the-changelog">Update the CHANGELOG</a></li>
+<li><a class="reference internal" href="#bump-the-version">Bump the version</a></li>
+<li><a class="reference internal" href="#update-what-s-new">Update What’s new</a></li>
+<li><a class="reference internal" href="#update-package-translations">Update package translations</a></li>
+<li><a class="reference internal" href="#update-experiment-templates-no-longer-required">Update experiment templates (no longer required)</a></li>
+<li><a class="reference internal" href="#tag-the-release">Tag the release</a></li>
+<li><a class="reference internal" href="#wait-for-ci-to-pass">Wait for CI to pass</a></li>
+<li><a class="reference internal" href="#verify-the-documentation-deployment">Verify the documentation deployment</a></li>
+<li><a class="reference internal" href="#build-and-upload-to-pypi">Build and upload to PyPI</a></li>
+<li><a class="reference internal" href="#create-the-gitlab-release">Create the GitLab release</a><ul>
+<li><a class="reference internal" href="#option-a-gitlab-ui">Option A: GitLab UI</a></li>
+<li><a class="reference internal" href="#option-b-glab-cli">Option B: <code class="docutils literal notranslate"><span class="pre">glab</span></code> CLI</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#announce-the-release-on-slack">Announce the release on Slack</a></li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/developer/skills/release/references/shared-steps.md">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../../../../introduction/index.html">About</a>
+    <a href="../../../../introduction/team.html">Team</a>
+    <a href="../../../../introduction/citing.html">Cite</a>
+    <a href="../../../index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

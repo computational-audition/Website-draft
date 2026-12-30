@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Migrating deployment file selection | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=c601f6da" />
+<script src="../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../_static/site.js" defer></script>
+<script src="../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../genindex.html">
+<link rel="search" title="Search" href="../search.html">
+<link rel="next" title="Upgrading to PsyNet 10" href="psynet_10.html">
+<link rel="prev" title="Upgrading to PsyNet 14" href="upgrading_to_psynet_14.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../learn.html">Learn</a>
+    <a href="../build.html">Build</a>
+    <a href="../run.html">Run</a>
+    <a href="../demos/index.html">Demos</a>
+    <a href="../reference/index.html">Reference</a>
+    <a href="index.html" aria-current="true">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="whats_new/upgrading_deployment_file_selection.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../learn.html">Learn</a><a href="../build.html">Build</a><a href="../run.html">Run</a><a href="../demos/index.html">Demos</a><a href="../reference/index.html">Reference</a><a href="index.html">What's new</a></div>
+  <div><a href="../developer/index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">What's new<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="What's new"><a class="top" href="index.html">What's new</a><p class="caption">PsyNet 15</p><ul>
+      <li><a href="psynet_15.html">PsyNet 15</a></li></ul><p class="caption">PsyNet 14</p><ul>
+      <li><a href="psynet_14.html">PsyNet 14</a></li>
+      <li><a href="upgrading_to_psynet_14.html">Upgrading to PsyNet 14</a></li>
+      <li><a href="#" aria-current="page">Migrating deployment file selection</a></li></ul><p class="caption">Earlier versions</p><ul>
+      <li><a href="psynet_10.html">Upgrading to PsyNet 10</a></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="index.html">What's new</a></nav>
+  <article class="doc" role="main">
+  <section id="migrating-deployment-file-selection">
+<h1>Migrating deployment file selection<a class="headerlink" href="#migrating-deployment-file-selection" title="Link to this heading">¶</a></h1>
+<p>PsyNet now uses <code class="docutils literal notranslate"><span class="pre">deploy.toml</span></code> to decide which experiment files enter local
+debug staging and remote deployment packages. Earlier versions used Git
+visibility and <code class="docutils literal notranslate"><span class="pre">.gitignore</span></code> for this purpose.</p>
+<p>This is a deliberate separation:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">.gitignore</span></code> decides which files Git tracks.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">deploy.toml</span></code> decides which files PsyNet copies.</p></li>
+</ul>
+<section id="create-and-review-the-policy">
+<h2>Create and review the policy<a class="headerlink" href="#create-and-review-the-policy" title="Link to this heading">¶</a></h2>
+<p>Run <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">setup</span></code> or <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">scripts</span> <span class="pre">scaffold</span></code> to create the stock
+<code class="docutils literal notranslate"><span class="pre">deploy.toml</span></code> without overwriting an existing policy. If the experiment’s
+<code class="docutils literal notranslate"><span class="pre">.gitignore</span></code> ignores files that the new <code class="docutils literal notranslate"><span class="pre">deploy.toml</span></code> does not exclude,
+the next debug, test, or deployment command stops once before copying files
+and lists them, because they would now be deployed. Add any that should not
+be deployed to <code class="docutils literal notranslate"><span class="pre">[exclude]</span></code> and rerun. This check only runs if the
+experiment directory has its own <code class="docutils literal notranslate"><span class="pre">.gitignore</span></code>; if your experiment lives
+inside a larger repository and relied on that repository’s <code class="docutils literal notranslate"><span class="pre">.gitignore</span></code>,
+review the preview below yourself.</p>
+<p>Preview the complete deployment plan:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">dallinger deployment-files list</span>
+</pre></div>
+</div>
+<p>This command only prints the files that PsyNet would copy. It does not start or
+deploy the experiment. Check the output for credentials, private data, exports,
+large local files, and generated files. Add anything that should stay local to
+the <code class="docutils literal notranslate"><span class="pre">[exclude]</span></code> section of <code class="docutils literal notranslate"><span class="pre">deploy.toml</span></code>, then run the preview again.</p>
+<p><code class="docutils literal notranslate"><span class="pre">paths</span></code> are root-relative prefixes, <code class="docutils literal notranslate"><span class="pre">names</span></code> are basenames excluded in every
+directory, and <code class="docutils literal notranslate"><span class="pre">suffixes</span></code> are literal filename endings. Git globs and
+negation are not supported, so translate custom <code class="docutils literal notranslate"><span class="pre">.gitignore</span></code> rules
+deliberately instead of copying them verbatim. See Dallinger’s
+<a class="reference external" href="https://github.com/Dallinger/Dallinger/blob/master/docs/source/deploy_toml.rst">deploy.toml guide</a>
+for the complete format.</p>
+</section>
+<section id="remove-old-docker-selection-files">
+<h2>Remove old Docker selection files<a class="headerlink" href="#remove-old-docker-selection-files" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">.dockerignore</span></code> is no longer supported. PsyNet removes recognized generated
+copies, but preserves custom files and stops debug or deployment until their
+rules have been moved to <code class="docutils literal notranslate"><span class="pre">deploy.toml</span></code> and the old file has been removed.</p>
+<p>Generated experiment-local <code class="docutils literal notranslate"><span class="pre">docker/</span></code> helper scripts are also obsolete because
+they bypass the reviewed deployment plan. Replace commands such as
+<code class="docutils literal notranslate"><span class="pre">bash</span> <span class="pre">docker/run</span></code> or <code class="docutils literal notranslate"><span class="pre">bash</span> <span class="pre">docker/psynet</span></code> with:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">psynet debug local</span>
+<span class="go">psynet debug local --docker</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">setup</span> <span class="pre">--docker</span></code> option has been removed. Run <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">setup</span></code>
+first, then choose <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span> <span class="pre">--docker</span></code> when Docker execution is
+needed.</p>
+</section>
+<section id="verify-the-migration">
+<h2>Verify the migration<a class="headerlink" href="#verify-the-migration" title="Link to this heading">¶</a></h2>
+<p>After updating <code class="docutils literal notranslate"><span class="pre">deploy.toml</span></code>:</p>
+<ol class="arabic simple">
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">deployment-files</span> <span class="pre">list</span></code> and inspect the complete output.</p></li>
+<li><p>Confirm that authored experiment files are present.</p></li>
+<li><p>Confirm that credentials, exports, participant data, virtual environments,
+generated local files, and the <code class="docutils literal notranslate"><span class="pre">audit/</span></code> review packet are absent.</p></li>
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span> <span class="pre">local</span></code>.</p></li>
+<li><p>Commit the reviewed <code class="docutils literal notranslate"><span class="pre">deploy.toml</span></code> before a remote deployment.</p></li>
+</ol>
+<p>PsyNet never overwrites an existing <code class="docutils literal notranslate"><span class="pre">deploy.toml</span></code>. If your experiment already
+has one, add <code class="docutils literal notranslate"><span class="pre">audit</span></code>, <code class="docutils literal notranslate"><span class="pre">data</span></code> and <code class="docutils literal notranslate"><span class="pre">.cursor/skills/psynet</span></code> to
+<code class="docutils literal notranslate"><span class="pre">[exclude].paths</span></code> so the local review packet, local data and PsyNet’s Agent
+Skills are not copied into debug staging or the deployment package. Stock
+templates created from this PsyNet version already include these paths.</p>
+<p>Git provenance records the commit and whether deployment-selected files contain
+uncommitted changes. Remote deployments require at least one Git commit; local
+debug and test runs may use a newly initialized repository.</p>
+</section>
+<section id="pregenerated-stimuli">
+<h2>Pregenerated stimuli<a class="headerlink" href="#pregenerated-stimuli" title="Link to this heading">¶</a></h2>
+<p>Git-ignored files under <code class="docutils literal notranslate"><span class="pre">static/</span></code> are deployed unless <code class="docutils literal notranslate"><span class="pre">deploy.toml</span></code>
+excludes them. The stock <code class="docutils literal notranslate"><span class="pre">deploy.toml</span></code> and <code class="docutils literal notranslate"><span class="pre">.gitignore</span></code> still exclude
+<code class="docutils literal notranslate"><span class="pre">static/assets</span></code>, where older PsyNet versions left a link to local asset
+storage (remove it with <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">scripts</span> <span class="pre">prune</span></code>), so files there are not
+tracked or deployed; keep your own files elsewhere in <code class="docutils literal notranslate"><span class="pre">static/</span></code>. The
+deployment plan has a size limit, described in
+<a class="reference internal" href="../deploy/how_deployment_works.html"><span class="doc">How deployment works</span></a>. PsyNet commands apply PsyNet’s default
+limit, but <code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">verify</span></code> run on its own uses Dallinger’s smaller
+default unless you set <code class="docutils literal notranslate"><span class="pre">EXP_MAX_SIZE_MB</span></code>.</p>
+<p>To move stimuli into <code class="docutils literal notranslate"><span class="pre">static/</span></code>, follow step 18 of
+<a class="reference internal" href="upgrading_to_psynet_14.html"><span class="doc">Upgrading to PsyNet 14</span></a> and <a class="reference internal" href="../code/using_stimuli.html"><span class="doc">Using stimuli and media</span></a>.</p>
+</section>
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="upgrading_to_psynet_14.html" rel="prev"><span>Previous</span><b>Upgrading to PsyNet 14</b></a><a class="next" href="psynet_10.html" rel="next"><span>Next</span><b>Upgrading to PsyNet 10</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#create-and-review-the-policy">Create and review the policy</a></li>
+<li><a class="reference internal" href="#remove-old-docker-selection-files">Remove old Docker selection files</a></li>
+<li><a class="reference internal" href="#verify-the-migration">Verify the migration</a></li>
+<li><a class="reference internal" href="#pregenerated-stimuli">Pregenerated stimuli</a></li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/whats_new/upgrading_deployment_file_selection.rst">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../introduction/index.html">About</a>
+    <a href="../introduction/team.html">Team</a>
+    <a href="../introduction/citing.html">Cite</a>
+    <a href="../developer/index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

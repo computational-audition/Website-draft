@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Upgrading to PsyNet 10 | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=c601f6da" />
+<script src="../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../_static/site.js" defer></script>
+<script src="../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../genindex.html">
+<link rel="search" title="Search" href="../search.html">
+<link rel="next" title="Contributing" href="../developer/index.html">
+<link rel="prev" title="Migrating deployment file selection" href="upgrading_deployment_file_selection.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../learn.html">Learn</a>
+    <a href="../build.html">Build</a>
+    <a href="../run.html">Run</a>
+    <a href="../demos/index.html">Demos</a>
+    <a href="../reference/index.html">Reference</a>
+    <a href="index.html" aria-current="true">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="whats_new/psynet_10.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../learn.html">Learn</a><a href="../build.html">Build</a><a href="../run.html">Run</a><a href="../demos/index.html">Demos</a><a href="../reference/index.html">Reference</a><a href="index.html">What's new</a></div>
+  <div><a href="../developer/index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">What's new<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="What's new"><a class="top" href="index.html">What's new</a><p class="caption">PsyNet 15</p><ul>
+      <li><a href="psynet_15.html">PsyNet 15</a></li></ul><p class="caption">PsyNet 14</p><ul>
+      <li><a href="psynet_14.html">PsyNet 14</a></li>
+      <li><a href="upgrading_to_psynet_14.html">Upgrading to PsyNet 14</a></li>
+      <li><a href="upgrading_deployment_file_selection.html">Migrating deployment file selection</a></li></ul><p class="caption">Earlier versions</p><ul>
+      <li><a href="#" aria-current="page">Upgrading to PsyNet 10</a></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="index.html">What's new</a></nav>
+  <article class="doc" role="main">
+  <section id="upgrading-to-psynet-10">
+<h1>Upgrading to PsyNet 10<a class="headerlink" href="#upgrading-to-psynet-10" title="Link to this heading">¶</a></h1>
+<section id="introduction">
+<h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">¶</a></h2>
+<p>PsyNet 10 brings a host of new features. We are excited about what these new features bring,
+but they do necessitate a few changes to experiments implemented with earlier PsyNet versions.
+This guide is intended to help you with that upgrade process.</p>
+</section>
+<section id="accumulating-answers">
+<h2>Accumulating answers<a class="headerlink" href="#accumulating-answers" title="Link to this heading">¶</a></h2>
+<p>PsyNet supports Trials containing multiple Pages. If <code class="docutils literal notranslate"><span class="pre">accumulate_answers</span></code> is set to <code class="docutils literal notranslate"><span class="pre">True</span></code>,
+PsyNet used to accumulate the answers from these Pages into a single list, for example
+<code class="docutils literal notranslate"><span class="pre">[&quot;yes&quot;,</span> <span class="pre">&quot;no&quot;,</span> <span class="pre">&quot;no&quot;]</span></code>. Subsequently we realized that this behavior is quite dangerous for
+data analysis, because it’s easy to forget which page generated which response.
+In PsyNet 10, answers are instead accumulated into dictionaries, for example
+<code class="docutils literal notranslate"><span class="pre">{&quot;color&quot;:</span> <span class="pre">&quot;green&quot;,</span> <span class="pre">&quot;hours&quot;:</span> <span class="pre">23.5}</span></code>. The keys for the dictionaries come from the
+Page labels.</p>
+<p>When exporting data from such Experiments, PsyNet now automatically unpacks
+these answers into separate columns. This means you don’t have to worry about
+unpacking the dictionary representation yourself.</p>
+<section id="action-needed">
+<h3>Action needed<a class="headerlink" href="#action-needed" title="Link to this heading">¶</a></h3>
+<p>Action is only needed if your experiment uses answer accumulation
+(i.e. you have <code class="docutils literal notranslate"><span class="pre">accumulate_answers</span> <span class="pre">=</span> <span class="pre">True</span></code> in one of your Trial classes).
+If so:</p>
+<ul class="simple">
+<li><p>Check any code that refers to Trial answers
+(e.g. <code class="docutils literal notranslate"><span class="pre">participant.answer</span></code> or <code class="docutils literal notranslate"><span class="pre">trial.answer</span></code>),
+and make any necessary updates for the new dictionary representation.</p></li>
+<li><p>Update your analysis code to account for the new export format;
+instead of unpacking the list, each element of the answer should already
+be present as different columns in your CSV file.</p></li>
+</ul>
+</section>
+</section>
+<section id="s3-and-asset-management">
+<h2>S3 and asset management<a class="headerlink" href="#s3-and-asset-management" title="Link to this heading">¶</a></h2>
+<p>Previous PsyNet versions required experimenters to rely on Amazon S3 storage for managing media files.
+They were expected to use various functions to interact with S3 manually,
+doing things like managing S3 access permissions, creating buckets, uploading to S3, and so on.
+This made it difficult to generalize a particular experiment implementation to other storage
+back-ends, or to run such experiments without Internet access (e.g. in the context of field research).</p>
+<p>PsyNet 10 incorporates a much more sophisticated approach to media management. There is a new
+database-backed object hierarchy based on the <a class="reference internal" href="../reference/api/asset.html#psynet.asset.Asset" title="psynet.asset.Asset"><code class="xref py py-class docutils literal notranslate"><span class="pre">Asset</span></code></a> class, where each
+media file is represented as an Asset object that is linked to the database.
+Different storage backends are then represented by different subclasses of the
+<a class="reference internal" href="../reference/api/asset.html#psynet.asset.AssetStorage" title="psynet.asset.AssetStorage"><code class="xref py py-class docutils literal notranslate"><span class="pre">AssetStorage</span></code></a> class.
+Now when the experimenter manipulates media files, they do not have to worry about things like S3 permissions,
+file naming, anonymization, linking response data to uploaded media files, and so on.
+They can simply write things like <code class="docutils literal notranslate"><span class="pre">asset.deposit()</span></code> and everything will be managed for them.
+Switching between different storage back-ends (e.g. from S3 to local storage) can be achieved
+just by changing a single line of code in the Experiment class.</p>
+<section id="id1">
+<h3>Action needed<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
+<p>If your experiments have any explicit interaction with S3 (which normally means calling PsyNet
+functions with <code class="docutils literal notranslate"><span class="pre">s3</span></code> in the name), then this code will probably throw an error because those
+PsyNet functions no longer exist. If you really want to keep this code the same for now,
+you can get the source code for these old functions by going to the latest v9.x.x version of PsyNet,
+and copy this into your Experiment file. However, it is recommend that you instead embrace the new
+Asset management system when you upgrade your experiment.</p>
+<p>The best way to move forward here is to first read the new Asset documentation chapter.
+Once you have read this, look for the PsyNet demo that matches closest to your current situation.
+This is likely to be the <code class="docutils literal notranslate"><span class="pre">static_audio</span></code> paradigm, which covers both pre-generated assets and
+assets recorded during the experiment.</p>
+<p>Note: Audio Imitation Chain experiments should not need any upgrading, as far as I can tell.</p>
+</section>
+</section>
+<section id="static-versus-chain-experiments">
+<h2>Static versus Chain experiments<a class="headerlink" href="#static-versus-chain-experiments" title="Link to this heading">¶</a></h2>
+<p>PsyNet 10 consolidates the underlying implementation for Static experiments and Chain experiments
+into a common code-base. As a result, Chain experiments can now access various features that
+were originally only available in Static experiments, such as blocked designs and stimulus pre-generation.</p>
+<p>The former implementation of Static experiments was rather complicated. One had to implement so-called
+StimulusSpecs and StimulusVersionSpecs, which PsyNet compiled under the hood into Stimulus
+and Stimulus Version objects which were stored in the database.
+PsyNet 10 massively streamlines this procedure.
+There is now no longer such thing as a Stimulus or a Stimulus Version; one just uses Nodes instead.
+Moreover, the way for predefining experiment structure is now homogenized between Static and Chain experiments.
+Rather than defining Stimulus Sets (for Static experiments)
+or defining <code class="docutils literal notranslate"><span class="pre">balance_across_networks</span></code> constructs (for Chain experiments),
+one now just provides a simple list of Nodes to the trial maker,
+with these Nodes defining e.g. the initial set of stimuli or the starting states of the chain networks.</p>
+<section id="id2">
+<h3>Action needed<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<section id="stimulus-sets">
+<h4>Stimulus sets<a class="headerlink" href="#stimulus-sets" title="Link to this heading">¶</a></h4>
+<p>Instead of passing a list of Stimulus Specs to the <code class="docutils literal notranslate"><span class="pre">stimulus_set</span></code> argument of the Trial Maker,
+you should now pass a list of Nodes to the <code class="docutils literal notranslate"><span class="pre">nodes</span></code> argument of the Trial Maker.
+See the <code class="docutils literal notranslate"><span class="pre">static</span></code> demo for an example.</p>
+</section>
+<section id="stimulus-versions">
+<h4>Stimulus versions<a class="headerlink" href="#stimulus-versions" title="Link to this heading">¶</a></h4>
+<p>Experiments using Stimulus Versions need to be reorganized.
+The standard solution is to turn each Stimulus Version into a Node.
+This has subtle implications for the balancing; previously balancing only
+controlled the accumulation of Trials across Stimuli, not across Stimulus Versions.
+This shouldn’t matter much for most people.</p>
+</section>
+<section id="accessing-stimuli-within-trials">
+<h4>Accessing stimuli within trials<a class="headerlink" href="#accessing-stimuli-within-trials" title="Link to this heading">¶</a></h4>
+<p>Some people’s experiments access the <code class="docutils literal notranslate"><span class="pre">stimulus</span></code> object within trial methods, for example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">show_trial</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">experiment</span><span class="p">,</span> <span class="n">participant</span><span class="p">):</span>
+    <span class="n">the_rule</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stimulus</span><span class="o">.</span><span class="n">definition</span><span class="p">[</span><span class="s2">"rule"</span><span class="p">]</span>
+    <span class="o">...</span>
+</pre></div>
+</div>
+<p>In such cases you should replace <code class="docutils literal notranslate"><span class="pre">stimulus</span></code> with <code class="docutils literal notranslate"><span class="pre">node</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">show_trial</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">experiment</span><span class="p">,</span> <span class="n">participant</span><span class="p">):</span>
+    <span class="n">the_rule</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">node</span><span class="o">.</span><span class="n">definition</span><span class="p">[</span><span class="s2">"rule"</span><span class="p">]</span>
+    <span class="o">...</span>
+</pre></div>
+</div>
+<p>More generally, it’s a good idea to do a full-text search for <code class="docutils literal notranslate"><span class="pre">stimulus</span></code> throughout your code base
+to find cases where it ought to be replaced with <code class="docutils literal notranslate"><span class="pre">node</span></code>.</p>
+</section>
+<section id="assets">
+<h4>Assets<a class="headerlink" href="#assets" title="Link to this heading">¶</a></h4>
+<p>Old PsyNet experiments that use Stimuli with media (e.g. audio files) need to be updated
+to use the new PsyNet asset management system. The best way to do this is to read the new
+<code class="docutils literal notranslate"><span class="pre">Asset</span></code> documentation, and then explore the <code class="docutils literal notranslate"><span class="pre">static_audio</span></code> demo to see how assets are managed there.
+It should be rather straightforward to update your code to follow this model.</p>
+</section>
+<section id="trial-makers">
+<h4>Trial Makers<a class="headerlink" href="#trial-makers" title="Link to this heading">¶</a></h4>
+<p>The built-in arguments for Trial Makers have been updated slightly and pre-existing code is likely to
+throw an error. Don’t worry, the fixes are very minor.</p>
+<ul class="simple">
+<li><p>Some changes involve renaming <code class="docutils literal notranslate"><span class="pre">stimulus</span></code> to <code class="docutils literal notranslate"><span class="pre">node</span></code>.</p></li>
+<li><p>Others involve replacing <code class="docutils literal notranslate"><span class="pre">num_</span></code> with <code class="docutils literal notranslate"><span class="pre">n_</span></code>.</p></li>
+<li><p>There is a new argument called
+<code class="docutils literal notranslate"><span class="pre">expected_trials_per_participant</span></code>, which is different from <code class="docutils literal notranslate"><span class="pre">max_trials_per_participant</span></code>;
+the former is used for estimating experiment duration, whereas the latter is used as a rule
+for determining when the participant stops receiving trials from the Trial Maker.</p></li>
+<li><p>The old way of assigning participants to participant groups was to override the
+<code class="docutils literal notranslate"><span class="pre">choose_participant_group</span></code> method of the Trial Maker.
+The new way is to provide a function to the Trial Maker’s <code class="docutils literal notranslate"><span class="pre">choose_participant_group</span> <span class="pre">argument</span></code>,
+a function which takes one argument (<code class="docutils literal notranslate"><span class="pre">participant</span></code>) and returns the chosen participant group.</p></li>
+</ul>
+<p>To find the up-to-date list of Trial Maker arguments, use the autocomplete function of your IDE,
+or visit the documentation for <a class="reference internal" href="../reference/api/trial/chain.html#psynet.trial.chain.ChainTrialMaker" title="psynet.trial.chain.ChainTrialMaker"><code class="xref py py-class docutils literal notranslate"><span class="pre">ChainTrialMaker</span></code></a>
+or <a class="reference internal" href="../reference/api/trial/static.html#psynet.trial.static.StaticTrialMaker" title="psynet.trial.static.StaticTrialMaker"><code class="xref py py-class docutils literal notranslate"><span class="pre">StaticTrialMaker</span></code></a> depending on what’s appropriate.</p>
+</section>
+<section id="initializing-chain-experiments">
+<h4>Initializing chain experiments<a class="headerlink" href="#initializing-chain-experiments" title="Link to this heading">¶</a></h4>
+<p>Previously Chain experiments would initialize their chains using code like the following:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">CustomNetwork</span><span class="p">(</span><span class="n">AudioGibbsNetwork</span><span class="p">):</span>
+    <span class="o">...</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">make_definition</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"target"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">balance_across_networks</span><span class="p">(</span><span class="n">TARGETS</span><span class="p">)}</span>
+</pre></div>
+</div>
+<p>In PsyNet 10, networks are instead initialized by passing an optional list of Nodes
+to the <code class="docutils literal notranslate"><span class="pre">start_nodes</span></code> argument of the Trial Maker. For example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">start_nodes</span><span class="o">=</span><span class="k">lambda</span><span class="p">:</span> <span class="p">[</span><span class="n">CustomNode</span><span class="p">(</span><span class="n">context</span><span class="o">=</span><span class="p">{</span><span class="s2">"target"</span><span class="p">:</span> <span class="n">target</span><span class="p">})</span> <span class="k">for</span> <span class="n">target</span> <span class="ow">in</span> <span class="n">TARGETS</span><span class="p">],</span>
+</pre></div>
+</div>
+<p>This new approach is much more flexible, and moreover allows the experimenter to provide assets
+for initializing those chains.</p>
+</section>
+</section>
+</section>
+<section id="custom-network-classes">
+<h2>Custom network classes<a class="headerlink" href="#custom-network-classes" title="Link to this heading">¶</a></h2>
+<p>Implementing Chain experiments used to involve implementing custom Network classes, for example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">CustomNetwork</span><span class="p">(</span><span class="n">AudioGibbsNetwork</span><span class="p">):</span>
+    <span class="n">synth_function_location</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"module_name"</span><span class="p">:</span> <span class="s2">"custom_synth"</span><span class="p">,</span>
+        <span class="s2">"function_name"</span><span class="p">:</span> <span class="s2">"synth_stimulus"</span><span class="p">,</span>
+    <span class="p">}</span>
+
+    <span class="n">s3_bucket</span> <span class="o">=</span> <span class="s2">"audio-gibbs-demo"</span>
+    <span class="n">vector_length</span> <span class="o">=</span> <span class="n">DIMENSIONS</span>
+    <span class="n">vector_ranges</span> <span class="o">=</span> <span class="p">[</span><span class="n">RANGE</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">DIMENSIONS</span><span class="p">)]</span>
+    <span class="n">granularity</span> <span class="o">=</span> <span class="n">GRANULARITY</span>
+
+    <span class="n">n_jobs</span> <span class="o">=</span> <span class="mi">8</span>  <span class="c1"># &lt;--- Parallelizes stimulus synthesis into 8 parallel processes at each worker node</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">make_definition</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"target"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">balance_across_networks</span><span class="p">(</span><span class="n">TARGETS</span><span class="p">)}</span>
+</pre></div>
+</div>
+<p>This process has now been streamlined to avoid the need to define a custom Network class.
+Instead all relevant parameters have been migrated to the custom Node class.
+For example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">CustomNode</span><span class="p">(</span><span class="n">AudioGibbsNode</span><span class="p">):</span>
+    <span class="n">vector_length</span> <span class="o">=</span> <span class="n">DIMENSIONS</span>
+    <span class="n">vector_ranges</span> <span class="o">=</span> <span class="p">[</span><span class="n">RANGE</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">DIMENSIONS</span><span class="p">)]</span>
+    <span class="n">granularity</span> <span class="o">=</span> <span class="n">GRANULARITY</span>
+    <span class="n">n_jobs</span> <span class="o">=</span> <span class="mi">8</span>  <span class="c1"># &lt;--- Parallelizes stimulus synthesis into 8 parallel processes at each worker node</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">synth_function</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vector</span><span class="p">,</span> <span class="n">output_path</span><span class="p">):</span>
+        <span class="n">custom_synth</span><span class="o">.</span><span class="n">synth_stimulus</span><span class="p">(</span><span class="n">vector</span><span class="p">,</span> <span class="n">output_path</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Note that in this particular case (Audio Gibbs) there are several other changes too that have
+streamlined the definition of the Custom Node class. They’re covered in other parts of this documentation.</p>
+<section id="id3">
+<h3>Action needed<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<p>If you have a Chain experiment you will need to migrate most elements from your custom Network class
+to your custom Node class. The precise migration required depends on which paradigm you are using.
+Look at the corresponding PsyNet demo for guidance here.</p>
+</section>
+</section>
+<section id="audio-gibbs-experiments">
+<h2>Audio Gibbs experiments<a class="headerlink" href="#audio-gibbs-experiments" title="Link to this heading">¶</a></h2>
+<p>In addition to the changes noted above, the Audio Gibbs pattern now has a simplified mechanism
+for specifying the synthesis function. Instead of this Network attribute:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">CustomNetwork</span><span class="p">(</span><span class="n">AudioGibbsNetwork</span><span class="p">):</span>
+    <span class="n">synth_function_location</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"module_name"</span><span class="p">:</span> <span class="s2">"custom_synth"</span><span class="p">,</span>
+        <span class="s2">"function_name"</span><span class="p">:</span> <span class="s2">"synth_stimulus"</span><span class="p">,</span>
+    <span class="p">}</span>
+</pre></div>
+</div>
+<p>We now have this Node attribute:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">CustomNode</span><span class="p">(</span><span class="n">AudioGibbsNode</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">synth_function</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vector</span><span class="p">,</span> <span class="n">output_path</span><span class="p">):</span>
+        <span class="n">custom_synth</span><span class="o">.</span><span class="n">synth_stimulus</span><span class="p">(</span><span class="n">vector</span><span class="p">,</span> <span class="n">output_path</span><span class="p">)</span>
+</pre></div>
+</div>
+<section id="id4">
+<h3>Action needed<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<p>If you have an Audio Gibbs experiment you need to update your synthesis function specfication
+to match the pattern described above.</p>
+</section>
+</section>
+<section id="sources">
+<h2>Sources<a class="headerlink" href="#sources" title="Link to this heading">¶</a></h2>
+<p>Former PsyNet versions had the concept of Sources.
+Sources were used as the starting point for chains in paradigms such as Serial Reproduction
+and Gibbs Sampling with People.
+We have now streamlined the syntax for such experiments and eliminated the need for Sources,
+subsuming their function under the Node class.</p>
+<section id="id5">
+<h3>Action needed<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<p>This change should not impact most people’s Experiment code. It may impact your analysis code,
+depending on how it is implemented, but quite possibly not.</p>
+</section>
+</section>
+<section id="prepare-trial">
+<h2><code class="docutils literal notranslate"><span class="pre">prepare_trial</span></code><a class="headerlink" href="#prepare-trial" title="Link to this heading">¶</a></h2>
+<p>There is a Trial Maker method called <code class="docutils literal notranslate"><span class="pre">prepare_trial</span></code> which is responsible for preparing the
+next trial that the participant receives. Originally this method was expected to return
+either a Trial object or <code class="docutils literal notranslate"><span class="pre">None</span></code>, with the latter signifying that the Trial Maker should terminate.
+The signature of this method has now changed; it’s now expected to return a tuple where the first
+element is the Trial object, as before, with <code class="docutils literal notranslate"><span class="pre">None</span></code> if no Trial is found, and the second element
+being a string taking one of three values: “available”, “wait”, and “exit”.</p>
+<p>Most experiments do not touch the <code class="docutils literal notranslate"><span class="pre">prepare_trial</span></code> method. However, experiments that do override it
+need to be updated for PsyNet 10. For example, one’s original code might look like this:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">prepare_trial</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">experiment</span><span class="p">,</span> <span class="n">participant</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">participant</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">has</span><span class="p">(</span><span class="s2">"expire"</span><span class="p">):</span>  <span class="c1"># finish the game</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Ending game"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">prepare_trial</span><span class="p">(</span><span class="n">experiment</span><span class="p">,</span> <span class="n">participant</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Such code should be updated to this:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">prepare_trial</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">experiment</span><span class="p">,</span> <span class="n">participant</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">participant</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">has</span><span class="p">(</span><span class="s2">"expire"</span><span class="p">):</span>  <span class="c1"># finish the game</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Ending game"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"exit"</span>
+    <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">prepare_trial</span><span class="p">(</span><span class="n">experiment</span><span class="p">,</span> <span class="n">participant</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="accessing-trials">
+<h2>Accessing trials<a class="headerlink" href="#accessing-trials" title="Link to this heading">¶</a></h2>
+<p>Previously it was possible to access an object’s trials by writing
+<code class="docutils literal notranslate"><span class="pre">network.trials</span></code>, <code class="docutils literal notranslate"><span class="pre">node.trials</span></code>, or <code class="docutils literal notranslate"><span class="pre">participant.trials</span></code>.
+We have moved on from this nomenclature because (partly for historic reasons)
+it was not always clear whether the returned list included failed trials or not.
+These attributes have now been replaced with the following:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">.all_trials</span></code> - returns all trials owned by the object;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.alive_trials</span></code> - returns all non-failed trials owned by the object;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.failed_trials</span></code> - returns all failed trials owned by the object.</p></li>
+</ul>
+<section id="id6">
+<h3>Action needed<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<p>Replace all occurrences of <code class="docutils literal notranslate"><span class="pre">.trials</span></code> with one of the three attributes listed above.</p>
+</section>
+</section>
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="upgrading_deployment_file_selection.html" rel="prev"><span>Previous</span><b>Migrating deployment file selection</b></a><a class="next" href="../developer/index.html" rel="next"><span>Next</span><b>Contributing</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#introduction">Introduction</a></li>
+<li><a class="reference internal" href="#accumulating-answers">Accumulating answers</a><ul>
+<li><a class="reference internal" href="#action-needed">Action needed</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#s3-and-asset-management">S3 and asset management</a><ul>
+<li><a class="reference internal" href="#id1">Action needed</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#static-versus-chain-experiments">Static versus Chain experiments</a><ul>
+<li><a class="reference internal" href="#id2">Action needed</a><ul>
+<li><a class="reference internal" href="#stimulus-sets">Stimulus sets</a></li>
+<li><a class="reference internal" href="#stimulus-versions">Stimulus versions</a></li>
+<li><a class="reference internal" href="#accessing-stimuli-within-trials">Accessing stimuli within trials</a></li>
+<li><a class="reference internal" href="#assets">Assets</a></li>
+<li><a class="reference internal" href="#trial-makers">Trial Makers</a></li>
+<li><a class="reference internal" href="#initializing-chain-experiments">Initializing chain experiments</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#custom-network-classes">Custom network classes</a><ul>
+<li><a class="reference internal" href="#id3">Action needed</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#audio-gibbs-experiments">Audio Gibbs experiments</a><ul>
+<li><a class="reference internal" href="#id4">Action needed</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#sources">Sources</a><ul>
+<li><a class="reference internal" href="#id5">Action needed</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#prepare-trial"><code class="docutils literal notranslate"><span class="pre">prepare_trial</span></code></a></li>
+<li><a class="reference internal" href="#accessing-trials">Accessing trials</a><ul>
+<li><a class="reference internal" href="#id6">Action needed</a></li>
+</ul>
+</li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/whats_new/psynet_10.rst">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../introduction/index.html">About</a>
+    <a href="../introduction/team.html">Team</a>
+    <a href="../introduction/citing.html">Cite</a>
+    <a href="../developer/index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

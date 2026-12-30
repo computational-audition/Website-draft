@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Running a study &#8212; PsyNet documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/demo_carousel.css?v=9d2f2d60" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=501727f4" />
+  
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=eef4a3d2"></script>
+    <script src="../_static/tabs.js?v=3ee01567"></script>
+    <script src="../_static/js/demo_carousel.js?v=30ba205a"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'deploy/running_a_study';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/js/custom.js?v=ca86d9ac"></script>
+    <link rel="icon" href="../_static/psynet.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Choosing a recruiter" href="recruiters/index.html" />
+    <link rel="prev" title="Setting up a server" href="setting_up_a_server.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">PsyNet documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="how_deployment_works.html">How deployment works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="setting_up_a_server.html">Setting up a server</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Running a study</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="recruiters/index.html">Choosing a recruiter</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="recruiters/prolific.html">Prolific</a></li>
+<li class="toctree-l2"><a class="reference internal" href="recruiters/cint.html">CINT (Lucid)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="recruiters/lab_recruiter.html">Lab Recruiter</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="reference/index.html">Deployment reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference/ssh_server.html">SSH servers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/aws_automatic_provisioning.html">AWS automatic provisioning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/manual_server_setup.html">Manual server setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/deploy_tokens.html">Deploy tokens</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/deploy_from_archive.html">Deploying from archive</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/ad_page.html">The ad page</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/deployment_monitor.html">Deployment monitor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/errors.html">Error logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/setting_up_slack.html">Setting up Slack notifications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/troubleshooting.html">Troubleshooting deployments</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Deploying experiments</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Running a study</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="running-a-study">
+<h1>Running a study<a class="headerlink" href="#running-a-study" title="Link to this heading">#</a></h1>
+<p>The steps below take an experiment that already runs locally through to
+real data collection and teardown. They assume you have a server
+registered with Dallinger (see <a class="reference internal" href="setting_up_a_server.html"><span class="doc">Setting up a server</span></a>).
+Prolific is the worked example; CINT and Lab Recruiter differ in the
+recruiter-specific steps, which are covered in their guides
+(<a class="reference internal" href="recruiters/cint.html"><span class="doc">CINT (Lucid)</span></a>, <a class="reference internal" href="recruiters/lab_recruiter.html"><span class="doc">Lab Recruiter</span></a>).</p>
+<section id="before-launch">
+<h2>Before launch<a class="headerlink" href="#before-launch" title="Link to this heading">#</a></h2>
+<section id="test-the-experiment">
+<span id="testing-within-the-group"></span><span id="lab-deployment-test"></span><h3>Test the experiment<a class="headerlink" href="#test-the-experiment" title="Link to this heading">#</a></h3>
+<p>Test in the same order the experiment will be deployed:</p>
+<ol class="arabic">
+<li><p>Take the experiment yourself as a participant, checking the
+instructions, the time each part takes, and edge cases:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>debug<span class="w"> </span><span class="nb">local</span>
+</pre></div>
+</div>
+</li>
+<li><p>Run the automated bot tests (see <a class="reference internal" href="../test/backend.html"><span class="doc">Testing back-end logic</span></a>):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span><span class="nb">test</span><span class="w"> </span><span class="nb">local</span>
+</pre></div>
+</div>
+<p>Add <code class="docutils literal notranslate"><span class="pre">--n-bots</span> <span class="pre">3</span> <span class="pre">--parallel</span></code> to check that several participants can
+run at once.</p>
+</li>
+<li><p>Run the experiment in Docker locally, so that missing dependencies show
+up before you reach the server:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>debug<span class="w"> </span><span class="nb">local</span><span class="w"> </span>--docker
+</pre></div>
+</div>
+</li>
+<li><p>If the experiment has an audit (see <a class="reference internal" href="../test/audits.html"><span class="doc">Audits</span></a>), review it
+with <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">audit</span> <span class="pre">serve</span> <span class="pre">--render</span></code>.</p></li>
+<li><p>Pilot the experiment on your server (see <a class="reference internal" href="#pilot">Pilot</a>).</p></li>
+</ol>
+</section>
+<section id="check-the-code-and-dependencies">
+<h3>Check the code and dependencies<a class="headerlink" href="#check-the-code-and-dependencies" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>The experiment must be in a Git repository with at least one commit.
+PsyNet records the deployed commit, whether any deployed file had
+uncommitted changes, and the names of up to 20 such files.
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">export</span></code> compares them with your checkout later, so commit
+everything before you deploy and push to your remote.
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">deploy</span> <span class="pre">ssh</span></code> lists any deployed files with uncommitted changes
+and, in a terminal, asks whether to deploy them anyway (the default is no,
+which cancels the deployment). Without a terminal it only warns.</p></li>
+<li><p>The PsyNet and Dallinger versions you tested locally must match their
+pins. Each package’s exact pin in <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code> (<code class="docutils literal notranslate"><span class="pre">==</span></code> or a Git
+commit or release tag) takes precedence; otherwise its pin in
+<code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code> is used, which is where Dallinger is usually pinned.
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">deploy</span> <span class="pre">ssh</span></code>, <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">ssh</span></code> and
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">performance-test</span> <span class="pre">ssh</span></code> check both
+packages and stop if they differ; <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">ssh</span> <span class="pre">--use-local-psynet</span></code>
+and <code class="docutils literal notranslate"><span class="pre">--use-local-dallinger</span></code> skip the check for that package. If you change
+<code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code>, regenerate and commit <code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code> with
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">generate-constraints</span></code>, then reinstall with <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">setup</span></code>.
+Remote deployment refuses to start while a generated <code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code>
+is out of date with <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code>. See
+<a class="reference internal" href="../code/project/dependencies.html"><span class="doc">Managing dependencies</span></a>.</p></li>
+<li><p>Remote deployment refuses to start while the experiment contains
+<code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">TODO</span></code> or <code class="docutils literal notranslate"><span class="pre">//</span> <span class="pre">TODO</span></code> comments in <code class="docutils literal notranslate"><span class="pre">.py</span></code>, <code class="docutils literal notranslate"><span class="pre">.html</span></code> or <code class="docutils literal notranslate"><span class="pre">.js</span></code>
+files. Resolve them, or set <code class="docutils literal notranslate"><span class="pre">SKIP_TODO_CHECK=1</span></code>.</p></li>
+<li><p>Heroku deploys with <code class="docutils literal notranslate"><span class="pre">--docker</span></code> push the image to a registry, so
+<code class="docutils literal notranslate"><span class="pre">docker_image_base_name</span></code> must be set in <code class="docutils literal notranslate"><span class="pre">config.txt</span></code> or
+<code class="docutils literal notranslate"><span class="pre">~/.dallingerconfig</span></code> and name a registry or namespace, for example
+<code class="docutils literal notranslate"><span class="pre">ghcr.io/&lt;github-user&gt;/&lt;experiment&gt;</span></code>. SSH deploys don’t need it (see
+<a class="reference internal" href="setting_up_a_server.html"><span class="doc">Setting up a server</span></a>).</p></li>
+</ul>
+</section>
+<section id="consent">
+<h3>Consent<a class="headerlink" href="#consent" title="Link to this heading">#</a></h3>
+<p>The timeline must contain a consent page, or <code class="docutils literal notranslate"><span class="pre">NoConsent</span></code> if it needs
+none; deployment fails without one.
+Some recruiters require a particular consent (CINT requires
+<code class="docutils literal notranslate"><span class="pre">LucidConsent</span></code>). The built-in consent forms name the institutions they
+were written for. Unless your study is covered by one of those approvals,
+use a consent page with your own ethics-approved text (see
+<a class="reference internal" href="../code/participants/consent.html"><span class="doc">Consent</span></a>).</p>
+</section>
+<section id="time-estimate-and-payment">
+<h3>Time estimate and payment<a class="headerlink" href="#time-estimate-and-payment" title="Link to this heading">#</a></h3>
+<p>Set <code class="docutils literal notranslate"><span class="pre">wage_per_hour</span></code> and give every page a realistic <code class="docutils literal notranslate"><span class="pre">time_estimate</span></code>,
+then run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>estimate
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Estimated maximum reward for participant: £5.0.
+Estimated time to complete experiment: 10 min 0 sec.
+</pre></div>
+</div>
+<p>The estimate follows the longest route through the timeline and ignores
+performance rewards. Check it against real timings from your own run and
+the pilot. If the real duration differs by more than about 30%, adjust the
+<code class="docutils literal notranslate"><span class="pre">time_estimate</span></code> values. Use the estimated reward as <code class="docutils literal notranslate"><span class="pre">base_payment</span></code>,
+or less if some successful routes through the timeline are shorter, and
+the estimated duration as the recruiter’s completion time (for
+Prolific, <code class="docutils literal notranslate"><span class="pre">prolific_estimated_completion_minutes</span></code>). How PsyNet computes
+the bonus on top of <code class="docutils literal notranslate"><span class="pre">base_payment</span></code>, and the per-participant and
+per-experiment payment limits, are described in
+<a class="reference internal" href="../code/participants/payment.html"><span class="doc">Payment</span></a>. The usual <code class="docutils literal notranslate"><span class="pre">wage_per_hour</span></code> for each
+recruiter is in its guide; for Prolific see
+<a class="reference internal" href="recruiters/prolific.html"><span class="doc">Prolific</span></a>.</p>
+<div class="lab-note admonition">
+<p class="admonition-title">In a lab</p>
+<p>Agree the payment strategy and total budget with your lab before
+launching. If the lab shares a Prolific workspace, ask the
+administrator to add funds if the balance does not cover the study.</p>
+</div>
+</section>
+<section id="title-and-description">
+<h3>Title and description<a class="headerlink" href="#title-and-description" title="Link to this heading">#</a></h3>
+<p>Set <code class="docutils literal notranslate"><span class="pre">title</span></code> and <code class="docutils literal notranslate"><span class="pre">description</span></code> in <code class="docutils literal notranslate"><span class="pre">config.txt</span></code> or the experiment’s
+<code class="docutils literal notranslate"><span class="pre">config</span></code> dictionary (see <a class="reference internal" href="../reference/configuration.html"><span class="doc">Configuration</span></a>). The title is
+limited to 128 characters. Mention the requirements participants must meet
+before they start: a Chrome browser, headphones or a microphone if
+needed, and the approximate duration. In the description, say briefly what
+the task involves and how you pay participants who do not finish, for
+example after a failed pre-screening task or a technical error.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>title = Check recorded texts (Chrome browser, headphones required, ~10–15 mins)
+description = In this experiment you will hear spoken sentences and judge
+    the quality of their transcript. You are paid in proportion to how far
+    you get through the experiment.
+</pre></div>
+</div>
+<p>Whether to put the payment in the title depends on the recruiter: do so on
+Prolific, not on CINT.</p>
+</section>
+<section id="recruiter-settings">
+<h3>Recruiter settings<a class="headerlink" href="#recruiter-settings" title="Link to this heading">#</a></h3>
+<p>Choose the recruiter (see <a class="reference internal" href="recruiters/index.html"><span class="doc">Choosing a recruiter</span></a>) and complete
+its setup, including credentials in <code class="docutils literal notranslate"><span class="pre">~/.dallingerconfig</span></code>,
+qualifications, and recruiter-specific configuration keys. For Prolific,
+see <a class="reference internal" href="recruiters/prolific.html"><span class="doc">Prolific</span></a>.</p>
+</section>
+<section id="storage">
+<span id="id1"></span><h3>Storage<a class="headerlink" href="#storage" title="Link to this heading">#</a></h3>
+<p>Experiments with assets need a deployment-ready storage backend: local
+storage on the server or S3. <code class="docutils literal notranslate"><span class="pre">DebugStorage</span></code> is only for local
+development. See <a class="reference internal" href="../code/trials/assets.html"><span class="doc">Managing assets</span></a>.</p>
+</section>
+<section id="translations">
+<h3>Translations<a class="headerlink" href="#translations" title="Link to this heading">#</a></h3>
+<p>If the experiment runs in other languages, set <code class="docutils literal notranslate"><span class="pre">locale</span></code>, generate the
+translations with <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">translate</span></code>, and review the translated
+experiment before recruiting. See
+<a class="reference internal" href="../code/participants/internationalization.html"><span class="doc">Internationalization</span></a>.</p>
+</section>
+</section>
+<section id="pilot">
+<h2>Pilot<a class="headerlink" href="#pilot" title="Link to this heading">#</a></h2>
+<p>Pilot the experiment on the server with the <code class="docutils literal notranslate"><span class="pre">generic</span></code> recruiter, which
+creates no study on any recruitment platform. Prolific has no sandbox
+mode, so this is the way to try the deployed experiment without
+recruiting. Set the recruiter in <code class="docutils literal notranslate"><span class="pre">config.txt</span></code>:</p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="k">[Config]</span>
+<span class="na">recruiter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">generic</span>
+</pre></div>
+</div>
+<p>Shorten the experiment if that makes piloting easier (for example fewer
+trials), then launch a debug deployment:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>debug<span class="w"> </span>ssh<span class="w"> </span>--app<span class="w"> </span>my-study-pilot<span class="w"> </span>--server<span class="w"> </span>your-server.example.org
+</pre></div>
+</div>
+<p>The experiment is available at
+<code class="docutils literal notranslate"><span class="pre">https://my-study-pilot.your-server.example.org</span></code> within a minute or two.
+The command ends with a <em>Ready</em> summary whose <em>Participant link</em> is the
+single recruitment link; take the experiment
+through it yourself and send it to a few colleagues. Check:</p>
+<ul class="simple">
+<li><p>the median completion time against your estimate;</p></li>
+<li><p>that the experiment ends automatically for every route through it;</p></li>
+<li><p>that the server stays responsive with several participants at once,
+and that heavy synthesis or analysis steps run fast enough;</p></li>
+<li><p>that your analysis scripts work on the pilot data (export it as
+described in <a class="reference internal" href="#export">Export</a>).</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span></code> deployments do not send Slack notifications. Remove the pilot when you are done:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>destroy<span class="w"> </span>ssh<span class="w"> </span>--app<span class="w"> </span>my-study-pilot<span class="w"> </span>--server<span class="w"> </span>your-server.example.org
+</pre></div>
+</div>
+</section>
+<section id="launch">
+<span id="lab-deployment-actual-deployment"></span><h2>Launch<a class="headerlink" href="#launch" title="Link to this heading">#</a></h2>
+<p>Restore the full version of the experiment if you shortened it, set the
+live recruiter, and commit:</p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="k">[Config]</span>
+<span class="na">recruiter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">prolific</span>
+</pre></div>
+</div>
+<p>For CINT, <code class="docutils literal notranslate"><span class="pre">get_lucid_settings()</span></code> sets the recruiter; for Lab Recruiter,
+use <code class="docutils literal notranslate"><span class="pre">lab-recruiter</span></code>.</p>
+<p>If your server is only reachable over a VPN, connect to it. Then deploy
+from the experiment directory:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>deploy<span class="w"> </span>ssh<span class="w"> </span>--app<span class="w"> </span>my-study<span class="w"> </span>--server<span class="w"> </span>your-server.example.org
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">--app</span></code> becomes the first part of the participant URL
+(<code class="docutils literal notranslate"><span class="pre">https://my-study.your-server.example.org</span></code>), so use up to 63 lowercase
+letters, digits and hyphens, not starting or ending with a hyphen. If your DNS record only publishes a fixed list of
+subdomains, the app name must be one of them. Several experiments can run
+on one server with different app names. Without <code class="docutils literal notranslate"><span class="pre">--app</span></code>, PsyNet offers
+the experiment directory’s name, made lowercase with hyphens, and adds
+<code class="docutils literal notranslate"><span class="pre">-2</span></code>, <code class="docutils literal notranslate"><span class="pre">-3</span></code> and so on if the server already has an app of that name.
+Press Enter to accept it or type another name. When the command isn’t run
+in an interactive terminal, it uses the suggestion and says so.</p>
+<p><code class="docutils literal notranslate"><span class="pre">--server</span></code> is the name you registered the server under (see
+<a class="reference internal" href="setting_up_a_server.html"><span class="doc">Setting up a server</span></a>). If you omit it and several servers are
+registered, PsyNet asks you to choose.</p>
+<p>The command builds the experiment image on the server, starts the
+experiment’s services, and opens recruitment; see
+<a class="reference internal" href="how_deployment_works.html"><span class="doc">How deployment works</span></a>. It prepares the experiment’s starting
+database on your computer first, in a scratch PostgreSQL database and Redis
+that are removed afterwards, so a local experiment can keep running while you
+deploy. Because the deploy replaces the experiment directory’s generated
+files, it doesn’t run at the same time as a <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code> or test
+session in the same directory: whichever starts second refuses to.
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">ssh</span></code> does the same. When
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">deploy</span> <span class="pre">ssh</span></code> finishes, it prints a <em>Ready</em> summary of the
+participant link, the dashboard link and user, where the password is saved,
+the logs command and, for apps with classic ingress, the log viewer in the
+browser. Without a single
+participant link, the summary shows the recruiter’s message instead (for
+Prolific, a link to the new draft study). Save these. Open the
+dashboard and check that the experiment is running.
+If the command fails or hangs, see
+<a class="reference internal" href="reference/troubleshooting.html"><span class="doc">Troubleshooting deployments</span></a>.</p>
+<p>To redeploy from an earlier export after fixing a problem, see
+<a class="reference internal" href="reference/deploy_from_archive.html"><span class="doc">Deploying from archive</span></a>.</p>
+<section id="review-the-draft-study-on-prolific">
+<h3>Review the draft study on Prolific<a class="headerlink" href="#review-the-draft-study-on-prolific" title="Link to this heading">#</a></h3>
+<p>PsyNet creates the study as a draft in the workspace and project set in
+<code class="docutils literal notranslate"><span class="pre">~/.dallingerconfig</span></code>, filling in the title, description, reward,
+completion time, completion codes and any qualifications. Open it from the
+link in the terminal and check:</p>
+<ul class="simple">
+<li><p><strong>Payment</strong>: the reward and completion time match your estimate, and
+the formatting of the description is as intended.</p></li>
+<li><p><strong>Process submissions</strong>: PsyNet registers its completion codes with
+automatic approval and completes submissions itself, so you do not
+approve participants by hand. If the draft offers “Manually review” or
+“Approve and pay”, keep <strong>Approve and pay</strong>.</p></li>
+<li><p><strong>Places</strong>: the number of participants, taken from
+<code class="docutils literal notranslate"><span class="pre">initial_recruitment_size</span></code>. Start with about 10; much smaller numbers
+can make Prolific deprioritize the study.</p></li>
+<li><p><strong>Audience</strong>: the demographic filters. Prolific shows how many active
+participants match them.</p></li>
+<li><p><strong>Concurrent participants</strong>: leave the limit on simultaneous
+participants unset; recruitment has been very slow when it is set.</p></li>
+<li><p><strong>Cost</strong>: set the places temporarily to the total you plan to recruit
+(plus a few if you pre-screen) to see the total cost, including
+Prolific’s fee, in the “Study cost” section, and check that the
+workspace balance covers it.</p></li>
+</ul>
+<img alt="A PsyNet study in the Prolific drafts list" src="../_images/check-adapt-study-details.png" style="width: 8.5in;" />
+<img alt="Prolific study cost and workspace balance" src="../_images/study-cost-and-balance.png" style="width: 8.5in;" />
+<p>Preview the study as a participant from the draft. Anything you do in the
+preview is saved as a real participant, so stop before the end or filter
+yourself out of the data. When everything is right, click <strong>Publish
+study</strong>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">publish_experiment</span> <span class="pre">=</span> <span class="pre">true</span></code> publishes the study immediately instead of
+leaving a draft. This saves time when deploying many similar studies, but
+removes the chance to check the study on Prolific first.</p>
+<div class="lab-note admonition">
+<p class="admonition-title">In a lab</p>
+<p>In a shared Prolific account, set the study’s internal name to
+“&lt;your name&gt; - &lt;short experiment name&gt;” so lab members can tell whose
+study a participant message belongs to. Deploy into a project named
+after you (see <a class="reference internal" href="recruiters/prolific.html"><span class="doc">Prolific</span></a>).</p>
+</div>
+</section>
+</section>
+<section id="recruit">
+<h2>Recruit<a class="headerlink" href="#recruit" title="Link to this heading">#</a></h2>
+<p>Start with a small batch of 5–10 participants. When they have finished,
+check before recruiting more:</p>
+<ul class="simple">
+<li><p>the dashboard and logs for errors (see <a class="reference internal" href="#monitor">Monitor</a>);</p></li>
+<li><p>the real completion time against the estimate; update <code class="docutils literal notranslate"><span class="pre">time_estimate</span></code>
+values and redeploy if it is more than about 30% off;</p></li>
+<li><p>on Prolific, that no successful submissions are sitting in
+<strong>Awaiting review</strong>, which would mean PsyNet did not complete them;</p></li>
+<li><p>an export of the data (see <a class="reference internal" href="#export">Export</a>).</p></li>
+</ul>
+<p>Then increase the places in batches. On Prolific, open the study, choose
+<strong>Action &gt; Increase places</strong>, and enter the number of <em>additional</em>
+participants. How many participants a server can take at once depends on
+its size and on how efficient the experiment code is; see
+<a class="reference internal" href="setting_up_a_server.html#choosing-server-size"><span class="std std-ref">Choosing a server size</span></a>. Keep the
+median hourly wage on the Prolific study page above Prolific’s minimum.</p>
+<img alt="Increasing places on a Prolific study" src="../_images/recruitment-strategy.png" style="width: 360px;" />
+<section id="auto-recruit">
+<h3>Auto-recruit<a class="headerlink" href="#auto-recruit" title="Link to this heading">#</a></h3>
+<p>With <code class="docutils literal notranslate"><span class="pre">auto_recruit</span></code> on, PsyNet adds a place each time a participant
+finishes, so the number of active participants stays constant. The
+recommended setting at launch is <code class="docutils literal notranslate"><span class="pre">auto_recruit</span> <span class="pre">=</span> <span class="pre">false</span></code>. You can switch
+it on and off from the dashboard’s home page while the experiment runs.</p>
+<img alt="Auto-recruit switch on the experiment dashboard" src="../_images/auto-recruit-dashboard.png" style="width: 8.5in;" />
+<ul class="simple">
+<li><p>Only switch it on after the first batch has finished without errors
+or complaints and the data looks right.</p></li>
+<li><p>Switch it off at about 90% of the target and recruit the rest by hand.
+In some designs, late participants have little left to do but are still
+paid in full.</p></li>
+<li><p>Stopping the study on Prolific does not switch auto-recruit off.</p></li>
+</ul>
+</section>
+<section id="payment-limits">
+<h3>Payment limits<a class="headerlink" href="#payment-limits" title="Link to this heading">#</a></h3>
+<p>Recruitment stops when the amount spent reaches
+<code class="docutils literal notranslate"><span class="pre">soft_max_experiment_payment</span></code>, and PsyNet emails the experimenter. This
+is an experiment variable, not a configuration key: set its initial value
+in the experiment class’s <code class="docutils literal notranslate"><span class="pre">variables</span></code> dictionary, or change it on the
+dashboard’s <strong>Monitor &gt; Timeline</strong> page while the experiment runs. See
+<a class="reference internal" href="../code/participants/payment.html"><span class="doc">Payment</span></a>.</p>
+</section>
+</section>
+<section id="monitor">
+<span id="lab-deployment-dashboard"></span><h2>Monitor<a class="headerlink" href="#monitor" title="Link to this heading">#</a></h2>
+<p>Check the experiment regularly while participants are taking part.</p>
+<p><strong>Dashboard.</strong> The dashboard link printed at launch opens the same
+dashboard for every recruiter. It shows progress through the timeline,
+spending, errors, server resources and individual participants; see
+<a class="reference internal" href="reference/deployment_monitor.html#experiment-dashboard"><span class="std std-ref">The experiment dashboard</span></a> for each tab.</p>
+<p><strong>Logs.</strong> On servers with classic ingress, Dozzle shows the live logs of
+every container on the server. Its URL is printed at launch
+(<code class="docutils literal notranslate"><span class="pre">https://logs.your-server.example.org</span></code>);
+the login is described in <a class="reference internal" href="setting_up_a_server.html"><span class="doc">Setting up a server</span></a>. Servers with
+Cloudflare ingress, such as lab computers, have no Dozzle (see
+<a class="reference internal" href="reference/ssh_server.html#ssh-server-cloudflare"><span class="std std-ref">Cloudflare tunnels (optional)</span></a>); run the log command printed at launch instead.
+With either ingress you can read the logs over SSH:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh<span class="w"> </span>&lt;user&gt;@your-server.example.org
+<span class="nb">cd</span><span class="w"> </span>~/dallinger/my-study
+docker<span class="w"> </span>compose<span class="w"> </span>logs<span class="w"> </span>web
+</pre></div>
+</div>
+<p>The experiment’s services are <code class="docutils literal notranslate"><span class="pre">web</span></code>, <code class="docutils literal notranslate"><span class="pre">worker_1</span></code> to <code class="docutils literal notranslate"><span class="pre">worker_N</span></code>,
+<code class="docutils literal notranslate"><span class="pre">clock</span></code>, <code class="docutils literal notranslate"><span class="pre">redis</span></code> and <code class="docutils literal notranslate"><span class="pre">pgbouncer</span></code>; <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">compose</span> <span class="pre">logs</span></code> without a
+service name shows all of them.</p>
+<p><strong>Errors.</strong> The dashboard’s <strong>Monitor &gt; Errors</strong> page lists every recorded
+error with its stack trace, and <strong>Monitor &gt; Logger</strong> shows the live log
+stream; see
+<a class="reference internal" href="reference/errors.html"><span class="doc">Error logging</span></a>. Fix critical errors immediately, which
+may mean pausing recruitment and redeploying.</p>
+<p><strong>Participant messages.</strong> On Prolific, participants message you through
+Prolific’s messaging system; reply promptly. Look the participant up by
+their Prolific ID in the Worker ID field of the dashboard’s
+<strong>Monitor &gt; Participants</strong> page. The participant page has a <strong>Link for
+resuming session</strong> you can send them if they can continue. CINT
+participants can’t contact you through the platform. Lab Recruiter
+participants email the address configured in your Lab Recruiter setup.</p>
+<p>Participants who hit an error, fail a pre-screening task or leave early
+are paid automatically: they click <strong>Submit to Prolific</strong>, PsyNet
+completes the submission with a screen-out payment and tops it up to the
+reward they had earned. The exception is leaving with <strong>Leave</strong> before
+their reward reaches <code class="docutils literal notranslate"><span class="pre">min_reward_for_paid_early_exit</span></code> (default 0.20):
+those participants are offered <strong>Leave without payment</strong> instead (see
+<a class="reference internal" href="../code/participants/payment.html#payment-leaving-early"><span class="std std-ref">Leaving early</span></a>). Do not ask them to return the
+submission or pay them by hand unless they never submitted (for example they
+closed the error page) or <code class="docutils literal notranslate"><span class="pre">prolific_pay_unsuccessful</span></code> is false. The payment
+rules are in <a class="reference internal" href="recruiters/prolific.html"><span class="doc">Prolific</span></a>.</p>
+<p><strong>Slack notifications.</strong> Slack notifications report launches, errors and
+recruitment changes, and forward new Prolific messages for the study. They
+are worth setting up for long or high-risk studies; see
+<a class="reference internal" href="reference/setting_up_slack.html"><span class="doc">Setting up Slack notifications</span></a>.</p>
+<div class="lab-note admonition">
+<p class="admonition-title">In a lab</p>
+<p>Ask your lab administrator which Slack channel and bot token to use. If
+your lab maintains scripts for deploying or destroying many
+experiments at once, check each generated configuration before launch,
+keep app and server names traceable, and export and check data before
+scaling up recruitment.</p>
+</div>
+</section>
+<section id="export">
+<span id="lab-deployment-export-data"></span><h2>Export<a class="headerlink" href="#export" title="Link to this heading">#</a></h2>
+<p>Export the data after the first batch, regularly during data collection,
+and once more after the last participant has finished:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span><span class="nb">export</span><span class="w"> </span>ssh<span class="w"> </span>--app<span class="w"> </span>my-study<span class="w"> </span>--server<span class="w"> </span>your-server.example.org
+</pre></div>
+</div>
+<p>Run the command in the experiment directory the deployment came from. The
+export lands in <code class="docutils literal notranslate"><span class="pre">exports/latest/</span></code>. The dashboard’s Export tab downloads
+the same data as <code class="docutils literal notranslate"><span class="pre">&lt;deployment</span> <span class="pre">ID&gt;__export.zip</span></code>. See <a class="reference internal" href="../data/exporting_data.html"><span class="doc">Exporting data</span></a> for export
+options.</p>
+<p>Once you destroy the app or the server, <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">export</span></code> no longer works,
+so treat data you have not exported as lost.</p>
+<p>If async jobs are still running, for example analyses of participants’
+recordings, <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">export</span> <span class="pre">ssh</span></code> (and <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">export</span> <span class="pre">local</span></code>) ends with a
+warning that the export does not include their results. Wait for them to
+finish and export again; see <a class="reference internal" href="../reference/api/async_job.html"><span class="doc">Async jobs</span></a>. Jobs that were lost before
+starting, for example when Redis restarted, are failed about an hour after
+they were enqueued and then stop counting as pending.</p>
+</section>
+<section id="tear-down">
+<h2>Tear down<a class="headerlink" href="#tear-down" title="Link to this heading">#</a></h2>
+<p>When the target number of participants is reached:</p>
+<ol class="arabic">
+<li><p>Stop the study on the recruiter, so that participants can’t start a
+study whose server will no longer exist. PsyNet never closes a Prolific
+study itself; stop it from the study page on Prolific, and switch off
+auto-recruit on the dashboard. Each deployment creates a new Prolific
+study, so this applies to every redeploy; you can exclude participants
+of earlier deployments with Prolific’s filters.</p></li>
+<li><p>Wait until no participants are still taking part.</p></li>
+<li><p>Review payments. On the dashboard’s <strong>Monitor &gt; Participants</strong> page,
+handle anyone listed under <strong>Needs payment review</strong>: PsyNet meant to pay
+them a bonus but could not confirm it, and you can pay or dismiss it
+there. On
+Prolific, check the <strong>Awaiting review</strong> list. Successful and
+screened-out submissions do not appear there; the rest are typically
+people who stopped without submitting, submissions PsyNet could not
+complete (check the experiment’s notifications), or codes set to manual
+review. Talk to the participant before rejecting a submission.</p>
+<img alt="Prolific submissions awaiting review" src="../_images/awaiting_review_2.png" width="800" />
+</li>
+<li><p>Wait until no async jobs are pending, then export the data one final
+time. <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">export</span> <span class="pre">ssh</span></code> warns while jobs are still pending.</p></li>
+<li><p>Remove the experiment from the server:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>destroy<span class="w"> </span>ssh<span class="w"> </span>--app<span class="w"> </span>my-study<span class="w"> </span>--server<span class="w"> </span>your-server.example.org
+</pre></div>
+</div>
+<p>After you confirm, the command wakes the app if it is asleep and checks
+for pending async jobs. If some are still pending, it says how many and
+asks you to confirm again, or refuses when it cannot ask (for example in
+a script, or when destroying several apps at once). It then asks whether
+to delete the experiment’s data too (see <a class="reference internal" href="reference/ssh_server.html#ssh-server-files"><span class="std std-ref">Files on the server</span></a>); pass
+<code class="docutils literal notranslate"><span class="pre">--remove-data</span></code> or <code class="docutils literal notranslate"><span class="pre">--keep-data</span></code> to answer in advance. Finally it
+stops the experiment’s containers and removes its folder from the
+server. Pass <code class="docutils literal notranslate"><span class="pre">--discard-pending-jobs</span></code> only if you accept losing
+their results. If the app cannot be checked, for example because its
+web container is not running, the command says why and does not destroy
+it: start the container and try again, or check in the app’s logs that
+its jobs have finished and pass <code class="docutils literal notranslate"><span class="pre">--discard-pending-jobs</span></code>. Apps
+deployed with <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">ssh</span></code> are the exception: they are destroyed
+anyway, even if they recruit real participants.</p>
+</li>
+</ol>
+<p>If the server was provisioned only for this study, tear it down as well;
+see <a class="reference internal" href="setting_up_a_server.html"><span class="doc">Setting up a server</span></a>. For an EC2 server created with
+<code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">ec2</span> <span class="pre">provision</span></code>, teardown also removes its DNS records and server
+registrations:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dallinger<span class="w"> </span>ec2<span class="w"> </span>teardown<span class="w"> </span>--name<span class="w"> </span>my-server<span class="w"> </span>--region<span class="w"> </span>us-east-1
+</pre></div>
+</div>
+<p>On a computer other than the one that provisioned the server, after a
+provision you finished with the printed <code class="docutils literal notranslate"><span class="pre">servers</span> <span class="pre">add</span></code> commands, or for a
+server provisioned by an older Dallinger, add the <code class="docutils literal notranslate"><span class="pre">--dns-host</span></code> it was
+provisioned with.</p>
+<p>Once an EC2 server is terminated, anything on it that was not exported is
+lost.</p>
+<div class="lab-note admonition">
+<p class="admonition-title">In a lab</p>
+<p>Move the finished study into your folder on the lab’s Prolific account,
+and deposit the final export in the lab’s data repository.</p>
+</div>
+</section>
+<section id="getting-help">
+<h2>Getting help<a class="headerlink" href="#getting-help" title="Link to this heading">#</a></h2>
+<p>Read the whole stack trace. The last line names the error, but it is
+often a symptom of an earlier one further up. Search for the specific
+part of the message first (for example a missing key such as
+<code class="docutils literal notranslate"><span class="pre">show_reward</span></code>), then for the error type together with the failing
+function, in the
+<a class="reference external" href="https://gitlab.com/PsyNetDev/PsyNet/-/issues">PsyNet issue tracker</a>,
+the <a class="reference external" href="https://github.com/Dallinger/Dallinger/issues">Dallinger issue tracker</a>,
+or a web search. Many problems come from a mismatch between your local
+PsyNet version and the one in <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code>. Common deployment
+problems are listed in <a class="reference internal" href="reference/troubleshooting.html"><span class="doc">Troubleshooting deployments</span></a>.</p>
+<p>If you have been stuck for about an hour, ask in a shared place, such as
+a PsyNet issue, so others can find the answer. Include what you were
+trying to do, the full stack trace, the PsyNet and Dallinger versions
+used locally and in <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code>, whether you run in a virtual
+environment or Docker, and if possible a minimal example. When the
+problem is solved, post what fixed it in the same thread.</p>
+<div class="lab-note admonition">
+<p class="admonition-title">In a lab</p>
+<p>Search your lab’s chat history first, and ask in the lab’s public
+support channel rather than in direct messages.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>The <a class="reference internal" href="../skills/deploy-experiment.html"><span class="doc">PsyNet Deployment Ops</span></a> and <a class="reference internal" href="../skills/monitor-experiment.html"><span class="doc">PsyNet experiment monitoring</span></a>
+skills.</p>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="setting_up_a_server.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Setting up a server</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="recruiters/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Choosing a recruiter</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#before-launch">Before launch</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#test-the-experiment">Test the experiment</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#check-the-code-and-dependencies">Check the code and dependencies</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#consent">Consent</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#time-estimate-and-payment">Time estimate and payment</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#title-and-description">Title and description</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recruiter-settings">Recruiter settings</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#storage">Storage</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#translations">Translations</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pilot">Pilot</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#launch">Launch</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#review-the-draft-study-on-prolific">Review the draft study on Prolific</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recruit">Recruit</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#auto-recruit">Auto-recruit</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#payment-limits">Payment limits</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#monitor">Monitor</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#export">Export</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tear-down">Tear down</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#getting-help">Getting help</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/deploy/running_a_study.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitLab
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Using Git with an experiment | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=c601f6da" />
+<script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../../_static/site.js" defer></script>
+<script src="../../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../../genindex.html">
+<link rel="search" title="Search" href="../../search.html">
+<link rel="next" title="Using a local copy of PsyNet or Dallinger" href="using_local_psynet_and_dallinger.html">
+<link rel="prev" title="Running and debugging locally" href="running_and_debugging.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../../learn.html">Learn</a>
+    <a href="../../build.html" aria-current="true">Build</a>
+    <a href="../../run.html">Run</a>
+    <a href="../../demos/index.html">Demos</a>
+    <a href="../../reference/index.html">Reference</a>
+    <a href="../../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="code/project/version_control_with_git.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../../learn.html">Learn</a><a href="../../build.html">Build</a><a href="../../run.html">Run</a><a href="../../demos/index.html">Demos</a><a href="../../reference/index.html">Reference</a><a href="../../whats_new/index.html">What's new</a></div>
+  <div><a href="../../developer/index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Build<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Build"><a class="top" href="../../build.html">Build</a><ul>
+      <li><a href="../../design/index.html">Design</a></li>
+      <li class="open"><a href="../index.html">Code</a><p class="caption">Starting a project</p><ul>
+      <li><a href="agentic_programming.html">Working with a coding agent</a></li>
+      <li><a href="creating_an_experiment.html">Starting from a demo or an existing experiment</a></li>
+      <li><a href="experiment_directory.html">Experiment directory</a></li>
+      <li><a href="dependencies.html">Managing dependencies</a></li>
+      <li><a href="running_and_debugging.html">Running and debugging locally</a></li>
+      <li><a href="#" aria-current="page">Using Git with an experiment</a></li>
+      <li><a href="using_local_psynet_and_dallinger.html">Using a local copy of PsyNet or Dallinger</a></li></ul><p class="caption">Timeline</p><ul>
+      <li><a href="../writing_a_timeline.html">Writing a timeline</a></li></ul><p class="caption">Pages</p><ul>
+      <li><a href="../writing_pages.html">Writing pages</a></li>
+      <li><a href="../pages/control_gallery.html">Control gallery</a></li>
+      <li><a href="../pages/recording.html">Recording video and audio, and handling uploads</a></li>
+      <li><a href="../pages/event_management.html">Event management</a></li>
+      <li><a href="../pages/theming.html">Theming</a></li>
+      <li><a href="../pages/graphics.html">Graphics</a></li>
+      <li><a href="../pages/custom_front_ends.html">Custom front ends</a></li>
+      <li><a href="../pages/custom_routes.html">Exchanging data with the server</a></li>
+      <li><a href="../pages/unity_integration.html">Unity integration</a></li></ul><p class="caption">Trials</p><ul>
+      <li><a href="../writing_a_trial_maker.html">Writing a static trial maker</a></li>
+      <li><a href="../trials/keeping_a_task_on_one_page.html">Keeping a task on one page</a></li>
+      <li><a href="../writing_a_chain_experiment.html">Writing a chain experiment</a></li>
+      <li><a href="../trials/create_and_rate.html">Create and rate</a></li>
+      <li><a href="../trials/participant_and_trial_failure.html">Handling failed participants and trials</a></li></ul><p class="caption">Stimuli and media</p><ul>
+      <li><a href="../using_stimuli.html">Using stimuli and media</a></li>
+      <li><a href="../stimuli_on_s3.html">Hosting stimuli on S3</a></li>
+      <li><a href="../trials/assets.html">Managing assets</a></li></ul><p class="caption">Participants</p><ul>
+      <li><a href="../participants/consent.html">Consent</a></li>
+      <li><a href="../participants/prescreening_and_questionnaires.html">Pre-screening and questionnaires</a></li>
+      <li><a href="../participants/creating_prescreening_tasks.html">Creating pre-screening tasks</a></li>
+      <li><a href="../participants/payment.html">Payment</a></li>
+      <li><a href="../participants/internationalization.html">Internationalization</a></li></ul><p class="caption">Groups</p><ul>
+      <li><a href="../multiplayer/writing_a_round_based_experiment.html">Writing a round-based experiment</a></li>
+      <li><a href="../multiplayer/chatroom.html">Chatrooms</a></li>
+      <li><a href="../multiplayer/pseudonyms.html">Pseudonyms</a></li>
+      <li><a href="../multiplayer/synchronization.html">Groups and barriers in detail</a></li>
+      <li><a href="../multiplayer/late_slow_and_leaving_players.html">Late, slow and leaving players: case studies</a></li>
+      <li><a href="../multiplayer/live_game_tutorial.html">Building a live game</a></li>
+      <li><a href="../multiplayer/live_games.html">Live games: reference</a></li>
+      <li><a href="../multiplayer/realtime_interaction.html">Real-time interaction</a></li></ul><p class="caption">Database</p><ul>
+      <li><a href="classes_and_sqlalchemy.html">Querying and storing database objects</a></li></ul><p class="caption">Exercises</p><ul>
+      <li><a href="../exercises/timeline.html">Timeline exercise</a></li>
+      <li><a href="../exercises/graphics.html">Graphics exercise</a></li>
+      <li><a href="../exercises/js_synth.html">JSSynth exercises</a></li>
+      <li><a href="../exercises/donation_game.html">Donation game exercise</a></li></ul></li>
+      <li><a href="../../test/index.html">Test</a></li>
+      <li><a href="../../skills/index.html">Agent Skills</a></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../../build.html">Build</a><span aria-hidden="true">/</span><a href="../index.html">Writing code</a></nav>
+  <article class="doc" role="main">
+  <section id="using-git-with-an-experiment">
+<span id="version-control-with-git"></span><h1>Using Git with an experiment<a class="headerlink" href="#using-git-with-an-experiment" title="Link to this heading">¶</a></h1>
+<p>Every PsyNet experiment is a Git repository. <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">setup</span></code> runs
+<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">init</span></code> if the directory isn’t one already. <a class="reference internal" href="../../install.html"><span class="doc">Install</span></a> covers
+installing Git.</p>
+<section id="what-psynet-uses-git-for">
+<h2>What PsyNet uses Git for<a class="headerlink" href="#what-psynet-uses-git-for" title="Link to this heading">¶</a></h2>
+<p>A remote deployment needs at least one commit. PsyNet records the deployed
+commit, and whether any deployed file had uncommitted changes, with the
+deployment. <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">export</span></code> compares that record with your local checkout
+and warns if they differ. <a class="reference internal" href="../../deploy/how_deployment_works.html"><span class="doc">How deployment works</span></a> describes
+which files count.</p>
+<div class="illustration"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 176" class="wide" role="img" aria-label="Commits on a line. The commit tagged pilot-1 is deployed, and an export is compared with it later" font-family="Inter, system-ui, sans-serif">
+  <path d="M40 74H680" fill="none" stroke="var(--line, #c9c9cd)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g class="in" style="--i:0">
+    <circle cx="70" cy="74" r="13" fill="var(--ink, #1b1b1d)"/>
+  </g>
+  <g class="in" style="--i:0.6">
+    <circle cx="170" cy="74" r="13" fill="var(--ink, #1b1b1d)"/>
+  </g>
+  <g class="in" style="--i:1.2">
+    <circle cx="270" cy="74" r="13" fill="var(--ink, #1b1b1d)"/>
+  </g>
+  <g class="in" style="--i:1.8">
+    <circle cx="390" cy="74" r="13" fill="#009640"/>
+  </g>
+  <g class="in" style="--i:2.4">
+    <circle cx="490" cy="74" r="13" fill="var(--ink, #1b1b1d)"/>
+  </g>
+  <g class="in" style="--i:3">
+    <circle cx="590" cy="74" r="13" fill="var(--ink, #1b1b1d)"/>
+  </g>
+  <text x="70" y="112" font-size="13.5" text-anchor="middle" fill="var(--soft, #626266)">First version</text>
+  <text x="170" y="112" font-size="13.5" text-anchor="middle" fill="var(--soft, #626266)">Add practice</text>
+  <text x="270" y="112" font-size="13.5" text-anchor="middle" fill="var(--soft, #626266)">Fix a typo</text>
+  <g class="in" style="--i:3">
+    <rect x="344" y="22" width="92" height="28" rx="14" fill="#009640"/>
+    <text x="390" y="41" font-size="13" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" fill="#fff">pilot-1</text>
+    <text x="390" y="112" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink, #1b1b1d)">Deployed</text>
+  </g>
+  <g class="in" style="--i:4.5">
+    <path d="M590 98v26q0 12-12 12H402q-12 0-12-11M383 132l7-8 7 8" fill="none" stroke="var(--faint, #8a8a8f)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="490" y="156" font-size="13.5" text-anchor="middle" fill="var(--soft, #626266)">psynet export compares your copy with it</text>
+  </g>
+</svg>
+</div></section>
+<section id="commit-and-tag-before-deploying">
+<h2>Commit and tag before deploying<a class="headerlink" href="#commit-and-tag-before-deploying" title="Link to this heading">¶</a></h2>
+<p>Commit all changes before a live deployment, then tag the commit so that you
+can find the deployed version later. Check with <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span></code> that only the
+files you want are included (see <a class="reference internal" href="#choose-what-to-commit">Choose what to commit</a>). Pushing needs a
+remote: if the repository doesn’t have one yet, create an empty repository
+on GitHub or GitLab and follow its instructions for pushing an existing
+repository.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>status
+git<span class="w"> </span>add<span class="w"> </span>.
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Prepare pilot deployment"</span>
+git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span>deploy-pilot<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Pilot deployment"</span>
+git<span class="w"> </span>push
+git<span class="w"> </span>push<span class="w"> </span>--tags
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span></code> doesn’t push tags, so push them separately. To look at the
+experiment as it was deployed, run <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">switch</span> <span class="pre">--detach</span> <span class="pre">deploy-pilot</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">switch</span> <span class="pre">-</span></code> to return.</p>
+<p>Keep the repository on a Git host such as <a class="reference external" href="https://github.com/">GitHub</a> or
+<a class="reference external" href="https://gitlab.com/">GitLab</a>, so that it is backed up and collaborators
+can see it.</p>
+<div class="lab-note admonition">
+<p class="admonition-title">In a lab</p>
+<p>The Computational Auditory Perception group at the Max Planck Institute
+for Empirical Aesthetics keeps experiment repositories in its private
+GitLab group, <code class="docutils literal notranslate"><span class="pre">https://gitlab.com/computational-audition-lab</span></code>.</p>
+</div>
+</section>
+<section id="choose-what-to-commit">
+<h2>Choose what to commit<a class="headerlink" href="#choose-what-to-commit" title="Link to this heading">¶</a></h2>
+<p>Commit <code class="docutils literal notranslate"><span class="pre">experiment.py</span></code> and your other source files, <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code>,
+<code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code>, <code class="docutils literal notranslate"><span class="pre">config.txt</span></code>, <code class="docutils literal notranslate"><span class="pre">deploy.toml</span></code> and the generated
+boilerplate listed in <a class="reference internal" href="experiment_directory.html"><span class="doc">Experiment directory</span></a>. Small
+stimulus files can be committed too.</p>
+<p>The stock <code class="docutils literal notranslate"><span class="pre">.gitignore</span></code> already excludes virtual environments, <code class="docutils literal notranslate"><span class="pre">.env</span></code>,
+logs, exports and PsyNet’s generated files. Add these yourself:</p>
+<ul class="simple">
+<li><p>credentials, such as API keys and deploy tokens;</p></li>
+<li><p>participant data, including anything you copy out of an export;</p></li>
+<li><p>large media files that you host elsewhere.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">.gitignore</span></code> only controls Git. Which files are deployed is set in
+<code class="docutils literal notranslate"><span class="pre">deploy.toml</span></code>, so a Git-ignored file can still be deployed.</p>
+<p>Adding a file to <code class="docutils literal notranslate"><span class="pre">.gitignore</span></code> doesn’t stop Git tracking a file that was
+already committed. Stop tracking it with:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>rm<span class="w"> </span>--cached<span class="w"> </span>secret-api-key.txt
+</pre></div>
+</div>
+<p>The file stays in the repository’s history. If it contained credentials,
+revoke them and issue new ones. GitHub’s guide to
+<a class="reference external" href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository">removing sensitive data</a>
+describes how to rewrite history if you need to.</p>
+</section>
+<section id="learn-git">
+<h2>Learn Git<a class="headerlink" href="#learn-git" title="Link to this heading">¶</a></h2>
+<p>The Software Carpentry lesson
+<a class="reference external" href="https://swcarpentry.github.io/git-novice/">Version control with Git</a>
+covers the everyday commands. The free book
+<a class="reference external" href="https://git-scm.com/book/en/v2">Pro Git</a> is a complete reference. Most
+IDEs, including VS Code and Cursor, have a Git panel for staging, committing
+and resolving merge conflicts.</p>
+</section>
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="running_and_debugging.html" rel="prev"><span>Previous</span><b>Running and debugging locally</b></a><a class="next" href="using_local_psynet_and_dallinger.html" rel="next"><span>Next</span><b>Using a local copy of PsyNet or Dallinger</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#what-psynet-uses-git-for">What PsyNet uses Git for</a></li>
+<li><a class="reference internal" href="#commit-and-tag-before-deploying">Commit and tag before deploying</a></li>
+<li><a class="reference internal" href="#choose-what-to-commit">Choose what to commit</a></li>
+<li><a class="reference internal" href="#learn-git">Learn Git</a></li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/code/project/version_control_with_git.rst">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../../introduction/index.html">About</a>
+    <a href="../../introduction/team.html">Team</a>
+    <a href="../../introduction/citing.html">Cite</a>
+    <a href="../../developer/index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

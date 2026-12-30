@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Writing a round-based experiment &#8212; PsyNet documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/demo_carousel.css?v=9d2f2d60" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=501727f4" />
+  
+  
+  <script defer src="../../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=eef4a3d2"></script>
+    <script src="../../_static/tabs.js?v=3ee01567"></script>
+    <script src="../../_static/js/demo_carousel.js?v=30ba205a"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'code/multiplayer/writing_a_round_based_experiment';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/js/custom.js?v=ca86d9ac"></script>
+    <link rel="icon" href="../../_static/psynet.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Chatrooms" href="chatroom.html" />
+    <link rel="prev" title="Internationalization" href="../participants/internationalization.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">PsyNet documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Starting a project</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../project/agentic_programming.html">Working with a coding agent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../project/creating_an_experiment.html">Starting from a demo or an existing experiment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../project/experiment_directory.html">Experiment directory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../project/dependencies.html">Managing dependencies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../project/running_and_debugging.html">Running and debugging locally</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../project/version_control_with_git.html">Using Git with an experiment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../project/using_local_psynet_and_dallinger.html">Using a local copy of PsyNet or Dallinger</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Timeline</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../writing_a_timeline.html">Writing a timeline</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Pages</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../writing_pages.html">Writing pages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pages/control_gallery.html">Control gallery</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pages/recording.html">Recording video and audio, and handling uploads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pages/event_management.html">Event management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pages/theming.html">Theming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pages/graphics.html">Graphics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pages/custom_front_ends.html">Custom front ends</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pages/custom_routes.html">Exchanging data with the server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pages/unity_integration.html">Unity integration</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Trials</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../writing_a_trial_maker.html">Writing a static trial maker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../trials/keeping_a_task_on_one_page.html">Keeping a task on one page</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../writing_a_chain_experiment.html">Writing a chain experiment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../trials/create_and_rate.html">Create and rate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../trials/participant_and_trial_failure.html">Handling failed participants and trials</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Stimuli and media</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../using_stimuli.html">Using stimuli and media</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stimuli_on_s3.html">Hosting stimuli on S3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../trials/assets.html">Managing assets</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Participants</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../participants/consent.html">Consent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../participants/prescreening_and_questionnaires.html">Pre-screening and questionnaires</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../participants/creating_prescreening_tasks.html">Creating pre-screening tasks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../participants/payment.html">Payment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../participants/internationalization.html">Internationalization</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Groups</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Writing a round-based experiment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chatroom.html">Chatrooms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pseudonyms.html">Pseudonyms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="synchronization.html">Groups and barriers in detail</a></li>
+<li class="toctree-l1"><a class="reference internal" href="late_slow_and_leaving_players.html">Late, slow and leaving players: case studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live_game_tutorial.html">Building a live game</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live_games.html">Live games: reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="realtime_interaction.html">Real-time interaction</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Database</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../project/classes_and_sqlalchemy.html">Querying and storing database objects</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Exercises</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../exercises/timeline.html">Timeline exercise</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../exercises/graphics.html">Graphics exercise</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../exercises/js_synth.html">JSSynth exercises</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../exercises/donation_game.html">Donation game exercise</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Writing code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Writing a round-based experiment</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="writing-a-round-based-experiment">
+<h1>Writing a round-based experiment<a class="headerlink" href="#writing-a-round-based-experiment" title="Link to this heading">#</a></h1>
+<p>Many group experiments are games played over several rounds: players are
+paired or grouped, decide, see the result, and are grouped again for the
+next round. This page builds one such game step by step, the
+<code class="docutils literal notranslate"><span class="pre">ultimatum_pairing</span></code> demo, and then shows how other games vary it. Each
+class and option links to its API reference where it first appears;
+<a class="reference internal" href="synchronization.html"><span class="doc">Groups and barriers in detail</span></a> is the reference for everything else.</p>
+<p>In the demo, cohorts of up to four players form as players arrive. Each round, the
+cohort is split into pairs, and in each pair a proposer offers part of 10
+coins while the responder says the smallest offer they would accept. A
+player who is slow or sits a round out never holds up the others. A player
+who closes their tab is failed once they are late, and their partner is
+paired again at the next round. Each player’s round is one trial, and
+the two trials of a pair share a round record that holds the pair’s results, so the
+game’s data can be read back from trials and rounds.</p>
+<section id="forming-cohorts">
+<h2>Forming cohorts<a class="headerlink" href="#forming-cohorts" title="Link to this heading">#</a></h2>
+<p>A <a class="reference internal" href="../../reference/api/sync.html#psynet.sync.SimpleGrouper" title="psynet.sync.SimpleGrouper"><code class="xref py py-class docutils literal notranslate"><span class="pre">SimpleGrouper</span></code></a> forms the cohorts. It starts a cohort
+of four as soon as four players are waiting, or a smaller one after a
+minute (<code class="docutils literal notranslate"><span class="pre">start_short_after</span></code>), and lets latecomers join a cohort that has
+started (<code class="docutils literal notranslate"><span class="pre">join_existing_groups</span></code>; see <a class="reference internal" href="../../reference/api/sync.html#psynet.sync.SimpleGrouper" title="psynet.sync.SimpleGrouper"><code class="xref py py-class docutils literal notranslate"><span class="pre">SimpleGrouper</span></code></a>).
+A latecomer is a pending member of the cohort until the next split admits
+them (<code class="docutils literal notranslate"><span class="pre">use_admission_points=True</span></code>; see
+<a class="reference internal" href="synchronization.html#sync-admission-points"><span class="std std-ref">Admission points</span></a>), so nothing waits for them before that:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">SimpleGrouper</span><span class="p">(</span>
+    <span class="n">COHORT</span><span class="p">,</span>
+    <span class="n">initial_group_size</span><span class="o">=</span><span class="n">COHORT_SIZE</span><span class="p">,</span>
+    <span class="n">quorum</span><span class="o">=</span><span class="n">MIN_COHORT_SIZE</span><span class="p">,</span>
+    <span class="n">start_short_after</span><span class="o">=</span><span class="n">SHORT_START_SECONDS</span><span class="p">,</span>
+    <span class="n">join_existing_groups</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="c1"># A latecomer joins at the next round's pairing, which admits</span>
+    <span class="c1"># them, and isn't counted or waited for until then.</span>
+    <span class="n">use_admission_points</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">target_group_size</span><span class="o">=</span><span class="n">MIN_COHORT_SIZE</span><span class="p">,</span>
+    <span class="n">waiting_message</span><span class="o">=</span><span class="n">lobby_message</span><span class="p">,</span>
+    <span class="n">waiting_screen</span><span class="o">=</span><span class="n">forming_cohort</span><span class="p">,</span>
+    <span class="n">max_wait_time</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span>
+    <span class="c1"># Once top-ups stop, a cohort that falls below its quorum is</span>
+    <span class="c1"># dissolved; this ends the game for the players left instead of</span>
+    <span class="c1"># failing them.</span>
+    <span class="n">below_quorum</span><span class="o">=</span><span class="s2">"continue_without_group"</span><span class="p">,</span>
+<span class="p">),</span>
+</pre></div>
+</div>
+<p>A latecomer who joined after the first rounds would soon have nobody left
+to play with, because the others finish their rounds and leave, so the
+regrouper below closes each cohort to latecomers when its second round
+starts (<code class="docutils literal notranslate"><span class="pre">stop_top_ups_after_rounds</span></code>). A latecomer still waiting for a
+split then is turned away with removal reason <code class="docutils literal notranslate"><span class="pre">&quot;not_admitted&quot;</span></code>.</p>
+</section>
+<section id="pairing-players-each-round">
+<h2>Pairing players each round<a class="headerlink" href="#pairing-players-each-round" title="Link to this heading">#</a></h2>
+<p>A <a class="reference internal" href="../../reference/api/sync.html#psynet.sync.Regrouper" title="psynet.sync.Regrouper"><code class="xref py py-class docutils literal notranslate"><span class="pre">Regrouper</span></code></a> at the start of each round splits the
+cohort into new pairs. Each time a player reaches it, they leave last round’s
+pair and wait for the next split. <code class="docutils literal notranslate"><span class="pre">PairingRegrouper</span></code> is the demo’s own
+subclass of <a class="reference internal" href="../../reference/api/sync.html#psynet.sync.Regrouper" title="psynet.sync.Regrouper"><code class="xref py py-class docutils literal notranslate"><span class="pre">Regrouper</span></code></a>, defined in its <code class="docutils literal notranslate"><span class="pre">pairing.py</span></code>
+(see <a class="reference internal" href="synchronization.html#sync-regrouper-recipe"><span class="std std-ref">Rounds with changing groups</span></a>), which alternates roles;
+<code class="docutils literal notranslate"><span class="pre">avoid_repeats=True</span></code> keeps last round’s partners apart:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">pairing</span> <span class="o">=</span> <span class="n">PairingRegrouper</span><span class="p">(</span>
+    <span class="n">PAIR</span><span class="p">,</span>
+    <span class="n">within</span><span class="o">=</span><span class="n">COHORT</span><span class="p">,</span>
+    <span class="n">roles</span><span class="o">=</span><span class="p">[</span><span class="s2">"proposer"</span><span class="p">,</span> <span class="s2">"responder"</span><span class="p">],</span>
+    <span class="n">avoid_repeats</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">deadline</span><span class="o">=</span><span class="n">ROUND_DEADLINE_SECONDS</span><span class="p">,</span>
+    <span class="n">left_over</span><span class="o">=</span><span class="s2">"sit_out"</span><span class="p">,</span>
+    <span class="n">stop_top_ups_after_rounds</span><span class="o">=</span><span class="n">OPEN_FOR_ROUNDS</span><span class="p">,</span>
+    <span class="n">waiting_message</span><span class="o">=</span><span class="n">round_message</span><span class="p">,</span>
+    <span class="n">waiting_screen</span><span class="o">=</span><span class="n">pairing_up</span><span class="p">,</span>
+<span class="p">)</span>
+
+</pre></div>
+</div>
+<p>The round starts as soon as the whole cohort (<code class="docutils literal notranslate"><span class="pre">within</span></code>) is waiting, or at
+the <code class="docutils literal notranslate"><span class="pre">deadline</span></code> (counted from when the first player is back) without whoever
+isn’t back yet, if enough players are waiting to
+form a pair. A player who isn’t back by then is still in the cohort, and
+joins the next round. The demo’s bot test starts such a round with
+<a class="reference internal" href="../../reference/api/bot.html#psynet.bot.regroup_now" title="psynet.bot.regroup_now"><code class="xref py py-func docutils literal notranslate"><span class="pre">regroup_now()</span></code></a>, so it doesn’t wait for the deadline.
+With <code class="docutils literal notranslate"><span class="pre">roles</span></code>, each pair has a proposer and a responder; the demo’s
+regrouper gives each role to whoever has held it least often, so each
+player alternates between them. <code class="docutils literal notranslate"><span class="pre">stop_top_ups_after_rounds=OPEN_FOR_ROUNDS</span></code>
+lets latecomers join the cohort only during its first round. Every split
+that forms pairs in the cohort counts as one of its rounds, even one that
+pairs only latecomers while the others are still playing, and the split
+after that stops the cohort’s top-ups. <code class="docutils literal notranslate"><span class="pre">waiting_message</span></code> counts down to
+the deadline. See <a class="reference internal" href="../../reference/api/sync.html#psynet.sync.Regrouper" title="psynet.sync.Regrouper"><code class="xref py py-class docutils literal notranslate"><span class="pre">Regrouper</span></code></a> for these options:</p>
+<figure class="align-default">
+<img alt="A waiting page saying &quot;The next round starts in at most 25 s.&quot;" src="../../_images/next_round.png" width="700" />
+</figure>
+<p>The regrouper keeps the round’s bookkeeping, so the game doesn’t need to
+store it in participant variables:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">pairing.rounds_played(participant)</span></code> counts the pairs the player has
+joined, including one whose partner left;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pairing.rounds_sat_out(participant)</span></code> counts the rounds they sat out.</p></li>
+</ul>
+<p>Each player’s role in the round is on their trial, as <code class="docutils literal notranslate"><span class="pre">sync_group_role</span></code>
+(below). <a class="reference internal" href="../../reference/api/sync.html#psynet.sync.Regrouper" title="psynet.sync.Regrouper"><code class="xref py py-class docutils literal notranslate"><span class="pre">Regrouper</span></code></a> lists its other methods, such as
+<code class="docutils literal notranslate"><span class="pre">sat_out</span></code> and <code class="docutils literal notranslate"><span class="pre">assign_roles</span></code>.</p>
+</section>
+<section id="one-trial-per-player-per-round">
+<span id="rounds-one-trial-per-player"></span><h2>One trial per player per round<a class="headerlink" href="#one-trial-per-player-per-round" title="Link to this heading">#</a></h2>
+<p>Each round of the timeline is the regrouper followed by one trial per player,
+added with <a class="reference internal" href="../../reference/api/trial/main.html#psynet.trial.main.Trial.cue" title="psynet.trial.main.Trial.cue"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Trial.cue()</span></code></a>, without a trial
+maker:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Module</span><span class="p">(</span>
+    <span class="s2">"game"</span><span class="p">,</span>
+    <span class="n">while_loop</span><span class="p">(</span>
+        <span class="n">keep_playing</span><span class="p">,</span>
+        <span class="n">join</span><span class="p">(</span>
+            <span class="n">pairing</span><span class="p">,</span>
+            <span class="n">switch</span><span class="p">(</span>
+                <span class="n">round_status</span><span class="p">,</span>
+                <span class="p">{</span>
+                    <span class="s2">"paired"</span><span class="p">:</span> <span class="n">OfferTrial</span><span class="o">.</span><span class="n">cue</span><span class="p">({</span><span class="s2">"endowment"</span><span class="p">:</span> <span class="n">ENDOWMENT</span><span class="p">}),</span>
+                    <span class="s2">"sat_out"</span><span class="p">:</span> <span class="n">InfoPage</span><span class="p">(</span><span class="n">SIT_OUT_TEXT</span><span class="p">,</span> <span class="n">time_estimate</span><span class="o">=</span><span class="mi">5</span><span class="p">),</span>
+                    <span class="c1"># The game is over; the ended-early page explains why.</span>
+                    <span class="s2">"no_cohort"</span><span class="p">:</span> <span class="p">[],</span>
+                <span class="p">},</span>
+            <span class="p">),</span>
+        <span class="p">),</span>
+        <span class="n">expected_repetitions</span><span class="o">=</span><span class="n">N_ROUNDS</span><span class="p">,</span>
+    <span class="p">),</span>
+<span class="p">),</span>
+<span class="c1"># Read before leaving, which would make every player look alone.</span>
+<span class="n">CodeBlock</span><span class="p">(</span><span class="n">save_game_over_reason</span><span class="p">),</span>
+</pre></div>
+</div>
+<p>The trial class sets <code class="docutils literal notranslate"><span class="pre">sync_group_type</span></code>, so the trials that a pair’s
+members cue in a round share one <a class="reference internal" href="../../reference/api/sync.html#psynet.sync.SyncGroupRound" title="psynet.sync.SyncGroupRound"><code class="xref py py-class docutils literal notranslate"><span class="pre">SyncGroupRound</span></code></a>
+(<code class="docutils literal notranslate"><span class="pre">trial.group_round</span></code>).
+Each trial records the pair (<code class="docutils literal notranslate"><span class="pre">sync_group_id</span></code>), the player’s role
+(<code class="docutils literal notranslate"><span class="pre">sync_group_role</span></code>), the pair’s round (<code class="docutils literal notranslate"><span class="pre">sync_group_round</span></code>) and how the
+round ended for the player (<code class="docutils literal notranslate"><span class="pre">sync_group_outcome</span></code>, see
+<a class="reference internal" href="#rounds-explaining-the-outcome"><span class="std std-ref">Explaining the outcome</span></a>), and keeps
+them after the pair ends. The <code class="docutils literal notranslate"><span class="pre">Module</span></code> gives the rounds a <code class="docutils literal notranslate"><span class="pre">module_id</span></code> to
+find them by when exporting.</p>
+<p><code class="docutils literal notranslate"><span class="pre">cue</span></code> numbers each group’s rounds from 0, so every pair here, new each
+round, plays round 0, and a definition must not depend on the player’s own
+position in the loop. <a class="reference internal" href="synchronization.html#rounds-cued-trials"><span class="std std-ref">Rounds of cued trials</span></a> explains when a cue joins a
+round, a trial’s two round counters (<code class="docutils literal notranslate"><span class="pre">sync_group_round</span></code> and
+<code class="docutils literal notranslate"><span class="pre">position</span></code>), a fixed group’s loop with <code class="docutils literal notranslate"><span class="pre">round=</span></code>, and several trial
+classes in one round.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">switch</span></code> decides once, before the trial: a player in a pair gets
+the trial, one who sat out gets a page instead (see
+<a class="reference internal" href="#rounds-sitting-out"><span class="std std-ref">Sitting out</span></a>), and one whose cohort has gone moves on to the
+page saying the game ended early:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">round_status</span><span class="p">(</span><span class="n">participant</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return whether the regrouper paired the player, sat them out, or left them with no cohort."""</span>
+    <span class="k">if</span> <span class="n">in_pair</span><span class="p">(</span><span class="n">participant</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s2">"paired"</span>
+    <span class="c1"># A player left alone in their cohort can never be paired, so they</span>
+    <span class="c1"># don't sit out: their game is over.</span>
+    <span class="k">if</span> <span class="n">pairing</span><span class="o">.</span><span class="n">sat_out</span><span class="p">(</span><span class="n">participant</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">too_few_players</span><span class="p">(</span><span class="n">participant</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s2">"sat_out"</span>
+    <span class="k">return</span> <span class="s2">"no_cohort"</span>
+</pre></div>
+</div>
+<p>Once started, the trial runs to its end, where
+it is scored, even if the player’s partner leaves partway, so
+its feedback covers every outcome of the round. A round that is one cued
+trial needs no more than this; <code class="docutils literal notranslate"><span class="pre">join(...,</span> <span class="pre">stop_if=...)</span></code> is for rounds of
+several steps.</p>
+<p>The trial’s <code class="docutils literal notranslate"><span class="pre">show_trial</span></code> is the decision page followed by a
+<a class="reference internal" href="../../reference/api/sync.html#psynet.sync.GroupBarrier" title="psynet.sync.GroupBarrier"><code class="xref py py-class docutils literal notranslate"><span class="pre">GroupBarrier</span></code></a> for the pair:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="k">def</span><span class="w"> </span><span class="nf">show_trial</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">experiment</span><span class="p">,</span> <span class="n">participant</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">join</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">decision_page</span><span class="p">(</span><span class="n">participant</span><span class="p">),</span>
+            <span class="n">GroupBarrier</span><span class="p">(</span>
+                <span class="n">id_</span><span class="o">=</span><span class="s2">"round_finished"</span><span class="p">,</span>
+                <span class="n">group_type</span><span class="o">=</span><span class="n">PAIR</span><span class="p">,</span>
+                <span class="n">waiting_message</span><span class="o">=</span><span class="s2">"Waiting for your partner…"</span><span class="p">,</span>
+                <span class="n">waiting_screen</span><span class="o">=</span><span class="n">waiting_for_partner</span><span class="p">,</span>
+                <span class="c1"># A player is failed LATE_AFTER seconds after the round</span>
+                <span class="c1"># starts (time for a background tab to notice), or after their</span>
+                <span class="c1"># decision page's time limit and the 10 seconds an answer sent</span>
+                <span class="c1"># at the deadline needs to arrive. They have probably closed</span>
+                <span class="c1"># their page; failing takes them out of the cohort too, so the</span>
+                <span class="c1"># next split doesn't wait for them, and releases their</span>
+                <span class="c1"># partner, whom it pairs again.</span>
+                <span class="n">late_after</span><span class="o">=</span><span class="n">LATE_AFTER</span><span class="p">,</span>
+                <span class="n">late_action</span><span class="o">=</span><span class="s2">"fail"</span><span class="p">,</span>
+                <span class="n">on_release</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">score_pair</span><span class="p">,</span>
+            <span class="p">),</span>
+        <span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="making-a-decision">
+<h2>Making a decision<a class="headerlink" href="#making-a-decision" title="Link to this heading">#</a></h2>
+<p>The decision page reads the player’s role from the trial, and its
+<a class="reference internal" href="../../reference/api/group_prompt.html#psynet.group_prompt.GroupPrompt" title="psynet.group_prompt.GroupPrompt"><code class="xref py py-class docutils literal notranslate"><span class="pre">GroupPrompt</span></code></a> shows the pair. The partner gets
+a tick as soon as they have decided. Players normally appear as their
+<a class="reference internal" href="pseudonyms.html"><span class="doc">pseudonym’s</span></a> animal, which stays the same from
+round to round. <code class="docutils literal notranslate"><span class="pre">names=&quot;anonymous&quot;</span></code> draws both players as the same grey figure
+instead, so that nobody recognises a partner from an earlier round:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="k">def</span><span class="w"> </span><span class="nf">decision_page</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">participant</span><span class="p">):</span>
+        <span class="n">role</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sync_group_role</span>
+        <span class="n">endowment</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">definition</span><span class="p">[</span><span class="s2">"endowment"</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">role</span> <span class="o">==</span> <span class="s2">"proposer"</span><span class="p">:</span>
+            <span class="n">prompt</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"You are the proposer. How many of </span><span class="si">{</span><span class="n">endowment</span><span class="si">}</span><span class="s2"> coins do you offer?"</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">prompt</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"You are the responder. Your partner is splitting </span><span class="si">{</span><span class="n">endowment</span><span class="si">}</span><span class="s2"> coins. "</span>
+                <span class="s2">"What is the smallest offer you would accept?"</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="n">ModularPage</span><span class="p">(</span>
+            <span class="n">role</span><span class="p">,</span>
+            <span class="c1"># A tick appears once the partner has decided. Partners are anonymous,</span>
+            <span class="c1"># so that nobody recognises a partner from an earlier round.</span>
+            <span class="n">GroupPrompt</span><span class="p">(</span>
+                <span class="n">prompt</span><span class="p">,</span>
+                <span class="n">participant</span><span class="o">=</span><span class="n">participant</span><span class="p">,</span>
+                <span class="n">group</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">sync_group</span><span class="p">,</span>
+                <span class="n">names</span><span class="o">=</span><span class="s2">"anonymous"</span><span class="p">,</span>
+            <span class="p">),</span>
+            <span class="n">PushButtonControl</span><span class="p">(</span>
+                <span class="n">choices</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">endowment</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)),</span> <span class="n">arrange_vertically</span><span class="o">=</span><span class="kc">False</span>
+            <span class="p">),</span>
+            <span class="n">time_limit</span><span class="o">=</span><span class="n">DECISION_SECONDS</span><span class="p">,</span>
+            <span class="n">time_estimate</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+        <span class="p">)</span>
+</pre></div>
+</div>
+<figure class="align-default">
+<img alt="The responder's decision page, with a tick on the partner who has already decided" src="../../_images/decision.png" width="600" />
+</figure>
+<p>The page’s <code class="docutils literal notranslate"><span class="pre">time_limit</span></code> gives each player 30 seconds. A player who
+doesn’t answer in time moves on with no answer (<code class="docutils literal notranslate"><span class="pre">time_limit_answer</span></code>,
+<code class="docutils literal notranslate"><span class="pre">None</span></code> by default), and their partner sees a grey dash instead of a
+tick.</p>
+</section>
+<section id="moving-slow-players-on">
+<span id="rounds-slow-players"></span><h2>Moving slow players on<a class="headerlink" href="#moving-slow-players-on" title="Link to this heading">#</a></h2>
+<p>The barrier after the decision page waits for
+both partners. A player who hasn’t reached it within <code class="docutils literal notranslate"><span class="pre">late_after</span></code> seconds
+(<code class="docutils literal notranslate"><span class="pre">LATE_AFTER</span></code>, 20) of the round’s start is late. A late player has usually closed their page,
+so with <code class="docutils literal notranslate"><span class="pre">late_action=&quot;fail&quot;</span></code> they are failed: they leave the pair and the
+cohort, so the next split doesn’t wait for them, and they go to the end of
+the experiment. Failing isn’t a penalty: it ends a session that can no
+longer contribute, and they are paid for what they completed. Their partner
+is released alone, scored and paired again at the next split (see
+<a class="reference internal" href="late_slow_and_leaving_players.html#late-remaining-players"><span class="std std-ref">What the remaining players see when someone times out</span></a>).
+Once a player has opened a page with a time limit, <code class="docutils literal notranslate"><span class="pre">late_after</span></code> counts
+instead from when that limit has run out and an answer sent at the deadline
+has had 10 seconds to arrive, so the late limit doesn’t need to cover the
+page’s time limit.
+For example, with a 30-second decision page and
+<code class="docutils literal notranslate"><span class="pre">late_after=20</span></code>:</p>
+<ul class="simple">
+<li><p>A player who answers after 12 seconds waits at the barrier for their
+partner.</p></li>
+<li><p>A partner who leaves the page open without answering moves on at 30
+seconds, when the time limit runs out. The pair continues together, and
+nobody is paid.</p></li>
+<li><p>A partner who closes their tab partway through the page is failed about
+60 seconds into the round: the page’s 30 seconds, 10 seconds for a late
+answer to arrive, and then <code class="docutils literal notranslate"><span class="pre">late_after</span></code>’s 20 seconds.</p></li>
+<li><p>A partner whose tab never opened the page is failed 20 seconds after the
+round started.</p></li>
+</ul>
+<p>20 seconds gives a tab in the background time to notice that a round has
+started. Until a player opens the decision page, <code class="docutils literal notranslate"><span class="pre">late_after</span></code> counts from
+the previous barrier, so pages without a time limit before the decision
+page, such as the last round’s results, count towards it: give them a time
+limit too, or make <code class="docutils literal notranslate"><span class="pre">late_after</span></code> long enough for a slow reader. The
+regrouper’s <code class="docutils literal notranslate"><span class="pre">deadline</span></code> (<code class="docutils literal notranslate"><span class="pre">ROUND_DEADLINE_SECONDS</span></code>) is longer than a round
+in which a player is failed as late, so the partner who was left alone is
+back in time for the next split. A player who comes back after being failed
+sees “You took too long to reach the next step, so we ended your session.”</p>
+<p>The barrier checks for late players only while their partner waits at it,
+so if neither partner comes back, the next split waits for its deadline.</p>
+<p>Once the cohort has stopped top-ups, failing a late player dissolves it if
+that leaves it below its quorum (see <a class="reference internal" href="synchronization.html#groups-below-quorum"><span class="std std-ref">Groups below quorum</span></a>). The
+cohort’s grouper sets <code class="docutils literal notranslate"><span class="pre">below_quorum=&quot;continue_without_group&quot;</span></code>, so the
+player left over carries on without the cohort, which ends their game with
+a page that explains why, rather than failing them. Players also leave the
+cohort when they finish, and this keeps the last of them from being failed
+for it.</p>
+<p>The pair the regrouper forms never dissolves, so the partner who was on
+time needs no special handling: the barrier releases them alone, and
+<code class="docutils literal notranslate"><span class="pre">on_release</span></code> gets the leaver in <code class="docutils literal notranslate"><span class="pre">left</span></code>. <code class="docutils literal notranslate"><span class="pre">late_action=&quot;leave_group&quot;</span></code>,
+which lets the late player carry on without the pair, is an advanced option
+for designs where that is meaningful (see <a class="reference internal" href="synchronization.html#sync-leaving-a-group"><span class="std std-ref">After leaving a group</span></a>).</p>
+</section>
+<section id="scoring-the-round">
+<h2>Scoring the round<a class="headerlink" href="#scoring-the-round" title="Link to this heading">#</a></h2>
+<p>The barrier’s <code class="docutils literal notranslate"><span class="pre">on_release</span></code> scores the pair once both have arrived, or once
+the one who is left has. It takes <code class="docutils literal notranslate"><span class="pre">trials</span></code>, the members’ trials, and
+<code class="docutils literal notranslate"><span class="pre">group_round</span></code>, the round they share, so a <code class="docutils literal notranslate"><span class="pre">&#64;classmethod</span></code> on the trial class can
+save the pair’s players, offer and result in <code class="docutils literal notranslate"><span class="pre">group_round.var</span></code> and each player’s coins on
+their trial, where a page reloaded later still finds them. When a partner
+left or ran out of time, nobody is paid. The <code class="docutils literal notranslate"><span class="pre">left</span></code> argument lists the
+members who left the pair this round, and
+<code class="docutils literal notranslate"><span class="pre">sync_group_removal_reason</span></code> tells a partner who was too slow apart from
+one who returned the study. <code class="docutils literal notranslate"><span class="pre">trials</span></code> only holds the trials of members
+still in the pair, so the players of the round come from <code class="docutils literal notranslate"><span class="pre">group_round.trials</span></code>,
+which also keeps the trial of a player failed for being away:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">score_pair</span><span class="p">(</span>
+        <span class="bp">cls</span><span class="p">,</span>
+        <span class="n">trials</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="s2">"OfferTrial"</span><span class="p">],</span>
+        <span class="n">group_round</span><span class="p">:</span> <span class="n">SyncGroupRound</span><span class="p">,</span>
+        <span class="n">left</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Participant</span><span class="p">],</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Save the pair's players, offer and result on the round, and each player's coins on their trial."""</span>
+        <span class="n">by_role</span> <span class="o">=</span> <span class="p">{</span><span class="n">trial</span><span class="o">.</span><span class="n">sync_group_role</span><span class="p">:</span> <span class="n">trial</span> <span class="k">for</span> <span class="n">trial</span> <span class="ow">in</span> <span class="n">trials</span><span class="p">}</span>
+        <span class="n">decisions</span> <span class="o">=</span> <span class="p">{</span><span class="n">role</span><span class="p">:</span> <span class="n">t</span><span class="o">.</span><span class="n">answer</span> <span class="k">for</span> <span class="n">role</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">by_role</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+        <span class="n">offer</span><span class="p">,</span> <span class="n">minimum</span> <span class="o">=</span> <span class="n">decisions</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"proposer"</span><span class="p">),</span> <span class="n">decisions</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"responder"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">trials</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="n">away</span> <span class="o">=</span> <span class="nb">any</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">sync_group_removal_reason</span><span class="p">(</span><span class="n">PAIR</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"late"</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">left</span><span class="p">)</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="s2">"partner_away"</span> <span class="k">if</span> <span class="n">away</span> <span class="k">else</span> <span class="s2">"partner_left"</span>
+        <span class="k">elif</span> <span class="n">offer</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">minimum</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="s2">"timed_out"</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="s2">"accepted"</span> <span class="k">if</span> <span class="n">offer</span> <span class="o">&gt;=</span> <span class="n">minimum</span> <span class="k">else</span> <span class="s2">"rejected"</span>
+        <span class="c1"># From all the round's trials, so a player failed for being away is kept.</span>
+        <span class="n">players</span> <span class="o">=</span> <span class="p">{</span><span class="n">t</span><span class="o">.</span><span class="n">sync_group_role</span><span class="p">:</span> <span class="n">t</span><span class="o">.</span><span class="n">participant_id</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">group_round</span><span class="o">.</span><span class="n">trials</span><span class="p">}</span>
+        <span class="n">pair</span> <span class="o">=</span> <span class="n">group_round</span><span class="o">.</span><span class="n">var</span>
+        <span class="n">pair</span><span class="o">.</span><span class="n">proposer_id</span> <span class="o">=</span> <span class="n">players</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"proposer"</span><span class="p">)</span>
+        <span class="n">pair</span><span class="o">.</span><span class="n">responder_id</span> <span class="o">=</span> <span class="n">players</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"responder"</span><span class="p">)</span>
+        <span class="n">pair</span><span class="o">.</span><span class="n">offer</span> <span class="o">=</span> <span class="n">offer</span>
+        <span class="n">pair</span><span class="o">.</span><span class="n">minimum</span> <span class="o">=</span> <span class="n">minimum</span>
+        <span class="n">pair</span><span class="o">.</span><span class="n">result</span> <span class="o">=</span> <span class="n">result</span>
+        <span class="n">coins</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="p">{</span>
+                <span class="s2">"proposer"</span><span class="p">:</span> <span class="n">group_round</span><span class="o">.</span><span class="n">definition</span><span class="p">[</span><span class="s2">"endowment"</span><span class="p">]</span> <span class="o">-</span> <span class="n">offer</span><span class="p">,</span>
+                <span class="s2">"responder"</span><span class="p">:</span> <span class="n">offer</span><span class="p">,</span>
+            <span class="p">}</span>
+            <span class="k">if</span> <span class="n">result</span> <span class="o">==</span> <span class="s2">"accepted"</span>
+            <span class="k">else</span> <span class="p">{}</span>
+        <span class="p">)</span>
+        <span class="k">for</span> <span class="n">role</span><span class="p">,</span> <span class="n">trial</span> <span class="ow">in</span> <span class="n">by_role</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">trial</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">coins</span> <span class="o">=</span> <span class="n">coins</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">role</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The barrier is inside <code class="docutils literal notranslate"><span class="pre">show_trial</span></code>, so the trials have not ended yet when
+<code class="docutils literal notranslate"><span class="pre">on_release</span></code> runs: <code class="docutils literal notranslate"><span class="pre">trial.answer</span></code> holds each member’s answer so far,
+which here is their decision, or <code class="docutils literal notranslate"><span class="pre">None</span></code> if their page ran out of time.</p>
+</section>
+<section id="explaining-the-outcome">
+<span id="rounds-explaining-the-outcome"></span><h2>Explaining the outcome<a class="headerlink" href="#explaining-the-outcome" title="Link to this heading">#</a></h2>
+<p>The trial ends after the barrier, so its feedback can read what was stored
+during the round rather than work it out from the player’s groups:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">self.sync_group_outcome</span></code> says how the round ended for this player:
+<code class="docutils literal notranslate"><span class="pre">&quot;stayed&quot;</span></code> once the barrier released the pair with them in it, or why
+they left the pair before then. Here only players who stayed see
+feedback: a player failed for being away records <code class="docutils literal notranslate"><span class="pre">&quot;late&quot;</span></code> and leaves
+the timeline (see <a class="reference internal" href="synchronization.html#sync-round-outcome"><span class="std std-ref">round outcomes</span></a> for every
+value);</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">self.answer</span></code> is their own decision, <code class="docutils literal notranslate"><span class="pre">None</span></code> if they ran out of time;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">self.group_round.var</span></code> holds what <code class="docutils literal notranslate"><span class="pre">on_release</span></code> saved for the pair.</p></li>
+</ul>
+<p>A partner’s outcome is on their trial in <code class="docutils literal notranslate"><span class="pre">self.group_round.trials</span></code>.
+<code class="docutils literal notranslate"><span class="pre">outcome</span></code> turns these into one key of <code class="docutils literal notranslate"><span class="pre">OUTCOME_TEXTS</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="k">def</span><span class="w"> </span><span class="nf">outcome</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Return the key in ``OUTCOME_TEXTS`` that describes the round for this player."""</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">group_round</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">result</span> <span class="o">==</span> <span class="s2">"timed_out"</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">answer</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"own_time_out"</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">group_round</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">result</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">show_feedback</span></code> shows that text, and when the pair made a deal, passes
+both answers to the prompt as speech bubbles:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="k">def</span><span class="w"> </span><span class="nf">show_feedback</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">experiment</span><span class="p">,</span> <span class="n">participant</span><span class="p">):</span>
+        <span class="n">outcome</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">outcome</span><span class="p">()</span>
+        <span class="n">pair</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">group_round</span><span class="o">.</span><span class="n">var</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="n">OUTCOME_TEXTS</span><span class="p">[</span><span class="n">outcome</span><span class="p">]</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+            <span class="n">offer</span><span class="o">=</span><span class="n">pair</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"offer"</span><span class="p">),</span> <span class="n">coins</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"coins"</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">outcome</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"accepted"</span><span class="p">,</span> <span class="s2">"rejected"</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">InfoPage</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">time_estimate</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">ModularPage</span><span class="p">(</span>
+            <span class="s2">"outcome"</span><span class="p">,</span>
+            <span class="n">GroupPrompt</span><span class="p">(</span>
+                <span class="n">text</span><span class="p">,</span>
+                <span class="n">participant</span><span class="o">=</span><span class="n">participant</span><span class="p">,</span>
+                <span class="n">group</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">sync_group</span><span class="p">,</span>
+                <span class="n">answers</span><span class="o">=</span><span class="p">{</span>
+                    <span class="n">pair</span><span class="o">.</span><span class="n">proposer_id</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"I offer </span><span class="si">{</span><span class="n">pair</span><span class="o">.</span><span class="n">offer</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                    <span class="n">pair</span><span class="o">.</span><span class="n">responder_id</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"I accept </span><span class="si">{</span><span class="n">pair</span><span class="o">.</span><span class="n">minimum</span><span class="si">}</span><span class="s2">+"</span><span class="p">,</span>
+                <span class="p">},</span>
+                <span class="n">names</span><span class="o">=</span><span class="s2">"anonymous"</span><span class="p">,</span>
+            <span class="p">),</span>
+            <span class="n">time_estimate</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+        <span class="p">)</span>
+</pre></div>
+</div>
+<figure class="align-default">
+<img alt="The results page, with &quot;I offer 6&quot; and &quot;I accept 4+&quot; speech bubbles" src="../../_images/outcome.png" width="600" />
+</figure>
+<figure class="align-default" id="id1">
+<img alt="The results page of a player who ran out of time: &quot;You ran out of time, so nobody was paid.&quot;" src="../../_images/ran_out.png" width="600" />
+<figcaption>
+<p><span class="caption-text">A player whose time ran out.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>To pay a bonus as well, return a score from <code class="docutils literal notranslate"><span class="pre">score_answer</span></code> and the bonus
+from <code class="docutils literal notranslate"><span class="pre">compute_performance_reward</span></code>, as the <code class="docutils literal notranslate"><span class="pre">public_goods</span></code> demo
+does; both run when the trial ends, after <code class="docutils literal notranslate"><span class="pre">on_release</span></code>. For example, to
+pay each player’s coins and an extra bonus to the round’s winner, mark the
+winner where <code class="docutils literal notranslate"><span class="pre">on_release</span></code> scores the round:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">COIN_VALUE</span> <span class="o">=</span> <span class="mf">0.01</span>
+<span class="n">WINNER_BONUS</span> <span class="o">=</span> <span class="mf">0.05</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">OfferTrial</span><span class="p">(</span><span class="n">Trial</span><span class="p">):</span>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">score_pair</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">trials</span><span class="p">,</span> <span class="n">group_round</span><span class="p">,</span> <span class="n">left</span><span class="p">):</span>
+        <span class="o">...</span>  <span class="c1"># Save each player's coins on their trial, as above.</span>
+        <span class="n">best</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">trial</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">coins</span> <span class="k">for</span> <span class="n">trial</span> <span class="ow">in</span> <span class="n">trials</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">trial</span> <span class="ow">in</span> <span class="n">trials</span><span class="p">:</span>
+            <span class="c1"># Ties all win; nobody wins a round in which nobody was paid.</span>
+            <span class="n">trial</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">won</span> <span class="o">=</span> <span class="n">best</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">trial</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">coins</span> <span class="o">==</span> <span class="n">best</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">score_answer</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">answer</span><span class="p">,</span> <span class="n">definition</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"coins"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute_performance_reward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">score</span><span class="p">):</span>
+        <span class="n">bonus</span> <span class="o">=</span> <span class="n">WINNER_BONUS</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"won"</span><span class="p">)</span> <span class="k">else</span> <span class="mi">0</span>
+        <span class="k">return</span> <span class="n">COIN_VALUE</span> <span class="o">*</span> <span class="n">score</span> <span class="o">+</span> <span class="n">bonus</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">var.get</span></code> covers a trial whose round was not scored, such as that of a
+player who left before the barrier.</p>
+</section>
+<section id="sitting-out">
+<span id="rounds-sitting-out"></span><h2>Sitting out<a class="headerlink" href="#sitting-out" title="Link to this heading">#</a></h2>
+<p>With three players in a cohort, one of them has no partner. The player who has
+played the most rounds sits the round out; with <code class="docutils literal notranslate"><span class="pre">left_over=&quot;sit_out&quot;</span></code>
+they move on without a pair instead of waiting (see
+<a class="reference internal" href="../../reference/api/sync.html#psynet.sync.Regrouper" title="psynet.sync.Regrouper"><code class="xref py py-class docutils literal notranslate"><span class="pre">Regrouper</span></code></a>), so the <code class="docutils literal notranslate"><span class="pre">switch</span></code> gives them a page
+instead of a trial that round.</p>
+<figure class="align-default">
+<img alt="A page saying &quot;You sit out this round without a partner. If you sit out 2 rounds, the game ends early for you.&quot;" src="../../_images/sit_out.png" width="600" />
+</figure>
+</section>
+<section id="ending-the-game">
+<h2>Ending the game<a class="headerlink" href="#ending-the-game" title="Link to this heading">#</a></h2>
+<p>The rounds loop runs while <code class="docutils literal notranslate"><span class="pre">game_over_reason</span></code> returns <code class="docutils literal notranslate"><span class="pre">None</span></code>. The
+function names each way a player’s game can end: they played their rounds,
+sat out too often, were turned away as a latecomer, or their cohort is down
+to one player. (A player failed for being late is no longer in the
+timeline.)</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">game_over_reason</span><span class="p">(</span><span class="n">participant</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return why the player's game is over, or ``None`` while they keep playing."""</span>
+    <span class="c1"># The pairs the regrouper has put the player in; rounds they sat out</span>
+    <span class="c1"># don't count.</span>
+    <span class="k">if</span> <span class="n">pairing</span><span class="o">.</span><span class="n">rounds_played</span><span class="p">(</span><span class="n">participant</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">N_ROUNDS</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"played_all_rounds"</span>
+    <span class="c1"># A latecomer is turned away if the cohort closes before pairing them.</span>
+    <span class="k">if</span> <span class="n">participant</span><span class="o">.</span><span class="n">sync_group_removal_reason</span><span class="p">(</span><span class="n">COHORT</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"not_admitted"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"not_admitted"</span>
+    <span class="k">if</span> <span class="n">too_few_players</span><span class="p">(</span><span class="n">participant</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s2">"too_few_players"</span>
+    <span class="k">if</span> <span class="n">pairing</span><span class="o">.</span><span class="n">rounds_sat_out</span><span class="p">(</span><span class="n">participant</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">MAX_SIT_OUTS</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"sat_out_too_often"</span>
+    <span class="k">return</span> <span class="kc">None</span>
+</pre></div>
+</div>
+<p>Players who finish leave the cohort with
+<a class="reference internal" href="../../reference/api/sync.html#psynet.sync.leave_group" title="psynet.sync.leave_group"><code class="xref py py-func docutils literal notranslate"><span class="pre">leave_group(COHORT)</span></code></a>, so that the
+regrouper doesn’t wait for them in later rounds. It removes them with
+<code class="docutils literal notranslate"><span class="pre">reason=&quot;finished&quot;</span></code>, which doesn’t dissolve the closed cohort by itself,
+so players who finish first don’t end the round of those still playing.
+The cohort’s next barrier, here the regrouper’s next split, can still
+dissolve it if it is below its quorum then (see
+<a class="reference internal" href="synchronization.html#groups-below-quorum"><span class="std std-ref">Groups below quorum</span></a>).</p>
+<p>After that, a <code class="docutils literal notranslate"><span class="pre">switch</span></code> on <code class="docutils literal notranslate"><span class="pre">game_over_reason</span></code> shows a page for each early
+end that still needs explaining.</p>
+</section>
+<section id="exporting-the-rounds">
+<h2>Exporting the rounds<a class="headerlink" href="#exporting-the-rounds" title="Link to this heading">#</a></h2>
+<p>The results stay on the trials and rounds, so <code class="docutils literal notranslate"><span class="pre">get_basic_data</span></code> builds a
+table with one row per player and round from the trials, including each
+player’s <code class="docutils literal notranslate"><span class="pre">sync_group_outcome</span></code>, and one with a row per pair from the rounds.
+Rounds a player sat out have no trial, so a third table counts them with the
+regrouper (see <a class="reference internal" href="../../data/basic_data.html"><span class="doc">Basic data</span></a>):</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_basic_data</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">context</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Return one row per player per round from the trials, one per pair from the rounds, and one per player."""</span>
+        <span class="n">trials</span> <span class="o">=</span> <span class="n">OfferTrial</span><span class="o">.</span><span class="n">query</span><span class="o">.</span><span class="n">order_by</span><span class="p">(</span><span class="n">OfferTrial</span><span class="o">.</span><span class="n">id</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+        <span class="n">pairs</span> <span class="o">=</span> <span class="n">SyncGroupRound</span><span class="o">.</span><span class="n">query</span><span class="o">.</span><span class="n">filter_by</span><span class="p">(</span><span class="n">module_id</span><span class="o">=</span><span class="s2">"game"</span><span class="p">)</span><span class="o">.</span><span class="n">order_by</span><span class="p">(</span>
+            <span class="n">SyncGroupRound</span><span class="o">.</span><span class="n">id</span>
+        <span class="p">)</span>
+        <span class="n">players</span> <span class="o">=</span> <span class="n">Participant</span><span class="o">.</span><span class="n">query</span><span class="o">.</span><span class="n">order_by</span><span class="p">(</span><span class="n">Participant</span><span class="o">.</span><span class="n">id</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">"player_round"</span><span class="p">:</span> <span class="p">[</span>
+                <span class="p">{</span>
+                    <span class="s2">"pair_id"</span><span class="p">:</span> <span class="n">t</span><span class="o">.</span><span class="n">sync_group_id</span><span class="p">,</span>
+                    <span class="s2">"participant_id"</span><span class="p">:</span> <span class="n">t</span><span class="o">.</span><span class="n">participant_id</span><span class="p">,</span>
+                    <span class="s2">"trial_id"</span><span class="p">:</span> <span class="n">t</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+                    <span class="c1"># The player's own round; pairs change every round.</span>
+                    <span class="s2">"round"</span><span class="p">:</span> <span class="n">t</span><span class="o">.</span><span class="n">position</span><span class="p">,</span>
+                    <span class="s2">"role"</span><span class="p">:</span> <span class="n">t</span><span class="o">.</span><span class="n">sync_group_role</span><span class="p">,</span>
+                    <span class="c1"># False while the trial runs or if the player left it; the</span>
+                    <span class="c1"># decision is then the answer so far.</span>
+                    <span class="s2">"complete"</span><span class="p">:</span> <span class="n">t</span><span class="o">.</span><span class="n">complete</span><span class="p">,</span>
+                    <span class="c1"># "stayed" if the player was in the group when the round</span>
+                    <span class="c1"># was scored; otherwise why they were failed before</span>
+                    <span class="c1"># that, such as "late" for being away.</span>
+                    <span class="s2">"outcome"</span><span class="p">:</span> <span class="n">t</span><span class="o">.</span><span class="n">sync_group_outcome</span><span class="p">,</span>
+                    <span class="c1"># None if the player was away and never sent a decision.</span>
+                    <span class="s2">"decision"</span><span class="p">:</span> <span class="n">t</span><span class="o">.</span><span class="n">answer</span><span class="p">,</span>
+                    <span class="s2">"coins"</span><span class="p">:</span> <span class="n">t</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"coins"</span><span class="p">),</span>
+                <span class="p">}</span>
+                <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">trials</span>
+            <span class="p">],</span>
+            <span class="s2">"pair"</span><span class="p">:</span> <span class="p">[</span>
+                <span class="p">{</span>
+                    <span class="s2">"pair_id"</span><span class="p">:</span> <span class="n">r</span><span class="o">.</span><span class="n">sync_group_id</span><span class="p">,</span>
+                    <span class="s2">"round_id"</span><span class="p">:</span> <span class="n">r</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+                    <span class="s2">"proposer_id"</span><span class="p">:</span> <span class="n">r</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"proposer_id"</span><span class="p">),</span>
+                    <span class="s2">"responder_id"</span><span class="p">:</span> <span class="n">r</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"responder_id"</span><span class="p">),</span>
+                    <span class="s2">"offer"</span><span class="p">:</span> <span class="n">r</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"offer"</span><span class="p">),</span>
+                    <span class="s2">"minimum"</span><span class="p">:</span> <span class="n">r</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"minimum"</span><span class="p">),</span>
+                    <span class="s2">"result"</span><span class="p">:</span> <span class="n">r</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"result"</span><span class="p">),</span>
+                <span class="p">}</span>
+                <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">pairs</span>
+            <span class="p">],</span>
+            <span class="s2">"player"</span><span class="p">:</span> <span class="p">[</span>
+                <span class="p">{</span>
+                    <span class="s2">"participant_id"</span><span class="p">:</span> <span class="n">p</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+                    <span class="s2">"rounds_played"</span><span class="p">:</span> <span class="n">pairing</span><span class="o">.</span><span class="n">rounds_played</span><span class="p">(</span><span class="n">p</span><span class="p">),</span>
+                    <span class="s2">"rounds_sat_out"</span><span class="p">:</span> <span class="n">pairing</span><span class="o">.</span><span class="n">rounds_sat_out</span><span class="p">(</span><span class="n">p</span><span class="p">),</span>
+                <span class="p">}</span>
+                <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">players</span>
+            <span class="p">],</span>
+        <span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="variations">
+<span id="rounds-variations"></span><h2>Variations<a class="headerlink" href="#variations" title="Link to this heading">#</a></h2>
+<p><strong>New groups from everyone waiting.</strong> Without <code class="docutils literal notranslate"><span class="pre">within</span></code>, a regrouper
+splits everyone waiting, not one cohort, so how many play together depends
+on how busy the experiment is. With <code class="docutils literal notranslate"><span class="pre">every=10</span></code> it splits them every 10
+seconds into groups of up to <code class="docutils literal notranslate"><span class="pre">group_size</span></code>. Each group is new, so its
+trials are all in round 0, and a group can mix players at different rounds
+of the game; number each player’s own trials as their round in the export
+(<code class="docutils literal notranslate"><span class="pre">trial.position</span></code>). Pass <code class="docutils literal notranslate"><span class="pre">max_wait_action=&quot;continue_without_group&quot;</span></code>
+and follow the regrouper with a <a class="reference internal" href="../../reference/api/timeline.html#psynet.timeline.conditional" title="psynet.timeline.conditional"><code class="xref py py-func docutils literal notranslate"><span class="pre">conditional()</span></code></a> on
+<code class="docutils literal notranslate"><span class="pre">participant.in_sync_group(...)</span></code>, so that a player left with nobody to
+play with, such as a latecomer whose last round comes after everyone else
+has finished, carries on without a group instead of being failed:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">for_loop</span><span class="p">(</span>
+    <span class="n">iterate_over</span><span class="o">=</span><span class="nb">range</span><span class="p">(</span><span class="n">N_ROUNDS</span><span class="p">),</span>
+    <span class="n">logic</span><span class="o">=</span><span class="n">join</span><span class="p">(</span>
+        <span class="n">Regrouper</span><span class="p">(</span>
+            <span class="s2">"room"</span><span class="p">,</span>
+            <span class="n">group_size</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
+            <span class="n">smallest_group</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+            <span class="n">every</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+            <span class="n">waiting_message</span><span class="o">=</span><span class="n">round_message</span><span class="p">,</span>
+            <span class="n">max_wait_time</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span>
+            <span class="n">max_wait_action</span><span class="o">=</span><span class="s2">"continue_without_group"</span><span class="p">,</span>
+        <span class="p">),</span>
+        <span class="n">conditional</span><span class="p">(</span>
+            <span class="k">lambda</span> <span class="n">participant</span><span class="p">:</span> <span class="n">participant</span><span class="o">.</span><span class="n">in_sync_group</span><span class="p">(</span><span class="s2">"room"</span><span class="p">),</span>
+            <span class="n">PickTrial</span><span class="o">.</span><span class="n">cue</span><span class="p">({</span><span class="s2">"numbers"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">]}),</span>
+            <span class="n">InfoPage</span><span class="p">(</span><span class="s2">"Nobody else was left to play this round with."</span><span class="p">,</span> <span class="n">time_estimate</span><span class="o">=</span><span class="mi">5</span><span class="p">),</span>
+        <span class="p">),</span>
+    <span class="p">),</span>
+    <span class="n">time_estimate_per_iteration</span><span class="o">=</span><span class="n">PickTrial</span><span class="o">.</span><span class="n">time_estimate</span> <span class="o">+</span> <span class="mi">5</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>A draw per group.</strong> <code class="docutils literal notranslate"><span class="pre">definition</span></code> can also be a function, for example
+<code class="docutils literal notranslate"><span class="pre">lambda</span> <span class="pre">group:</span> <span class="pre">{&quot;target&quot;:</span> <span class="pre">random.choice(TARGETS)}</span></code>. It is called once per
+group and round, when the first member’s cue creates the round, so the
+whole group plays the same draw. A player who is in no group of that type
+when the trial starts makes the cue raise an error. As an advanced option,
+for designs where playing on alone is meaningful, the trial class can set
+<code class="docutils literal notranslate"><span class="pre">sync_group_optional</span> <span class="pre">=</span> <span class="pre">True</span></code>: the player then gets an ungrouped trial,
+with <code class="docutils literal notranslate"><span class="pre">sync_group_id</span></code> set to <code class="docutils literal notranslate"><span class="pre">None</span></code>, and <code class="docutils literal notranslate"><span class="pre">show_trial</span></code> can check
+<code class="docutils literal notranslate"><span class="pre">self.sync_group</span> <span class="pre">is</span> <span class="pre">None</span></code> to give them a solo version (see
+<a class="reference internal" href="synchronization.html#sync-leaving-a-group"><span class="std std-ref">After leaving a group</span></a>).</p>
+<p><strong>A fixed team that plays on with dropouts.</strong> The <code class="docutils literal notranslate"><span class="pre">public_goods</span></code> demo
+forms teams of three once, with a <a class="reference internal" href="../../reference/api/sync.html#psynet.sync.SimpleGrouper" title="psynet.sync.SimpleGrouper"><code class="xref py py-class docutils literal notranslate"><span class="pre">SimpleGrouper</span></code></a> and
+<code class="docutils literal notranslate"><span class="pre">quorum=2</span></code>, and plays its rounds as a loop of cued trials with the loop
+value as <code class="docutils literal notranslate"><span class="pre">round=</span></code> (see <a class="reference internal" href="synchronization.html#rounds-fixed-group-loop"><span class="std std-ref">a fixed group’s loop</span></a>). Its barrier
+fails a late player with <code class="docutils literal notranslate"><span class="pre">late_action=&quot;fail&quot;</span></code>, the others share
+the pot between fewer players, and <code class="docutils literal notranslate"><span class="pre">score_answer</span></code> pays each player
+who finished the round the payoff its barrier saved (see
+<a class="reference internal" href="synchronization.html#sync-round-outcome"><span class="std std-ref">round outcomes</span></a>). A team that falls to one
+player dissolves and fails that player (<code class="docutils literal notranslate"><span class="pre">below_quorum=&quot;fail&quot;</span></code>). The
+<code class="docutils literal notranslate"><span class="pre">crowd_estimate</span></code> demo does the same in a fixed group’s loop of questions,
+cued with <code class="docutils literal notranslate"><span class="pre">round=question</span></code>, and exports each round’s
+<code class="docutils literal notranslate"><span class="pre">sync_group_outcome</span></code> for each player.</p>
+<p><strong>Turns one after the other.</strong> In games such as a trust game, the investor
+decides before the trustee. With cued trials, the role pages and the
+barriers between turns all go in the <code class="docutils literal notranslate"><span class="pre">show_trial</span></code> of one trial class. Put
+each role’s page in a
+<a class="reference internal" href="../../reference/api/timeline.html#psynet.timeline.conditional" title="psynet.timeline.conditional"><code class="xref py py-func docutils literal notranslate"><span class="pre">conditional()</span></code></a> on the role, followed by a
+<a class="reference internal" href="../../reference/api/sync.html#psynet.sync.GroupBarrier" title="psynet.sync.GroupBarrier"><code class="xref py py-class docutils literal notranslate"><span class="pre">GroupBarrier</span></code></a> for the pair: the other player waits at
+the barrier while it is not their turn. A <code class="docutils literal notranslate"><span class="pre">waiting_screen</span></code> on the barrier
+tells them whose turn it is; a <a class="reference internal" href="../../reference/api/group_prompt.html#psynet.group_prompt.GroupPrompt" title="psynet.group_prompt.GroupPrompt"><code class="xref py py-class docutils literal notranslate"><span class="pre">GroupPrompt</span></code></a> with
+<code class="docutils literal notranslate"><span class="pre">show_progress=False</span></code> shows the pair there without the waiting
+player’s own tick. In bot tests, <code class="docutils literal notranslate"><span class="pre">advance_past_wait_pages(bots,</span>
+<span class="pre">stop_at=&quot;investor_sent&quot;)</span></code> leaves the bots waiting at that barrier, so the
+test can take the investor’s turn first. Once the investor’s answer releases
+the barrier, the same call moves the trustee on: <code class="docutils literal notranslate"><span class="pre">stop_at</span></code> holds only bots
+the barrier hasn’t released yet. The first turn’s barrier closes the round
+to newcomers: a player who joins the pair after it starts the next round
+rather than joining a round whose first turn is over.</p>
+<p><strong>Turns in a fixed group.</strong> In the <code class="docutils literal notranslate"><span class="pre">story_chain</span></code> demo, a group of three
+writes a story one sentence at a time. Each turn is one cued round in the
+group’s loop, <code class="docutils literal notranslate"><span class="pre">StoryTurn.cue(turn_definition,</span> <span class="pre">round=turn)</span></code> (see
+<a class="reference internal" href="synchronization.html#rounds-fixed-group-loop"><span class="std std-ref">a fixed group’s loop</span></a>). The definition
+function runs only at the turn’s first cue, so it chooses the writer once,
+by seat with <a class="reference internal" href="../../reference/api/sync.html#psynet.sync.SyncGroup.seats" title="psynet.sync.SyncGroup.seats"><code class="xref py py-attr docutils literal notranslate"><span class="pre">seats</span></code></a>, and the round’s definition
+stores their ID for every member’s trial and for the export:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">choose_writer</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">turn</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return the ID of the member in seat ``turn % GROUP_SIZE``.</span>
+
+<span class="sd">    If that member has left, return the member in the next seat still in the</span>
+<span class="sd">    group.</span>
+<span class="sd">    """</span>
+    <span class="n">seats</span> <span class="o">=</span> <span class="n">group</span><span class="o">.</span><span class="n">seats</span>
+    <span class="n">by_seat</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">seats</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">seats</span><span class="o">.</span><span class="n">get</span><span class="p">)</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="n">turn</span> <span class="o">%</span> <span class="n">GROUP_SIZE</span>
+    <span class="n">present</span> <span class="o">=</span> <span class="p">{</span><span class="n">participant</span><span class="o">.</span><span class="n">id</span> <span class="k">for</span> <span class="n">participant</span> <span class="ow">in</span> <span class="n">group</span><span class="o">.</span><span class="n">active_participants</span><span class="p">}</span>
+    <span class="k">return</span> <span class="nb">next</span><span class="p">(</span><span class="n">pid</span> <span class="k">for</span> <span class="n">pid</span> <span class="ow">in</span> <span class="n">by_seat</span><span class="p">[</span><span class="n">start</span><span class="p">:]</span> <span class="o">+</span> <span class="n">by_seat</span><span class="p">[:</span><span class="n">start</span><span class="p">]</span> <span class="k">if</span> <span class="n">pid</span> <span class="ow">in</span> <span class="n">present</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The writer gets the writing page and then a code block that stores their
+sentence in <code class="docutils literal notranslate"><span class="pre">group_round.var</span></code>, before the turn’s barrier; the others go straight
+to the barrier, whose <code class="docutils literal notranslate"><span class="pre">waiting_screen</span></code> shows them the story so far. The
+barrier closes the round:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="k">def</span><span class="w"> </span><span class="nf">show_trial</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">experiment</span><span class="p">,</span> <span class="n">participant</span><span class="p">):</span>
+        <span class="n">barrier</span> <span class="o">=</span> <span class="n">GroupBarrier</span><span class="p">(</span>
+            <span class="n">id_</span><span class="o">=</span><span class="n">TURN_BARRIER</span><span class="p">,</span>
+            <span class="n">group_type</span><span class="o">=</span><span class="n">GROUP</span><span class="p">,</span>
+            <span class="n">waiting_message</span><span class="o">=</span><span class="s2">"Waiting for this turn to finish…"</span><span class="p">,</span>
+            <span class="n">waiting_screen</span><span class="o">=</span><span class="n">waiting_for_writer</span><span class="p">,</span>
+            <span class="n">on_arrival_message</span><span class="o">=</span><span class="n">turn_arrival_message</span><span class="p">,</span>
+            <span class="n">late_after</span><span class="o">=</span><span class="n">LATE_AFTER</span><span class="p">,</span>
+            <span class="n">late_action</span><span class="o">=</span><span class="s2">"fail"</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_writer</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">barrier</span>
+        <span class="k">return</span> <span class="n">join</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">write_page</span><span class="p">(</span><span class="n">participant</span><span class="p">),</span> <span class="n">CodeBlock</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">save_sentence</span><span class="p">),</span> <span class="n">barrier</span>
+        <span class="p">)</span>
+</pre></div>
+</div>
+<p>The sentence is stored in the writer’s own request, so it is there before
+the barrier lets the others go on. A writer the barrier fails for being
+late is no longer in the timeline at all, and the barrier never removes a
+member while their own request is in progress, so the code block needs
+no check or lock:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="k">def</span><span class="w"> </span><span class="nf">save_sentence</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">participant</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Store the writer's sentence on the turn's round; ``None`` if they ran out of time."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">group_round</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">sentence</span> <span class="o">=</span> <span class="n">participant</span><span class="o">.</span><span class="n">answer</span>
+</pre></div>
+</div>
+<p>A turn can also end without a sentence, when the writer is late or leaves.
+Each member’s trial stores <code class="docutils literal notranslate"><span class="pre">None</span></code> when it finishes if the turn has no
+sentence yet, so every finished turn has one:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="k">def</span><span class="w"> </span><span class="nf">on_finalized</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Store ``None`` as the sentence if the turn ended without one.</span>
+
+<span class="sd">        That happens when the writer was failed, for example for being late.</span>
+<span class="sd">        """</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">on_finalized</span><span class="p">()</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">group_round</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">has</span><span class="p">(</span><span class="s2">"sentence"</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">group_round</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">sentence</span> <span class="o">=</span> <span class="kc">None</span>
+</pre></div>
+</div>
+<p>When the sentence is <code class="docutils literal notranslate"><span class="pre">None</span></code>, the writer trial’s
+<code class="docutils literal notranslate"><span class="pre">sync_group_outcome</span></code> says why: <code class="docutils literal notranslate"><span class="pre">&quot;stayed&quot;</span></code> if they ran out of time, or
+why they left the group, such as <code class="docutils literal notranslate"><span class="pre">&quot;late&quot;</span></code> if the barrier failed them for
+being late or <code class="docutils literal notranslate"><span class="pre">&quot;left_experiment&quot;</span></code> if they returned the study. The group
+plays on with two members; when only one is left, the group dissolves and
+fails them (<code class="docutils literal notranslate"><span class="pre">below_quorum=&quot;fail&quot;</span></code>), because nobody writes a group story
+alone. If the
+chosen writer leaves between the turn’s first cue and their own, they have
+no trial for the turn at all, and the export’s <code class="docutils literal notranslate"><span class="pre">writer_outcome</span></code> is
+<code class="docutils literal notranslate"><span class="pre">None</span></code>. The export has one row per turn, from the rounds and the writers’
+trials, and its <code class="docutils literal notranslate"><span class="pre">finished</span></code> column tells a turn that stored <code class="docutils literal notranslate"><span class="pre">None</span></code> from
+one that never finished. Each member stores their group’s ID when the
+group forms, so the last page can read the story with
+<a class="reference internal" href="../../reference/api/sync.html#psynet.sync.SyncGroup.rounds" title="psynet.sync.SyncGroup.rounds"><code class="xref py py-meth docutils literal notranslate"><span class="pre">SyncGroup.rounds(&quot;story&quot;)</span></code></a> even after
+the group has ended.</p>
+<p><strong>Your own grouping.</strong> <code class="docutils literal notranslate"><span class="pre">form_groups</span></code> replaces the default grouping, for
+example to pair players by their earlier answers, and <code class="docutils literal notranslate"><span class="pre">assign_roles</span></code>
+replaces the default random roles. The demo’s regrouper overrides
+<code class="docutils literal notranslate"><span class="pre">assign_roles</span></code> to alternate roles (see <a class="reference internal" href="synchronization.html#sync-regrouper-recipe"><span class="std std-ref">Rounds with changing groups</span></a>).
+With roles, each group needs one member per role. For players who keep
+their first role, pass <code class="docutils literal notranslate"><span class="pre">keep_roles=True</span></code> instead. See
+<a class="reference internal" href="../../reference/api/sync.html#psynet.sync.Regrouper" title="psynet.sync.Regrouper"><code class="xref py py-class docutils literal notranslate"><span class="pre">Regrouper</span></code></a> for this and the other settings.</p>
+<p><strong>A trial maker.</strong> A trial maker with <code class="docutils literal notranslate"><span class="pre">sync_group_type</span></code>, as in the
+<code class="docutils literal notranslate"><span class="pre">create_rate_sync</span></code> demo, gives a group’s members their trials
+together and numbers the group’s rounds from 0 in <code class="docutils literal notranslate"><span class="pre">sync_group_round</span></code>.
+Cued trials suit games whose groups change every round, or whose rounds are
+a plain loop in the timeline.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../participants/internationalization.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Internationalization</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="chatroom.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Chatrooms</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#forming-cohorts">Forming cohorts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pairing-players-each-round">Pairing players each round</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#one-trial-per-player-per-round">One trial per player per round</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#making-a-decision">Making a decision</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#moving-slow-players-on">Moving slow players on</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scoring-the-round">Scoring the round</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explaining-the-outcome">Explaining the outcome</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sitting-out">Sitting out</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ending-the-game">Ending the game</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exporting-the-rounds">Exporting the rounds</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#variations">Variations</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/code/multiplayer/writing_a_round_based_experiment.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitLab
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

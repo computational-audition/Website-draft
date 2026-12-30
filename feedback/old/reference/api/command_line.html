@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Command-line implementation &#8212; PsyNet documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/demo_carousel.css?v=9d2f2d60" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=501727f4" />
+  
+  
+  <script defer src="../../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=eef4a3d2"></script>
+    <script src="../../_static/tabs.js?v=3ee01567"></script>
+    <script src="../../_static/js/demo_carousel.js?v=30ba205a"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/api/command_line';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/js/custom.js?v=ca86d9ac"></script>
+    <link rel="icon" href="../../_static/psynet.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Utils" href="utils.html" />
+    <link rel="prev" title="Experiment" href="experiment.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">PsyNet documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../configuration.html">Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../command_line.html">Command line</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">API reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="experiment.html">Experiment</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Command-line implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils.html">Utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="error.html">Error</a></li>
+<li class="toctree-l2"><a class="reference internal" href="version.html">Version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="artifact.html">Artifact storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="timeline.html">Timeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="end.html">End logic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="consent.html">Consent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="page.html">Page</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modular_page.html">ModularPage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="graphics.html">Graphics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="js_synth.html">JSSynth</a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio_mixer.html">AudioMixer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="static_resources.html">Static resources</a></li>
+<li class="toctree-l2"><a class="reference internal" href="equipment.html">Equipment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="server_api.html">Server API</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="trial/index.html">Trial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="trial/audio.html">Audio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/chain.html">Chain</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/create_and_rate.html">Create and rate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/dense.html">Dense</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/generic.html">Generic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/gibbs.html">Gibbs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/audio_gibbs.html">AudioGibbs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/graph.html">Graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/imitation_chain.html">ImitationChain</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/main.html">Main</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/media_gibbs.html">MediaGibbs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/mcmcp.html">MCMCP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/record.html">Record</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/staircase.html">Staircase paradigms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/static.html">Static</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trial/video.html">Video</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="asset.html">Asset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="media.html">Media</a></li>
+<li class="toctree-l2"><a class="reference internal" href="participant.html">Participant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="exit.html">Participant exit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="prescreen.html">Prescreen</a></li>
+<li class="toctree-l2"><a class="reference internal" href="demography.html">Demography</a></li>
+<li class="toctree-l2"><a class="reference internal" href="recruiters.html">Recruiters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lucid.html">Cint/Lucid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="capacity.html">Capacity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sync.html">Sync</a></li>
+<li class="toctree-l2"><a class="reference internal" href="live_game.html">Live games</a></li>
+<li class="toctree-l2"><a class="reference internal" href="chatroom.html">Chatroom</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pseudonym.html">Pseudonyms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group_prompt.html">Group prompt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="data.html">Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="field.html">Field</a></li>
+<li class="toctree-l2"><a class="reference internal" href="serialize.html">Serialize</a></li>
+<li class="toctree-l2"><a class="reference internal" href="redis.html">Redis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="async_job.html">Async jobs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bot.html">Bot</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">API reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Command-line implementation</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="command-line-implementation">
+<h1>Command-line implementation<a class="headerlink" href="#command-line-implementation" title="Link to this heading">#</a></h1>
+<p>The Python functions behind the <code class="docutils literal notranslate"><span class="pre">psynet</span></code> commands. For the commands
+themselves, see <a class="reference internal" href="../command_line.html"><span class="doc">Command line</span></a>.</p>
+<dl class="py data" id="module-psynet.command_line">
+<dt class="sig sig-object py" id="psynet.command_line.DEFAULT_DEVELOP_PARENT">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">DEFAULT_DEVELOP_PARENT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'/tmp/psynet_develop'</span></span><a class="headerlink" href="#psynet.command_line.DEFAULT_DEVELOP_PARENT" title="Link to this definition">#</a></dt>
+<dd><p>Parent of PsyNet’s default development folder. Flask puts a development
+folder’s parent on <code class="docutils literal notranslate"><span class="pre">sys.path</span></code>, and its reloader then watches every
+<code class="docutils literal notranslate"><span class="pre">.py</span></code> file under it, so this folder should hold that folder only.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.command_line.ListOfStrings">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">ListOfStrings</span></span><a class="reference internal" href="../../_modules/psynet/command_line.html#ListOfStrings"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.ListOfStrings" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ParamType</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.command_line.ListOfStrings.convert">
+<span class="sig-name descname"><span class="pre">convert</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">param</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ctx</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#ListOfStrings.convert"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.ListOfStrings.convert" title="Link to this definition">#</a></dt>
+<dd><p>Convert the value to the correct type. This is not called if
+the value is <code class="docutils literal notranslate"><span class="pre">None</span></code> (the missing value).</p>
+<p>This must accept string values from the command line, as well as
+values that are already the correct type. It may also convert
+other compatible types.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">param</span></code> and <code class="docutils literal notranslate"><span class="pre">ctx</span></code> arguments may be <code class="docutils literal notranslate"><span class="pre">None</span></code> in certain
+situations, such as when converting prompt input.</p>
+<p>If the value cannot be converted, call <code class="xref py py-meth docutils literal notranslate"><span class="pre">fail()</span></code> with a
+descriptive message.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>value</strong> – The value to convert.</p></li>
+<li><p><strong>param</strong> – The parameter that is using this type to convert
+its value. May be <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>ctx</strong> – The current context that arrived at this value. May
+be <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.command_line.ListOfStrings.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'list_of_strings'</span></span><a class="headerlink" href="#psynet.command_line.ListOfStrings.name" title="Link to this definition">#</a></dt>
+<dd><p>the descriptive name of this type</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.build_remote_experiment_command">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">build_remote_experiment_command</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">app</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cmd</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#build_remote_experiment_command"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.build_remote_experiment_command" title="Link to this definition">#</a></dt>
+<dd><p>Build a remote shell command that runs <code class="docutils literal notranslate"><span class="pre">cmd</span></code> inside the app’s web container.</p>
+<p><code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">compose</span> <span class="pre">exec</span> <span class="pre">-T</span></code> disables TTY allocation, which is what makes the
+command safe to run when the local process has no interactive terminal.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.check_dockerfile">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">check_dockerfile</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#check_dockerfile"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.check_dockerfile" title="Link to this definition">#</a></dt>
+<dd><p>Check that a Dockerfile exists and uses the correct format.</p>
+<p>This function performs two checks:</p>
+<ol class="arabic simple">
+<li><p>Ensures a Dockerfile exists in the experiment directory</p></li>
+<li><p>Ensures the Dockerfile uses the new format (Python base image)
+rather than the outdated PsyNet base image format</p></li>
+</ol>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>click.UsageError</strong> – If Dockerfile is missing or uses outdated format</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.check_psynet_requirement_includes_experiment_extra">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">check_psynet_requirement_includes_experiment_extra</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#check_psynet_requirement_includes_experiment_extra"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.check_psynet_requirement_includes_experiment_extra" title="Link to this definition">#</a></dt>
+<dd><p>Require the PsyNet pin to install the experiment runtime.</p>
+<p>A pin of plain <code class="docutils literal notranslate"><span class="pre">psynet</span></code> installs only the command-line tools. The
+deployment image then has no Dallinger, and the clock process fails to
+start. A missing pin is left to
+<a class="reference internal" href="#psynet.command_line.check_psynet_requirement_is_unambiguous" title="psynet.command_line.check_psynet_requirement_is_unambiguous"><code class="xref py py-func docutils literal notranslate"><span class="pre">check_psynet_requirement_is_unambiguous()</span></code></a>, which runs first.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – If the PsyNet requirement omits the <code class="docutils literal notranslate"><span class="pre">[experiment]</span></code> extra.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.check_psynet_requirement_is_unambiguous">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">check_psynet_requirement_is_unambiguous</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#check_psynet_requirement_is_unambiguous"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.check_psynet_requirement_is_unambiguous" title="Link to this definition">#</a></dt>
+<dd><p>Validate that <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code> pins PsyNet unambiguously.</p>
+<p>The check requires a deterministic PsyNet specification so deployments are
+reproducible. Accepted formats are documented on
+<code class="xref py py-func docutils literal notranslate"><span class="pre">psynet.experiment_scaffold.is_unambiguous_psynet_requirement()</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>click.ClickException</strong> – If the PsyNet requirement is missing or ambiguous.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.confirm_deploying_development_psynet">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">confirm_deploying_development_psynet</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#confirm_deploying_development_psynet"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.confirm_deploying_development_psynet" title="Link to this definition">#</a></dt>
+<dd><p>Ask before a live remote deployment installs a development PsyNet.</p>
+<p>Release pins (<code class="docutils literal notranslate"><span class="pre">14.0.0</span></code>, <code class="docutils literal notranslate"><span class="pre">14.0.0rc1</span></code> or the tag <code class="docutils literal notranslate"><span class="pre">v14.0.0</span></code>) pass
+silently. A commit, an alpha, or an entry accepted only because
+<code class="docutils literal notranslate"><span class="pre">SKIP_CHECK_PSYNET_VERSION_REQUIREMENT</span></code> is set is a development version.
+Setting that variable replaces the question with a warning.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>click.exceptions.Exit</strong> – With exit code 1 if the user declines to deploy a development version.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.db_connection">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">db_connection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">location</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">app</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">server</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#db_connection"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.db_connection" title="Link to this definition">#</a></dt>
+<dd><p>Get a database connection.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.export_">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">export_</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ctx</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">get_exp_variables</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">app</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">local</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">assets</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'collected'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_parallel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">no_source</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">docker_ssh</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">server</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dns_host</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">username</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">password</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transfer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'auto'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_project_mismatch</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pending_jobs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#export_"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.export_" title="Link to this definition">#</a></dt>
+<dd><p>Export data from an experiment.</p>
+<p>The data is exported into the specified export directory with the following structure:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>export_path/
+├── database/
+│   ├── participant.csv
+│   ├── trial.csv
+│   └── …
+├── participant_identifiers.csv
+├── lucid_entrant_identifiers.csv   # Lucid experiments only
+├── manifest.json
+├── basic_data.json OR basic_data/  # optional
+├── assets/                         # omitted when --assets none
+│   ├── manifest.csv
+│   └── &lt;semantic export paths&gt;
+└── logs.jsonl                      # SSH exports when available
+</pre></div>
+</div>
+<p>Table CSVs under <code class="docutils literal notranslate"><span class="pre">database/</span></code> use pseudonymous participant identifiers so
+the archive remains loadable. Original recruiter identifiers are written to
+the sidecar CSV files. This is identifier separation, not anonymization.
+Empty tables are omitted from <code class="docutils literal notranslate"><span class="pre">database/</span></code>; <code class="docutils literal notranslate"><span class="pre">manifest.json</span></code> still records
+a row count of zero for them. Boolean columns are written as <code class="docutils literal notranslate"><span class="pre">True</span></code> /
+<code class="docutils literal notranslate"><span class="pre">False</span></code> rather than PostgreSQL <code class="docutils literal notranslate"><span class="pre">t</span></code> / <code class="docutils literal notranslate"><span class="pre">f</span></code>.
+<code class="docutils literal notranslate"><span class="pre">manifest.json</span></code> records the deployment git commit instead of bundling
+source code.</p>
+<p><code class="docutils literal notranslate"><span class="pre">--archive</span></code> (debug/deploy) accepts <code class="docutils literal notranslate"><span class="pre">export.zip</span></code>, a <code class="docutils literal notranslate"><span class="pre">database/</span></code>
+directory, or an extracted export directory containing <code class="docutils literal notranslate"><span class="pre">database/</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">get_exp_variables</span></code> is a zero-argument callable returning the experiment’s
+database variables. It is only called when the export actually needs them,
+because for remote experiments it opens an SSH tunnel to the experiment
+database. Server-built exports do not need them: they take the experiment’s
+identity from an authenticated preflight instead.</p>
+<p><code class="docutils literal notranslate"><span class="pre">pending_jobs</span></code> is a remote app’s async job summary, taken before the
+export (see <code class="xref py py-func docutils literal notranslate"><span class="pre">_fetch_ssh_pending_async_jobs()</span></code>); local exports read their
+own. A warning about pending jobs ends the output.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.export_launch_data">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">export_launch_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">deployment_id</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#export_launch_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.export_launch_data" title="Link to this definition">#</a></dt>
+<dd><p>Retrieves dashboard credentials from the current config and
+saves them to disk, returning the path of the saved file.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.is_chromedriver_process">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">is_chromedriver_process</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">process</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#is_chromedriver_process"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.is_chromedriver_process" title="Link to this definition">#</a></dt>
+<dd><p>Return whether <code class="docutils literal notranslate"><span class="pre">process</span></code> is a chromedriver started by this shell’s tests.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.is_psynet_chrome_process">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">is_psynet_chrome_process</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">process</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#is_psynet_chrome_process"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.is_psynet_chrome_process" title="Link to this definition">#</a></dt>
+<dd><p>Return whether <code class="docutils literal notranslate"><span class="pre">process</span></code> is a Chrome window this shell’s local run opened.</p>
+<p>Matches debug windows pointed at this run’s port and test-driver browsers
+whose profile carries this run’s <a class="reference internal" href="#psynet.command_line.psynet_browser_prefix" title="psynet.command_line.psynet_browser_prefix"><code class="xref py py-func docutils literal notranslate"><span class="pre">psynet_browser_prefix()</span></code></a>, so cleanup
+leaves browsers belonging to other local experiments alone.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.list_psynet_worker_processes">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">list_psynet_worker_processes</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#list_psynet_worker_processes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.list_psynet_worker_processes" title="Link to this definition">#</a></dt>
+<dd><p>List local Dallinger web, worker and real-time processes using this shell’s database.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.log">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">log</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">chevrons</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#log"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.log" title="Link to this definition">#</a></dt>
+<dd><p>Print a message to stdout, as one plain line.</p>
+<p><code class="docutils literal notranslate"><span class="pre">chevrons</span></code> is ignored; messages used to start with a blank line and
+<code class="docutils literal notranslate"><span class="pre">❯❯</span></code>. Nothing is printed unless <code class="docutils literal notranslate"><span class="pre">verbose</span></code>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.mark_audit_artifact_present">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">mark_audit_artifact_present</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">relative_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#mark_audit_artifact_present"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.mark_audit_artifact_present" title="Link to this definition">#</a></dt>
+<dd><p>Mark the canonical artifact for <code class="docutils literal notranslate"><span class="pre">relative_path</span></code> present in the packet.</p>
+<p>Updates the artifact’s declared path to <code class="docutils literal notranslate"><span class="pre">relative_path</span></code> so a custom
+manifest cannot be marked present against a different file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.mark_performance_result_present">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">mark_performance_result_present</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">all_results</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#mark_performance_result_present"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.mark_performance_result_present" title="Link to this definition">#</a></dt>
+<dd><p>Mark <code class="docutils literal notranslate"><span class="pre">performance_result</span></code> present after a successful audit run.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.performance_results_have_successful_bots">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">performance_results_have_successful_bots</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">all_results</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#performance_results_have_successful_bots"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.performance_results_have_successful_bots" title="Link to this definition">#</a></dt>
+<dd><p>Return True when any <code class="xref py py-class docutils literal notranslate"><span class="pre">PerformanceTestResult</span></code> completed a bot.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.prolific_listing_warnings">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">prolific_listing_warnings</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">completion_time_s</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">listed_minutes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">base_payment</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">currency</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#prolific_listing_warnings"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.prolific_listing_warnings" title="Link to this definition">#</a></dt>
+<dd><p>Compare the Prolific listing in <code class="docutils literal notranslate"><span class="pre">config.txt</span></code> with PsyNet’s estimates.</p>
+<p>Prolific requires <code class="docutils literal notranslate"><span class="pre">base_payment</span></code> alone, without bonuses, to meet its
+minimum hourly rate over participants’ median completion time. The check
+therefore uses the longer of the listed and estimated durations.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.psynet_browser_prefix">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">psynet_browser_prefix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">kind</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#psynet_browser_prefix"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.psynet_browser_prefix" title="Link to this definition">#</a></dt>
+<dd><p>Return the temporary-file prefix for browsers started by this shell’s tests.</p>
+<p><code class="docutils literal notranslate"><span class="pre">kind</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;chrome&quot;</span></code> (profile directory) or <code class="docutils literal notranslate"><span class="pre">&quot;chromedriver&quot;</span></code> (log file).
+The prefix includes a hash of <code class="docutils literal notranslate"><span class="pre">DATABASE_URL</span></code>, which identifies a local
+run in the same way as <a class="reference internal" href="#psynet.command_line.list_psynet_worker_processes" title="psynet.command_line.list_psynet_worker_processes"><code class="xref py py-func docutils literal notranslate"><span class="pre">list_psynet_worker_processes()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.resolve_audit_artifact_path">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">resolve_audit_artifact_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">relative_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#resolve_audit_artifact_path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.resolve_audit_artifact_path" title="Link to this definition">#</a></dt>
+<dd><p>Resolve <code class="docutils literal notranslate"><span class="pre">./audit/&lt;relative_path&gt;</span></code>, creating parents.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>relative_path</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></span>) – Path relative to the resolved audit folder.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.resolve_audit_root">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">resolve_audit_root</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#resolve_audit_root"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.resolve_audit_root" title="Link to this definition">#</a></dt>
+<dd><p>Resolve <code class="docutils literal notranslate"><span class="pre">./audit</span></code> for audit CLI commands.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.run_pre_checks">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">run_pre_checks</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mode</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">local_</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">heroku</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">docker</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">app</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">local_packages</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">check_consents</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#run_pre_checks"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.run_pre_checks" title="Link to this definition">#</a></dt>
+<dd><p>Check the experiment before a launch.</p>
+<p><code class="docutils literal notranslate"><span class="pre">check_consents=False</span></code> skips the consent page check, for apps that only
+bots take part in and for <code class="docutils literal notranslate"><span class="pre">--no-consent</span></code> debug deploys.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.run_pre_checks_sandbox">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">run_pre_checks_sandbox</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">local_packages</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#run_pre_checks_sandbox"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.run_pre_checks_sandbox" title="Link to this definition">#</a></dt>
+<dd><p>Check the PsyNet and Dallinger pins before a debug deploy.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>local_packages</strong> (<em>tuple</em><em> of </em><em>str</em>) – Packages built into the image from local checkouts. Their pins do not
+decide what runs, so they are not checked.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.run_remote_experiment_command">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">run_remote_experiment_command</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">executor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">app</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cmd</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout_s</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#run_remote_experiment_command"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.run_remote_experiment_command" title="Link to this definition">#</a></dt>
+<dd><p>Run <code class="docutils literal notranslate"><span class="pre">cmd</span></code> in the app’s web container, echoing its output as it arrives.</p>
+<p>Dallinger’s <code class="docutils literal notranslate"><span class="pre">Executor.run_and_echo</span></code> also watches local stdin so that the user
+can quit by pressing <code class="docutils literal notranslate"><span class="pre">q</span></code>; that makes it exit immediately when stdin is closed
+or not a terminal, which silently truncates long-running remote tests. This
+helper only reads the remote channel, and raises <code class="docutils literal notranslate"><span class="pre">click.ClickException</span></code> if
+the remote command fails.</p>
+<p>Output is read to end-of-file rather than until the remote exit status is
+available. The exit status arrives before the last of the output, so polling
+on it drops whatever is still in flight – typically the test summary, which
+is the part worth reading.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">timeout_s</span></code>, the command is stopped after that many seconds and
+<code class="docutils literal notranslate"><span class="pre">click.ClickException</span></code> says so.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.sql_profiled_command">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">sql_profiled_command</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">func</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#sql_profiled_command"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.sql_profiled_command" title="Link to this definition">#</a></dt>
+<dd><p>Wrap a Click command to enable aggregated SQL profiling.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>func</strong> (<em>callable</em>) – Command function with <code class="docutils literal notranslate"><span class="pre">sql_profile</span></code> keyword arguments.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Wrapped command that enables profiling and prints aggregation.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>callable</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.stop_local_debug_process">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">stop_local_debug_process</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">process</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#stop_local_debug_process"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.stop_local_debug_process" title="Link to this definition">#</a></dt>
+<dd><p>Stop a local <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span></code> pexpect process and reap leftover workers.</p>
+<p>Waits for the process to exit after Ctrl-C (escalating to SIGTERM/SIGKILL
+if needed), then terminates any orphaned <code class="docutils literal notranslate"><span class="pre">dallinger_heroku_*</span></code> worker
+processes so they cannot keep database connections open.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="psynet.command_line.user_confirms">
+<span class="sig-prename descclassname"><span class="pre">psynet.command_line.</span></span><span class="sig-name descname"><span class="pre">user_confirms</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">question</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/psynet/command_line.html#user_confirms"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.command_line.user_confirms" title="Link to this definition">#</a></dt>
+<dd><p>Like click.confirm but safe for using within our wrapped Docker commands.</p>
+<p>A piped answer isn’t echoed, so the prompt line is ended here instead.</p>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="experiment.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Experiment</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="utils.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Utils</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.command_line.DEFAULT_DEVELOP_PARENT"><code class="docutils literal notranslate"><span class="pre">DEFAULT_DEVELOP_PARENT</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.command_line.ListOfStrings"><code class="docutils literal notranslate"><span class="pre">ListOfStrings</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.command_line.ListOfStrings.convert"><code class="docutils literal notranslate"><span class="pre">ListOfStrings.convert()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.command_line.ListOfStrings.name"><code class="docutils literal notranslate"><span class="pre">ListOfStrings.name</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.command_line.build_remote_experiment_command"><code class="docutils literal notranslate"><span class="pre">build_remote_experiment_command()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.command_line.check_dockerfile"><code class="docutils literal notranslate"><span class="pre">check_dockerfile()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.command_line.check_psynet_requirement_includes_experiment_extra"><code class="docutils literal notranslate"><span class="pre">check_psynet_requirement_includes_experiment_extra()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.command_line.check_psynet_requirement_is_unambiguous"><code class="docutils literal notranslate"><span class="pre">check_psynet_requirement_is_unambiguous()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.command_line.confirm_deploying_development_psynet"><code class="docutils literal notranslate"><span class="pre">confirm_deploying_development_psynet()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.command_line.db_connection"><code class="docutils literal notranslate"><span class="pre">db_connection()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.command_line.export_"><code class="docutils literal notranslate"><span class="pre">export_()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.command_line.export_launch_data"><code class="docutils literal notranslate"><span class="pre">export_launch_data()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.command_line.is_chromedriver_process"><code class="docutils literal notranslate"><span class="pre">is_chromedriver_process()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.command_line.is_psynet_chrome_process"><code class="docutils literal notranslate"><span class="pre">is_psynet_chrome_process()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.command_line.list_psynet_worker_processes"><code class="docutils literal notranslate"><span class="pre">list_psynet_worker_processes()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.command_line.log"><code class="docutils literal notranslate"><span class="pre">log()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.command_line.mark_audit_artifact_present"><code class="docutils literal notranslate"><span class="pre">mark_audit_artifact_present()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.command_line.mark_performance_result_present"><code class="docutils literal notranslate"><span class="pre">mark_performance_result_present()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.command_line.performance_results_have_successful_bots"><code class="docutils literal notranslate"><span class="pre">performance_results_have_successful_bots()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.command_line.prolific_listing_warnings"><code class="docutils literal notranslate"><span class="pre">prolific_listing_warnings()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.command_line.psynet_browser_prefix"><code class="docutils literal notranslate"><span class="pre">psynet_browser_prefix()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.command_line.resolve_audit_artifact_path"><code class="docutils literal notranslate"><span class="pre">resolve_audit_artifact_path()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.command_line.resolve_audit_root"><code class="docutils literal notranslate"><span class="pre">resolve_audit_root()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.command_line.run_pre_checks"><code class="docutils literal notranslate"><span class="pre">run_pre_checks()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.command_line.run_pre_checks_sandbox"><code class="docutils literal notranslate"><span class="pre">run_pre_checks_sandbox()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.command_line.run_remote_experiment_command"><code class="docutils literal notranslate"><span class="pre">run_remote_experiment_command()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.command_line.sql_profiled_command"><code class="docutils literal notranslate"><span class="pre">sql_profiled_command()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.command_line.stop_local_debug_process"><code class="docutils literal notranslate"><span class="pre">stop_local_debug_process()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.command_line.user_confirms"><code class="docutils literal notranslate"><span class="pre">user_confirms()</span></code></a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/reference/api/command_line.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitLab
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

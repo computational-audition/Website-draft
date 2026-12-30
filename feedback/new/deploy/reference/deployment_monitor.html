@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Deployment monitor | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=c601f6da" />
+<script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../../_static/site.js" defer></script>
+<script src="../../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../../genindex.html">
+<link rel="search" title="Search" href="../../search.html">
+<link rel="next" title="Error logging" href="errors.html">
+<link rel="prev" title="The ad page" href="ad_page.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../../learn.html">Learn</a>
+    <a href="../../build.html">Build</a>
+    <a href="../../run.html" aria-current="true">Run</a>
+    <a href="../../demos/index.html">Demos</a>
+    <a href="../../reference/index.html">Reference</a>
+    <a href="../../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="deploy/reference/deployment_monitor.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../../learn.html">Learn</a><a href="../../build.html">Build</a><a href="../../run.html">Run</a><a href="../../demos/index.html">Demos</a><a href="../../reference/index.html">Reference</a><a href="../../whats_new/index.html">What's new</a></div>
+  <div><a href="../../developer/index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Run<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Run"><a class="top" href="../../run.html">Run</a><ul>
+      <li class="open"><a href="../index.html">Deploy</a><ul>
+      <li><a href="../how_deployment_works.html">How deployment works</a></li>
+      <li><a href="../setting_up_a_server.html">Setting up a server</a></li>
+      <li><a href="../running_a_study.html">Running a study</a></li>
+      <li><a href="../recruiters/index.html">Choosing a recruiter</a></li>
+      <li class="open"><a href="index.html">Deployment reference</a><ul>
+      <li><a href="ssh_server.html">SSH servers</a></li>
+      <li><a href="aws_automatic_provisioning.html">AWS automatic provisioning</a></li>
+      <li><a href="manual_server_setup.html">Manual server setup</a></li>
+      <li><a href="deploy_tokens.html">Deploy tokens</a></li>
+      <li><a href="deploy_from_archive.html">Deploying from archive</a></li>
+      <li><a href="ad_page.html">The ad page</a></li>
+      <li><a href="#" aria-current="page">Deployment monitor</a></li>
+      <li><a href="errors.html">Error logging</a></li>
+      <li><a href="setting_up_slack.html">Setting up Slack notifications</a></li>
+      <li><a href="troubleshooting.html">Troubleshooting deployments</a></li></ul></li></ul></li>
+      <li><a href="../../data/index.html">Data</a></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../../run.html">Run</a><span aria-hidden="true">/</span><a href="../index.html">Deploying experiments</a><span aria-hidden="true">/</span><a href="index.html">Deployment reference</a></nav>
+  <article class="doc" role="main">
+  <section id="deployment-monitor">
+<h1>Deployment monitor<a class="headerlink" href="#deployment-monitor" title="Link to this heading">¶</a></h1>
+<section id="the-experiment-dashboard">
+<span id="experiment-dashboard"></span><h2>The experiment dashboard<a class="headerlink" href="#the-experiment-dashboard" title="Link to this heading">¶</a></h2>
+<p>Every deployed or debugged experiment has its own dashboard. This is
+your main tool for tracking and managing a single study while it is
+running. The deploy or debug command prints its URL and user name (see
+<a class="reference internal" href="../running_a_study.html"><span class="doc">Running a study</span></a>). For SSH deployments, the password is saved in
+<code class="docutils literal notranslate"><span class="pre">launch-info.json</span></code> rather than printed (see <a class="reference internal" href="ssh_server.html#ssh-server-launch-info"><span class="std std-ref">Launch information</span></a>).</p>
+<p>Key features:</p>
+<ul class="simple">
+<li><p><strong>Home page:</strong> The experiment configuration, including the
+<strong>auto_recruit</strong> switch, which turns automatic recruitment on or off
+while the experiment runs.</p></li>
+<li><p><strong>Monitor &gt; Networks:</strong> View networks, nodes, parameters, and participant
+answers. Click shapes for details.</p></li>
+<li><p><strong>Monitor &gt; Timeline:</strong> Track participant counts, completions, and
+failures. See all the modules in your experiment and their completion
+percentages, the amount spent, and the spending limits, which you can
+change here (see <a class="reference internal" href="../../code/participants/payment.html"><span class="doc">Payment</span></a>).</p></li>
+<li><p><strong>Monitor &gt; Participants:</strong> Look up a participant by their recruiter ID in
+the Worker ID field. The participant page shows their status and
+payments and a <strong>Link for resuming session</strong>. Participants whose bonus
+PsyNet could not confirm are listed under <strong>Needs payment review</strong>, with
+options to pay or dismiss the bonus.</p></li>
+<li><p><strong>Monitor &gt; Errors:</strong> Every recorded error with its stack trace; see
+<a class="reference internal" href="errors.html"><span class="doc">Error logging</span></a>.</p></li>
+<li><p><strong>Monitor &gt; Logger:</strong> A live stream of log output.</p></li>
+<li><p><strong>Monitor &gt; Resources:</strong> The server’s CPU, memory and disk usage.</p></li>
+<li><p><strong>Database:</strong> Browse the database tables.</p></li>
+<li><p><strong>Basic data:</strong> A preview of the experiment’s basic data, if
+<code class="docutils literal notranslate"><span class="pre">get_basic_data</span></code> is implemented.</p></li>
+<li><p><strong>Export:</strong> Export the data. See
+<a class="reference internal" href="../../data/exporting_data.html"><span class="doc">Exporting data</span></a> for the full export reference.</p></li>
+<li><p><strong>Recruiter &gt; Lucid:</strong> CINT survey status and metrics, for CINT
+experiments; see <a class="reference internal" href="../recruiters/cint.html"><span class="doc">CINT (Lucid)</span></a>.</p></li>
+</ul>
+<p>This single-experiment dashboard is different from the deployment
+monitor described below, which shows <em>all</em> of your deployments at once.</p>
+</section>
+<section id="the-deployment-monitor">
+<h2>The deployment monitor<a class="headerlink" href="#the-deployment-monitor" title="Link to this heading">¶</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The dashboard currently hides the deployment monitor’s tab, because on
+servers set up with <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">deploy</span> <span class="pre">ssh</span></code> it finds no deployments. The
+page is still at <code class="docutils literal notranslate"><span class="pre">/dashboard/deployments</span></code> on your experiment’s
+dashboard.</p>
+</div>
+<p>PsyNet allows you to monitor not only the progress of your own experiments, but also the status of other experiments.</p>
+<p>To share the status of an experiment across multiple deployments, all relevant experiments must use the same <code class="docutils literal notranslate"><span class="pre">artifact_storage</span></code>.
+Artifacts can be backed up data exports of an experiment or files describing the current status of the experiment.
+You can choose between two storage backends:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">LocalArtifactStorage</span></code>: Stores artifacts on the local filesystem (default).
+This is useful for local development or when multiple experiments run on the same server.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">S3ArtifactStorage</span></code>: Stores artifacts in an Amazon S3 bucket. This is ideal for sharing experiment status across different servers
+or for using cloud-based infrastructure.</p></li>
+</ul>
+<p>Your experiment is registered with the deployment monitor when you deploy it with a
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">deploy</span></code> subcommand. As the note above says, deployments made with
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">deploy</span> <span class="pre">ssh</span></code> don’t currently appear in the monitor.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Running <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span></code> will <strong>not</strong> register your experiment with the deployment monitor.</p>
+</div>
+</section>
+<section id="user-interface">
+<h2>User interface<a class="headerlink" href="#user-interface" title="Link to this heading">¶</a></h2>
+<p>The deployment monitor displays experiments in a table grouped by recruiter. For each recruiter, the table shows specific metrics
+such as the median time to complete a task and the real wage per hour (e.g., in Prolific).</p>
+<p>Below each recruiter group, a cost summary is shown for all associated experiments.</p>
+<p>You can filter the table by experiment name, experimenter name, recruiter name, or experiment status. This helps quickly identify issues
+like budget overruns by recruiter or experimenter.</p>
+<p>The table includes the following columns:</p>
+<ul class="simple">
+<li><p><strong>Study</strong>: Shows the experiment’s label and current status (indicated by a traffic light icon). Click the experiment name to view more details such as repository URL, deployed Git commit, clean or dirty working-tree state, title, and description.</p></li>
+<li><p><strong>Recruitment</strong>: Displays the recruitment status (e.g., “Published”, “Draft”, “Completed”). Click to view recruitment details, including the number of participants recruited and completed, and recruiter costs.</p></li>
+<li><p><strong>Experimenter</strong>: The name of the experimenter who created the experiment. We recommend setting this in your <code class="docutils literal notranslate"><span class="pre">.dallingerconfig</span></code> file, see <a class="reference internal" href="setting_up_slack.html"><span class="doc">Slack integration</span></a>.</p></li>
+<li><p><strong>Runtime</strong>: Indicates how long the experiment has been running (relevant for the provisioning cost) and the start time. Click for more details.</p></li>
+<li><p><strong>Cost</strong>: Displays the experiment’s cost, based on actual recruiter expenses. If PsyNet’s internal cost estimate differs from the true cost, a warning icon is shown. Click for more information.</p></li>
+<li><p><strong>Duration</strong>: The median experiment duration based on completion times. If this differs from PsyNet’s internal estimate (via <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">estimate</span></code>), the real duration is shown in red.</p></li>
+<li><p><strong>Server</strong>: Indicates where the experiment is hosted (<code class="docutils literal notranslate"><span class="pre">local</span></code> or <code class="docutils literal notranslate"><span class="pre">ssh</span></code>). Clicking shows the server’s latest resource usage (CPU, memory, disk, etc.). Warnings and failures are flagged if resource limits are exceeded. Slack notifications are triggered if <a class="reference internal" href="setting_up_slack.html"><span class="doc">configured</span></a>.</p></li>
+<li><p><strong>Errors</strong>: Displays the number of errors that occurred. Click to view error types and counts. Slack alerts are sent if <a class="reference internal" href="setting_up_slack.html"><span class="doc">Slack integration</span></a> is enabled, with direct links to error details and stack traces.</p></li>
+<li><p><strong>Participants</strong>: Shows the number of completed participants. A checkmark means recruitment has ended. A warning appears if the completion counts differ between PsyNet and the recruiter. Click for details.</p></li>
+<li><p><strong>Actions</strong>: Provides quick-access icons for managing the experiment (see below).</p></li>
+</ul>
+<section id="actions">
+<h3>Actions<a class="headerlink" href="#actions" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Comment</strong>  Add a comment to the experiment. This is useful for logging deployment issues or observations during deployment.</p></li>
+</ul>
+<p>If the experiment is <strong>running</strong>, you can:</p>
+<ul class="simple">
+<li><p><strong>Access the dashboard</strong>: Click the icon to open the experiment dashboard in a new browser tab.</p></li>
+<li><p><strong>Access the data endpoint</strong>: Click the icon to view the experiment’s <a class="reference internal" href="../../data/basic_data.html"><span class="doc">basic data endpoint</span></a> in a new tab.</p></li>
+</ul>
+<p>If the experiment is <strong>not running</strong>, you can:</p>
+<ul class="simple">
+<li><p><strong>Archive the experiment</strong>: Click to move the experiment to the archive. This is recommended for test runs or experiments that collected no data. Archived experiments can be accessed and restored via the “Show Archived Experiments” button in the top left corner.</p></li>
+<li><p><strong>Refresh recruiter metrics</strong>: If participants are compensated after the experiment has ended (e.g., due to time estimation errors), recruiter metrics may become outdated. Use this action to refresh the metrics and update the experiment’s total cost accordingly.</p></li>
+</ul>
+</section>
+</section>
+<section id="external-availability-checks">
+<h2>External availability checks<a class="headerlink" href="#external-availability-checks" title="Link to this heading">¶</a></h2>
+<p>Every PsyNet experiment exposes an unauthenticated <code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/health</span></code> endpoint for
+external availability monitors. It returns <code class="docutils literal notranslate"><span class="pre">200</span></code> when the web process can
+reach PostgreSQL and Redis:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ok"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Melody Origin Classification"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"melody-origin"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"experimenter_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"David Whyatt"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"recruitment_status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"recruiting"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"requests_last_hour"</span><span class="p">:</span><span class="w"> </span><span class="mi">17</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">requests_last_hour</span></code> counts participant-facing page requests already stored
+by PsyNet, not status-page probes of <code class="docutils literal notranslate"><span class="pre">/health</span></code>. If PostgreSQL or Redis is
+unavailable, the endpoint returns <code class="docutils literal notranslate"><span class="pre">503</span></code> with <code class="docutils literal notranslate"><span class="pre">{&quot;status&quot;:</span> <span class="pre">&quot;unavailable&quot;}</span></code>
+and no extra fields. Docker-ssh hibernation treats <code class="docutils literal notranslate"><span class="pre">/health</span></code> as idle: a
+sleeping app stays asleep, and probes do not reset the idle timer.</p>
+<p>The response never includes participant counts, costs, errors, dashboard URLs,
+or exception details. Metadata collection is best-effort: a failure there still
+leaves <code class="docutils literal notranslate"><span class="pre">{&quot;status&quot;:</span> <span class="pre">&quot;ok&quot;}</span></code> if the required services are reachable.</p>
+</section>
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="ad_page.html" rel="prev"><span>Previous</span><b>The ad page</b></a><a class="next" href="errors.html" rel="next"><span>Next</span><b>Error logging</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#the-experiment-dashboard">The experiment dashboard</a></li>
+<li><a class="reference internal" href="#the-deployment-monitor">The deployment monitor</a></li>
+<li><a class="reference internal" href="#user-interface">User interface</a><ul>
+<li><a class="reference internal" href="#actions">Actions</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#external-availability-checks">External availability checks</a></li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/deploy/reference/deployment_monitor.rst">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../../introduction/index.html">About</a>
+    <a href="../../introduction/team.html">Team</a>
+    <a href="../../introduction/citing.html">Cite</a>
+    <a href="../../developer/index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

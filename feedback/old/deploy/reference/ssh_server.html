@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>SSH servers &#8212; PsyNet documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/demo_carousel.css?v=9d2f2d60" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=501727f4" />
+  
+  
+  <script defer src="../../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=eef4a3d2"></script>
+    <script src="../../_static/tabs.js?v=3ee01567"></script>
+    <script src="../../_static/js/demo_carousel.js?v=30ba205a"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'deploy/reference/ssh_server';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/js/custom.js?v=ca86d9ac"></script>
+    <link rel="icon" href="../../_static/psynet.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="AWS automatic provisioning" href="aws_automatic_provisioning.html" />
+    <link rel="prev" title="Deployment reference" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">PsyNet documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../how_deployment_works.html">How deployment works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../setting_up_a_server.html">Setting up a server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../running_a_study.html">Running a study</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../recruiters/index.html">Choosing a recruiter</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../recruiters/prolific.html">Prolific</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../recruiters/cint.html">CINT (Lucid)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../recruiters/lab_recruiter.html">Lab Recruiter</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Deployment reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">SSH servers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aws_automatic_provisioning.html">AWS automatic provisioning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="manual_server_setup.html">Manual server setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deploy_tokens.html">Deploy tokens</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deploy_from_archive.html">Deploying from archive</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ad_page.html">The ad page</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deployment_monitor.html">Deployment monitor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="errors.html">Error logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="setting_up_slack.html">Setting up Slack notifications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html">Troubleshooting deployments</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Deploying experiments</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Deployment reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">SSH servers</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="ssh-servers">
+<h1>SSH servers<a class="headerlink" href="#ssh-servers" title="Link to this heading">#</a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">ssh</span></code> and <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">deploy</span> <span class="pre">ssh</span></code> deploy to a Linux server that
+you have <a class="reference internal" href="../setting_up_a_server.html"><span class="doc">set up and registered</span></a>. This page
+describes their addressing options, what they do on the server, and how to
+work with a deployed app over SSH.</p>
+<section id="server-names-and-experiment-addresses">
+<span id="ssh-server-addresses"></span><h2>Server names and experiment addresses<a class="headerlink" href="#server-names-and-experiment-addresses" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">--server</span></code> is a name registered with <code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">docker-ssh</span> <span class="pre">servers</span> <span class="pre">add</span></code> or
+<code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">ec2</span> <span class="pre">provision</span></code>, as listed by <code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">docker-ssh</span> <span class="pre">servers</span>
+<span class="pre">list</span></code>. With one registered server it can be left out; with several, PsyNet
+asks you to choose, or fails if the command is not run in an interactive
+terminal.</p>
+<p><code class="docutils literal notranslate"><span class="pre">--app</span></code> names the app on the server and starts its address. It defaults
+to the experiment directory’s name, made into a valid app name; see
+<a class="reference internal" href="../running_a_study.html"><span class="doc">Running a study</span></a>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">--dns-host</span></code> sets the domain the experiment is served under. It defaults to
+the server’s own DNS name: the <code class="docutils literal notranslate"><span class="pre">--dns-host</span></code> saved with <code class="docutils literal notranslate"><span class="pre">dallinger</span>
+<span class="pre">docker-ssh</span> <span class="pre">servers</span> <span class="pre">add</span></code>, or else the <code class="docutils literal notranslate"><span class="pre">--server</span></code> name. The experiment is then
+served at <code class="docutils literal notranslate"><span class="pre">https://&lt;app&gt;.&lt;server</span> <span class="pre">DNS</span> <span class="pre">name&gt;</span></code>. Pass it:</p>
+<ul>
+<li><p>if the server is registered by IP address without a saved DNS name.
+<code class="docutils literal notranslate"><span class="pre">--server</span></code> is then the IP address and <code class="docutils literal notranslate"><span class="pre">--dns-host</span></code> the public name, and
+leaving <code class="docutils literal notranslate"><span class="pre">--dns-host</span></code> out is an error. Saving the name once with
+<code class="docutils literal notranslate"><span class="pre">servers</span> <span class="pre">add</span> <span class="pre">--host</span> <span class="pre">&lt;ip&gt;</span> <span class="pre">--dns-host</span> <span class="pre">&lt;name&gt;</span></code> avoids this:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>deploy<span class="w"> </span>ssh<span class="w"> </span>--app<span class="w"> </span>my-study<span class="w"> </span>--server<span class="w"> </span><span class="m">121</span>.101.152.23<span class="w"> </span>--dns-host<span class="w"> </span>my-server.example.org
+</pre></div>
+</div>
+</li>
+<li><p>to use <a class="reference external" href="https://nip.io">nip.io</a> instead of a domain of your own.
+<code class="docutils literal notranslate"><span class="pre">--dns-host</span> <span class="pre">nip.io</span></code> serves the experiment at
+<code class="docutils literal notranslate"><span class="pre">https://my-study.121.101.152.23.nip.io</span></code>. Some browsers warn participants
+about such names, and HTTPS certificates for nip.io names are sometimes
+unavailable because of rate limits.</p></li>
+</ul>
+<p>Before deploying, Dallinger checks that the experiment’s address
+(<code class="docutils literal notranslate"><span class="pre">&lt;app&gt;.&lt;dns-host&gt;</span></code>) resolves to the server’s IP address and stops with a
+<code class="docutils literal notranslate"><span class="pre">DNS</span> <span class="pre">resolution</span> <span class="pre">error</span></code> otherwise. A wildcard record
+(<code class="docutils literal notranslate"><span class="pre">*.my-server.example.org</span></code>) covers every app name; with a fixed list of
+records, <code class="docutils literal notranslate"><span class="pre">--app</span></code> must be one of them.</p>
+<p><code class="docutils literal notranslate"><span class="pre">--app</span></code> may contain only lowercase letters, digits and hyphens, and must not
+already be in use on the server, unless you pass <code class="docutils literal notranslate"><span class="pre">--update</span></code> (see
+<a class="reference internal" href="#ssh-server-updating"><span class="std std-ref">Updating a running app</span></a>). Names starting with <code class="docutils literal notranslate"><span class="pre">dlgr-</span></code> are refused,
+and so are <code class="docutils literal notranslate"><span class="pre">logs</span></code> and <code class="docutils literal notranslate"><span class="pre">dallinger</span></code>, which the server uses itself. A
+classic deployment to an address that another app or one of the server’s own
+sites already serves stops before the image build and names that app or
+site.</p>
+<p>Older PsyNet versions deployed an experiment without <code class="docutils literal notranslate"><span class="pre">--app</span></code> at the server’s
+own DNS name, under a name like <code class="docutils literal notranslate"><span class="pre">dlgr-d8f9f2c4</span></code>. <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">export</span> <span class="pre">ssh</span></code>,
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">destroy</span> <span class="pre">ssh</span></code>, <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">hibernate</span> <span class="pre">ssh</span></code> and <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">awaken</span> <span class="pre">ssh</span></code>
+accept that name, but <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">deploy</span> <span class="pre">ssh</span></code>, <code class="docutils literal notranslate"><span class="pre">debug</span> <span class="pre">ssh</span></code> and
+<code class="docutils literal notranslate"><span class="pre">performance-test</span> <span class="pre">ssh</span></code> don’t, even with <code class="docutils literal notranslate"><span class="pre">--update</span></code>. So such an app can’t
+be updated in place: deploy the fix as a new app with its own <code class="docutils literal notranslate"><span class="pre">--app</span></code>.
+Deploys to such a server stop until it has had <code class="docutils literal notranslate"><span class="pre">servers</span> <span class="pre">upgrade</span></code> (see
+<a class="reference internal" href="#ssh-server-shared-services"><span class="std std-ref">Setting up and upgrading the shared services</span></a>), which keeps the old app at the server’s
+own name until you destroy it.</p>
+<p>A deployment’s <code class="docutils literal notranslate"><span class="pre">--dns-host</span></code> names only that experiment’s address. The
+server’s own sites, including the log viewer at <code class="docutils literal notranslate"><span class="pre">https://logs.&lt;server</span> <span class="pre">DNS</span>
+<span class="pre">name&gt;</span></code>, use the server’s own DNS name. The exception is a server registered
+by IP address without a saved DNS name, where the deployment’s <code class="docutils literal notranslate"><span class="pre">--dns-host</span></code>
+also serves as the server’s own; <code class="docutils literal notranslate"><span class="pre">servers</span> <span class="pre">upgrade</span></code> needs the saved name.</p>
+</section>
+<section id="cloudflare-tunnels-optional">
+<span id="ssh-server-cloudflare"></span><h2>Cloudflare tunnels (optional)<a class="headerlink" href="#cloudflare-tunnels-optional" title="Link to this heading">#</a></h2>
+<p>Classic docker-ssh deployments go through the host Caddy reverse proxy on
+ports 80/443. You can instead deploy with a per-app Cloudflare tunnel so the
+experiment is reachable at a first-level hostname such as
+<code class="docutils literal notranslate"><span class="pre">https://consonance.science-of-music.org</span></code> without opening those ports:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>deploy<span class="w"> </span>ssh<span class="w"> </span>--app<span class="w"> </span>consonance<span class="w"> </span>--ingress<span class="w"> </span>cloudflare
+</pre></div>
+</div>
+<p>Use a Cloudflare tunnel for a server on a private network, such as a lab
+computer: Let’s Encrypt cannot issue certificates for a private address, so
+classic ingress cannot serve participants there. To make it the server’s
+default, register it with <code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">docker-ssh</span> <span class="pre">servers</span> <span class="pre">add</span> <span class="pre">--host</span> <span class="pre">&lt;host&gt;</span>
+<span class="pre">--default-ingress</span> <span class="pre">cloudflare</span></code>.</p>
+<p>Classic <code class="docutils literal notranslate"><span class="pre">--dns-host</span></code> is only for host Caddy. Cloudflare hostnames use
+<code class="docutils literal notranslate"><span class="pre">cloudflare_dns_zone</span></code> from Dallinger config (for example
+<code class="docutils literal notranslate"><span class="pre">science-of-music.org</span></code>).</p>
+<p>Set the non-secret <code class="docutils literal notranslate"><span class="pre">cloudflare_account_id</span></code>, <code class="docutils literal notranslate"><span class="pre">cloudflare_zone_id</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">cloudflare_dns_zone</span></code> in <code class="docutils literal notranslate"><span class="pre">~/.dallingerconfig</span></code>. The API token is read from
+<code class="docutils literal notranslate"><span class="pre">CLOUDFLARE_API_TOKEN</span></code>, then <code class="docutils literal notranslate"><span class="pre">~/.dallingerconfig</span></code>, then the macOS
+Keychain item <code class="docutils literal notranslate"><span class="pre">dallinger-cloudflare-api-token</span></code>. It is never stored in host
+records. <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">deploy</span> <span class="pre">ssh</span></code>, <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">ssh</span></code> and
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">performance-test</span> <span class="pre">ssh</span></code> check that the token can be read before they
+start local services, contact the server or run <code class="docutils literal notranslate"><span class="pre">prepare</span></code>. Until a server
+default is changed, omitting <code class="docutils literal notranslate"><span class="pre">--ingress</span></code> keeps classic Caddy. <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">export</span> <span class="pre">ssh</span></code> reaches a Cloudflare
+app at its public name rather than <code class="docutils literal notranslate"><span class="pre">https://&lt;app&gt;.&lt;ssh-host&gt;</span></code>.</p>
+<p>Cloudflare ingress has no Dozzle log viewer: <code class="docutils literal notranslate"><span class="pre">https://logs.&lt;server</span> <span class="pre">DNS</span>
+<span class="pre">name&gt;</span></code> exists only on servers with classic ingress. Read a Cloudflare app’s
+logs with the <code class="docutils literal notranslate"><span class="pre">ssh</span> <span class="pre">…</span> <span class="pre">docker</span> <span class="pre">compose</span> <span class="pre">…</span> <span class="pre">logs</span> <span class="pre">-f</span></code> command printed at the end of the
+deployment, or over SSH as described in <a class="reference internal" href="#ssh-server-working-over-ssh"><span class="std std-ref">Working with an app over SSH</span></a>.
+The dashboard’s <strong>Monitor &gt; Logger</strong> page shows the experiment’s own log
+output with either ingress.</p>
+</section>
+<section id="launch-information">
+<span id="ssh-server-launch-info"></span><h2>Launch information<a class="headerlink" href="#launch-information" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">deploy</span> <span class="pre">ssh</span></code> and <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">ssh</span></code> end with a summary of what
+you need next, and <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">performance-test</span> <span class="pre">ssh</span></code> starts its tests with
+it:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Ready: my-study on my-server.example.org
+  Participant link: https://my-study.my-server.example.org/ad?recruiter=generic&amp;generate_tokens=1&amp;mode=live
+  Dashboard:        https://my-study.my-server.example.org/dashboard (user: admin)
+  Password:         saved in ~/psynet-data/launch-data/&lt;deployment-id&gt;/launch-info.json
+  Logs:             ssh -i ~/.ssh/my-key.pem ubuntu@my-server.example.org "docker compose -f ~/dallinger/my-study/docker-compose.yml logs -f"
+  Log viewer:       https://logs.my-server.example.org (user: dallinger; password saved as logs_password in launch-info.json)
+  Image:            ghcr.io/my-lab/my-study:3f2a9c1e
+</pre></div>
+</div>
+<p>The image row names the deployed Docker image. The participant link appears
+for recruiters that print a single recruitment link, such as <code class="docutils literal notranslate"><span class="pre">generic</span></code>; for other recruiters the summary ends with the
+recruiter’s message instead (for Prolific, a link to the new draft study).
+An update (see <a class="reference internal" href="#updating-a-running-app">Updating a running app</a>) doesn’t recruit again, so it shows
+the participant link or recruiter’s message saved when the app was deployed
+from this computer; without that record, it says that recruitment is unchanged.
+The log viewer row appears for apps with classic ingress.
+<code class="docutils literal notranslate"><span class="pre">performance-test</span> <span class="pre">ssh</span></code> adds a <code class="docutils literal notranslate"><span class="pre">Bot</span> <span class="pre">log</span></code> row: the file on your computer
+that collects the bots’ output.
+Passwords are not printed; they are saved in <code class="docutils literal notranslate"><span class="pre">launch-info.json</span></code> together
+with the other details.
+The deployment ID has the form
+<code class="docutils literal notranslate"><span class="pre">&lt;label&gt;__mode=&lt;mode&gt;__launch=&lt;timestamp&gt;</span></code>.</p>
+</section>
+<section id="what-a-deployment-does">
+<h2>What a deployment does<a class="headerlink" href="#what-a-deployment-does" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>PsyNet runs its pre-deployment checks and prepares the experiment files
+from <code class="docutils literal notranslate"><span class="pre">deploy.toml</span></code>.</p></li>
+<li><p>With classic ingress, Dallinger checks that the experiment’s address
+resolves to the server, that no other site on the server serves it, and
+that the server’s shared services are set up (see
+<a class="reference internal" href="#ssh-server-shared-services"><span class="std std-ref">Setting up and upgrading the shared services</span></a>). If not, it stops and says what to do.</p></li>
+<li><p>Dallinger adds <code class="docutils literal notranslate"><span class="pre">server_pem</span></code> to your SSH agent and builds the Docker image
+with the server’s Docker daemon, over SSH. The image stays on the server.</p></li>
+<li><p>It creates the app’s database and database user, writes
+<code class="docutils literal notranslate"><span class="pre">~/dallinger/&lt;app&gt;/docker-compose.yml</span></code>, starts the app’s containers and
+initializes the database.</p></li>
+<li><p>It writes the app’s Caddy route, <code class="docutils literal notranslate"><span class="pre">~/dallinger/caddy.d/&lt;app&gt;</span></code>, and
+reloads Caddy. An app served at the server’s own DNS name gets
+<code class="docutils literal notranslate"><span class="pre">~/dallinger/root.d/&lt;app&gt;</span></code> instead. It then calls the experiment’s
+<code class="docutils literal notranslate"><span class="pre">/launch</span></code> route, which opens recruitment.</p></li>
+</ol>
+<p>A deployment doesn’t change the server’s shared files or restart its shared
+services, so the other experiments on the server keep running.</p>
+<p>Experiment containers run as the SSH user rather than root. Deploy chowns
+<code class="docutils literal notranslate"><span class="pre">~/psynet-data/assets</span></code> (and other writable <code class="docutils literal notranslate"><span class="pre">docker_volumes</span></code> bind mounts
+under the home directory) so files left as root by older deploys stay
+writable, retrying with a root Alpine container if needed.
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">export</span> <span class="pre">ssh</span></code> reaches a deployment at the public origin recorded in
+its deployment manifest.</p>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">deploy</span> <span class="pre">ssh</span></code> always installs the PsyNet and Dallinger versions pinned
+in <code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code> (<code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code> if there is no
+<code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code>). Before deploying, <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">deploy</span> <span class="pre">ssh</span></code>,
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">ssh</span></code> and <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">performance-test</span> <span class="pre">ssh</span></code> compare these pins
+with the installed PsyNet and Dallinger, including the commit of an editable
+checkout, and stop if they differ, so that you don’t test one version locally
+while the server runs another. Install the pinned versions with
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">setup</span></code>. To try unreleased PsyNet or Dallinger checkouts on a
+server, bake them into a debug deployment’s image:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>debug<span class="w"> </span>ssh<span class="w"> </span>--app<span class="w"> </span>your-app-name<span class="w"> </span>--use-local-psynet<span class="w"> </span>--use-local-dallinger
+</pre></div>
+</div>
+<p>Each option builds a wheel from the editable checkout (for Dallinger, or
+<code class="docutils literal notranslate"><span class="pre">DALLINGER_SOURCE</span></code>), and the image build installs it after <code class="docutils literal notranslate"><span class="pre">COPY</span> <span class="pre">.</span></code>, over
+the pinned version, together with any dependencies the checkout needs that
+the pins don’t provide (pinned versions are kept where they satisfy the
+checkout); the build fails if the result conflicts with the other installed
+packages. Before the build, PsyNet copies <code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code> to
+<code class="docutils literal notranslate"><span class="pre">local-image-pins.txt</span></code> without that package’s lines, and the image installs
+the copy instead. Bundled demos and experiments without <code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code>
+use <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code>. This way, an editable pin that points at a path on
+your machine does not break the build. Each option
+also skips the sandbox checks on that package’s pin, so bundled demos, whose
+<code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code> lists plain <code class="docutils literal notranslate"><span class="pre">psynet</span></code>, can be deployed with
+<code class="docutils literal notranslate"><span class="pre">--use-local-psynet</span></code>. The options need the experiment’s <code class="docutils literal notranslate"><span class="pre">Dockerfile</span></code> from
+this PsyNet version; run <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">scripts</span> <span class="pre">update</span></code> if PsyNet says it is out of
+date. <code class="docutils literal notranslate"><span class="pre">--use-local-psynet</span></code> stops if the command runs PsyNet from another
+checkout than the editable one it would build, for example a git worktree on
+<code class="docutils literal notranslate"><span class="pre">PYTHONPATH</span></code>; install that checkout in editable mode in its own virtual
+environment instead.</p>
+<section id="services">
+<h3>Services<a class="headerlink" href="#services" title="Link to this heading">#</a></h3>
+<p>Each app runs these Docker Compose services:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">web</span></code>, which serves HTTP requests;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">worker_1</span></code> to <code class="docutils literal notranslate"><span class="pre">worker_N</span></code>, which process background tasks, one for each
+of <code class="docutils literal notranslate"><span class="pre">worker_processes</span></code> (see <a class="reference internal" href="../../test/scalability.html#performance-testing-async-workers"><span class="std std-ref">Async workers</span></a>);</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">clock</span></code>, which runs scheduled tasks;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">redis</span></code>, which holds the app’s cache and task queue;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pgbouncer</span></code>, which pools the app’s database connections.</p></li>
+</ul>
+<p>All classic apps share these services, defined in <code class="docutils literal notranslate"><span class="pre">~/dallinger/docker-compose.yml</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">postgresql</span></code>, which holds one database for each app;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">httpserver</span></code>, a <a class="reference external" href="https://caddyserver.com/">Caddy</a> server that routes
+each address to its app and obtains HTTPS certificates;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dozzle</span></code>, the log viewer at <code class="docutils literal notranslate"><span class="pre">https://logs.&lt;server</span> <span class="pre">DNS</span> <span class="pre">name&gt;</span></code>.</p></li>
+</ul>
+<p>Cloudflare-ingress apps instead run their own Postgres in the Compose project
+and reach the internet through <code class="docutils literal notranslate"><span class="pre">cloudflared</span></code>. They do not publish ports
+80/443. One deployed with Dallinger 13.0 or earlier keeps PostgreSQL 12 when
+updated with <code class="docutils literal notranslate"><span class="pre">--update</span></code> (see <a class="reference internal" href="../setting_up_a_server.html#upgrading-to-postgresql-18"><span class="std std-ref">Moving to PostgreSQL 18</span></a>). Every app also has an unprivileged front-door Caddy and a private
+hibernation controller.</p>
+<p>Every service has the restart policy <code class="docutils literal notranslate"><span class="pre">unless-stopped</span></code>, so Docker restarts
+the apps when the server reboots.</p>
+</section>
+<section id="files-on-the-server">
+<span id="ssh-server-files"></span><h3>Files on the server<a class="headerlink" href="#files-on-the-server" title="Link to this heading">#</a></h3>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">~/dallinger/</span></code></dt><dd><p>The shared <code class="docutils literal notranslate"><span class="pre">docker-compose.yml</span></code>, <code class="docutils literal notranslate"><span class="pre">Caddyfile</span></code>, Dozzle login
+(<code class="docutils literal notranslate"><span class="pre">dozzle-users.yml</span></code>) and <code class="docutils literal notranslate"><span class="pre">.env.json</span></code>, which holds the log viewer’s
+password as <code class="docutils literal notranslate"><span class="pre">DOZZLE_PASSWORD</span></code>. Once <code class="docutils literal notranslate"><span class="pre">servers</span> <span class="pre">add</span></code> or <code class="docutils literal notranslate"><span class="pre">servers</span>
+<span class="pre">upgrade</span></code> has written them, they are read-only (see
+<a class="reference internal" href="#ssh-server-shared-services"><span class="std std-ref">Setting up and upgrading the shared services</span></a>); <code class="docutils literal notranslate"><span class="pre">.bak</span></code> files are copies kept by
+<code class="docutils literal notranslate"><span class="pre">servers</span> <span class="pre">upgrade</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">~/dallinger/caddy.d/&lt;app&gt;</span></code></dt><dd><p>The app’s Caddy configuration.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">~/dallinger/root.d/&lt;app&gt;</span></code></dt><dd><p>The Caddy route of an app served at the server’s own DNS name, in place of
+<code class="docutils literal notranslate"><span class="pre">caddy.d/&lt;app&gt;</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">~/dallinger/&lt;app&gt;/docker-compose.yml</span></code></dt><dd><p>The app’s services and configuration.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">~/dallinger-data/&lt;app&gt;/</span></code></dt><dd><p>Files the app stores on the server, mounted in its containers at
+<code class="docutils literal notranslate"><span class="pre">/var/lib/dallinger</span></code>.</p>
+</dd>
+</dl>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">destroy</span> <span class="pre">ssh</span></code> stops the app’s containers and removes
+<code class="docutils literal notranslate"><span class="pre">~/dallinger/&lt;app&gt;/</span></code>, its Caddy configuration, and its image if no other app
+uses it. On a server that hasn’t had <code class="docutils literal notranslate"><span class="pre">servers</span> <span class="pre">upgrade</span></code>, an app that an
+older Dallinger deployed at the server’s own DNS name has its route in the
+shared <code class="docutils literal notranslate"><span class="pre">Caddyfile</span></code> instead, which destroy leaves alone: it warns that the
+server’s own name still points to the app, and <code class="docutils literal notranslate"><span class="pre">servers</span> <span class="pre">upgrade</span></code> removes
+that route. Give it one or more app names, as
+arguments or with <code class="docutils literal notranslate"><span class="pre">--app</span></code> (the two are equivalent and can be combined):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>destroy<span class="w"> </span>ssh<span class="w"> </span>my-app<span class="w"> </span>my-other-app<span class="w"> </span>--server<span class="w"> </span>my-server.example.org
+</pre></div>
+</div>
+<p>It first checks that the apps are on the server; if one isn’t, it stops and
+lists the apps that are, suggesting the closest name (except with
+<code class="docutils literal notranslate"><span class="pre">--remove-data</span></code>; see below). It then asks you to
+confirm, once for all the apps (pressing Enter answers no); add <code class="docutils literal notranslate"><span class="pre">--yes</span></code> to
+skip the confirmation in scripts, where it is required because there is no
+terminal to ask in. If one of several apps fails to be destroyed, it carries
+on with the rest and then exits with status 1. It also wakes each app if it is
+asleep and asks it for pending async jobs, and does not destroy an app that
+has some unless you pass <code class="docutils literal notranslate"><span class="pre">--discard-pending-jobs</span></code> or, when destroying a
+single app, confirm; <code class="docutils literal notranslate"><span class="pre">--yes</span></code> does not skip this check. If the check cannot
+run, for example because the app’s web container is down, it does not destroy
+the app without <code class="docutils literal notranslate"><span class="pre">--discard-pending-jobs</span></code>, except for apps deployed with
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">ssh</span></code> or <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">performance-test</span> <span class="pre">ssh</span></code>, which it destroys
+anyway.
+See <a class="reference internal" href="../../reference/api/async_job.html"><span class="doc">Async jobs</span></a>.</p>
+<p>It also asks whether to delete the apps’ data: the database and Postgres user
+in the shared PostgreSQL, the app’s Redis and Postgres volumes, and
+<code class="docutils literal notranslate"><span class="pre">~/dallinger-data/&lt;app&gt;</span></code>. For a single app, Dallinger lists the app’s data
+with its sizes and asks, just before tearing the app down, and skips the
+question if there is no data. For several apps, PsyNet asks once for all of
+them, before checking any. Answer no, or pass <code class="docutils literal notranslate"><span class="pre">--keep-data</span></code>, to keep the
+data; each app’s kept data is then listed with the command that deletes it
+later. Pass <code class="docutils literal notranslate"><span class="pre">--remove-data</span></code> to delete it without a separate question; the
+confirmation then says that the data is deleted too. <code class="docutils literal notranslate"><span class="pre">--yes</span></code> does not answer
+the data question, so scripts and other non-interactive runs must pass one of
+the two flags:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>destroy<span class="w"> </span>ssh<span class="w"> </span>my-app<span class="w"> </span>--server<span class="w"> </span>my-server.example.org<span class="w"> </span>--yes<span class="w"> </span>--keep-data
+</pre></div>
+</div>
+<p>Just before the question that decides whether the data is deleted (the data
+question, or the confirmation with <code class="docutils literal notranslate"><span class="pre">--remove-data</span></code>), PsyNet reminds you to
+export any app it finds no export of in <code class="docutils literal notranslate"><span class="pre">exports/</span></code> of the current directory,
+so you can still answer no. Nothing is asked about the data with
+<code class="docutils literal notranslate"><span class="pre">--remove-data</span> <span class="pre">--yes</span></code> or <code class="docutils literal notranslate"><span class="pre">--keep-data</span></code>, so there is no reminder either.</p>
+<p>To delete kept data after the app is gone, run the same command with
+<code class="docutils literal notranslate"><span class="pre">--remove-data</span></code>. With <code class="docutils literal notranslate"><span class="pre">--remove-data</span></code>, an app that is no longer on the
+server is not rejected: PsyNet skips the pending-job check and the export
+reminder for it, asks to delete its leftover data rather than to destroy it,
+and Dallinger deletes whatever data it left behind. If nothing is left, it
+says so and this does not count as a failure, so the command succeeds.</p>
+</section>
+</section>
+<section id="setting-up-and-upgrading-the-shared-services">
+<span id="ssh-server-shared-services"></span><h2>Setting up and upgrading the shared services<a class="headerlink" href="#setting-up-and-upgrading-the-shared-services" title="Link to this heading">#</a></h2>
+<p>Deployments never set up the shared classic-ingress services. These Dallinger
+commands do:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">docker-ssh</span> <span class="pre">servers</span> <span class="pre">add</span></code> sets them up on a server that has no
+<code class="docutils literal notranslate"><span class="pre">~/dallinger/docker-compose.yml</span></code> yet, unless it is registered with
+<code class="docutils literal notranslate"><span class="pre">--default-ingress</span> <span class="pre">cloudflare</span></code>, and prints the new log viewer password
+once. It leaves a server that already has that file unchanged.
+<code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">ec2</span> <span class="pre">provision</span></code> does the same for the server it creates.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">docker-ssh</span> <span class="pre">servers</span> <span class="pre">upgrade</span> <span class="pre">--host</span> <span class="pre">&lt;server&gt;</span></code> sets them up or
+rewrites them. Run it on a server set up by an older Dallinger version, and
+when a deployment asks for it:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dallinger<span class="w"> </span>docker-ssh<span class="w"> </span>servers<span class="w"> </span>upgrade<span class="w"> </span>--host<span class="w"> </span>my-server.example.org
+</pre></div>
+</div>
+<p>It lists the files it will replace and asks first (<code class="docutils literal notranslate"><span class="pre">--yes</span></code> skips the
+question). It keeps a <code class="docutils literal notranslate"><span class="pre">&lt;file&gt;.&lt;timestamp&gt;.bak</span></code> copy of each replaced file
+and keeps the log viewer’s password. A root-domain app deployed by an older
+Dallinger keeps its address. A server with an app called <code class="docutils literal notranslate"><span class="pre">root.d</span></code>, a name
+older Dallinger allowed, is refused before anything changes: destroy that
+app first, because its directory is where the new routes go. Shared
+services whose configuration changed are recreated, which briefly
+interrupts every classic app on the server, so upgrade when no classic
+experiment is live. On a server set up by Dallinger 13.0 or earlier, it
+also moves the shared database to PostgreSQL 18 and stops every classic app
+while it copies the databases (see <a class="reference internal" href="../setting_up_a_server.html#upgrading-to-postgresql-18"><span class="std std-ref">Moving to PostgreSQL 18</span></a>).</p>
+</li>
+</ul>
+<p>When these commands write the server’s <code class="docutils literal notranslate"><span class="pre">Caddyfile</span></code>, they write it for the
+server’s own DNS name (see <a class="reference internal" href="#ssh-server-addresses"><span class="std std-ref">Server names and experiment addresses</span></a>). Caddy gives Let’s Encrypt the contact email
+saved with the server. <code class="docutils literal notranslate"><span class="pre">servers</span> <span class="pre">add</span></code> and <code class="docutils literal notranslate"><span class="pre">servers</span> <span class="pre">upgrade</span></code> save, in this
+order, the one passed with <code class="docutils literal notranslate"><span class="pre">--contact-email</span></code>, a valid one already saved, or
+<code class="docutils literal notranslate"><span class="pre">contact_email_on_error</span></code> from <code class="docutils literal notranslate"><span class="pre">~/.dallingerconfig</span></code> or the environment
+(never from an experiment’s <code class="docutils literal notranslate"><span class="pre">config.txt</span></code>), and print it with where it came
+from. Placeholders such as <code class="docutils literal notranslate"><span class="pre">XXX&#64;gmail.com</span></code> don’t count. A deployment to a
+server saved without an email also accepts a valid <code class="docutils literal notranslate"><span class="pre">contact_email_on_error</span></code>
+from the experiment’s <code class="docutils literal notranslate"><span class="pre">config.txt</span></code>. If a deployment stops because a server
+has no contact email, run the <code class="docutils literal notranslate"><span class="pre">servers</span> <span class="pre">add</span> <span class="pre">…</span> <span class="pre">--contact-email</span> <span class="pre">&lt;email&gt;</span></code>
+command that it prints, which saves one without restarting anything (see
+<a class="reference internal" href="../setting_up_a_server.html#upgrading-an-existing-server"><span class="std std-ref">Upgrading an existing server</span></a>).</p>
+<p>Running <code class="docutils literal notranslate"><span class="pre">servers</span> <span class="pre">add</span></code> again for a saved server keeps every saved field
+(SSH user, default ingress, DNS name and a valid contact email) that you don’t
+pass, so <code class="docutils literal notranslate"><span class="pre">servers</span> <span class="pre">add</span> <span class="pre">--host</span> <span class="pre">&lt;server&gt;</span> <span class="pre">--contact-email</span> <span class="pre">&lt;email&gt;</span></code> changes only
+the email.</p>
+<p>Caddy keeps its HTTPS certificates on the <code class="docutils literal notranslate"><span class="pre">caddy_data</span></code> Docker volume, so
+they survive recreating Caddy. On a server set up by an
+older Dallinger, the first <code class="docutils literal notranslate"><span class="pre">servers</span> <span class="pre">upgrade</span></code> adds this volume, and Caddy may
+obtain new certificates once. The log viewer moves to <code class="docutils literal notranslate"><span class="pre">https://logs.&lt;server</span>
+<span class="pre">DNS</span> <span class="pre">name&gt;</span></code> if it was at <code class="docutils literal notranslate"><span class="pre">https://&lt;server&gt;/logs</span></code>, so that name must also
+resolve to the server.</p>
+<p><code class="docutils literal notranslate"><span class="pre">servers</span> <span class="pre">add</span></code> and <code class="docutils literal notranslate"><span class="pre">ec2</span> <span class="pre">provision</span></code> (when they set up a server) and
+<code class="docutils literal notranslate"><span class="pre">servers</span> <span class="pre">upgrade</span></code> leave the shared <code class="docutils literal notranslate"><span class="pre">Caddyfile</span></code>, <code class="docutils literal notranslate"><span class="pre">docker-compose.yml</span></code>,
+<code class="docutils literal notranslate"><span class="pre">dozzle-users.yml</span></code> and <code class="docutils literal notranslate"><span class="pre">.env.json</span></code> read-only. Older Dallinger versions
+rewrite these files on every classic deployment, so on such a server their
+deployments fail with <code class="docutils literal notranslate"><span class="pre">PermissionError:</span> <span class="pre">[Errno</span> <span class="pre">13]</span> <span class="pre">Permission</span> <span class="pre">denied</span></code>,
+after building the image but before changing anything shared. Everyone who
+deploys to the server must therefore use a Dallinger version with <code class="docutils literal notranslate"><span class="pre">servers</span>
+<span class="pre">upgrade</span></code>. Read-only files don’t stop an SSH user that is <code class="docutils literal notranslate"><span class="pre">root</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">servers</span> <span class="pre">add</span></code> doesn’t change the mode of files a server already has, so
+files that were writable stay writable until <code class="docutils literal notranslate"><span class="pre">servers</span> <span class="pre">upgrade</span></code>. If an older
+version rewrote the files anyway, deployments stop before the build and ask
+you to run <code class="docutils literal notranslate"><span class="pre">servers</span> <span class="pre">upgrade</span></code> again, which restores them.</p>
+</section>
+<section id="updating-a-running-app">
+<span id="ssh-server-updating"></span><h2>Updating a running app<a class="headerlink" href="#updating-a-running-app" title="Link to this heading">#</a></h2>
+<p>To ship a fix to an app that is already running, add <code class="docutils literal notranslate"><span class="pre">--update</span></code> to the
+command that created it: <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">deploy</span> <span class="pre">ssh</span> <span class="pre">--update</span></code> for a live app, or
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">ssh</span> <span class="pre">--update</span></code> for a debug app. Repeat the <code class="docutils literal notranslate"><span class="pre">--ingress</span></code> the app
+was deployed with. If you leave out <code class="docutils literal notranslate"><span class="pre">--update</span></code>, PsyNet refuses to deploy onto
+the existing app and prints the update command for it. PsyNet asks you to
+confirm, then rebuilds the image and restarts the app. To skip the question,
+for example in a script or another session without a terminal, add <code class="docutils literal notranslate"><span class="pre">--yes</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>debug<span class="w"> </span>ssh<span class="w"> </span>--app<span class="w"> </span>your-app-name<span class="w"> </span>--server<span class="w"> </span>your-server<span class="w"> </span>--update<span class="w"> </span>--yes
+</pre></div>
+</div>
+<p>Without a terminal, PsyNet reads the answer from standard input, and stops
+with an error asking for <code class="docutils literal notranslate"><span class="pre">--yes</span></code> if there is none. The update keeps:</p>
+<ul class="simple">
+<li><p>the app’s database and the participants in it;</p></li>
+<li><p>its deployment ID and secret, so exports and dashboard records stay together;</p></li>
+<li><p>participants’ sessions;</p></li>
+<li><p>its recruitment, which is not opened again; a participant link stays the
+same.</p></li>
+</ul>
+<p>An update rebuilds only the image. It doesn’t deposit new assets, set up
+networks, or run pre-deploy routines again, so a new stimulus set needs a fresh
+deploy. Participants’ progress is a position in the timeline: don’t change the
+page sequence, module IDs or trial makers while anyone is still taking part.</p>
+</section>
+<section id="hibernation">
+<h2>Hibernation<a class="headerlink" href="#hibernation" title="Link to this heading">#</a></h2>
+<p>Each docker-ssh app has a front door that can stop its expensive containers
+while the app stays reachable. To sleep or wake an app by hand:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>hibernate<span class="w"> </span>ssh<span class="w"> </span>--app<span class="w"> </span>your-app-name
+psynet<span class="w"> </span>awaken<span class="w"> </span>ssh<span class="w"> </span>--app<span class="w"> </span>your-app-name
+</pre></div>
+</div>
+<p>A visitor to a sleeping app sees “Getting ready, please wait…” while it
+wakes. <code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/health</span></code> probes do not wake it.</p>
+<p>To sleep apps automatically after a quiet period, set in <code class="docutils literal notranslate"><span class="pre">config.txt</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nv">docker_ssh_idle_hibernate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span>
+<span class="nv">docker_ssh_idle_hibernate_minutes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">60</span>
+</pre></div>
+</div>
+<p>Before sleeping, the app is asked whether it must stay awake. It stays awake
+while participants are working, <code class="docutils literal notranslate"><span class="pre">auto_recruit</span></code> is on, async jobs are
+pending, or trials are ready to finalize. This lets the workers finish any
+backlog and the clock finish trials before the app stops.</p>
+<p><code class="docutils literal notranslate"><span class="pre">/health</span></code> probes do not reset the idle timer. While idle sleep is on,
+PsyNet pages ping the server every few minutes while a participant is using
+them: they interacted within the idle window, or an audible <code class="docutils literal notranslate"><span class="pre">&lt;audio&gt;</span></code> or
+<code class="docutils literal notranslate"><span class="pre">&lt;video&gt;</span></code> element is playing. Sound played through Web Audio, as
+<code class="docutils literal notranslate"><span class="pre">AudioPrompt</span></code> does, does not count, so a participant who listens for
+longer than the idle window without interacting may wait for the app to
+wake afterwards. The app therefore does not sleep under a participant, even on a
+quiet or WebSocket-only page, while an abandoned tab stops pinging. Pages
+that poll the server themselves, such as pages waiting for other
+participants or pages that update progress live, keep the app awake for as
+long as they stay open. If a participant submits while the app is asleep or
+waking, PsyNet shows “Getting ready, please wait…” and retries the
+submission for up to five minutes instead of showing the error page.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Do not enable idle hibernation for experiments that replace failed
+participants or otherwise recruit reactively throughout their lifetime.
+This includes experiments that use <code class="docutils literal notranslate"><span class="pre">auto_recruit</span></code> to keep recruiting
+until they reach their target.</p>
+<p>While the app sleeps, the clock process and recruiter callbacks are
+suspended. For rolling-recruitment experiments, the quiet gaps <em>between</em>
+participants are when the system does critical work: detecting timeouts,
+triggering replacements, and preparing for the next arrival. Sleeping
+during those gaps means that work never happens.</p>
+<p>This restriction applies for the <strong>entire lifetime</strong> of a
+rolling-recruitment experiment, not only during active recruitment waves.</p>
+</div>
+<p>Idle sleep suits experiments with a clearly bounded recruitment window:
+recruit N participants, run the session, recruitment ends. Once the session
+is complete the app can safely sleep until you export the data. Leave it off
+for first canary deploys too.</p>
+<p>As a backstop, the app stays awake while <code class="docutils literal notranslate"><span class="pre">auto_recruit</span></code> is on, including
+after you switch it on from the dashboard, and while any participant is
+still working, until the clock times out abandoned participants. The app’s
+logs say why it stayed awake. An experiment that recruits in other ways can
+add conditions by overriding <code class="docutils literal notranslate"><span class="pre">reason_to_stay_awake</span></code> on its <code class="docutils literal notranslate"><span class="pre">Experiment</span></code>
+class.</p>
+<p>Hibernate by hand only apps that are not recruiting or serving participants.
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">export</span> <span class="pre">ssh</span></code> awakens a
+sleeping app before reading its database. If the app crashes while awake, it
+returns HTTP 503 until Docker restarts it.</p>
+</section>
+<section id="working-with-an-app-over-ssh">
+<span id="ssh-server-working-over-ssh"></span><h2>Working with an app over SSH<a class="headerlink" href="#working-with-an-app-over-ssh" title="Link to this heading">#</a></h2>
+<p>Log in to the server with the key from <code class="docutils literal notranslate"><span class="pre">server_pem</span></code> and go to the app’s
+folder:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh<span class="w"> </span>-i<span class="w"> </span>~/.ssh/my-server.pem<span class="w"> </span>ubuntu@my-server.example.org
+<span class="nb">cd</span><span class="w"> </span>~/dallinger/my-study
+</pre></div>
+</div>
+<p>If the folder doesn’t exist, the deployment failed before it reached the
+server. In the folder:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span>logs<span class="w">          </span><span class="c1"># logs of all the app's services</span>
+docker<span class="w"> </span>compose<span class="w"> </span>logs<span class="w"> </span>-f<span class="w"> </span>web<span class="w">   </span><span class="c1"># follow the web service's log</span>
+docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>web<span class="w"> </span>/bin/bash<span class="w">   </span><span class="c1"># open a shell in the web container</span>
+docker<span class="w"> </span>compose<span class="w"> </span>restart<span class="w"> </span>web<span class="w">   </span><span class="c1"># restart one service</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">ps</span></code> lists the running containers of every app on the server. The
+deployment command prints a one-line version of the log command that you
+can run on your computer.</p>
+</section>
+<section id="connecting-to-the-database">
+<h2>Connecting to the database<a class="headerlink" href="#connecting-to-the-database" title="Link to this heading">#</a></h2>
+<p>The PostgreSQL server is one of the <a class="reference internal" href="#ssh-server-shared-services"><span class="std std-ref">shared services</span></a>. To open <code class="docutils literal notranslate"><span class="pre">psql</span></code> on the server:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>~/dallinger/docker-compose.yml<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>postgresql<span class="w"> </span>psql<span class="w"> </span>-U<span class="w"> </span>dallinger
+</pre></div>
+</div>
+<p>The database of each app has the app’s name.</p>
+<p>To connect a desktop client such as <a class="reference external" href="https://eggerapps.at/postico2/">Postico</a>
+through an SSH tunnel, first look up the database container’s internal IP
+address on the server:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>inspect<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-f<span class="w"> </span><span class="s1">'{{range.NetworkSettings.Networks}}{{.IPAddress}}{{end}}'</span><span class="w"> </span>dallinger-postgresql-1
+</pre></div>
+</div>
+<p>Then create a connection with these settings:</p>
+<ul class="simple">
+<li><p>Host: the IP address from <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">inspect</span></code></p></li>
+<li><p>Port: 5432</p></li>
+<li><p>User: <code class="docutils literal notranslate"><span class="pre">dallinger</span></code></p></li>
+<li><p>Password: <code class="docutils literal notranslate"><span class="pre">dallinger</span></code></p></li>
+<li><p>SSH tunnel: on, with the server’s name or IP address as the SSH host, your
+username on the server, and the private key from <code class="docutils literal notranslate"><span class="pre">server_pem</span></code></p></li>
+</ul>
+</section>
+<section id="too-many-database-connections">
+<h2>Too many database connections<a class="headerlink" href="#too-many-database-connections" title="Link to this heading">#</a></h2>
+<p>Many apps on one server can use up PostgreSQL’s connections, which are
+limited to 100 by default. Apps then fail with:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>psycopg2.OperationalError: FATAL:  remaining connection slots are reserved for non-replication superuser connections
+</pre></div>
+</div>
+<p>To count the open connections, open <code class="docutils literal notranslate"><span class="pre">psql</span></code> as above and run:</p>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="k">select</span><span class="w"> </span><span class="n">datname</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">database_name</span><span class="p">,</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span>
+<span class="k">from</span><span class="w"> </span><span class="n">pg_stat_activity</span>
+<span class="k">group</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">datname</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Restarting an app’s <code class="docutils literal notranslate"><span class="pre">web</span></code>, <code class="docutils literal notranslate"><span class="pre">worker_1</span></code> and <code class="docutils literal notranslate"><span class="pre">clock</span></code> services with
+<code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">compose</span> <span class="pre">restart</span></code> closes its connections. Restarts have occasionally
+been followed by SQLAlchemy errors, so restart only when needed and check
+that the app still works afterwards.</p>
+</section>
+<section id="docker-registries">
+<span id="docker-registry"></span><h2>Docker registries<a class="headerlink" href="#docker-registries" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">ssh</span></code> and <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">deploy</span> <span class="pre">ssh</span></code> never push the image, so they
+need no registry and no <code class="docutils literal notranslate"><span class="pre">docker_image_base_name</span></code>. A registry is needed only
+to deploy a prebuilt image named by <code class="docutils literal notranslate"><span class="pre">docker_image_name</span></code>, to deploy with
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">deploy</span> <span class="pre">heroku</span> <span class="pre">--docker</span></code>, or to push images with Dallinger’s
+<code class="docutils literal notranslate"><span class="pre">dallinger</span> <span class="pre">docker-ssh</span> <span class="pre">deploy</span> <span class="pre">--push-build</span></code> or <code class="docutils literal notranslate"><span class="pre">--local_build</span></code>. For pushing,
+<code class="docutils literal notranslate"><span class="pre">docker_image_base_name</span></code> must name a registry or namespace you can push to,
+including a <code class="docutils literal notranslate"><span class="pre">/</span></code> (Dallinger stops early if it doesn’t). The server
+must be able to pull from the registry: run the same <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">login</span></code> on the
+server as on your computer.</p>
+<dl>
+<dt>Docker Hub</dt><dd><p>Create an account on <a class="reference external" href="https://hub.docker.com/">Docker Hub</a>, sign in with
+<code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">login</span></code>, and set
+<code class="docutils literal notranslate"><span class="pre">docker_image_base_name</span> <span class="pre">=</span> <span class="pre">docker.io/&lt;username&gt;/&lt;image-name&gt;</span></code>.</p>
+</dd>
+<dt>GitLab container registry</dt><dd><p>Each GitLab project has a registry, which suits a team that shares
+images. Create a project such as <code class="docutils literal notranslate"><span class="pre">experiment-images</span></code> in the team’s
+group, give everyone who deploys the Developer role or higher, and set
+<code class="docutils literal notranslate"><span class="pre">docker_image_base_name</span> <span class="pre">=</span>
+<span class="pre">registry.gitlab.com/&lt;group&gt;/&lt;project&gt;/experiment-images</span></code> (on a
+self-hosted GitLab, use its registry hostname). Sign in with:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>login<span class="w"> </span>registry.gitlab.com<span class="w"> </span>-u<span class="w"> </span>your-username
+</pre></div>
+</div>
+<p>If you sign in to GitLab through another service, such as GitHub, Google
+or your institution, enter a
+<a class="reference external" href="https://gitlab.com/-/user_settings/personal_access_tokens">personal access token</a>
+as the password.</p>
+</dd>
+</dl>
+<p>Docker may warn that it stores the password unencrypted in
+<code class="docutils literal notranslate"><span class="pre">~/.docker/config.json</span></code>; this works without a credential helper.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Deployment reference</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="aws_automatic_provisioning.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">AWS automatic provisioning</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#server-names-and-experiment-addresses">Server names and experiment addresses</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cloudflare-tunnels-optional">Cloudflare tunnels (optional)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#launch-information">Launch information</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-a-deployment-does">What a deployment does</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#services">Services</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#files-on-the-server">Files on the server</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setting-up-and-upgrading-the-shared-services">Setting up and upgrading the shared services</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#updating-a-running-app">Updating a running app</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hibernation">Hibernation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-an-app-over-ssh">Working with an app over SSH</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#connecting-to-the-database">Connecting to the database</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#too-many-database-connections">Too many database connections</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#docker-registries">Docker registries</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/deploy/reference/ssh_server.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitLab
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

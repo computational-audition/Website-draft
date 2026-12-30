@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Adaptive designs: concepts and specification | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../../../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../../../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../../../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../../../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../../../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../../../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=c601f6da" />
+<script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../../../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../../../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../../../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../../../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../../../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../../../_static/site.js" defer></script>
+<script src="../../../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../../../genindex.html">
+<link rel="search" title="Search" href="../../../search.html">
+<link rel="next" title="Adaptive designs: implementation patterns" href="adaptive-implementation.html">
+<link rel="prev" title="Make an experiment adaptive" href="../../make-experiment-adaptive.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../../../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../../../learn.html">Learn</a>
+    <a href="../../../build.html" aria-current="true">Build</a>
+    <a href="../../../run.html">Run</a>
+    <a href="../../../demos/index.html">Demos</a>
+    <a href="../../../reference/index.html">Reference</a>
+    <a href="../../../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../../../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="skills/make-experiment-adaptive/references/adaptive-design.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../../../learn.html">Learn</a><a href="../../../build.html">Build</a><a href="../../../run.html">Run</a><a href="../../../demos/index.html">Demos</a><a href="../../../reference/index.html">Reference</a><a href="../../../whats_new/index.html">What's new</a></div>
+  <div><a href="../../../developer/index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Build<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Build"><a class="top" href="../../../build.html">Build</a><ul>
+      <li><a href="../../../design/index.html">Design</a></li>
+      <li><a href="../../../code/index.html">Code</a></li>
+      <li><a href="../../../test/index.html">Test</a></li>
+      <li class="open"><a href="../../index.html">Agent Skills</a><ul>
+      <li><a href="../../basic-data.html">Basic data</a></li>
+      <li><a href="../../basic-data-group-experiment.html">Process group experiment data</a></li>
+      <li><a href="../../deploy-experiment.html">PsyNet Deployment Ops</a></li>
+      <li><a href="../../develop-experiment-back-end.html">Develop experiment back end</a></li>
+      <li><a href="../../develop-experiment-front-end.html">Develop experiment front end</a></li>
+      <li><a href="../../explore-psynet-repository.html">Explore PsyNet repository</a></li>
+      <li><a href="../../filter-participants.html">Implement task-specific pre-screening</a></li>
+      <li><a href="../../implement-experiment.html">Implement PsyNet experiments</a></li>
+      <li class="open"><a href="../../make-experiment-adaptive.html">Make an experiment adaptive</a><ul>
+      <li><a href="#" aria-current="page">Adaptive designs: concepts and specification</a></li>
+      <li><a href="adaptive-implementation.html">Adaptive designs: implementation patterns</a></li>
+      <li><a href="benchmark-adaptive-procedure.html">Benchmark an adaptive procedure</a></li></ul></li>
+      <li><a href="../../monitor-experiment.html">PsyNet experiment monitoring</a></li>
+      <li><a href="../../participant-quality-telemetry.html">PsyNet participant quality telemetry</a></li>
+      <li><a href="../../participant-response-models.html">Participant response models</a></li>
+      <li><a href="../../plan-server-resources.html">Plan server resources</a></li>
+      <li><a href="../../playwright-testing.html">Playwright testing</a></li>
+      <li><a href="../../power-analysis.html">Power analysis</a></li>
+      <li><a href="../../precision-estimation.html">Precision estimation</a></li>
+      <li><a href="../../prepare-for-cint.html">Prepare for Cint</a></li>
+      <li><a href="../../prepare-for-translation.html">Prepare for translation</a></li>
+      <li><a href="../../produce-experiment-audit.html">Produce an experiment audit</a></li>
+      <li><a href="../../psychophysics.html">Psychophysics experiments</a></li>
+      <li><a href="../../public-tunnel.html">Public tunnel</a></li>
+      <li><a href="../../realtime-synchronous-experiments.html">Implement real-time synchronous PsyNet experiments</a></li>
+      <li><a href="../../record-participant-video.html">Record participant visual evidence</a></li>
+      <li><a href="../../simulate-participants.html">PsyNet simulated participants</a></li>
+      <li><a href="../../synchronous-experiments.html">Implement synchronous PsyNet experiments</a></li>
+      <li><a href="../../tapping-experiments.html">Tapping experiments</a></li>
+      <li><a href="../../turn-pure-experiment-to-ai-hybrid.html">Turn a pure-human experiment into an AI hybrid</a></li>
+      <li><a href="../../upgrade-to-psynet-14.html">Upgrade to PsyNet 14</a></li>
+      <li><a href="../../verify-ai-model-usability.html">Verify AI model usability</a></li></ul></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../../../build.html">Build</a><span aria-hidden="true">/</span><a href="../../index.html">Agent Skills</a><span aria-hidden="true">/</span><a href="../../make-experiment-adaptive.html">Make an experiment adaptive</a></nav>
+  <article class="doc" role="main">
+  <section id="adaptive-designs-concepts-and-specification">
+<h1>Adaptive designs: concepts and specification<a class="headerlink" href="#adaptive-designs-concepts-and-specification" title="Link to this heading">¶</a></h1>
+<p>In an adaptive experiment, earlier responses decide what is measured or
+assigned next: the next difficulty level, the next stimulus pair, the next item
+in a test, or the condition a new participant is given. The rule that makes
+this choice is the <strong>selection policy</strong>, and the thing it chooses is the
+<strong>adaptive unit</strong>, such as a stimulus, an item, a node, a chain, or a
+condition.</p>
+<p>This page explains the ideas and the decisions to make before any code is
+written. How each idea appears in code is in
+<a class="reference internal" href="adaptive-implementation.html"><span class="std std-doc">adaptive-implementation.md</span></a>.</p>
+<section id="kinds-of-adaptivity">
+<h2>Kinds of adaptivity<a class="headerlink" href="#kinds-of-adaptivity" title="Link to this heading">¶</a></h2>
+<p>Adaptive designs differ in whose responses the policy uses:</p>
+<ul class="simple">
+<li><p><strong>Within-participant adaptivity</strong> uses only the current participant’s
+previous answers, together with a fixed model of the items or task.
+Staircases and computerized adaptive tests work this way. Each participant’s
+state is their own, and nothing they do affects other participants.</p></li>
+<li><p><strong>Across-participant adaptivity</strong> uses responses accumulated from everyone so
+far. Active learning, adaptive experimental design, and adaptive allocation
+to conditions work this way. One participant’s answers change what later
+participants receive, and several participants may be choosing at the same
+moment.</p></li>
+<li><p><strong>Combined adaptivity</strong> does both. For example, an online-calibrated test
+estimates each participant from their own answers, while the item
+difficulties are re-estimated from all participants’ answers.</p></li>
+</ul>
+<p>A design also states what the procedure estimates: attributes of participants
+(an ability or a threshold), attributes of items (a difficulty), population
+parameters, or a combination. Within- and across-participant estimates can use
+different models and be updated on different schedules.</p>
+</section>
+<section id="psynet-building-blocks">
+<h2>PsyNet building blocks<a class="headerlink" href="#psynet-building-blocks" title="Link to this heading">¶</a></h2>
+<p>PsyNet has no built-in adaptive-design framework, but several of its features
+combine into one:</p>
+<ul class="simple">
+<li><p><strong>Staircases</strong> are a built-in within-participant design: the task gets harder
+after a run of correct answers and easier after a mistake, and each staircase
+stops after a maximum number of trials or reversals. See “Built-in
+paradigms” in the PsyNet docs page <code class="docutils literal notranslate"><span class="pre">code/writing_a_chain_experiment</span></code>.</p></li>
+<li><p><strong>Chains</strong> make each new node from the responses to the previous one
+(<code class="docutils literal notranslate"><span class="pre">design/chains</span></code>). A within-participant chain is a participant’s own adaptive
+sequence. An across-participant chain is shared state that many participants
+move forward in turn.</p></li>
+<li><p><strong>Custom selection in the timeline</strong> puts trials directly into a loop,
+without a trial maker, using <code class="docutils literal notranslate"><span class="pre">Trial.cue</span></code> (“Trials without a trial maker” in
+<code class="docutils literal notranslate"><span class="pre">code/writing_a_trial_maker</span></code>). Before each trial, a function reads the
+participant’s previous answers and chooses the next trial. This is the most
+flexible approach, and the usual choice for a custom within-participant
+procedure.</p></li>
+<li><p><strong>Custom selection in a trial maker</strong> keeps a static or chain trial maker and
+replaces only the step that picks the next node or chain, with the selection
+hooks described in <code class="docutils literal notranslate"><span class="pre">code/writing_a_trial_maker</span></code> and
+<code class="docutils literal notranslate"><span class="pre">code/writing_a_chain_experiment</span></code>. Blocks, performance checks, and
+trial-based recruitment keep working.</p></li>
+<li><p><strong>Model-based selection</strong>, such as active learning, fits a statistical model
+to the responses and picks the unit whose response is expected to be most
+useful, for example by expected information gain or Thompson sampling. It is
+built from custom selection plus stored model fits, as described below.</p></li>
+<li><p><strong>Background work</strong> runs in asynchronous code blocks or scheduled tasks
+(<code class="docutils literal notranslate"><span class="pre">code/writing_a_timeline</span></code>).</p></li>
+</ul>
+</section>
+<section id="specification-decisions">
+<h2>Specification decisions<a class="headerlink" href="#specification-decisions" title="Link to this heading">¶</a></h2>
+<p>Make these decisions before implementing an adaptive design, and record them in
+the experiment’s plan:</p>
+<ul class="simple">
+<li><p><strong>Adaptive unit</strong>: what the policy chooses.</p></li>
+<li><p><strong>Observations</strong>: how each raw answer becomes the value the model uses, such
+as correct or incorrect, a rating, or a response time. Keep the raw answer as
+well.</p></li>
+<li><p><strong>Covariates</strong>: which participant or context information the model uses, if
+any, such as age group or condition.</p></li>
+<li><p><strong>Learner model</strong>: the likelihood, parameters, and priors used to learn from
+the observations. The learner model is part of the deployed experiment.</p></li>
+<li><p><strong>Update strategy</strong>: whether the model is refit from all data each time,
+started from the previous fit but still given all data (a <strong>warm start</strong>), or
+updated incrementally with only the new data (<strong>online learning</strong>). Refitting
+from all data is the safest choice when several participants take part at
+once.</p></li>
+<li><p><strong>Selection policy</strong>: the objective and decision rule, how ties are broken,
+and the eligibility rules, such as no repeated items or a maximum number of
+times each item is shown.</p></li>
+<li><p><strong>Stopping rule</strong>: a fixed number of trials, or a rule based on the
+responses, with a maximum.</p></li>
+<li><p><strong>Refresh rule</strong> (across-participant designs): when the shared model is
+refit, for example after every 20 new responses or every five minutes, and
+what selection does while no new fit is ready. Using the latest fit even if
+it is out of date, waiting for a new fit, and falling back to a fixed
+allocation are three different designs; choose one in advance.</p></li>
+<li><p><strong>Response time budget</strong>: how long selection may take while the participant
+waits. Aim for under about a second.</p></li>
+<li><p><strong>Simulation response model</strong>: how simulated participants answer. It can
+match the learner model or deliberately differ from it, to test what happens
+when the learner model is wrong. It is a testing assumption, not part of the
+experiment.</p></li>
+<li><p><strong>Acceptance criteria</strong>: how much better than a non-adaptive design the
+adaptive design must be, set before the simulation results are seen.</p></li>
+</ul>
+</section>
+<section id="where-the-state-lives">
+<h2>Where the state lives<a class="headerlink" href="#where-the-state-lives" title="Link to this heading">¶</a></h2>
+<p>The completed, non-failed trials are the authoritative record. Each trial
+stores what was presented and what the participant answered. Everything the
+policy uses, such as an ability estimate or a fitted model, is derived from
+those trials.</p>
+<ul class="simple">
+<li><p><strong>Within-participant state</strong> is usually recomputed from the participant’s
+own completed trials before each selection. A stored estimate is only a
+shortcut and must agree with a recomputation.</p></li>
+<li><p><strong>Chain state</strong> is the chain’s current node. PsyNet uses only complete, fully
+processed, non-failed trials to make the next node.</p></li>
+<li><p><strong>Across-participant state</strong> is fitted from all participants’ trials. When
+fitting is too slow to run while a participant waits, run it in the
+background and save each result as a <strong>snapshot</strong>: a fitted model that is
+never changed once saved. Mark a snapshot <strong>ready</strong> only after it is
+completely saved, and have selection read only the newest ready snapshot.
+Record a failed fit, and keep using the previous ready snapshot.</p></li>
+</ul>
+<p>Each snapshot records which trials it was fitted from: their number, and an
+identifier of the exact set, such as a hash of their sorted trial IDs. The
+highest trial ID included is not enough, because an older trial can finish
+after a newer one. Each snapshot also records the model version and random
+seed, so it can be reproduced from the exported data.</p>
+<p>Only one refit may claim each update. If two refits run at once, one must fail
+cleanly rather than both publishing a snapshot. Online learning also needs a
+guarantee that each response is added exactly once. A warm start is only a
+starting value: the new fit must still include every response added since the
+previous snapshot.</p>
+</section>
+<section id="stopping">
+<h2>Stopping<a class="headerlink" href="#stopping" title="Link to this heading">¶</a></h2>
+<p>A fixed test length is the simplest stopping rule. A rule based on the
+responses typically combines a minimum number of trials with a precision
+target, or, for a staircase, a number of reversals. Every such rule also needs
+a maximum number of trials, because a precision target can fail to be reached
+on unusual response patterns.</p>
+<p>A variable-length loop needs an expected number of trials for the progress bar
+and time estimates. By default, PsyNet gives every participant the same time
+credit for the loop, based on that expected number, however many trials they
+actually do. Setting the expected number to the maximum keeps estimates from
+being too low. A time limit on the loop is also possible, but by default it
+ends the experiment unsuccessfully for participants who reach it.</p>
+</section>
+<section id="recording-decisions">
+<h2>Recording decisions<a class="headerlink" href="#recording-decisions" title="Link to this heading">¶</a></h2>
+<p>A trial records what happened. A <strong>decision record</strong> records why that trial
+was assigned: the candidates considered, the one chosen, the policy’s score for
+it, the snapshot or history it was based on, and the version of the policy
+code. Save the decision when the trial is created, not after the participant
+answers, and in the same database transaction as the trial, so there is never
+a decision without its trial, or a trial without its decision.</p>
+<p>Check eligibility rules such as “no repeated items” against the decision
+records, because a trial that was assigned but never completed still counts as
+shown.</p>
+</section>
+<section id="simulating-before-deployment">
+<h2>Simulating before deployment<a class="headerlink" href="#simulating-before-deployment" title="Link to this heading">¶</a></h2>
+<p>Test an adaptive policy in two ways:</p>
+<ul class="simple">
+<li><p>A <strong>standalone simulation</strong> runs the whole adaptive procedure many times
+without starting PsyNet. It draws responses from the simulation response
+model and calls the same selection and stopping code the experiment uses.
+This tests the science: whether the policy recovers the true values it is
+meant to estimate.</p></li>
+<li><p><strong>Bots</strong> run the adaptive procedure through the real experiment. This tests
+the integration: that trials are created, answers are stored, decisions are
+recorded, and the export contains everything the analysis needs. For
+across-participant designs, run several bots at once.</p></li>
+</ul>
+<p>The standalone simulation compares the adaptive policy with at least one
+realistic non-adaptive design, such as random order or a fixed test form, using
+the same items, simulated participants, and maximum number of trials. Compare
+the two at the same numbers of trials, so gains from better selection are not
+confused with gains from collecting more data. When the stopping rule is part
+of the design, also compare them with their real stopping rules, for accuracy
+and length. The main result is a plot of how closely the estimates match the
+simulated true values (for example their correlation, alongside RMSE and bias)
+against the number of trials, one line per policy.</p>
+<p>Repeat the comparison with simulation response models that deliberately differ
+from the learner model, such as guessing, lapses of attention, or item
+difficulties that are wrong, while keeping the adaptive policy unchanged. This
+comparison belongs to the same campaign as the power analysis, in the audit’s
+design simulation (see the <code class="docutils literal notranslate"><span class="pre">power-analysis</span></code> skill); the procedure is in
+<a class="reference internal" href="benchmark-adaptive-procedure.html"><span class="std std-doc">benchmark-adaptive-procedure.md</span></a>. If the
+adaptive policy does not clearly beat the non-adaptive one, prefer the simpler
+design.</p>
+</section>
+<section id="risks">
+<h2>Risks<a class="headerlink" href="#risks" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Selection too slow.</strong> Repeatedly refitting a large model from all trials
+while a participant waits makes pages slow to load.</p></li>
+<li><p><strong>Two participants at once.</strong> Across-participant state read and written by
+several participants at the same time can lose or double-count responses.</p></li>
+<li><p><strong>A silent change of design.</strong> Shortlisting candidates, approximating the
+model, updating in batches, or falling back to a fixed allocation changes the
+policy that is actually deployed. Such changes need to be part of the
+specification and the simulation.</p></li>
+<li><p><strong>Unbounded loops.</strong> A stopping rule without a maximum can keep a participant
+in the loop indefinitely.</p></li>
+<li><p><strong>Unrecorded provenance.</strong> Without decision records, the analysis cannot tell
+which model or history produced each assignment.</p></li>
+<li><p><strong>Uneven exposure.</strong> An adaptive policy can show some items far more often
+than others, or suit some groups of participants better than others.</p></li>
+</ul>
+</section>
+<section id="review-checklist">
+<h2>Review checklist<a class="headerlink" href="#review-checklist" title="Link to this heading">¶</a></h2>
+<p>Use these questions when you review an adaptive experiment, whether you wrote
+it or an agent did:</p>
+<ul class="simple">
+<li><p>[ ] Is every specification decision written down, including the refresh rule
+and what happens while no new fit is ready?</p></li>
+<li><p>[ ] Does selection use only completed, non-failed trials?</p></li>
+<li><p>[ ] Is there a decision record for every adaptive trial, pointing to the
+snapshot or history it used?</p></li>
+<li><p>[ ] Does the stopping rule have a maximum, and does the expected number of
+trials match it?</p></li>
+<li><p>[ ] Is selection fast enough for the response time budget, measured rather
+than assumed?</p></li>
+<li><p>[ ] Does the standalone simulation call the same selection code as the
+experiment, and compare against a non-adaptive design, including under a
+misspecified response model?</p></li>
+<li><p>[ ] For across-participant designs, have several bots run at once, and does
+each snapshot record exactly which trials it was fitted from?</p></li>
+</ul>
+</section>
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="../../make-experiment-adaptive.html" rel="prev"><span>Previous</span><b>Make an experiment adaptive</b></a><a class="next" href="adaptive-implementation.html" rel="next"><span>Next</span><b>Adaptive designs: implementation patterns</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#kinds-of-adaptivity">Kinds of adaptivity</a></li>
+<li><a class="reference internal" href="#psynet-building-blocks">PsyNet building blocks</a></li>
+<li><a class="reference internal" href="#specification-decisions">Specification decisions</a></li>
+<li><a class="reference internal" href="#where-the-state-lives">Where the state lives</a></li>
+<li><a class="reference internal" href="#stopping">Stopping</a></li>
+<li><a class="reference internal" href="#recording-decisions">Recording decisions</a></li>
+<li><a class="reference internal" href="#simulating-before-deployment">Simulating before deployment</a></li>
+<li><a class="reference internal" href="#risks">Risks</a></li>
+<li><a class="reference internal" href="#review-checklist">Review checklist</a></li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/skills/make-experiment-adaptive/references/adaptive-design.md">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../../../introduction/index.html">About</a>
+    <a href="../../../introduction/team.html">Team</a>
+    <a href="../../../introduction/citing.html">Cite</a>
+    <a href="../../../developer/index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Managing assets &#8212; PsyNet documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/demo_carousel.css?v=9d2f2d60" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=501727f4" />
+  
+  
+  <script defer src="../../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=eef4a3d2"></script>
+    <script src="../../_static/tabs.js?v=3ee01567"></script>
+    <script src="../../_static/js/demo_carousel.js?v=30ba205a"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'code/trials/assets';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/js/custom.js?v=ca86d9ac"></script>
+    <link rel="icon" href="../../_static/psynet.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Consent" href="../participants/consent.html" />
+    <link rel="prev" title="Hosting stimuli on S3" href="../stimuli_on_s3.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">PsyNet documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Starting a project</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../project/agentic_programming.html">Working with a coding agent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../project/creating_an_experiment.html">Starting from a demo or an existing experiment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../project/experiment_directory.html">Experiment directory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../project/dependencies.html">Managing dependencies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../project/running_and_debugging.html">Running and debugging locally</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../project/version_control_with_git.html">Using Git with an experiment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../project/using_local_psynet_and_dallinger.html">Using a local copy of PsyNet or Dallinger</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Timeline</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../writing_a_timeline.html">Writing a timeline</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Pages</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../writing_pages.html">Writing pages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pages/control_gallery.html">Control gallery</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pages/recording.html">Recording video and audio, and handling uploads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pages/event_management.html">Event management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pages/theming.html">Theming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pages/graphics.html">Graphics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pages/custom_front_ends.html">Custom front ends</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pages/custom_routes.html">Exchanging data with the server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pages/unity_integration.html">Unity integration</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Trials</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../writing_a_trial_maker.html">Writing a static trial maker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keeping_a_task_on_one_page.html">Keeping a task on one page</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../writing_a_chain_experiment.html">Writing a chain experiment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="create_and_rate.html">Create and rate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="participant_and_trial_failure.html">Handling failed participants and trials</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Stimuli and media</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../using_stimuli.html">Using stimuli and media</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stimuli_on_s3.html">Hosting stimuli on S3</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Managing assets</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Participants</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../participants/consent.html">Consent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../participants/prescreening_and_questionnaires.html">Pre-screening and questionnaires</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../participants/creating_prescreening_tasks.html">Creating pre-screening tasks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../participants/payment.html">Payment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../participants/internationalization.html">Internationalization</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Groups</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../multiplayer/writing_a_round_based_experiment.html">Writing a round-based experiment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../multiplayer/chatroom.html">Chatrooms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../multiplayer/pseudonyms.html">Pseudonyms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../multiplayer/synchronization.html">Groups and barriers in detail</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../multiplayer/late_slow_and_leaving_players.html">Late, slow and leaving players: case studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../multiplayer/live_game_tutorial.html">Building a live game</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../multiplayer/live_games.html">Live games: reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../multiplayer/realtime_interaction.html">Real-time interaction</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Database</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../project/classes_and_sqlalchemy.html">Querying and storing database objects</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Exercises</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../exercises/timeline.html">Timeline exercise</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../exercises/graphics.html">Graphics exercise</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../exercises/js_synth.html">JSSynth exercises</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../exercises/donation_game.html">Donation game exercise</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Writing code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Managing assets</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="managing-assets">
+<h1>Managing assets<a class="headerlink" href="#managing-assets" title="Link to this heading">#</a></h1>
+<p>An <a class="reference internal" href="../../reference/api/asset.html#psynet.asset.Asset" title="psynet.asset.Asset"><code class="xref py py-class docutils literal notranslate"><span class="pre">Asset</span></code></a> is a file or folder that PsyNet keeps track
+of during an experiment: a stimulus attached to a module or node, a file
+generated by code, or a participant recording. PsyNet uploads assets to
+storage, serves them to participants, records them in the database, and
+exports the ones created during the experiment.</p>
+<p>Assets are stored on the web server that runs the experiment by default. To
+store them in Amazon S3 instead, set <code class="docutils literal notranslate"><span class="pre">asset_storage</span></code> on the experiment class
+to an <a class="reference internal" href="../../reference/api/asset.html#psynet.asset.S3Storage" title="psynet.asset.S3Storage"><code class="xref py py-class docutils literal notranslate"><span class="pre">S3Storage</span></code></a>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">psynet.experiment</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">psynet.asset</span><span class="w"> </span><span class="kn">import</span> <span class="n">S3Storage</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Exp</span><span class="p">(</span><span class="n">psynet</span><span class="o">.</span><span class="n">experiment</span><span class="o">.</span><span class="n">Experiment</span><span class="p">):</span>
+    <span class="n">asset_storage</span> <span class="o">=</span> <span class="n">S3Storage</span><span class="p">(</span><span class="s2">"my-bucket"</span><span class="p">,</span> <span class="s2">"my-experiment"</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Deploying thousands of assets can be slow. For large sets of ready-made
+files, see <a class="reference internal" href="../stimuli_on_s3.html#large-stimulus-sets"><span class="std std-ref">Hosting stimuli on S3</span></a>.</p>
+</div>
+<section id="creating-an-asset">
+<h2>Creating an asset<a class="headerlink" href="#creating-an-asset" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../../reference/api/asset.html#psynet.asset.asset" title="psynet.asset.asset"><code class="xref py py-func docutils literal notranslate"><span class="pre">asset()</span></code></a> creates an asset from its source:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">psynet.asset</span><span class="w"> </span><span class="kn">import</span> <span class="n">asset</span>
+
+<span class="n">asset</span><span class="p">(</span><span class="s2">"logo.svg"</span><span class="p">)</span>                         <span class="c1"># a file or folder</span>
+<span class="n">asset</span><span class="p">(</span><span class="s2">"https://example.com/logo.svg"</span><span class="p">)</span>     <span class="c1"># a URL, not uploaded</span>
+<span class="n">asset</span><span class="p">(</span><span class="n">make_logo</span><span class="p">,</span> <span class="n">extension</span><span class="o">=</span><span class="s2">".svg"</span><span class="p">)</span>        <span class="c1"># a function that writes the file</span>
+<span class="n">asset</span><span class="p">(</span><span class="n">make_logo</span><span class="p">,</span> <span class="n">extension</span><span class="o">=</span><span class="s2">".svg"</span><span class="p">,</span> <span class="n">on_demand</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>  <span class="c1"># regenerated on each request</span>
+</pre></div>
+</div>
+<p>Paths are relative to the experiment directory, or absolute.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If you keep asset source files in your experiment directory, put them in
+<code class="docutils literal notranslate"><span class="pre">data/</span></code>, which the stock <code class="docutils literal notranslate"><span class="pre">deploy.toml</span></code> leaves out of the deployment
+package. Otherwise they are uploaded twice: once in the package and once
+as assets.</p>
+</div>
+<p>PsyNet uploads an asset only once it is linked to the experiment: through a
+module or node in the timeline, as described below, or by depositing it with
+a parent while the experiment runs.</p>
+<section id="linking-assets-to-modules">
+<h3>Linking assets to modules<a class="headerlink" href="#linking-assets-to-modules" title="Link to this heading">#</a></h3>
+<p>Link assets that do not belong to particular trials, such as calibration
+sounds, to a <a class="reference internal" href="../../reference/api/timeline.html#psynet.timeline.Module" title="psynet.timeline.Module"><code class="xref py py-class docutils literal notranslate"><span class="pre">Module</span></code></a> with its <code class="docutils literal notranslate"><span class="pre">assets</span></code> argument, a
+dictionary. Pages inside the module read them in a
+<a class="reference internal" href="../../reference/api/timeline.html#psynet.timeline.PageMaker" title="psynet.timeline.PageMaker"><code class="xref py py-class docutils literal notranslate"><span class="pre">PageMaker</span></code></a> whose function takes an <code class="docutils literal notranslate"><span class="pre">assets</span></code>
+argument. From <code class="docutils literal notranslate"><span class="pre">demos/features/assets</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">headphone_assets</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"stimulus_1"</span><span class="p">:</span> <span class="n">asset</span><span class="p">(</span>
+        <span class="s2">"https://s3.amazonaws.com/headphone-check/antiphase_HC_ISO.wav"</span>
+    <span class="p">),</span>
+    <span class="s2">"stimulus_2"</span><span class="p">:</span> <span class="n">asset</span><span class="p">(</span>
+        <span class="s2">"https://s3.amazonaws.com/headphone-check/antiphase_HC_IOS.wav"</span>
+    <span class="p">),</span>
+    <span class="s2">"stimulus_3"</span><span class="p">:</span> <span class="n">asset</span><span class="p">(</span>
+        <span class="s2">"https://s3.amazonaws.com/headphone-check/antiphase_HC_SOI.wav"</span>
+    <span class="p">),</span>
+<span class="p">}</span>
+
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Module</span><span class="p">(</span>
+    <span class="s2">"headphone_check"</span><span class="p">,</span>
+    <span class="p">[</span>
+        <span class="n">PageMaker</span><span class="p">(</span>
+            <span class="k">lambda</span> <span class="n">assets</span><span class="p">,</span> <span class="n">i</span><span class="o">=</span><span class="n">i</span><span class="p">:</span> <span class="n">ModularPage</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"headphone_check_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                <span class="n">AudioPrompt</span><span class="p">(</span>
+                    <span class="n">assets</span><span class="p">[</span><span class="sa">f</span><span class="s2">"stimulus_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span><span class="p">],</span>
+                    <span class="n">text</span><span class="o">=</span><span class="sa">f</span><span class="s2">"This is headphone check stimulus number </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">."</span><span class="p">,</span>
+                <span class="p">),</span>
+            <span class="p">),</span>
+            <span class="n">time_estimate</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+    <span class="p">],</span>
+    <span class="n">assets</span><span class="o">=</span><span class="n">headphone_assets</span><span class="p">,</span>
+<span class="p">),</span>
+</pre></div>
+</div>
+</section>
+<section id="linking-assets-to-nodes">
+<h3>Linking assets to nodes<a class="headerlink" href="#linking-assets-to-nodes" title="Link to this heading">#</a></h3>
+<p>Link assets that belong to particular trials to the nodes, again with an
+<code class="docutils literal notranslate"><span class="pre">assets</span></code> dictionary. In <code class="docutils literal notranslate"><span class="pre">demos/experiments/static_audio</span></code>, each node has
+a stimulus synthesized on demand from its definition:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">synth_stimulus</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">frequencies</span><span class="p">):</span>
+    <span class="n">synth_prosody</span><span class="p">(</span><span class="n">vector</span><span class="o">=</span><span class="n">frequencies</span><span class="p">,</span> <span class="n">output_path</span><span class="o">=</span><span class="n">path</span><span class="p">)</span>
+
+
+<span class="n">nodes</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">StaticNode</span><span class="p">(</span>
+        <span class="n">definition</span><span class="o">=</span><span class="p">{</span>
+            <span class="s2">"frequency_gradient"</span><span class="p">:</span> <span class="n">frequency_gradient</span><span class="p">,</span>
+            <span class="s2">"start_frequency"</span><span class="p">:</span> <span class="n">start_frequency</span><span class="p">,</span>
+            <span class="s2">"frequencies"</span><span class="p">:</span> <span class="p">[</span><span class="n">start_frequency</span> <span class="o">+</span> <span class="n">i</span> <span class="o">*</span> <span class="n">frequency_gradient</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">)],</span>
+        <span class="p">},</span>
+        <span class="n">assets</span><span class="o">=</span><span class="p">{</span>
+            <span class="s2">"stimulus"</span><span class="p">:</span> <span class="n">asset</span><span class="p">(</span>
+                <span class="n">synth_stimulus</span><span class="p">,</span>
+                <span class="n">extension</span><span class="o">=</span><span class="s2">".wav"</span><span class="p">,</span>
+                <span class="n">on_demand</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">},</span>
+    <span class="p">)</span>
+    <span class="k">for</span> <span class="n">frequency_gradient</span> <span class="ow">in</span> <span class="p">[</span><span class="o">-</span><span class="mi">100</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">start_frequency</span> <span class="ow">in</span> <span class="p">[</span><span class="o">-</span><span class="mi">100</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">]</span>
+<span class="p">]</span>
+
+
+</pre></div>
+</div>
+<p>A trial starts with its node’s assets, so <code class="docutils literal notranslate"><span class="pre">show_trial</span></code> reads the stimulus
+as <code class="docutils literal notranslate"><span class="pre">self.assets[&quot;stimulus&quot;]</span></code>.</p>
+</section>
+<section id="assets-from-participant-responses">
+<h3>Assets from participant responses<a class="headerlink" href="#assets-from-participant-responses" title="Link to this heading">#</a></h3>
+<p><a class="reference internal" href="../../reference/api/modular_page.html#psynet.modular_page.AudioRecordControl" title="psynet.modular_page.AudioRecordControl"><code class="xref py py-class docutils literal notranslate"><span class="pre">AudioRecordControl</span></code></a> and
+<a class="reference internal" href="../../reference/api/modular_page.html#psynet.modular_page.VideoRecordControl" title="psynet.modular_page.VideoRecordControl"><code class="xref py py-class docutils literal notranslate"><span class="pre">VideoRecordControl</span></code></a> store each recording as an
+asset of the trial, keyed by the page label. In
+<code class="docutils literal notranslate"><span class="pre">demos/experiments/static_audio</span></code>, the recording page is labeled
+<code class="docutils literal notranslate"><span class="pre">&quot;imitation&quot;</span></code>, so the feedback page plays the recording back from
+<code class="docutils literal notranslate"><span class="pre">self.assets[&quot;imitation&quot;]</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="k">def</span><span class="w"> </span><span class="nf">show_feedback</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">experiment</span><span class="p">,</span> <span class="n">participant</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">ModularPage</span><span class="p">(</span>
+            <span class="s2">"feedback"</span><span class="p">,</span>
+            <span class="n">AudioPrompt</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">assets</span><span class="p">[</span><span class="s2">"imitation"</span><span class="p">],</span>
+                <span class="s2">"Listen back to your recording. Did you do a good job?"</span><span class="p">,</span>
+            <span class="p">),</span>
+            <span class="n">time_estimate</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_time_feedback</span><span class="p">,</span>
+        <span class="p">)</span>
+</pre></div>
+</div>
+<p>To store other files during the experiment, create the asset with a
+<code class="docutils literal notranslate"><span class="pre">parent</span></code> and <code class="docutils literal notranslate"><span class="pre">local_key</span></code>, and call <code class="docutils literal notranslate"><span class="pre">deposit()</span></code>. <code class="docutils literal notranslate"><span class="pre">demos/features/assets</span></code>
+saves a participant’s text answer this way:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">save_text</span><span class="p">(</span><span class="n">participant</span><span class="p">):</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="n">participant</span><span class="o">.</span><span class="n">answer</span>
+    <span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">NamedTemporaryFile</span><span class="p">(</span><span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+        <span class="n">file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+        <span class="n">file</span><span class="o">.</span><span class="n">flush</span><span class="p">()</span>
+        <span class="n">_asset</span> <span class="o">=</span> <span class="n">asset</span><span class="p">(</span>
+            <span class="n">file</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+            <span class="n">local_key</span><span class="o">=</span><span class="s2">"text_input"</span><span class="p">,</span>
+            <span class="n">extension</span><span class="o">=</span><span class="s2">".txt"</span><span class="p">,</span>
+            <span class="n">description</span><span class="o">=</span><span class="s2">"Some text that the participant filled out"</span><span class="p">,</span>
+            <span class="n">parent</span><span class="o">=</span><span class="n">participant</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">_asset</span><span class="o">.</span><span class="n">deposit</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Custom controls that record media can follow the same pattern in
+<code class="docutils literal notranslate"><span class="pre">Control.format_answer</span></code>; the recording controls’ source shows how.</p>
+</section>
+<section id="assets-for-new-chain-nodes">
+<h3>Assets for new chain nodes<a class="headerlink" href="#assets-for-new-chain-nodes" title="Link to this heading">#</a></h3>
+<p>In chain experiments such as imitation chains, a new node may need a new
+file. Override the node’s <code class="docutils literal notranslate"><span class="pre">async_on_deploy</span></code> method, which runs in the
+background after the node is created, and deposit the asset with the node as
+its parent, and set <code class="docutils literal notranslate"><span class="pre">async_on_deploy_cpu_heavy</span></code> on the node class (see
+<a class="reference internal" href="../../reference/api/async_job.html#async-job-cpu-heavy"><span class="std std-ref">CPU-heavy jobs</span></a>). From
+<a class="reference internal" href="../../reference/api/trial/record.html#psynet.trial.record.MediaImitationChainNode" title="psynet.trial.record.MediaImitationChainNode"><code class="xref py py-class docutils literal notranslate"><span class="pre">MediaImitationChainNode</span></code></a>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="k">def</span><span class="w"> </span><span class="nf">async_on_deploy</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Synthesizing media for node </span><span class="si">%i</span><span class="s2">..."</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
+
+        <span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">NamedTemporaryFile</span><span class="p">()</span> <span class="k">as</span> <span class="n">temp_file</span><span class="p">:</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">..asset</span><span class="w"> </span><span class="kn">import</span> <span class="n">FileAsset</span>
+
+            <span class="bp">self</span><span class="o">.</span><span class="n">synthesize_target</span><span class="p">(</span><span class="n">temp_file</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+            <span class="n">asset</span> <span class="o">=</span> <span class="n">FileAsset</span><span class="p">(</span>
+                <span class="n">local_key</span><span class="o">=</span><span class="s2">"stimulus"</span><span class="p">,</span>
+                <span class="n">input_path</span><span class="o">=</span><span class="n">temp_file</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                <span class="n">extension</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">media_extension</span><span class="p">,</span>
+                <span class="n">parent</span><span class="o">=</span><span class="bp">self</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="n">asset</span><span class="o">.</span><span class="n">deposit</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<section id="assets-for-new-trials">
+<h3>Assets for new trials<a class="headerlink" href="#assets-for-new-trials" title="Link to this heading">#</a></h3>
+<p>When <a class="reference internal" href="../../reference/api/trial/main.html#psynet.trial.main.Trial.finalize_definition" title="psynet.trial.main.Trial.finalize_definition"><code class="xref py py-meth docutils literal notranslate"><span class="pre">finalize_definition()</span></code></a> adds random
+variation to a trial, it can also add an asset generated from the new
+definition with <code class="docutils literal notranslate"><span class="pre">self.add_assets</span></code>. In <code class="docutils literal notranslate"><span class="pre">demos/experiments/static_audio_2</span></code>,
+each trial draws a random start frequency and synthesizes its stimulus on
+demand:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="k">def</span><span class="w"> </span><span class="nf">finalize_definition</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">definition</span><span class="p">,</span> <span class="n">experiment</span><span class="p">,</span> <span class="n">participant</span><span class="p">):</span>
+        <span class="n">definition</span><span class="p">[</span><span class="s2">"start_frequency"</span><span class="p">]</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="o">-</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+        <span class="n">definition</span><span class="p">[</span><span class="s2">"frequencies"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">definition</span><span class="p">[</span><span class="s2">"start_frequency"</span><span class="p">]</span> <span class="o">+</span> <span class="n">i</span> <span class="o">*</span> <span class="n">definition</span><span class="p">[</span><span class="s2">"frequency_gradient"</span><span class="p">]</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+        <span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">add_assets</span><span class="p">(</span>
+            <span class="p">{</span>
+                <span class="s2">"stimulus"</span><span class="p">:</span> <span class="n">OnDemandAsset</span><span class="p">(</span>
+                    <span class="n">function</span><span class="o">=</span><span class="n">synth_stimulus</span><span class="p">,</span>
+                    <span class="n">extension</span><span class="o">=</span><span class="s2">".wav"</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">}</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">definition</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="accessing-assets">
+<h2>Accessing assets<a class="headerlink" href="#accessing-assets" title="Link to this heading">#</a></h2>
+<p>Participants, modules, nodes and trials each have an <code class="docutils literal notranslate"><span class="pre">assets</span></code> dictionary:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">participant</span><span class="o">.</span><span class="n">assets</span>
+<span class="n">module</span><span class="o">.</span><span class="n">assets</span>
+<span class="n">node</span><span class="o">.</span><span class="n">assets</span>
+<span class="n">trial</span><span class="o">.</span><span class="n">assets</span>
+</pre></div>
+</div>
+<p>The key describes the asset’s role for that object, for example
+<code class="docutils literal notranslate"><span class="pre">trial.assets[&quot;stimulus&quot;]</span></code>. The same asset can have different keys on
+different objects: a recording can be the response for one trial and the
+stimulus for another.</p>
+</section>
+<section id="exporting-assets">
+<h2>Exporting assets<a class="headerlink" href="#exporting-assets" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">export</span></code> includes assets created while the experiment was running,
+such as recordings, but not assets prepared before launch; see
+<a class="reference internal" href="../../data/what_an_export_contains.html#export-assets"><span class="std std-ref">Which assets are included</span></a>.</p>
+</section>
+<section id="notes-for-advanced-users">
+<h2>Notes for advanced users<a class="headerlink" href="#notes-for-advanced-users" title="Link to this heading">#</a></h2>
+<section id="types-of-assets">
+<h3>Types of assets<a class="headerlink" href="#types-of-assets" title="Link to this heading">#</a></h3>
+<p><a class="reference internal" href="../../reference/api/asset.html#psynet.asset.asset" title="psynet.asset.asset"><code class="xref py py-func docutils literal notranslate"><span class="pre">asset()</span></code></a> returns one of these classes:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../../reference/api/asset.html#psynet.asset.FileAsset" title="psynet.asset.FileAsset"><code class="xref py py-class docutils literal notranslate"><span class="pre">FileAsset</span></code></a>, made from an existing file or folder,
+such as a stimulus file, a recording or an analysis plot.</p></li>
+<li><p><a class="reference internal" href="../../reference/api/asset.html#psynet.asset.GeneratedAsset" title="psynet.asset.GeneratedAsset"><code class="xref py py-class docutils literal notranslate"><span class="pre">GeneratedAsset</span></code></a>, made by running a function that
+writes the file, so stimulus generation code can live in the experiment.</p></li>
+<li><p><a class="reference internal" href="../../reference/api/asset.html#psynet.asset.OnDemandAsset" title="psynet.asset.OnDemandAsset"><code class="xref py py-class docutils literal notranslate"><span class="pre">OnDemandAsset</span></code></a>, like a generated asset but never
+stored: the file is generated each time it is requested. Use it for files
+that are quick to generate.</p></li>
+<li><p><a class="reference internal" href="../../reference/api/asset.html#psynet.asset.ExternalAsset" title="psynet.asset.ExternalAsset"><code class="xref py py-class docutils literal notranslate"><span class="pre">ExternalAsset</span></code></a>, a file hosted elsewhere and
+referenced by URL. <a class="reference internal" href="../../reference/api/asset.html#psynet.asset.ExternalS3Asset" title="psynet.asset.ExternalS3Asset"><code class="xref py py-class docutils literal notranslate"><span class="pre">ExternalS3Asset</span></code></a> is an external
+asset in an S3 bucket.</p></li>
+</ul>
+<p>Whether an asset is exported follows from when it was deposited, not from
+where it is declared. File and generated assets deposited while the
+experiment is running are exported, including assets of a module built
+inside a page maker. Assets prepared before launch are not: files come from
+the experiment directory, and generated assets are recreated at every launch.
+On-demand and external assets are never exported.</p>
+<p>“Before launch” means while PsyNet prepares the deployment, which covers the
+timeline’s assets and the start nodes of across-participant chains. Assets
+deposited later count as created during the experiment and are exported, even
+if they come from the experiment directory: for example, assets deposited in
+an <code class="docutils literal notranslate"><span class="pre">on_launch</span></code> hook, or the start nodes of within-participant chains, which
+are created for each participant.</p>
+</section>
+<section id="storage-and-urls">
+<h3>Storage and URLs<a class="headerlink" href="#storage-and-urls" title="Link to this heading">#</a></h3>
+<p>Managed assets are stored by SHA-256 content hash under
+<code class="docutils literal notranslate"><span class="pre">objects/sha256/&lt;digest&gt;</span></code>, so bytes that are already stored are not
+uploaded again. With local storage, and for on-demand assets, the browser
+fetches assets from <code class="docutils literal notranslate"><span class="pre">/asset/&lt;access_token&gt;</span></code>, where the token is random
+rather than derived from the content. If a local asset is deposited again
+with different contents, its token changes and the old URL stops working.
+S3-backed assets use a direct public S3 URL, which changes when the
+contents change. External assets keep their original URL.</p>
+<p>Files served from <code class="docutils literal notranslate"><span class="pre">/asset/&lt;access_token&gt;</span></code> carry
+<code class="docutils literal notranslate"><span class="pre">Content-Security-Policy:</span> <span class="pre">sandbox</span></code>, so a participant’s upload can’t run as a
+page on the experiment’s site; PDF, audio and video files are exempt so browsers can display them.
+HTML, XHTML, SVG, XML, XSL and JavaScript files are sent as downloads. SVGs
+still work as <code class="docutils literal notranslate"><span class="pre">img</span></code> sources and JavaScript files as <code class="docutils literal notranslate"><span class="pre">script</span></code> sources, but
+a page that must open in the browser belongs in <code class="docutils literal notranslate"><span class="pre">static/</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Earlier PsyNet versions called file assets <code class="docutils literal notranslate"><span class="pre">ExperimentAsset</span></code> or <code class="docutils literal notranslate"><span class="pre">CachedAsset</span></code>, called
+generated assets <code class="docutils literal notranslate"><span class="pre">CachedFunctionAsset</span></code>, and accepted <code class="docutils literal notranslate"><span class="pre">asset(...,</span> <span class="pre">cache=True)</span></code>. The old
+names still work but are deprecated, and <code class="docutils literal notranslate"><span class="pre">cache</span></code> has no effect.</p>
+</div>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../stimuli_on_s3.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Hosting stimuli on S3</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../participants/consent.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Consent</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-an-asset">Creating an asset</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#linking-assets-to-modules">Linking assets to modules</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#linking-assets-to-nodes">Linking assets to nodes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#assets-from-participant-responses">Assets from participant responses</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#assets-for-new-chain-nodes">Assets for new chain nodes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#assets-for-new-trials">Assets for new trials</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#accessing-assets">Accessing assets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exporting-assets">Exporting assets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#notes-for-advanced-users">Notes for advanced users</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#types-of-assets">Types of assets</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#storage-and-urls">Storage and URLs</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/code/trials/assets.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitLab
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Recording video and audio, and handling uploads &#8212; PsyNet documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/demo_carousel.css?v=9d2f2d60" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=501727f4" />
+  
+  
+  <script defer src="../../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=eef4a3d2"></script>
+    <script src="../../_static/tabs.js?v=3ee01567"></script>
+    <script src="../../_static/js/demo_carousel.js?v=30ba205a"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'code/pages/recording';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/js/custom.js?v=ca86d9ac"></script>
+    <link rel="icon" href="../../_static/psynet.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Event management" href="event_management.html" />
+    <link rel="prev" title="Control gallery" href="control_gallery.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">PsyNet documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Starting a project</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../project/agentic_programming.html">Working with a coding agent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../project/creating_an_experiment.html">Starting from a demo or an existing experiment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../project/experiment_directory.html">Experiment directory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../project/dependencies.html">Managing dependencies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../project/running_and_debugging.html">Running and debugging locally</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../project/version_control_with_git.html">Using Git with an experiment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../project/using_local_psynet_and_dallinger.html">Using a local copy of PsyNet or Dallinger</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Timeline</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../writing_a_timeline.html">Writing a timeline</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Pages</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../writing_pages.html">Writing pages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="control_gallery.html">Control gallery</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Recording video and audio, and handling uploads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="event_management.html">Event management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="theming.html">Theming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="graphics.html">Graphics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_front_ends.html">Custom front ends</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_routes.html">Exchanging data with the server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="unity_integration.html">Unity integration</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Trials</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../writing_a_trial_maker.html">Writing a static trial maker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../trials/keeping_a_task_on_one_page.html">Keeping a task on one page</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../writing_a_chain_experiment.html">Writing a chain experiment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../trials/create_and_rate.html">Create and rate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../trials/participant_and_trial_failure.html">Handling failed participants and trials</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Stimuli and media</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../using_stimuli.html">Using stimuli and media</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../stimuli_on_s3.html">Hosting stimuli on S3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../trials/assets.html">Managing assets</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Participants</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../participants/consent.html">Consent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../participants/prescreening_and_questionnaires.html">Pre-screening and questionnaires</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../participants/creating_prescreening_tasks.html">Creating pre-screening tasks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../participants/payment.html">Payment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../participants/internationalization.html">Internationalization</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Groups</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../multiplayer/writing_a_round_based_experiment.html">Writing a round-based experiment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../multiplayer/chatroom.html">Chatrooms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../multiplayer/pseudonyms.html">Pseudonyms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../multiplayer/synchronization.html">Groups and barriers in detail</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../multiplayer/late_slow_and_leaving_players.html">Late, slow and leaving players: case studies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../multiplayer/live_game_tutorial.html">Building a live game</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../multiplayer/live_games.html">Live games: reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../multiplayer/realtime_interaction.html">Real-time interaction</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Database</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../project/classes_and_sqlalchemy.html">Querying and storing database objects</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Exercises</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../exercises/timeline.html">Timeline exercise</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../exercises/graphics.html">Graphics exercise</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../exercises/js_synth.html">JSSynth exercises</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../exercises/donation_game.html">Donation game exercise</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Writing code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Recording video and audio, and handling uploads</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="recording-video-and-audio-and-handling-uploads">
+<h1>Recording video and audio, and handling uploads<a class="headerlink" href="#recording-video-and-audio-and-handling-uploads" title="Link to this heading">#</a></h1>
+<p>Answer recordings from <a class="reference internal" href="../../reference/api/modular_page.html#psynet.modular_page.VideoRecordControl" title="psynet.modular_page.VideoRecordControl"><code class="xref py py-class docutils literal notranslate"><span class="pre">VideoRecordControl</span></code></a> and
+<a class="reference internal" href="../../reference/api/modular_page.html#psynet.modular_page.AudioRecordControl" title="psynet.modular_page.AudioRecordControl"><code class="xref py py-class docutils literal notranslate"><span class="pre">AudioRecordControl</span></code></a>, and background video recorded
+alongside ordinary pages, upload independently of page navigation. Use the
+waiting and fallback pattern below when a later page needs the recording.</p>
+<section id="optional-background-video">
+<h2>Optional background video<a class="headerlink" href="#optional-background-video" title="Link to this heading">#</a></h2>
+<p>Set <code class="docutils literal notranslate"><span class="pre">background_recording</span></code> on a <a class="reference internal" href="../../reference/api/timeline.html#psynet.timeline.Page" title="psynet.timeline.Page"><code class="xref py py-class docutils literal notranslate"><span class="pre">Page</span></code></a> to capture video
+alongside its ordinary answer. A button page can save the choice immediately
+while its camera clip uploads in the background:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">psynet.consent</span><span class="w"> </span><span class="kn">import</span> <span class="n">AudiovisualConsent</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">psynet.modular_page</span><span class="w"> </span><span class="kn">import</span> <span class="n">ModularPage</span><span class="p">,</span> <span class="n">PushButtonControl</span><span class="p">,</span> <span class="n">VideoRecordConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">psynet.timeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">Timeline</span>
+
+<span class="n">timeline</span> <span class="o">=</span> <span class="n">Timeline</span><span class="p">(</span>
+    <span class="n">AudiovisualConsent</span><span class="p">(</span><span class="n">time_estimate</span><span class="o">=</span><span class="mi">5</span><span class="p">),</span>
+    <span class="n">ModularPage</span><span class="p">(</span>
+        <span class="s2">"judgment"</span><span class="p">,</span>
+        <span class="s2">"Did the two sounds match?"</span><span class="p">,</span>
+        <span class="n">PushButtonControl</span><span class="p">([</span><span class="s2">"Yes"</span><span class="p">,</span> <span class="s2">"No"</span><span class="p">]),</span>
+        <span class="n">time_estimate</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+        <span class="n">background_recording</span><span class="o">=</span><span class="n">VideoRecordConfig</span><span class="p">(</span>
+            <span class="n">source</span><span class="o">=</span><span class="s2">"camera"</span><span class="p">,</span> <span class="n">audio</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">max_duration</span><span class="o">=</span><span class="mi">120</span><span class="p">,</span>
+        <span class="p">),</span>
+    <span class="p">),</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>The shorthand <code class="docutils literal notranslate"><span class="pre">background_recording=&quot;camera&quot;</span></code> uses the same defaults.
+<code class="docutils literal notranslate"><span class="pre">&quot;screen&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;both&quot;</span></code> are also supported. Each source produces a separate
+WebM asset per page visit, including when labels repeat or a
+<a class="reference internal" href="../../reference/api/timeline.html#psynet.timeline.PageMaker" title="psynet.timeline.PageMaker"><code class="xref py py-class docutils literal notranslate"><span class="pre">PageMaker</span></code></a> generates the page.</p>
+<p>Capture requires an explicit browser permission step before the task starts.
+In a persistent Unity session the task keeps running between pages, so a
+later page that first enables background recording asks over the running
+task; enable it on the session’s first page instead.
+If the timeline uses PsyNet’s audiovisual consent page, the participant must
+also have accepted it. Participants can continue without recording; optional
+pages do not request skipped or denied sources again. Later required pages offer
+another permission decision when their source is unavailable. Audio is
+off by default. Screen audio availability depends on the browser and shared source.
+If the experiment uses PsyNet’s audiovisual consent module, a page with background
+recording placed before it is rejected when the experiment starts. A page
+generated by <a class="reference internal" href="../../reference/api/timeline.html#psynet.timeline.PageMaker" title="psynet.timeline.PageMaker"><code class="xref py py-class docutils literal notranslate"><span class="pre">PageMaker</span></code></a> is only checked when it is
+rendered, so one placed before the consent page fails for the first participant
+who reaches it.</p>
+<p>By default, capture stops after 120 seconds or at 16 MiB per source. Reaching
+either limit keeps the part captured so far. Missing optional clips never fail
+the trial, block analysis, or hold any page.
+See <code class="xref py py-class docutils literal notranslate"><span class="pre">VideoRecordConfig</span></code> for configuration options.</p>
+<p>Background recordings require <a class="reference internal" href="../../reference/api/asset.html#psynet.asset.LocalStorage" title="psynet.asset.LocalStorage"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocalStorage</span></code></a> and in-place
+timeline transitions. These settings are checked at startup for static pages and
+when generated pages are rendered. Background recording supports
+ordinary pages, <a class="reference internal" href="../../reference/api/page.html#psynet.page.JsPsychPage" title="psynet.page.JsPsychPage"><code class="xref py py-class docutils literal notranslate"><span class="pre">JsPsychPage</span></code></a>, and browser-hosted
+<a class="reference internal" href="../../reference/api/page.html#psynet.page.UnityPage" title="psynet.page.UnityPage"><code class="xref py py-class docutils literal notranslate"><span class="pre">UnityPage</span></code></a>. Pages sharing a <code class="docutils literal notranslate"><span class="pre">session_id</span></code> each get their own clip.
+If an answer is rejected, recording continues, so the clip submitted with the
+corrected answer also covers the time before the rejection.
+An answer rejected within the first second of recording keeps only what is
+recorded after the rejection.</p>
+<p>Consent pages and answer-recording controls cannot also record background video.
+Unity IDE debug mode and custom renderers that bypass the PsyNet page lifecycle
+are unsupported. Manually leaving or reloading the document warns about pending
+uploads, which are lost if the participant chooses to leave.</p>
+<section id="requiring-a-background-recording">
+<h3>Requiring a background recording<a class="headerlink" href="#requiring-a-background-recording" title="Link to this heading">#</a></h3>
+<p>Use <code class="docutils literal notranslate"><span class="pre">VideoRecordConfig(required=True)</span></code> when a background clip is necessary for
+a trial to count as valid. Set this on a page returned by the trial’s
+<a class="reference internal" href="../../reference/api/trial/main.html#psynet.trial.main.Trial.show_trial" title="psynet.trial.main.Trial.show_trial"><code class="xref py py-meth docutils literal notranslate"><span class="pre">show_trial()</span></code></a>, for example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">show_trial</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">experiment</span><span class="p">,</span> <span class="n">participant</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">ModularPage</span><span class="p">(</span>
+        <span class="s2">"judgment"</span><span class="p">,</span> <span class="s2">"Did the two sounds match?"</span><span class="p">,</span>
+        <span class="n">PushButtonControl</span><span class="p">([</span><span class="s2">"Yes"</span><span class="p">,</span> <span class="s2">"No"</span><span class="p">]),</span>
+        <span class="n">time_estimate</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+        <span class="n">background_recording</span><span class="o">=</span><span class="n">VideoRecordConfig</span><span class="p">(</span><span class="n">source</span><span class="o">=</span><span class="s2">"camera"</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+<p>The answer is saved immediately and its analysis can proceed, but the trial cannot
+finalize until all required clips are deposited. Independent pages can advance.</p>
+<p>Because feedback waits for the trial to be finalized (so that its score is set),
+a pending required clip also holds the feedback page until the clip is deposited
+or fails. This wait lasts at most as long as the clip’s upload (see
+<a class="reference internal" href="#recording-upload-expiry"><span class="std std-ref">Slow connections, expiry and retries</span></a>) plus the 5-minute storage bound; in practice
+clips usually arrive within seconds. Optional clips never hold feedback.</p>
+<p>A missing clip fails only its parent trial, with no recording retry; existing
+performance and payment policies still apply. If capture was denied, skipped,
+or otherwise unavailable when the answer was submitted, the trial fails
+immediately; otherwise it fails if the clip’s upload expires before it
+arrives. Required recording on a page without a parent trial raises an error.
+With <code class="docutils literal notranslate"><span class="pre">source=&quot;both&quot;</span></code>, both clips are required.</p>
+<p>Bots skip background capture and bypass the required-media condition for timeline
+testing. A passing bot run does not validate recording availability; use browser
+tests or manual capture to check the required policy.</p>
+</section>
+<section id="try-the-demo">
+<h3>Try the demo<a class="headerlink" href="#try-the-demo" title="Link to this heading">#</a></h3>
+<p>For a runnable example, use <code class="docutils literal notranslate"><span class="pre">demos/features/background_recording</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>demos/features/background_recording
+psynet<span class="w"> </span>debug<span class="w"> </span><span class="nb">local</span>
+</pre></div>
+</div>
+<p>Compare optional and required trials with camera permission enabled and denied.
+Answers should advance in both cases; a missing required clip fails its trial. Inspect the results under <strong>Monitor → Recordings</strong>.</p>
+</section>
+</section>
+<section id="waiting-for-a-recording-before-playback">
+<h2>Waiting for a recording before playback<a class="headerlink" href="#waiting-for-a-recording-before-playback" title="Link to this heading">#</a></h2>
+<p>For playback on any later page, including a later page of the same trial,
+use <a class="reference internal" href="../../reference/api/page.html#psynet.page.wait_for_recording" title="psynet.page.wait_for_recording"><code class="xref py py-func docutils literal notranslate"><span class="pre">wait_for_recording()</span></code></a> and check whether the recording
+was deposited before constructing the playback page. Only trial analysis and
+feedback wait for the recording automatically.
+This preserves navigation when media is unavailable. For example, after a
+recording page with label <code class="docutils literal notranslate"><span class="pre">recording</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">psynet.modular_page</span><span class="w"> </span><span class="kn">import</span> <span class="n">ModularPage</span><span class="p">,</span> <span class="n">VideoPrompt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">psynet.page</span><span class="w"> </span><span class="kn">import</span> <span class="n">InfoPage</span><span class="p">,</span> <span class="n">wait_for_recording</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">psynet.timeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">PageMaker</span><span class="p">,</span> <span class="n">join</span>
+
+<span class="n">playback</span> <span class="o">=</span> <span class="n">join</span><span class="p">(</span>
+    <span class="n">wait_for_recording</span><span class="p">(</span><span class="k">lambda</span> <span class="n">participant</span><span class="p">:</span> <span class="n">participant</span><span class="o">.</span><span class="n">assets</span><span class="p">[</span><span class="s2">"recording"</span><span class="p">]),</span>
+    <span class="n">PageMaker</span><span class="p">(</span>
+        <span class="k">lambda</span> <span class="n">participant</span><span class="p">:</span> <span class="n">ModularPage</span><span class="p">(</span>
+            <span class="s2">"playback"</span><span class="p">,</span>
+            <span class="n">VideoPrompt</span><span class="p">(</span><span class="n">participant</span><span class="o">.</span><span class="n">assets</span><span class="p">[</span><span class="s2">"recording"</span><span class="p">],</span> <span class="s2">"Your recording."</span><span class="p">),</span>
+            <span class="n">time_estimate</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">participant</span><span class="o">.</span><span class="n">assets</span><span class="p">[</span><span class="s2">"recording"</span><span class="p">]</span><span class="o">.</span><span class="n">deposited</span>
+        <span class="k">else</span> <span class="n">InfoPage</span><span class="p">(</span><span class="s2">"Recording unavailable. Please continue."</span><span class="p">,</span> <span class="n">time_estimate</span><span class="o">=</span><span class="mi">5</span><span class="p">),</span>
+        <span class="n">time_estimate</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+    <span class="p">),</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>The helper stops waiting when the recording is available, fails, or reaches its
+waiting limit. Always provide a fallback for an undeposited recording. Legacy
+recordings, which upload with the answer, have a 20-second waiting limit.</p>
+</section>
+<section id="answer-upload-defaults">
+<h2>Answer upload defaults<a class="headerlink" href="#answer-upload-defaults" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../../reference/api/modular_page.html#psynet.modular_page.VideoRecordControl" title="psynet.modular_page.VideoRecordControl"><code class="xref py py-class docutils literal notranslate"><span class="pre">VideoRecordControl</span></code></a> and
+<a class="reference internal" href="../../reference/api/modular_page.html#psynet.modular_page.AudioRecordControl" title="psynet.modular_page.AudioRecordControl"><code class="xref py py-class docutils literal notranslate"><span class="pre">AudioRecordControl</span></code></a> submit answers independently of
+their recordings’ uploads when using <a class="reference internal" href="../../reference/api/asset.html#psynet.asset.LocalStorage" title="psynet.asset.LocalStorage"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocalStorage</span></code></a> and in-place timeline
+transitions (the default). Trial-dependent analysis and finalization wait for
+deposit. Playback on other later pages should use the fallback pattern above.</p>
+<p>A missing recording fails only its trial, never the participant, and is never
+recaptured; configured performance rules still apply.</p>
+<ul class="simple">
+<li><p>If the browser already knows a recording is unavailable when the answer is
+submitted (for example, camera access was denied, or the recording was too
+large), the trial fails immediately.</p></li>
+<li><p>Otherwise the trial fails if the participant’s browser stops uploading the
+recording, for example because it was closed (see below).</p></li>
+</ul>
+<p>Custom <a class="reference internal" href="../../reference/api/timeline.html#psynet.timeline.Page.validate" title="psynet.timeline.Page.validate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">validate()</span></code></a> implementations receive recording
+metadata with <code class="docutils literal notranslate"><span class="pre">None</span></code> ID/URL placeholders before acceptance. Final asset IDs and
+URLs are installed before the answer is saved and <code class="docutils literal notranslate"><span class="pre">on_complete</span></code> runs, but the
+bytes may still be uploading. Analyze recording bytes through the trial’s
+post-trial processing after deposit; do not fetch them inside answer validation
+or <code class="docutils literal notranslate"><span class="pre">on_complete</span></code>.</p>
+</section>
+<section id="slow-connections-expiry-and-retries">
+<span id="recording-upload-expiry"></span><h2>Slow connections, expiry and retries<a class="headerlink" href="#slow-connections-expiry-and-retries" title="Link to this heading">#</a></h2>
+<p>A slow upload is not failed for being slow. While the participant’s browser
+still holds a recording, it renews the upload every 30 seconds, and the server
+renews it while bytes keep arriving. An upload connection that receives less
+than 64 KB in 2 minutes is closed and retried. The recording is treated as missing only
+if 2 minutes pass without either, for example because the browser was closed
+or lost its connection, or if it is still not uploaded 30 minutes after the
+answer was accepted. The browser retries a failed upload with increasing delays
+until the server reports it expired, or gives up after five internal server
+errors in a row, so a server fault cannot keep the participant waiting.</p>
+<p>To keep a slow connection from building up a backlog, a participant can be at
+most one recording page ahead of their uploads. When they submit a recording
+page while uploads from two earlier recording pages are still pending, they see
+an upload message until the older ones finish, as they would have waited for an
+upload inside the submission before. Participants with fast connections never
+wait.</p>
+<p>The browser keeps pending recordings in memory and holds at most 32 recordings,
+or 256 MiB (two maximum-size video recordings), at once. A page
+whose recordings would not fit also waits until earlier uploads finish.</p>
+<p>Once received, a recording must be stored within 5 minutes. This includes any
+time spent waiting for a free worker; the storage step itself may run for up to
+2 minutes. Waits that depend on a recording, such as feedback and
+<a class="reference internal" href="../../reference/api/page.html#psynet.page.wait_for_recording" title="psynet.page.wait_for_recording"><code class="xref py py-func docutils literal notranslate"><span class="pre">wait_for_recording()</span></code></a>, end as soon as the recording is stored
+or has failed.</p>
+<p>If the reply to a recording submission is lost, the participant is asked to check
+their connection and press <strong>Next</strong> again. The same submission is sent again, so
+the server can return its original acceptance; the answer is not recorded twice.</p>
+<p>In-place experiments wait for pending uploads before full-page transitions and
+recruiter exit, displaying an upload message until each upload has been
+received or has failed. Deliberate early exit, Lucid termination and error redirects
+can abandon pending uploads without an additional browser warning.</p>
+<p>Bots upload their <code class="docutils literal notranslate"><span class="pre">bot_response_media</span></code> files through the same upload route
+after their answer is accepted, so automated runs and load tests exercise the
+same path as participants.</p>
+</section>
+<section id="camera-and-screen-access">
+<h2>Camera and screen access<a class="headerlink" href="#camera-and-screen-access" title="Link to this heading">#</a></h2>
+<p>Consecutive recording pages reuse the camera and screen streams without asking
+again. Once a page that does not record is shown, including a waiting page or a
+page in the same <code class="docutils literal notranslate"><span class="pre">session_id</span></code>, recording stops and PsyNet releases the streams,
+so the camera light and screen-sharing banner turn off. A later recording page turns the
+camera back on without asking again when access was already granted; screen
+sharing is always requested anew. Clips with audio disabled stop and remove cached audio
+tracks, even when the camera was previously used with audio.</p>
+<p>The first answer screen recording displays a <strong>Share screen</strong> button before task
+startup. A full page reload requires a new permission decision. Skipping capture
+follows the missing-recording policy above.</p>
+<p>Video uploads must begin with a WebM/EBML header and audio uploads with a
+RIFF/WAVE header; the server decides which format each recording must have. This
+rejects obvious non-media input; it does not decode the file or guarantee that
+the recording is playable. Audio recordings are uncompressed WAV, so their size
+limit is derived from the control’s <code class="docutils literal notranslate"><span class="pre">duration</span></code> and number of channels.</p>
+</section>
+<section id="legacy-upload-path">
+<h2>Legacy upload path<a class="headerlink" href="#legacy-upload-path" title="Link to this heading">#</a></h2>
+<p>With <code class="docutils literal notranslate"><span class="pre">inplace_timeline_transitions=false</span></code> or storage other than
+<a class="reference internal" href="../../reference/api/asset.html#psynet.asset.LocalStorage" title="psynet.asset.LocalStorage"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocalStorage</span></code></a>, answer recordings still upload together with
+the answer. Audio capture is unchanged on this path. For video, both paths now
+share the same capture code, which changes the legacy path in a few ways:</p>
+<ul class="simple">
+<li><p>Recordings are WebM only; there is no fallback to other browser formats.</p></li>
+<li><p>If capture fails, the participant is told that the recording could not be
+captured and asked to allow access and reload the page. Until they reload, the
+page cannot be submitted; reloading shows the recording page again, so they
+can record again. The server also rejects an empty recording instead of
+storing it as a valid one.</p></li>
+<li><p>If the browser does not confirm that recording stopped within 3 seconds, the
+part captured so far is kept.</p></li>
+</ul>
+<p>Background recording is not available on the legacy path.</p>
+</section>
+<section id="inspecting-recording-outcomes">
+<h2>Inspecting recording outcomes<a class="headerlink" href="#inspecting-recording-outcomes" title="Link to this heading">#</a></h2>
+<p>Open <strong>Monitor → Recordings</strong> for each clip’s source, required/optional policy,
+capture outcome, upload status, and failure reason. These fields also appear in
+<code class="docutils literal notranslate"><span class="pre">assets/manifest.csv</span></code>. Unavailable recordings remain listed without download
+links; clips that stopped early (for example at the size or duration limit) are
+identified by their capture outcome.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="control_gallery.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Control gallery</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="event_management.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Event management</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-background-video">Optional background video</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#requiring-a-background-recording">Requiring a background recording</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#try-the-demo">Try the demo</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#waiting-for-a-recording-before-playback">Waiting for a recording before playback</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#answer-upload-defaults">Answer upload defaults</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#slow-connections-expiry-and-retries">Slow connections, expiry and retries</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#camera-and-screen-access">Camera and screen access</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#legacy-upload-path">Legacy upload path</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inspecting-recording-outcomes">Inspecting recording outcomes</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/code/pages/recording.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitLab
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

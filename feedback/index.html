@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Feedback on the new PsyNet website</title>
+<link rel="icon" href="new/_static/psynet.ico">
+<link rel="stylesheet" href="new/_static/fonts/inter.css">
+<link rel="stylesheet" href="feedback.css">
+<script>
+  // The same light or dark mode as the pages in the frame
+  {
+    const wear = () => {
+      let mode = null;
+      try { mode = localStorage.getItem("mode"); } catch { /* storage is off */ }
+      if (!["light", "dark"].includes(mode)) mode = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = mode;
+    };
+    wear();
+    addEventListener("storage", wear);
+  }
+</script>
+<script type="module" src="feedback.js"></script>
+</head>
+<body>
+<header id="top">
+  <span class="brand">
+    <svg viewBox="0 0 166.1 154.9" aria-hidden="true" fill="currentColor"><circle cx="74.2" cy="83.1" r="25"/><circle cx="120.3" cy="20" r="20"/><circle cx="16.3" cy="56.3" r="16.3"/><circle cx="24.6" cy="127.3" r="15.5"/><circle cx="88.7" cy="143.5" r="11.4"/><circle cx="150.4" cy="131.3" r="15.7"/><path stroke="currentColor" stroke-width="9" d="M74 83 120 20M74 83 16 56M74 83 25 127M74 83 89 143M74 83 150 131"/></svg>
+    <span>PsyNet <span class="quiet">Feedback</span></span>
+  </span>
+  <div class="stepper">
+    <button type="button" id="previous" class="round" aria-label="Previous page"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2 2 8l6 6"/></svg></button>
+    <button type="button" id="current" aria-expanded="false" aria-controls="places"><b></b><span></span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+    <button type="button" id="next" class="round" aria-label="Next page"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="m2 2 6 6-6 6"/></svg></button>
+  </div>
+  <div class="switch" id="views" role="group" aria-label="Version of the page">
+    <button type="button" data-view="old">Before</button><button type="button" data-view="new">After</button>
+  </div>
+  <div class="switch" id="devices" role="group" aria-label="Size of the page">
+    <button type="button" data-device="computer">Computer</button><button type="button" data-device="phone">Phone</button>
+  </div>
+  <button type="button" class="btn" id="download" aria-label="Download feedback"><span>Download feedback</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0 5-5m-5 5-5-5M5 20h14"/></svg></button>
+</header>
+<nav id="places" aria-label="Pages" hidden><div></div></nav>
+
+<main id="stage"><div id="device"><iframe id="frame" title="The page under review"></iframe></div></main>
+
+<aside id="panel" aria-label="Comments">
+  <div class="mode">
+    <div class="switch wide" id="modes" role="group" aria-label="What a click does">
+      <button type="button" data-mode="browse">Look around</button><button type="button" data-mode="comment">Comment</button>
+    </div>
+    <button type="button" id="unfold" class="soft btn" aria-expanded="false">Comments</button>
+    <p id="hint" aria-live="polite"></p>
+  </div>
+  <form id="composer" hidden>
+    <p class="target"></p>
+    <textarea rows="4" aria-label="Your comment" placeholder="Your comment" required></textarea>
+    <div class="row"><button class="btn">Save</button><button type="button" class="btn soft" id="cancel">Cancel</button></div>
+  </form>
+  <div id="scroll">
+    <section id="about"><h1></h1><p></p></section>
+    <button type="button" class="btn soft" id="whole">Comment on the whole page</button>
+    <div class="switch" id="scopes" role="group" aria-label="Comments to show">
+      <button type="button" data-scope="page">This page</button><button type="button" data-scope="all">All pages</button>
+    </div>
+    <div id="people" role="group" aria-label="People"></div>
+    <div id="list"></div>
+  </div>
+  <footer>
+    <button type="button" id="help">How it works</button>
+    <button type="button" id="open">Open feedback files</button>
+    <input type="file" id="files" accept=".json,application/json" multiple hidden>
+  </footer>
+</aside>
+
+<dialog id="welcome" aria-labelledby="welcome-title">
+  <form method="dialog">
+    <h2 id="welcome-title">Tell us what you think of the new PsyNet website</h2>
+    <p>The website, the documentation and the pages that participants see have a new look. Nothing is final.</p>
+    <ol>
+      <li><b>Look around.</b> Links and menus work. The arrows at the top lead through <span id="count"></span> pages, and you can open any other.</li>
+      <li><b>Comment.</b> Switch to “Comment”, then click what you mean or select text.</li>
+      <li><b>Download your feedback</b> and send the file to the person who invited you.</li>
+    </ol>
+    <label>Your name <input name="name" autocomplete="name" maxlength="80"></label>
+    <div class="row"><button class="btn">Start</button></div>
+    <p class="note">Your comments stay in this browser until you download them.</p>
+  </form>
+</dialog>
+
+<dialog id="ready" aria-labelledby="ready-title">
+  <form method="dialog">
+    <h2 id="ready-title">Your feedback is ready</h2>
+    <p id="summary"></p>
+    <label>Your name <input name="name" autocomplete="name" maxlength="80"></label>
+    <div class="row"><button class="btn" value="download">Download</button><button class="btn soft" value="cancel">Not yet</button></div>
+  </form>
+</dialog>
+
+<div id="toast" role="status" hidden></div>
+<noscript><p class="noscript">This page needs JavaScript.</p></noscript>
+</body>
+</html>

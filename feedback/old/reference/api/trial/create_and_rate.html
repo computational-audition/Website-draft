@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Create and rate &#8212; PsyNet documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../../../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/demo_carousel.css?v=9d2f2d60" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=501727f4" />
+  
+  
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=eef4a3d2"></script>
+    <script src="../../../_static/tabs.js?v=3ee01567"></script>
+    <script src="../../../_static/js/demo_carousel.js?v=30ba205a"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/api/trial/create_and_rate';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../../_static/js/custom.js?v=ca86d9ac"></script>
+    <link rel="icon" href="../../../_static/psynet.ico"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Dense" href="dense.html" />
+    <link rel="prev" title="Chain" href="chain.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">PsyNet documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../index.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../configuration.html">Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../command_line.html">Command line</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../index.html">API reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../experiment.html">Experiment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../command_line.html">Command-line implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../utils.html">Utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../error.html">Error</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../version.html">Version</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../artifact.html">Artifact storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../timeline.html">Timeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../end.html">End logic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../consent.html">Consent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../page.html">Page</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modular_page.html">ModularPage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../graphics.html">Graphics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../js_synth.html">JSSynth</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../audio_mixer.html">AudioMixer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../static_resources.html">Static resources</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../equipment.html">Equipment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../server_api.html">Server API</a></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="index.html">Trial</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="audio.html">Audio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="chain.html">Chain</a></li>
+<li class="toctree-l3 current active"><a aria-current="page" class="current reference internal" href="#">Create and rate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dense.html">Dense</a></li>
+<li class="toctree-l3"><a class="reference internal" href="generic.html">Generic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gibbs.html">Gibbs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="audio_gibbs.html">AudioGibbs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="graph.html">Graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="imitation_chain.html">ImitationChain</a></li>
+<li class="toctree-l3"><a class="reference internal" href="main.html">Main</a></li>
+<li class="toctree-l3"><a class="reference internal" href="media_gibbs.html">MediaGibbs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcmcp.html">MCMCP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="record.html">Record</a></li>
+<li class="toctree-l3"><a class="reference internal" href="staircase.html">Staircase paradigms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="static.html">Static</a></li>
+<li class="toctree-l3"><a class="reference internal" href="video.html">Video</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../asset.html">Asset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../media.html">Media</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../participant.html">Participant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exit.html">Participant exit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../prescreen.html">Prescreen</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../demography.html">Demography</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../recruiters.html">Recruiters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lucid.html">Cint/Lucid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../capacity.html">Capacity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sync.html">Sync</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../live_game.html">Live games</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../chatroom.html">Chatroom</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pseudonym.html">Pseudonyms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../group_prompt.html">Group prompt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data.html">Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../field.html">Field</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../serialize.html">Serialize</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../redis.html">Redis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../async_job.html">Async jobs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../bot.html">Bot</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">API reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Trial</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Create and rate</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-psynet.trial.create_and_rate">
+<span id="create-and-rate"></span><h1>Create and rate<a class="headerlink" href="#module-psynet.trial.create_and_rate" title="Link to this heading">#</a></h1>
+<p>Create-and-rate trials for collecting and evaluating participant creations.</p>
+<p>The trial-maker mixin specializes chain selection: each chain head first
+receives creator trials, waits for those trials to finalize, and then receives
+rater trials. Selection therefore operates on chains, while trial-class
+resolution remains node-based after the selected chain is resolved to its head.
+Experiments may optionally assign fixed participant roles; the mixin then uses
+the same role for candidate eligibility and final trial-class validation.
+Creators only receive heads that still need creators. Raters receive heads that
+are ready for raters, and they wait (or finish the block) on heads whose
+creator slots are filled but not yet finalized. Heads that still need creators
+are not rater-eligible. Because roles follow each chain’s creation phase,
+create-and-rate supports only the dynamic <code class="docutils literal notranslate"><span class="pre">&quot;balanced&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;random&quot;</span></code>
+chain orders.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.trial.create_and_rate.CreateTrialMixin">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.trial.create_and_rate.</span></span><span class="sig-name descname"><span class="pre">CreateTrialMixin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">experiment</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">participant</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/psynet/trial/create_and_rate.html#CreateTrialMixin"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.trial.create_and_rate.CreateTrialMixin" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">CreateAndRateTrialMixin</span></code></p>
+<p>Mixin for creator trials. List it before a <a class="reference internal" href="chain.html#psynet.trial.chain.ChainTrial" title="psynet.trial.chain.ChainTrial"><code class="xref py py-class docutils literal notranslate"><span class="pre">ChainTrial</span></code></a> subclass.</p>
+<p>Example: <code class="docutils literal notranslate"><span class="pre">class</span> <span class="pre">CreateTrial(CreateTrialMixin,</span> <span class="pre">ImitationChainTrial)</span></code>.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.trial.create_and_rate.RateOrSelectTrialMixin">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.trial.create_and_rate.</span></span><span class="sig-name descname"><span class="pre">RateOrSelectTrialMixin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">experiment</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">participant</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/psynet/trial/create_and_rate.html#RateOrSelectTrialMixin"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.trial.create_and_rate.RateOrSelectTrialMixin" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">CreateAndRateTrialMixin</span></code></p>
+<p>Base mixin for trials that evaluate creations; see <a class="reference internal" href="#psynet.trial.create_and_rate.RateTrialMixin" title="psynet.trial.create_and_rate.RateTrialMixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">RateTrialMixin</span></code></a> and <a class="reference internal" href="#psynet.trial.create_and_rate.SelectTrialMixin" title="psynet.trial.create_and_rate.SelectTrialMixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">SelectTrialMixin</span></code></a>.</p>
+<p>On construction, the trial stores its evaluation targets in <code class="docutils literal notranslate"><span class="pre">targets</span></code>. Candidates are
+the node’s finalized, non-failed creator trials, plus the node itself when the trial maker
+sets <code class="docutils literal notranslate"><span class="pre">include_previous_iteration=True</span></code>. Use <code class="docutils literal notranslate"><span class="pre">isinstance(trial,</span> <span class="pre">RateOrSelectTrialMixin)</span></code>
+to tell evaluation trials apart from creator trials.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.trial.create_and_rate.RateTrialMixin">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.trial.create_and_rate.</span></span><span class="sig-name descname"><span class="pre">RateTrialMixin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">experiment</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">participant</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/psynet/trial/create_and_rate.html#RateTrialMixin"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.trial.create_and_rate.RateTrialMixin" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#psynet.trial.create_and_rate.RateOrSelectTrialMixin" title="psynet.trial.create_and_rate.RateOrSelectTrialMixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">RateOrSelectTrialMixin</span></code></a></p>
+<p>Mixin for trials where the participant gives numeric ratings; used with <code class="docutils literal notranslate"><span class="pre">rate_mode=&quot;rate&quot;</span></code>.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">target_selection_method=&quot;one&quot;</span></code>, each trial rates the target with the fewest ratings
+so far; with <code class="docutils literal notranslate"><span class="pre">&quot;all&quot;</span></code>, it rates every target and the answer is a list of numbers.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.trial.create_and_rate.SelectTrialMixin">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.trial.create_and_rate.</span></span><span class="sig-name descname"><span class="pre">SelectTrialMixin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">experiment</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">participant</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/psynet/trial/create_and_rate.html#SelectTrialMixin"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.trial.create_and_rate.SelectTrialMixin" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#psynet.trial.create_and_rate.RateOrSelectTrialMixin" title="psynet.trial.create_and_rate.RateOrSelectTrialMixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">RateOrSelectTrialMixin</span></code></a></p>
+<p>Mixin for trials where the participant picks one target; used with <code class="docutils literal notranslate"><span class="pre">rate_mode=&quot;select&quot;</span></code>.</p>
+<p>The answer must be the string form of one of <code class="docutils literal notranslate"><span class="pre">targets</span></code>.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.trial.create_and_rate.CreateAndRateNodeMixin">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.trial.create_and_rate.</span></span><span class="sig-name descname"><span class="pre">CreateAndRateNodeMixin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/psynet/trial/create_and_rate.html#CreateAndRateNodeMixin"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.trial.create_and_rate.CreateAndRateNodeMixin" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Mixin that adds create-and-rate aggregation to a <a class="reference internal" href="chain.html#psynet.trial.chain.ChainNode" title="psynet.trial.chain.ChainNode"><code class="xref py py-class docutils literal notranslate"><span class="pre">ChainNode</span></code></a> subclass.</p>
+<p>List it before the node class, e.g.
+<code class="docutils literal notranslate"><span class="pre">class</span> <span class="pre">MyNode(CreateAndRateNodeMixin,</span> <span class="pre">ImitationChainNode)</span></code>.
+<a class="reference internal" href="#psynet.trial.create_and_rate.CreateAndRateNodeMixin.summarize_trials" title="psynet.trial.create_and_rate.CreateAndRateNodeMixin.summarize_trials"><code class="xref py py-meth docutils literal notranslate"><span class="pre">summarize_trials()</span></code></a> returns the winning target: the one with the highest mean
+rating (<code class="docutils literal notranslate"><span class="pre">rate_mode=&quot;rate&quot;</span></code>) or the most selections (<code class="docutils literal notranslate"><span class="pre">rate_mode=&quot;select&quot;</span></code>).</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.trial.create_and_rate.CreateAndRateNodeMixin.summarize_trials">
+<span class="sig-name descname"><span class="pre">summarize_trials</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">trials</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">experiment</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">participant</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/psynet/trial/create_and_rate.html#CreateAndRateNodeMixin.summarize_trials"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.trial.create_and_rate.CreateAndRateNodeMixin.summarize_trials" title="Link to this definition">#</a></dt>
+<dd><p>Return the winning target from this node’s finalized rater or selector trials.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.trial.create_and_rate.CreateAndRateNode">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.trial.create_and_rate.</span></span><span class="sig-name descname"><span class="pre">CreateAndRateNode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/psynet/trial/create_and_rate.html#CreateAndRateNode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.trial.create_and_rate.CreateAndRateNode" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#psynet.trial.create_and_rate.CreateAndRateNodeMixin" title="psynet.trial.create_and_rate.CreateAndRateNodeMixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">CreateAndRateNodeMixin</span></code></a>, <a class="reference internal" href="chain.html#psynet.trial.chain.ChainNode" title="psynet.trial.chain.ChainNode"><code class="xref py py-class docutils literal notranslate"><span class="pre">ChainNode</span></code></a></p>
+<p>Ready-made create-and-rate node whose definition is its seed (default <code class="docutils literal notranslate"><span class="pre">{}</span></code>).</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.trial.create_and_rate.CreateAndRateNode.create_definition_from_seed">
+<span class="sig-name descname"><span class="pre">create_definition_from_seed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">seed</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">experiment</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">participant</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/psynet/trial/create_and_rate.html#CreateAndRateNode.create_definition_from_seed"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.trial.create_and_rate.CreateAndRateNode.create_definition_from_seed" title="Link to this definition">#</a></dt>
+<dd><p>Creates a node definition from a seed.
+The seed comes from the previous node in the chain.
+In many cases (e.g. iterated reproduction) the definition
+will be trivially equal to the seed,
+but in some cases we may introduce some kind of stochastic alteration
+to produce the definition.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>seed</strong> (<em>object</em>) – The seed, passed from the previous state in the chain.</p></li>
+<li><p><strong>experiment</strong> – An instantiation of <a class="reference internal" href="../experiment.html#psynet.experiment.Experiment" title="psynet.experiment.Experiment"><code class="xref py py-class docutils literal notranslate"><span class="pre">psynet.experiment.Experiment</span></code></a>,
+corresponding to the current experiment.</p></li>
+<li><p><strong>participant</strong> – The participant who initiated the creation of the node.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li></li>
+<li><p><em>object</em> – The derived definition. Should be suitable for serialisation to JSON.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.trial.create_and_rate.CreateAndRateNode.create_initial_seed">
+<span class="sig-name descname"><span class="pre">create_initial_seed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">experiment</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">participant</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/psynet/trial/create_and_rate.html#CreateAndRateNode.create_initial_seed"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.trial.create_and_rate.CreateAndRateNode.create_initial_seed" title="Link to this definition">#</a></dt>
+<dd><p>Return the seed of a chain’s first node when no definition was given.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.create_and_rate.CreateAndRateNode.creation_time">
+<span class="sig-name descname"><span class="pre">creation_time</span></span><a class="headerlink" href="#psynet.trial.create_and_rate.CreateAndRateNode.creation_time" title="Link to this definition">#</a></dt>
+<dd><p>the time at which the Network was created.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.create_and_rate.CreateAndRateNode.details">
+<span class="sig-name descname"><span class="pre">details</span></span><a class="headerlink" href="#psynet.trial.create_and_rate.CreateAndRateNode.details" title="Link to this definition">#</a></dt>
+<dd><p>a generic column for storing structured JSON data</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.create_and_rate.CreateAndRateNode.failed">
+<span class="sig-name descname"><span class="pre">failed</span></span><a class="headerlink" href="#psynet.trial.create_and_rate.CreateAndRateNode.failed" title="Link to this definition">#</a></dt>
+<dd><p>boolean indicating whether the Network has failed which
+prompts Dallinger to ignore it unless specified otherwise. Objects are
+usually failed to indicate something has gone wrong.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.create_and_rate.CreateAndRateNode.failed_reason">
+<span class="sig-name descname"><span class="pre">failed_reason</span></span><a class="headerlink" href="#psynet.trial.create_and_rate.CreateAndRateNode.failed_reason" title="Link to this definition">#</a></dt>
+<dd><p>an optional reason the object was failed. If the object is failed as
+part of a cascading failure triggered from another object, the chain
+of objects will be captured in this field.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.create_and_rate.CreateAndRateNode.id">
+<span class="sig-name descname"><span class="pre">id</span></span><a class="headerlink" href="#psynet.trial.create_and_rate.CreateAndRateNode.id" title="Link to this definition">#</a></dt>
+<dd><p>a unique number for every entry. 1, 2, 3 and so on…</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.create_and_rate.CreateAndRateNode.network">
+<span class="sig-name descname"><span class="pre">network</span></span><a class="headerlink" href="#psynet.trial.create_and_rate.CreateAndRateNode.network" title="Link to this definition">#</a></dt>
+<dd><p>the network the node is in</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.create_and_rate.CreateAndRateNode.network_id">
+<span class="sig-name descname"><span class="pre">network_id</span></span><a class="headerlink" href="#psynet.trial.create_and_rate.CreateAndRateNode.network_id" title="Link to this definition">#</a></dt>
+<dd><p>the id of the network that this node is a part of</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.create_and_rate.CreateAndRateNode.participant">
+<span class="sig-name descname"><span class="pre">participant</span></span><a class="headerlink" href="#psynet.trial.create_and_rate.CreateAndRateNode.participant" title="Link to this definition">#</a></dt>
+<dd><p>the participant the node is associated with</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.create_and_rate.CreateAndRateNode.participant_id">
+<span class="sig-name descname"><span class="pre">participant_id</span></span><a class="headerlink" href="#psynet.trial.create_and_rate.CreateAndRateNode.participant_id" title="Link to this definition">#</a></dt>
+<dd><p>the id of the participant whose node this is</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.create_and_rate.CreateAndRateNode.property1">
+<span class="sig-name descname"><span class="pre">property1</span></span><a class="headerlink" href="#psynet.trial.create_and_rate.CreateAndRateNode.property1" title="Link to this definition">#</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.create_and_rate.CreateAndRateNode.property2">
+<span class="sig-name descname"><span class="pre">property2</span></span><a class="headerlink" href="#psynet.trial.create_and_rate.CreateAndRateNode.property2" title="Link to this definition">#</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.create_and_rate.CreateAndRateNode.property3">
+<span class="sig-name descname"><span class="pre">property3</span></span><a class="headerlink" href="#psynet.trial.create_and_rate.CreateAndRateNode.property3" title="Link to this definition">#</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.create_and_rate.CreateAndRateNode.property4">
+<span class="sig-name descname"><span class="pre">property4</span></span><a class="headerlink" href="#psynet.trial.create_and_rate.CreateAndRateNode.property4" title="Link to this definition">#</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.create_and_rate.CreateAndRateNode.property5">
+<span class="sig-name descname"><span class="pre">property5</span></span><a class="headerlink" href="#psynet.trial.create_and_rate.CreateAndRateNode.property5" title="Link to this definition">#</a></dt>
+<dd><p>a generic column that can be used to store experiment-specific details in
+String form.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.create_and_rate.CreateAndRateNode.time_of_death">
+<span class="sig-name descname"><span class="pre">time_of_death</span></span><a class="headerlink" href="#psynet.trial.create_and_rate.CreateAndRateNode.time_of_death" title="Link to this definition">#</a></dt>
+<dd><p>the time at which failing occurred</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.create_and_rate.CreateAndRateNode.type">
+<span class="sig-name descname"><span class="pre">type</span></span><a class="headerlink" href="#psynet.trial.create_and_rate.CreateAndRateNode.type" title="Link to this definition">#</a></dt>
+<dd><p>A String giving the name of the class. Defaults to
+<code class="docutils literal notranslate"><span class="pre">node</span></code>. This allows subclassing.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="psynet.trial.create_and_rate.CreateAndRateNode.vars">
+<span class="sig-name descname"><span class="pre">vars</span></span><a class="headerlink" href="#psynet.trial.create_and_rate.CreateAndRateNode.vars" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.trial.create_and_rate.CreateAndRateTrialMakerMixin">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.trial.create_and_rate.</span></span><span class="sig-name descname"><span class="pre">CreateAndRateTrialMakerMixin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/psynet/trial/create_and_rate.html#CreateAndRateTrialMakerMixin"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.trial.create_and_rate.CreateAndRateTrialMakerMixin" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Mixin that turns a chain trial maker into a create-and-rate trial maker.</p>
+<p>List it before the trial maker class, e.g.
+<code class="docutils literal notranslate"><span class="pre">class</span> <span class="pre">MyTrialMaker(CreateAndRateTrialMakerMixin,</span> <span class="pre">ImitationChainTrialMaker)</span></code>.
+Pass the arguments below alongside the usual trial maker arguments;
+<code class="docutils literal notranslate"><span class="pre">creator_class</span></code> is used as the trial maker’s <code class="docutils literal notranslate"><span class="pre">trial_class</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>n_creators</strong> (<em>int</em>) – Creator trials per node.</p></li>
+<li><p><strong>n_raters</strong> (<em>int</em>) – Rater or selector trials per node.</p></li>
+<li><p><strong>node_class</strong> (<em>class</em>) – Node class, which must include <a class="reference internal" href="#psynet.trial.create_and_rate.CreateAndRateNodeMixin" title="psynet.trial.create_and_rate.CreateAndRateNodeMixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">CreateAndRateNodeMixin</span></code></a>.</p></li>
+<li><p><strong>creator_class</strong> (<em>class</em>) – Creator trial class, which must include <a class="reference internal" href="#psynet.trial.create_and_rate.CreateTrialMixin" title="psynet.trial.create_and_rate.CreateTrialMixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">CreateTrialMixin</span></code></a>.</p></li>
+<li><p><strong>rater_class</strong> (<em>class</em>) – Evaluation trial class, which must include <a class="reference internal" href="#psynet.trial.create_and_rate.RateTrialMixin" title="psynet.trial.create_and_rate.RateTrialMixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">RateTrialMixin</span></code></a>
+(<code class="docutils literal notranslate"><span class="pre">rate_mode=&quot;rate&quot;</span></code>) or <a class="reference internal" href="#psynet.trial.create_and_rate.SelectTrialMixin" title="psynet.trial.create_and_rate.SelectTrialMixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">SelectTrialMixin</span></code></a> (<code class="docutils literal notranslate"><span class="pre">rate_mode=&quot;select&quot;</span></code>).</p></li>
+<li><p><strong>start_nodes</strong> (<em>list</em>) – Initial nodes, one per chain.</p></li>
+<li><p><strong>rate_mode</strong> (<em>str</em>) – <code class="docutils literal notranslate"><span class="pre">&quot;rate&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;select&quot;</span></code>.</p></li>
+<li><p><strong>include_previous_iteration</strong> (<em>bool</em>) – If <code class="docutils literal notranslate"><span class="pre">True</span></code>, the current node is also a target; start nodes then need a non-empty seed.</p></li>
+<li><p><strong>target_selection_method</strong> (<em>str</em>) – <code class="docutils literal notranslate"><span class="pre">&quot;one&quot;</span></code> (one target per rater trial) or <code class="docutils literal notranslate"><span class="pre">&quot;all&quot;</span></code> (every target per trial).</p></li>
+<li><p><strong>randomize_target_order</strong> (<em>bool</em>) – Shuffle the order in which targets are presented.</p></li>
+<li><p><strong>verbose</strong> (<em>bool</em>) – Log the ratings behind each target selection.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.trial.create_and_rate.CreateAndRateTrialMakerMixin.get_creation_phases">
+<span class="sig-name descname"><span class="pre">get_creation_phases</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nodes</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/psynet/trial/create_and_rate.html#CreateAndRateTrialMakerMixin.get_creation_phases"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.trial.create_and_rate.CreateAndRateTrialMakerMixin.get_creation_phases" title="Link to this definition">#</a></dt>
+<dd><p>Classify nodes using a constant number of database queries.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>nodes</strong> – Create-and-rate nodes to classify.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A mapping from node ID to <code class="docutils literal notranslate"><span class="pre">NEEDS_CREATORS</span></code>,
+<code class="docutils literal notranslate"><span class="pre">WAITING_FOR_CREATORS</span></code>, or <code class="docutils literal notranslate"><span class="pre">READY_FOR_RATERS</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.trial.create_and_rate.CreateAndRateTrialMakerMixin.get_finished_creations">
+<span class="sig-name descname"><span class="pre">get_finished_creations</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/psynet/trial/create_and_rate.html#CreateAndRateTrialMakerMixin.get_finished_creations"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.trial.create_and_rate.CreateAndRateTrialMakerMixin.get_finished_creations" title="Link to this definition">#</a></dt>
+<dd><p>Return the finalized, non-failed creator trials for a node.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psynet.trial.create_and_rate.CreateAndRateTrialMakerMixin.get_participant_role">
+<span class="sig-name descname"><span class="pre">get_participant_role</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">participant</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">experiment</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/psynet/trial/create_and_rate.html#CreateAndRateTrialMakerMixin.get_participant_role"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.trial.create_and_rate.CreateAndRateTrialMakerMixin.get_participant_role" title="Link to this definition">#</a></dt>
+<dd><p>Return a fixed create-and-rate role, or <code class="docutils literal notranslate"><span class="pre">None</span></code> for phase-driven roles.</p>
+<p>Override this when participants must remain creators or raters. The
+returned role controls both chain eligibility and final trial-class
+validation. Creators are eligible only for <code class="docutils literal notranslate"><span class="pre">NEEDS_CREATORS</span></code> heads.
+Raters are eligible for <code class="docutils literal notranslate"><span class="pre">READY_FOR_RATERS</span></code> heads and for
+<code class="docutils literal notranslate"><span class="pre">WAITING_FOR_CREATORS</span></code> heads (so assignment can wait or exit until
+those heads become ratable). <code class="docutils literal notranslate"><span class="pre">NEEDS_CREATORS</span></code> heads are not
+rater-eligible.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">CREATOR_ROLE</span></code>, <code class="docutils literal notranslate"><span class="pre">RATER_ROLE</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str or None</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psynet.trial.create_and_rate.CreateAndRateAssignmentPending">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psynet.trial.create_and_rate.</span></span><span class="sig-name descname"><span class="pre">CreateAndRateAssignmentPending</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">outcome</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/psynet/trial/create_and_rate.html#CreateAndRateAssignmentPending"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psynet.trial.create_and_rate.CreateAndRateAssignmentPending" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Exception</span></code></p>
+<p>Raised when a selected head cannot receive a trial yet.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>outcome</strong> – <code class="docutils literal notranslate"><span class="pre">&quot;wait&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;exit&quot;</span></code>, matching <code class="docutils literal notranslate"><span class="pre">wait_for_networks</span></code>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="chain.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Chain</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="dense.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Dense</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.trial.create_and_rate.CreateTrialMixin"><code class="docutils literal notranslate"><span class="pre">CreateTrialMixin</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.trial.create_and_rate.RateOrSelectTrialMixin"><code class="docutils literal notranslate"><span class="pre">RateOrSelectTrialMixin</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.trial.create_and_rate.RateTrialMixin"><code class="docutils literal notranslate"><span class="pre">RateTrialMixin</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.trial.create_and_rate.SelectTrialMixin"><code class="docutils literal notranslate"><span class="pre">SelectTrialMixin</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.trial.create_and_rate.CreateAndRateNodeMixin"><code class="docutils literal notranslate"><span class="pre">CreateAndRateNodeMixin</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.trial.create_and_rate.CreateAndRateNodeMixin.summarize_trials"><code class="docutils literal notranslate"><span class="pre">CreateAndRateNodeMixin.summarize_trials()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.trial.create_and_rate.CreateAndRateNode"><code class="docutils literal notranslate"><span class="pre">CreateAndRateNode</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.trial.create_and_rate.CreateAndRateNode.create_definition_from_seed"><code class="docutils literal notranslate"><span class="pre">CreateAndRateNode.create_definition_from_seed()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.trial.create_and_rate.CreateAndRateNode.create_initial_seed"><code class="docutils literal notranslate"><span class="pre">CreateAndRateNode.create_initial_seed()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.trial.create_and_rate.CreateAndRateNode.creation_time"><code class="docutils literal notranslate"><span class="pre">CreateAndRateNode.creation_time</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.trial.create_and_rate.CreateAndRateNode.details"><code class="docutils literal notranslate"><span class="pre">CreateAndRateNode.details</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.trial.create_and_rate.CreateAndRateNode.failed"><code class="docutils literal notranslate"><span class="pre">CreateAndRateNode.failed</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.trial.create_and_rate.CreateAndRateNode.failed_reason"><code class="docutils literal notranslate"><span class="pre">CreateAndRateNode.failed_reason</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.trial.create_and_rate.CreateAndRateNode.id"><code class="docutils literal notranslate"><span class="pre">CreateAndRateNode.id</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.trial.create_and_rate.CreateAndRateNode.network"><code class="docutils literal notranslate"><span class="pre">CreateAndRateNode.network</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.trial.create_and_rate.CreateAndRateNode.network_id"><code class="docutils literal notranslate"><span class="pre">CreateAndRateNode.network_id</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.trial.create_and_rate.CreateAndRateNode.participant"><code class="docutils literal notranslate"><span class="pre">CreateAndRateNode.participant</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.trial.create_and_rate.CreateAndRateNode.participant_id"><code class="docutils literal notranslate"><span class="pre">CreateAndRateNode.participant_id</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.trial.create_and_rate.CreateAndRateNode.property1"><code class="docutils literal notranslate"><span class="pre">CreateAndRateNode.property1</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.trial.create_and_rate.CreateAndRateNode.property2"><code class="docutils literal notranslate"><span class="pre">CreateAndRateNode.property2</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.trial.create_and_rate.CreateAndRateNode.property3"><code class="docutils literal notranslate"><span class="pre">CreateAndRateNode.property3</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.trial.create_and_rate.CreateAndRateNode.property4"><code class="docutils literal notranslate"><span class="pre">CreateAndRateNode.property4</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.trial.create_and_rate.CreateAndRateNode.property5"><code class="docutils literal notranslate"><span class="pre">CreateAndRateNode.property5</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.trial.create_and_rate.CreateAndRateNode.time_of_death"><code class="docutils literal notranslate"><span class="pre">CreateAndRateNode.time_of_death</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.trial.create_and_rate.CreateAndRateNode.type"><code class="docutils literal notranslate"><span class="pre">CreateAndRateNode.type</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.trial.create_and_rate.CreateAndRateNode.vars"><code class="docutils literal notranslate"><span class="pre">CreateAndRateNode.vars</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.trial.create_and_rate.CreateAndRateTrialMakerMixin"><code class="docutils literal notranslate"><span class="pre">CreateAndRateTrialMakerMixin</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.trial.create_and_rate.CreateAndRateTrialMakerMixin.get_creation_phases"><code class="docutils literal notranslate"><span class="pre">CreateAndRateTrialMakerMixin.get_creation_phases()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.trial.create_and_rate.CreateAndRateTrialMakerMixin.get_finished_creations"><code class="docutils literal notranslate"><span class="pre">CreateAndRateTrialMakerMixin.get_finished_creations()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.trial.create_and_rate.CreateAndRateTrialMakerMixin.get_participant_role"><code class="docutils literal notranslate"><span class="pre">CreateAndRateTrialMakerMixin.get_participant_role()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#psynet.trial.create_and_rate.CreateAndRateAssignmentPending"><code class="docutils literal notranslate"><span class="pre">CreateAndRateAssignmentPending</span></code></a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/reference/api/trial/create_and_rate.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitLab
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

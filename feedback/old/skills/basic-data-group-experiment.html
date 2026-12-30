@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Process group experiment data &#8212; PsyNet documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/demo_carousel.css?v=9d2f2d60" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=501727f4" />
+  
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=eef4a3d2"></script>
+    <script src="../_static/tabs.js?v=3ee01567"></script>
+    <script src="../_static/js/demo_carousel.js?v=30ba205a"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'skills/basic-data-group-experiment';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/js/custom.js?v=ca86d9ac"></script>
+    <link rel="icon" href="../_static/psynet.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="PsyNet Deployment Ops" href="deploy-experiment.html" />
+    <link rel="prev" title="Basic data" href="basic-data.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">PsyNet documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="basic-data.html">Basic data</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Process group experiment data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="deploy-experiment.html">PsyNet Deployment Ops</a></li>
+<li class="toctree-l1"><a class="reference internal" href="develop-experiment-back-end.html">Develop experiment back end</a></li>
+<li class="toctree-l1"><a class="reference internal" href="develop-experiment-front-end.html">Develop experiment front end</a></li>
+<li class="toctree-l1"><a class="reference internal" href="explore-psynet-repository.html">Explore PsyNet repository</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="filter-participants.html">Implement task-specific pre-screening</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="filter-participants/references/recruitment-platform-notes.html">Recruitment platform notes for pre-screening</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="implement-experiment.html">Implement PsyNet experiments</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="implement-experiment/references/validation.html">Validation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="make-experiment-adaptive.html">Make an experiment adaptive</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="make-experiment-adaptive/references/adaptive-design.html">Adaptive designs: concepts and specification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="make-experiment-adaptive/references/adaptive-implementation.html">Adaptive designs: implementation patterns</a></li>
+<li class="toctree-l2"><a class="reference internal" href="make-experiment-adaptive/references/benchmark-adaptive-procedure.html">Benchmark an adaptive procedure</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="monitor-experiment.html">PsyNet experiment monitoring</a></li>
+<li class="toctree-l1"><a class="reference internal" href="participant-quality-telemetry.html">PsyNet participant quality telemetry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="participant-response-models.html">Participant response models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plan-server-resources.html">Plan server resources</a></li>
+<li class="toctree-l1"><a class="reference internal" href="playwright-testing.html">Playwright testing</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="power-analysis.html">Power analysis</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="power-analysis/references/design-simulation-method.html">Design simulation: the method</a></li>
+<li class="toctree-l2"><a class="reference internal" href="power-analysis/references/design-simulation-setup.html">Design simulation: recommended setup</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="precision-estimation.html">Precision estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="prepare-for-cint.html">Prepare for Cint</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="prepare-for-translation.html">Prepare for translation</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="prepare-for-translation/references/translation-workflow.html">Translation preparation workflow</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="produce-experiment-audit.html">Produce an experiment audit</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="produce-experiment-audit/references/populating-an-audit.html">Populate an experiment audit</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="psychophysics.html">Psychophysics experiments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="public-tunnel.html">Public tunnel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="realtime-synchronous-experiments.html">Implement real-time synchronous PsyNet experiments</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="record-participant-video.html">Record participant visual evidence</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="record-participant-video/references/linux-recording.html">Linux participant recording</a></li>
+<li class="toctree-l2"><a class="reference internal" href="record-participant-video/references/macos-recording.html">macOS participant recording</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="simulate-participants.html">PsyNet simulated participants</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="synchronous-experiments.html">Implement synchronous PsyNet experiments</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="synchronous-experiments/references/source-notes.html">Source notes for synchronous PsyNet experiments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="synchronous-experiments/references/test-dropouts.html">Testing dropouts: worked example</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="tapping-experiments.html">Tapping experiments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="turn-pure-experiment-to-ai-hybrid.html">Turn a pure-human experiment into an AI hybrid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="upgrade-to-psynet-14.html">Upgrade to PsyNet 14</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="verify-ai-model-usability.html">Verify AI model usability</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="verify-ai-model-usability/references/ai-call-fallbacks.html">AI-call fallbacks and stability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="verify-ai-model-usability/references/provider-verification.html">Provider verification reference</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Agent Skills</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Process group experiment data</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="process-group-experiment-data">
+<h1>Process group experiment data<a class="headerlink" href="#process-group-experiment-data" title="Link to this heading">#</a></h1>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is an Agent Skill: a workflow written mainly for coding agents, and also
+useful as a checklist for people. PsyNet installs it into experiments at
+<code class="docutils literal notranslate"><span class="pre">.cursor/skills/psynet/basic-data-group-experiment/SKILL.md</span></code>; in Cursor, run <code class="docutils literal notranslate"><span class="pre">/basic-data-group-experiment</span></code>. Edit
+it in the PsyNet repository at <code class="docutils literal notranslate"><span class="pre">.cursor/skills/experiment/basic-data-group-experiment/</span></code>.</p>
+</div>
+<section id="read-first">
+<h2>Read first<a class="headerlink" href="#read-first" title="Link to this heading">#</a></h2>
+<p>Read these pages before acting. The “Documentation” section of the experiment’s <code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code> explains how to find and search them.</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../data/basic_data.html"><span class="doc">Basic data</span></a> — <code class="docutils literal notranslate"><span class="pre">get_basic_data</span></code>; its “Group experiments” section covers the group tables, rounds, the player-round layout and worked examples</p></li>
+<li><p><a class="reference internal" href="../data/analyzing_data.html"><span class="doc">Analyzing data</span></a> — joining group tables in an export</p></li>
+<li><p><a class="reference internal" href="../data/what_an_export_contains.html"><span class="doc">What an export contains</span></a> — raw export tables and identifier separation</p></li>
+<li><p><a class="reference internal" href="../code/multiplayer/synchronization.html"><span class="doc">Groups and barriers in detail</span></a> — groups, barriers, regrouping and dropouts</p></li>
+<li><p><a class="reference internal" href="../code/multiplayer/writing_a_round_based_experiment.html"><span class="doc">Writing a round-based experiment</span></a> — rounds as cued trials</p></li>
+</ul>
+</section>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Read <code class="docutils literal notranslate"><span class="pre">implement-experiment/SKILL.md</span></code> for simulation, exported data,
+analysis-script, and report expectations.</p></li>
+<li><p>For grouped, barrier-based, or live multiplayer experiments, read
+<code class="docutils literal notranslate"><span class="pre">synchronous-experiments/SKILL.md</span></code>.</p></li>
+<li><p>For websocket or continuous live interaction, read
+<code class="docutils literal notranslate"><span class="pre">realtime-synchronous-experiments/SKILL.md</span></code>; it owns the distinction
+between raw events, reconstructed state, and participant-specific deliveries.</p></li>
+</ul>
+</section>
+<section id="where-each-round-is-recorded">
+<h2>Where each round is recorded<a class="headerlink" href="#where-each-round-is-recorded" title="Link to this heading">#</a></h2>
+<p>Follow “Group experiments” in <code class="docutils literal notranslate"><span class="pre">data/basic_data</span></code>: play each round as one
+trial per player, save each player’s results on their trial and the
+group’s on its round record (<code class="docutils literal notranslate"><span class="pre">trial.group_round</span></code>, a <code class="docutils literal notranslate"><span class="pre">SyncGroupRound</span></code>), and build the tables from those, not from
+timestamps or <code class="docutils literal notranslate"><span class="pre">position</span></code>. For example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@classmethod</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">score_round</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">trials</span><span class="p">,</span> <span class="n">group_round</span><span class="p">):</span>  <span class="c1"># GroupBarrier(..., on_release=cls.score_round)</span>
+    <span class="c1"># Each player's choice is their trial's answer, None after a timeout.</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">answer</span> <span class="ow">or</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">trials</span><span class="p">)</span>
+    <span class="n">group_round</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">total</span> <span class="o">=</span> <span class="n">total</span>
+    <span class="k">for</span> <span class="n">trial</span> <span class="ow">in</span> <span class="n">trials</span><span class="p">:</span>
+        <span class="n">trial</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">payoff</span> <span class="o">=</span> <span class="n">total</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">trials</span><span class="p">)</span> <span class="o">-</span> <span class="p">(</span><span class="n">trial</span><span class="o">.</span><span class="n">answer</span> <span class="ow">or</span> <span class="mi">0</span><span class="p">)</span>
+
+<span class="c1"># In the Experiment class:</span>
+<span class="nd">@classmethod</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_basic_data</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">context</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return one row per trial, including rounds that were never scored."""</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"player_round"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="p">{</span>
+            <span class="s2">"group_id"</span><span class="p">:</span> <span class="n">t</span><span class="o">.</span><span class="n">sync_group_id</span><span class="p">,</span>
+            <span class="s2">"round"</span><span class="p">:</span> <span class="n">t</span><span class="o">.</span><span class="n">sync_group_round</span><span class="p">,</span>
+            <span class="s2">"participant_id"</span><span class="p">:</span> <span class="n">t</span><span class="o">.</span><span class="n">participant_id</span><span class="p">,</span>
+            <span class="s2">"trial_id"</span><span class="p">:</span> <span class="n">t</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+            <span class="c1"># An unfinished trial's answer is the answer so far.</span>
+            <span class="s2">"complete"</span><span class="p">:</span> <span class="n">t</span><span class="o">.</span><span class="n">complete</span><span class="p">,</span>
+            <span class="s2">"choice"</span><span class="p">:</span> <span class="n">t</span><span class="o">.</span><span class="n">answer</span><span class="p">,</span>
+            <span class="s2">"payoff"</span><span class="p">:</span> <span class="n">t</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"payoff"</span><span class="p">),</span>
+            <span class="s2">"group_total"</span><span class="p">:</span> <span class="n">t</span><span class="o">.</span><span class="n">group_round</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"total"</span><span class="p">),</span>
+        <span class="p">}</span>
+        <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">MyTrial</span><span class="o">.</span><span class="n">query</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+    <span class="p">]}</span>
+</pre></div>
+</div>
+<p>Start from the <code class="docutils literal notranslate"><span class="pre">get_basic_data</span></code> of the demo closest to the design:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">rock_paper_scissors</span></code>: a fixed pair playing cued trials.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">public_goods</span></code>: a fixed group of three playing several rounds, with the
+group’s results on its <code class="docutils literal notranslate"><span class="pre">SyncGroupRound</span></code> and a group-round table from the
+rounds.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ultimatum_pairing</span></code>: pairs that change every round, with a table per
+pair from the rounds (see “Games with a regrouper” in <code class="docutils literal notranslate"><span class="pre">data/basic_data</span></code>).</p></li>
+<li><p>Groups that each play one round, formed by a <code class="docutils literal notranslate"><span class="pre">Regrouper</span></code> without
+<code class="docutils literal notranslate"><span class="pre">within</span></code>: number each player’s own trials as their <code class="docutils literal notranslate"><span class="pre">round</span></code>
+(<code class="docutils literal notranslate"><span class="pre">trial.position</span></code>); where a group plays several rounds, use
+<code class="docutils literal notranslate"><span class="pre">sync_group_round</span></code> instead.</p></li>
+</ul>
+<p>If a per-round value exists only in participant variables or browser
+state, change the experiment to save it on the trial or round before any
+data are collected.</p>
+</section>
+<section id="workflow">
+<h2>Workflow<a class="headerlink" href="#workflow" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>Find where the experiment records its rounds, as above, and the
+identifiers the analysis needs: batch, group, round, participant, role
+or player order, and partner.</p></li>
+<li><p>Define the round state before flattening. List the variables that
+determine it, such as shared and private resources, visible signals,
+hidden attributes, current turn, previous actions, timers, and cumulative
+outcomes.</p></li>
+<li><p>Extract each participant’s action per round, with any analysis-relevant
+metadata: timeout status (read <code class="docutils literal notranslate"><span class="pre">trial.time_limit_reached</span></code> rather than
+inferring it from a <code class="docutils literal notranslate"><span class="pre">None</span></code> answer), validity, submission
+time, revision count, duplicate submissions, or out-of-turn rejections.</p></li>
+<li><p>Extract scores at each level the analysis uses: player-round, partner,
+group, cumulative, and bonus-relevant scores, plus score components when
+they are needed to audit the scoring rule.</p></li>
+<li><p>Build the player-round table in <code class="docutils literal notranslate"><span class="pre">get_basic_data</span></code> from the trials, one
+row for every trial, including rounds that were never scored or that
+the player left, with <code class="docutils literal notranslate"><span class="pre">None</span></code> in the columns they didn’t reach; say so in
+the docstring. Export <code class="docutils literal notranslate"><span class="pre">complete</span></code> with each row, and filter on it (and
+on <code class="docutils literal notranslate"><span class="pre">failed</span></code>) in the analysis: an unfinished trial, abandoned or still
+running, can have an <code class="docutils literal notranslate"><span class="pre">answer</span></code>, the answer given so far. Add a
+group-round table from the <code class="docutils literal notranslate"><span class="pre">SyncGroupRound</span></code> rows if the game has group
+results. Give roles and player order their own columns. Keep nested
+JSON or raw event IDs only where they help auditing.</p></li>
+<li><p>Run the experiment with bots or simulated participants
+(<code class="docutils literal notranslate"><span class="pre">simulate-participants/SKILL.md</span></code>), export it, and check the table against
+the validation checklist below. Compare the clean actions and scores with
+the values the simulated participants were given.</p></li>
+<li><p>Show the user a small extract of the table and ask whether columns should
+be added or removed before finalizing the schema.</p></li>
+</ol>
+</section>
+<section id="validation-checklist">
+<h2>Validation checklist<a class="headerlink" href="#validation-checklist" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Each complete group-round has one row per member, and each participant
+has at most one row per group and round.</p></li>
+<li><p>Each participant’s bonuses in the table add up to their performance
+reward; assert that sum in the bot test.</p></li>
+<li><p>Player order is stable across rounds, or role changes are recorded.</p></li>
+<li><p>Partner fields are symmetric.</p></li>
+<li><p>Round state can be reconstructed deterministically from the recorded
+sources.</p></li>
+<li><p>Clean actions and scores match the trial answers, saved results or
+authoritative server events, and match the simulated participants’ inputs.</p></li>
+<li><p>Timeouts, invalid actions, dropouts, sit-outs, failed trials, and
+one-sided responses follow a documented missingness policy.</p></li>
+<li><p>Every row keeps enough IDs to trace it back to its trial, round or event.</p></li>
+</ul>
+</section>
+<section id="common-failures">
+<h2>Common failures<a class="headerlink" href="#common-failures" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Rebuilding rounds from response timestamps or current group membership
+when <code class="docutils literal notranslate"><span class="pre">trial.sync_group_id</span></code> and <code class="docutils literal notranslate"><span class="pre">trial.sync_group_round</span></code> exist.</p></li>
+<li><p>Keeping per-round results only in <code class="docutils literal notranslate"><span class="pre">participant.var</span></code>, which holds just the
+latest value.</p></li>
+<li><p>Treating browser-local state as authoritative when server events or
+accepted trial answers exist.</p></li>
+<li><p>Collapsing to one row per round when the analysis needs one row per player.</p></li>
+<li><p>Encoding role or player order only in column names that cannot be compared
+across rounds.</p></li>
+<li><p>Discarding trial, round, or event IDs before the clean table has passed the
+checks above.</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="basic-data.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Basic data</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="deploy-experiment.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">PsyNet Deployment Ops</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#read-first">Read first</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prerequisites">Prerequisites</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-each-round-is-recorded">Where each round is recorded</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#workflow">Workflow</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#validation-checklist">Validation checklist</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#common-failures">Common failures</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/skills/basic-data-group-experiment.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitLab
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

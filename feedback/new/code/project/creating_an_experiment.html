@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Starting from a demo or an existing experiment | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=c601f6da" />
+<script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../../_static/site.js" defer></script>
+<script src="../../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../../genindex.html">
+<link rel="search" title="Search" href="../../search.html">
+<link rel="next" title="Experiment directory" href="experiment_directory.html">
+<link rel="prev" title="Working with a coding agent" href="agentic_programming.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../../learn.html">Learn</a>
+    <a href="../../build.html" aria-current="true">Build</a>
+    <a href="../../run.html">Run</a>
+    <a href="../../demos/index.html">Demos</a>
+    <a href="../../reference/index.html">Reference</a>
+    <a href="../../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="code/project/creating_an_experiment.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../../learn.html">Learn</a><a href="../../build.html">Build</a><a href="../../run.html">Run</a><a href="../../demos/index.html">Demos</a><a href="../../reference/index.html">Reference</a><a href="../../whats_new/index.html">What's new</a></div>
+  <div><a href="../../developer/index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Build<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Build"><a class="top" href="../../build.html">Build</a><ul>
+      <li><a href="../../design/index.html">Design</a></li>
+      <li class="open"><a href="../index.html">Code</a><p class="caption">Starting a project</p><ul>
+      <li><a href="agentic_programming.html">Working with a coding agent</a></li>
+      <li><a href="#" aria-current="page">Starting from a demo or an existing experiment</a></li>
+      <li><a href="experiment_directory.html">Experiment directory</a></li>
+      <li><a href="dependencies.html">Managing dependencies</a></li>
+      <li><a href="running_and_debugging.html">Running and debugging locally</a></li>
+      <li><a href="version_control_with_git.html">Using Git with an experiment</a></li>
+      <li><a href="using_local_psynet_and_dallinger.html">Using a local copy of PsyNet or Dallinger</a></li></ul><p class="caption">Timeline</p><ul>
+      <li><a href="../writing_a_timeline.html">Writing a timeline</a></li></ul><p class="caption">Pages</p><ul>
+      <li><a href="../writing_pages.html">Writing pages</a></li>
+      <li><a href="../pages/control_gallery.html">Control gallery</a></li>
+      <li><a href="../pages/recording.html">Recording video and audio, and handling uploads</a></li>
+      <li><a href="../pages/event_management.html">Event management</a></li>
+      <li><a href="../pages/theming.html">Theming</a></li>
+      <li><a href="../pages/graphics.html">Graphics</a></li>
+      <li><a href="../pages/custom_front_ends.html">Custom front ends</a></li>
+      <li><a href="../pages/custom_routes.html">Exchanging data with the server</a></li>
+      <li><a href="../pages/unity_integration.html">Unity integration</a></li></ul><p class="caption">Trials</p><ul>
+      <li><a href="../writing_a_trial_maker.html">Writing a static trial maker</a></li>
+      <li><a href="../trials/keeping_a_task_on_one_page.html">Keeping a task on one page</a></li>
+      <li><a href="../writing_a_chain_experiment.html">Writing a chain experiment</a></li>
+      <li><a href="../trials/create_and_rate.html">Create and rate</a></li>
+      <li><a href="../trials/participant_and_trial_failure.html">Handling failed participants and trials</a></li></ul><p class="caption">Stimuli and media</p><ul>
+      <li><a href="../using_stimuli.html">Using stimuli and media</a></li>
+      <li><a href="../stimuli_on_s3.html">Hosting stimuli on S3</a></li>
+      <li><a href="../trials/assets.html">Managing assets</a></li></ul><p class="caption">Participants</p><ul>
+      <li><a href="../participants/consent.html">Consent</a></li>
+      <li><a href="../participants/prescreening_and_questionnaires.html">Pre-screening and questionnaires</a></li>
+      <li><a href="../participants/creating_prescreening_tasks.html">Creating pre-screening tasks</a></li>
+      <li><a href="../participants/payment.html">Payment</a></li>
+      <li><a href="../participants/internationalization.html">Internationalization</a></li></ul><p class="caption">Groups</p><ul>
+      <li><a href="../multiplayer/writing_a_round_based_experiment.html">Writing a round-based experiment</a></li>
+      <li><a href="../multiplayer/chatroom.html">Chatrooms</a></li>
+      <li><a href="../multiplayer/pseudonyms.html">Pseudonyms</a></li>
+      <li><a href="../multiplayer/synchronization.html">Groups and barriers in detail</a></li>
+      <li><a href="../multiplayer/late_slow_and_leaving_players.html">Late, slow and leaving players: case studies</a></li>
+      <li><a href="../multiplayer/live_game_tutorial.html">Building a live game</a></li>
+      <li><a href="../multiplayer/live_games.html">Live games: reference</a></li>
+      <li><a href="../multiplayer/realtime_interaction.html">Real-time interaction</a></li></ul><p class="caption">Database</p><ul>
+      <li><a href="classes_and_sqlalchemy.html">Querying and storing database objects</a></li></ul><p class="caption">Exercises</p><ul>
+      <li><a href="../exercises/timeline.html">Timeline exercise</a></li>
+      <li><a href="../exercises/graphics.html">Graphics exercise</a></li>
+      <li><a href="../exercises/js_synth.html">JSSynth exercises</a></li>
+      <li><a href="../exercises/donation_game.html">Donation game exercise</a></li></ul></li>
+      <li><a href="../../test/index.html">Test</a></li>
+      <li><a href="../../skills/index.html">Agent Skills</a></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../../build.html">Build</a><span aria-hidden="true">/</span><a href="../index.html">Writing code</a></nav>
+  <article class="doc" role="main">
+  <section id="starting-from-a-demo-or-an-existing-experiment">
+<h1>Starting from a demo or an existing experiment<a class="headerlink" href="#starting-from-a-demo-or-an-existing-experiment" title="Link to this heading">¶</a></h1>
+<p>The quickest start is a copy of a demo from the <code class="docutils literal notranslate"><span class="pre">demos</span></code> directory of the
+<a class="reference external" href="https://gitlab.com/PsyNetDev/PsyNet">PsyNet repository</a>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">demos/features</span></code> has focused demos of single building blocks;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">demos/pipelines</span></code> has end-to-end pipelines for common paradigms;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">demos/experiments</span></code> has more complete experiments.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">demos/features/pages</span></code> and <code class="docutils literal notranslate"><span class="pre">demos/features/timeline</span></code> cover the core
+building blocks: info pages, modular pages, prompts, controls, page makers,
+code blocks, conditions and loops. <a class="reference internal" href="../../demos/index.html"><span class="doc">Demos</span></a> describes
+every demo.</p>
+<p>An experiment from elsewhere, such as a published experiment repository, is
+set up the same way.</p>
+<div class="illustration"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200" class="wide" role="img" aria-label="A demo folder is copied, set up, and changed into your own experiment" font-family="Inter, system-ui, sans-serif">
+  <g class="in" style="--i:0">
+    <rect x="40" y="16" width="168" height="112" rx="16" fill="var(--raised, #fff)"/>
+    <path transform="translate(56 32) scale(0.9)" d="M3 0h9l4 4h13a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3Z" fill="var(--line, #c9c9cd)"/>
+    <text x="94" y="50" font-size="12" font-weight="500" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="var(--ink, #1b1b1d)">simple_rating</text>
+    <path transform="translate(58 66) scale(0.5)" d="M3 0h11l8 8v17a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3Z" fill="var(--line, #c9c9cd)"/>
+    <rect x="82" y="71" width="84" height="5" rx="2.5" fill="var(--line, #c9c9cd)"/>
+    <path transform="translate(58 84) scale(0.5)" d="M3 0h11l8 8v17a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3Z" fill="var(--line, #c9c9cd)"/>
+    <rect x="82" y="89" width="60" height="5" rx="2.5" fill="var(--line, #c9c9cd)"/>
+    <path transform="translate(58 102) scale(0.5)" d="M3 0h11l8 8v17a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3Z" fill="var(--line, #c9c9cd)"/>
+    <rect x="82" y="107" width="74" height="5" rx="2.5" fill="var(--line, #c9c9cd)"/>
+  </g>
+  <text x="124" y="158" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink, #1b1b1d)">A demo</text>
+  <text x="124" y="178" font-size="13.5" text-anchor="middle" fill="var(--soft, #626266)">that comes close</text>
+  <path d="M218 72L266 72M260.4 67.8L266 72L260.4 76.2" fill="none" stroke="var(--faint, #8a8a8f)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g class="in" style="--i:1.2">
+    <rect x="276" y="16" width="168" height="112" rx="16" fill="var(--raised, #fff)"/>
+    <path transform="translate(292 32) scale(0.9)" d="M3 0h9l4 4h13a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3Z" fill="#f9b233"/>
+    <text x="330" y="50" font-size="12" font-weight="500" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="var(--ink, #1b1b1d)">chord_ratings</text>
+    <path transform="translate(294 66) scale(0.5)" d="M3 0h11l8 8v17a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3Z" fill="#f9b233"/>
+    <rect x="318" y="71" width="84" height="5" rx="2.5" fill="var(--line, #c9c9cd)"/>
+    <path transform="translate(294 84) scale(0.5)" d="M3 0h11l8 8v17a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3Z" fill="var(--line, #c9c9cd)"/>
+    <rect x="318" y="89" width="60" height="5" rx="2.5" fill="var(--line, #c9c9cd)"/>
+    <path transform="translate(294 102) scale(0.5)" d="M3 0h11l8 8v17a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3Z" fill="var(--line, #c9c9cd)"/>
+    <rect x="318" y="107" width="74" height="5" rx="2.5" fill="var(--line, #c9c9cd)"/>
+  </g>
+  <text x="360" y="158" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink, #1b1b1d)">Your copy</text>
+  <text x="360" y="178" font-size="13.5" text-anchor="middle" fill="var(--soft, #626266)">with its own environment</text>
+  <path d="M454 72L502 72M496.4 67.8L502 72L496.4 76.2" fill="none" stroke="var(--faint, #8a8a8f)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g class="in" style="--i:2.4">
+    <rect x="512" y="16" width="168" height="112" rx="16" fill="var(--raised, #fff)"/>
+    <path transform="translate(528 32) scale(0.9)" d="M3 0h9l4 4h13a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3Z" fill="#009fe3"/>
+    <text x="566" y="50" font-size="12" font-weight="500" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="var(--ink, #1b1b1d)">chord_ratings</text>
+    <path transform="translate(530 66) scale(0.5)" d="M3 0h11l8 8v17a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3Z" fill="#009fe3"/>
+    <rect x="554" y="71" width="84" height="5" rx="2.5" fill="var(--line, #c9c9cd)"/>
+    <path transform="translate(530 84) scale(0.5)" d="M3 0h11l8 8v17a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3Z" fill="#009fe3"/>
+    <rect x="554" y="89" width="60" height="5" rx="2.5" fill="var(--line, #c9c9cd)"/>
+    <path transform="translate(530 102) scale(0.5)" d="M3 0h11l8 8v17a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3Z" fill="#009fe3"/>
+    <rect x="554" y="107" width="74" height="5" rx="2.5" fill="var(--line, #c9c9cd)"/>
+  </g>
+  <text x="596" y="158" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink, #1b1b1d)">Your experiment</text>
+  <text x="596" y="178" font-size="13.5" text-anchor="middle" fill="var(--soft, #626266)">with your stimuli and rules</text>
+  <text x="242" y="56" font-size="13" text-anchor="middle" fill="var(--soft, #626266)">copy</text>
+  <text x="478" y="56" font-size="13" text-anchor="middle" fill="var(--soft, #626266)">edit</text>
+</svg>
+</div><section id="set-up-the-copy">
+<h2>Set up the copy<a class="headerlink" href="#set-up-the-copy" title="Link to this heading">¶</a></h2>
+<p>The tools in <a class="reference internal" href="../../install.html"><span class="doc">Install</span></a> must be installed first.</p>
+<ol class="arabic">
+<li><p>Copy the directory to a location outside your PsyNet checkout, for example
+<code class="docutils literal notranslate"><span class="pre">~/psynet-experiments/chord_ratings</span></code>. The folder name follows the same
+rule as in <a class="reference internal" href="../../quickstart.html"><span class="doc">Quickstart</span></a>: it must not be the name of an existing
+Python module such as <code class="docutils literal notranslate"><span class="pre">code</span></code> or <code class="docutils literal notranslate"><span class="pre">test</span></code>.</p></li>
+<li><p>Open the directory in your IDE and a terminal in it.</p></li>
+<li><p>Install PsyNet into a fresh virtual environment and run <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">setup</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>venv<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.14
+<span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"psynet @ git+https://gitlab.com/PsyNetDev/PsyNet@84fca0b46e54406da2e6231e69725a27e78e6df6"</span>
+psynet<span class="w"> </span>setup
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">pip</span> <span class="pre">install</span></code> line installs the PsyNet version that this
+documentation was built from. To install a different version, see
+<a class="reference internal" href="dependencies.html#choosing-a-psynet-version"><span class="std std-ref">Choose a PsyNet version</span></a>. PsyNet supports Python 3.11 through 3.14
+and recommends Python 3.14.</p>
+</li>
+<li><p>Start the local services and run the experiment:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>services<span class="w"> </span>ensure
+psynet<span class="w"> </span>debug<span class="w"> </span><span class="nb">local</span>
+</pre></div>
+</div>
+</li>
+</ol>
+<p>Demos ship only their authored files and an unpinned <code class="docutils literal notranslate"><span class="pre">psynet</span></code> line in
+<code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code>. <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">setup</span></code> adds the rest:</p>
+<ul class="simple">
+<li><p>it pins the installed PsyNet version in <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code>;</p></li>
+<li><p>it generates <code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code>, or reuses it if it is up to date with
+<code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code>;</p></li>
+<li><p>it adds the boilerplate files described in
+<a class="reference internal" href="experiment_directory.html"><span class="doc">Experiment directory</span></a>;</p></li>
+<li><p>it synchronizes the virtual environment with <code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code>, removing
+packages the experiment does not list, so each experiment needs its own
+<code class="docutils literal notranslate"><span class="pre">.venv</span></code>;</p></li>
+<li><p>it initializes a Git repository if there isn’t one.</p></li>
+</ul>
+<p>Commit the generated <code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code>.</p>
+<p>If your IDE doesn’t pick up the virtual environment, select the Python
+interpreter in <code class="docutils literal notranslate"><span class="pre">.venv</span></code> in its interpreter settings.</p>
+</section>
+<section id="set-up-an-existing-experiment-on-another-computer">
+<h2>Set up an existing experiment on another computer<a class="headerlink" href="#set-up-an-existing-experiment-on-another-computer" title="Link to this heading">¶</a></h2>
+<p>Clone the repository, then run the same four commands as above.
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">setup</span></code> reuses the committed <code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code> and only
+synchronizes the environment. If the experiment pins an older PsyNet version,
+follow <a class="reference internal" href="dependencies.html#dependencies-updating-psynet"><span class="std std-ref">Update PsyNet</span></a>.</p>
+</section>
+<section id="run-demos-without-copying-them">
+<h2>Run demos without copying them<a class="headerlink" href="#run-demos-without-copying-them" title="Link to this heading">¶</a></h2>
+<p>To try several demos before choosing one, clone the PsyNet repository and
+install it in editable mode with the demos’ dependencies:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://gitlab.com/PsyNetDev/PsyNet.git
+<span class="nb">cd</span><span class="w"> </span>PsyNet
+uv<span class="w"> </span>venv<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.14
+<span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s1">'.[dev,demos]'</span>
+</pre></div>
+</div>
+<p>Then start the local services and run a demo from its directory:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>services<span class="w"> </span>ensure
+<span class="nb">cd</span><span class="w"> </span>demos/features/timeline
+psynet<span class="w"> </span>debug<span class="w"> </span><span class="nb">local</span>
+</pre></div>
+</div>
+<p>All demos share this environment. When a demo inside the repository runs,
+PsyNet generates its boilerplate files, which Git ignores, and leaves
+<code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code> unchanged without creating <code class="docutils literal notranslate"><span class="pre">constraints.txt</span></code>. After
+taking a few pages as a participant, open the dashboard’s database tab to see
+the rows stored for you and your trials.</p>
+</section>
+<section id="restore-missing-boilerplate">
+<h2>Restore missing boilerplate<a class="headerlink" href="#restore-missing-boilerplate" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">scripts</span> <span class="pre">scaffold</span></code> recreates missing boilerplate files without
+touching existing ones. <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">scripts</span> <span class="pre">update</span></code> overwrites them with the
+templates from the installed PsyNet version, except <code class="docutils literal notranslate"><span class="pre">config.txt</span></code>,
+<code class="docutils literal notranslate"><span class="pre">README.md</span></code> and <code class="docutils literal notranslate"><span class="pre">deploy.toml</span></code>.</p>
+</section>
+<section id="edit-the-experiment">
+<h2>Edit the experiment<a class="headerlink" href="#edit-the-experiment" title="Link to this heading">¶</a></h2>
+<p>Start with small changes, such as the text of a question. Text changes
+appear when you save the file and refresh the browser. Changes to stimuli or
+assets need a restart: press <kbd class="kbd docutils literal notranslate">Ctrl</kbd>+<kbd class="kbd docutils literal notranslate">C</kbd> in the terminal, then run
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code> again. <a class="reference internal" href="running_and_debugging.html"><span class="doc">Running and debugging locally</span></a>
+covers debug mode in more detail.</p>
+</section>
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="agentic_programming.html" rel="prev"><span>Previous</span><b>Working with a coding agent</b></a><a class="next" href="experiment_directory.html" rel="next"><span>Next</span><b>Experiment directory</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#set-up-the-copy">Set up the copy</a></li>
+<li><a class="reference internal" href="#set-up-an-existing-experiment-on-another-computer">Set up an existing experiment on another computer</a></li>
+<li><a class="reference internal" href="#run-demos-without-copying-them">Run demos without copying them</a></li>
+<li><a class="reference internal" href="#restore-missing-boilerplate">Restore missing boilerplate</a></li>
+<li><a class="reference internal" href="#edit-the-experiment">Edit the experiment</a></li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/code/project/creating_an_experiment.rst">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../../introduction/index.html">About</a>
+    <a href="../../introduction/team.html">Team</a>
+    <a href="../../introduction/citing.html">Cite</a>
+    <a href="../../developer/index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

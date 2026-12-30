@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Updating documentation &#8212; PsyNet documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/demo_carousel.css?v=9d2f2d60" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=501727f4" />
+  
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=eef4a3d2"></script>
+    <script src="../_static/tabs.js?v=3ee01567"></script>
+    <script src="../_static/js/demo_carousel.js?v=30ba205a"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'developer/updating_documentation';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/js/custom.js?v=ca86d9ac"></script>
+    <link rel="icon" href="../_static/psynet.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Translating PsyNet" href="translating_psynet.html" />
+    <link rel="prev" title="SQLAlchemy performance investigation notes" href="sqlalchemy_performance.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">PsyNet documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="index.html">
+    Contributing
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../test/index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting set up</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="additional_developer_installation.html">Setting up a development checkout</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Making changes</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="contributing_a_feature_or_bugfix.html">Contributing a feature/bugfix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="branch_review.html">Branch review in Cursor</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="skills/index.html">Maintainer skills</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="skills/announce-release.html">Announce a release</a></li>
+<li class="toctree-l2"><a class="reference internal" href="skills/branch-review.html">Branch Review</a></li>
+<li class="toctree-l2"><a class="reference internal" href="skills/branch-review-loop.html">Branch review loop</a></li>
+<li class="toctree-l2"><a class="reference internal" href="skills/create-skill.html">Create a skill</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="skills/deployment-test.html">Deployment test</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="skills/deployment-test/references/browser-and-dashboard.html">Browser workflow and dashboard shortcuts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="skills/deployment-test/references/deploy-from-test-branch.html">Deploy test experiments from the test branch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="skills/deployment-test/references/dozzle-log-download.html">Dozzle full log download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="skills/deployment-test/references/log-review-checklist.html">Log review checklist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="skills/deployment-test/references/observe-prolific-completion.html">Observe until Prolific completion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="skills/deployment-test/references/recruiter-variants.html">Prepare recruiter variants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="skills/deployment-test/references/reporting.html">Reporting</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="skills/refactor.html">Refactor</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="skills/release.html">PsyNet release process</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="skills/release/references/major-minor-release.html">Major and minor release path</a></li>
+<li class="toctree-l3"><a class="reference internal" href="skills/release/references/patch-release.html">Patch release path</a></li>
+<li class="toctree-l3"><a class="reference internal" href="skills/release/references/release-candidates.html">Release candidates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="skills/release/references/shared-steps.html">Shared release steps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="skills/release/references/version-reference.html">Version and naming reference</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="skills/update-onto-target.html">Update Onto Target</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="running_tests.html">Running tests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="asv_performance_tests.html">ASV performance tests</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://psynetdev.gitlab.io/PsyNet/benchmarks/">Benchmarks</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">How PsyNet works</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="page_lifecycle.html">Page rendering and lifecycle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="failure_semantics.html">Failure semantics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="synchronization_internals.html">Synchronization internals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="timeline_hold_traces.html">Timeline-hold traces and invariants</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sqlalchemy_performance.html">SQLAlchemy performance investigation notes</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Documentation and translation</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Updating documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_psynet.html">Translating PsyNet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../dashboards/translation.html">Translation dashboard</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Releases</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="making_a_release.html">Making a release</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Extending PsyNet</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="package_static_resources.html">Package-owned static resources</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Contributing</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Updating documentation</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="updating-documentation">
+<h1>Updating documentation<a class="headerlink" href="#updating-documentation" title="Link to this heading">#</a></h1>
+<p>To update PsyNet’s documentation, work from the root of your PsyNet source checkout, e.g.:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">cd ~/PsyNet</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">docs</span></code> directory and its subdirectories contain files in <cite>rst</cite> format which stands for <cite>reStructuredText</cite>. See <a class="reference external" href="https://docutils.sourceforge.io/docs/user/rst/quickstart.html">this primer</a> which introduces the most basic syntax elements of <cite>reStructuredText</cite> documents. For a detailed reference check out the <a class="reference external" href="https://docutils.sourceforge.io/docs/ref/rst/restructuredtext.html">complete technical specification</a>.</p>
+<p>Published page URLs are linked from elsewhere, so when you move, rename, or
+delete a page, add an entry to <code class="docutils literal notranslate"><span class="pre">docs/redirects.json</span></code> mapping the old page
+path to its replacement (both without the <code class="docutils literal notranslate"><span class="pre">.rst</span></code> suffix). The docs build
+warns if a redirect target is missing or an old path still exists.</p>
+<p>Write the PsyNet install step as a line containing only
+<code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">psynet</span></code>. The build replaces each such line with a command
+that installs the PsyNet version the docs were built from:
+<code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;psynet==X.Y.Z&quot;</span></code> when a release tag points at the built
+commit, otherwise an install of that exact commit from GitLab. Other install
+lines, such as ones with extras, are left unchanged. The replacement is
+<code class="docutils literal notranslate"><span class="pre">_pin_install_commands</span></code> in <code class="docutils literal notranslate"><span class="pre">docs/conf.py</span></code>.</p>
+<p>Once you have made changes to one or more <cite>rst</cite> files compile them into <cite>html</cite> files by executing:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">psynet dev docs make</span>
+</pre></div>
+</div>
+<p>This uses a serial Sphinx build by default to keep generated HTML deterministic. To speed up local preview builds, pass <code class="docutils literal notranslate"><span class="pre">--jobs</span> <span class="pre">auto</span></code>.</p>
+<p>For an automatically rebuilding local preview, run:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">psynet dev docs make --live-preview</span>
+</pre></div>
+</div>
+<p>This serves the HTML documentation with <code class="docutils literal notranslate"><span class="pre">sphinx-autobuild</span></code> and opens it in your browser. By default it uses port <code class="docutils literal notranslate"><span class="pre">8000</span></code>; pass <code class="docutils literal notranslate"><span class="pre">--port</span></code> to use a different port.</p>
+<p>Adding or deleting files additionally requires a clean build for the links in the menu to be updated accordingly:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">psynet dev docs make --clean</span>
+</pre></div>
+</div>
+<p>To open the generated documentation in your browser after a successful build, run:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">psynet dev docs make --open</span>
+</pre></div>
+</div>
+<p>CI runs a strict HTML build and then a link check in one job on every merge
+request. Before submitting documentation changes, run the same commands locally.
+Treat Sphinx warnings as errors with:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">psynet dev docs make --strict</span>
+</pre></div>
+</div>
+<p>To check documentation links, run:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">psynet dev docs linkcheck</span>
+</pre></div>
+</div>
+<p>This is a wrapper around Sphinx’s <code class="docutils literal notranslate"><span class="pre">linkcheck</span></code> builder — the same target as
+<code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">dev</span> <span class="pre">docs</span> <span class="pre">make</span> <span class="pre">linkcheck</span></code>.
+Sphinx fetches the URLs in the documentation and reports the ones that fail.
+The PsyNet command shows progress during that run, then reprints the failures
+grouped by category (for example 404s, missing anchors, SSL errors, and
+connection errors).</p>
+<p>Only internal links, missing anchors, and pages not found (404 or 410) make
+the command fail, because those mean the documentation itself needs fixing.
+Other failures, such as 403s, timeouts, and SSL or connection errors, usually
+come from the remote site or the network, so they are reported without
+failing. Pass <code class="docutils literal notranslate"><span class="pre">--strict</span></code> to fail on every broken link.</p>
+<p>Checks against external sites are unreliable in CI. The <code class="docutils literal notranslate"><span class="pre">docs</span></code> job fetches
+every external link in every merge request pipeline, so the same sites
+receive requests from GitLab’s shared runners many times a day. Some sites
+rate-limit or block that traffic and answer with 403s or dropped
+connections, and runners sometimes lose network access to a host for a
+while. A link that works in a browser can therefore fail in CI, and such a
+failure would block a merge request that has nothing to do with the link.</p>
+<p>The strict check still matters, because a link that is blocked or
+unreachable for weeks may have moved or gone for good. It therefore runs
+once a week rather than on every pipeline. Running it rarely keeps the
+request volume low, and a failure that persists across weekly runs is
+worth investigating. Because it runs on a schedule, its failures don’t block
+anyone’s merge request. When the weekly job fails, open the link in a
+browser. If it works there but keeps failing in CI, add it to
+<code class="docutils literal notranslate"><span class="pre">linkcheck_ignore</span></code> in <code class="docutils literal notranslate"><span class="pre">docs/conf.py</span></code>. Otherwise, update or remove it.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">docs_linkcheck_strict</span></code> CI job runs the strict check on <code class="docutils literal notranslate"><span class="pre">master</span></code>. It
+runs only in pipelines from a weekly GitLab pipeline schedule (<em>Build &gt;
+Pipeline schedules</em>) on <code class="docutils literal notranslate"><span class="pre">master</span></code> that sets the variable <code class="docutils literal notranslate"><span class="pre">WEEKLY_LINKCHECK</span></code>
+to <code class="docutils literal notranslate"><span class="pre">1</span></code>, for example with the cron expression <code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">3</span> <span class="pre">*</span> <span class="pre">*</span> <span class="pre">1</span></code>. Those pipelines
+run no other jobs. Don’t also set <code class="docutils literal notranslate"><span class="pre">NIGHTLY_BENCHMARKS</span></code> on that schedule. As
+with the nightly benchmark schedule, the schedule’s owner needs the
+Maintainer role to run pipelines on <code class="docutils literal notranslate"><span class="pre">master</span></code>.</p>
+<p>The command deletes <code class="docutils literal notranslate"><span class="pre">docs/_build</span></code> first by default. For faster local reruns, pass
+<code class="docutils literal notranslate"><span class="pre">--no-clean</span></code>. Extra Sphinx flags can be passed with <code class="docutils literal notranslate"><span class="pre">--sphinx-option</span></code>.</p>
+<p>Link internal pages with Sphinx roles such as <code class="docutils literal notranslate"><span class="pre">:doc:</span></code> or <code class="docutils literal notranslate"><span class="pre">:ref:</span></code>, not raw
+<code class="docutils literal notranslate"><span class="pre">.html</span></code> paths. The published HTML site can resolve a relative path such as
+<code class="docutils literal notranslate"><span class="pre">../tutorials/setting_up_slack.html</span></code>, but linkcheck looks for that <code class="docutils literal notranslate"><span class="pre">.html</span></code>
+file next to the <code class="docutils literal notranslate"><span class="pre">.rst</span></code> source and reports it as broken.</p>
+<section id="writing-pages">
+<h2>Writing pages<a class="headerlink" href="#writing-pages" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>If a page has an introduction, make it a complete sentence. Write “This
+section covers the timeline and trials”, not “The timeline and trials”.</p></li>
+<li><p>Leave out introductions that only describe what the reader can already
+see, such as “Each card below describes…”. Start with the content.</p></li>
+<li><p>Keep contributor instructions off public-facing pages. They belong on
+developer pages such as this one.</p></li>
+<li><p>State facts directly. Describe what something is, what it contains and how
+to use it, without framing sentences (“An experiment can run without
+errors and still…”), rhetorical questions or slogans.</p></li>
+<li><p>Don’t write navigation as prose, such as “See X for this, Y for that, and
+Z to try it yourself”. Order pages so that the sidebar and the <em>Next</em> link
+lead to the natural next page, and link inline only where a reader needs
+that page at that point.</p></li>
+<li><p>Put details that only apply inside a lab with shared accounts, servers or
+conventions in a <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">lab-note::</span></code> box. It renders with the title “In a lab”
+so other readers can skip it.</p></li>
+</ul>
+</section>
+<section id="research-papers">
+<h2>Research papers<a class="headerlink" href="#research-papers" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../introduction/research.html"><span class="doc">Research using PsyNet</span></a> is generated from
+<code class="docutils literal notranslate"><span class="pre">docs/introduction/research.bib</span></code>. To add a paper, paste its BibTeX entry into
+that file and list the matching techniques in its <code class="docutils literal notranslate"><span class="pre">keywords</span></code> field, for
+example <code class="docutils literal notranslate"><span class="pre">keywords</span> <span class="pre">=</span> <span class="pre">{chains,</span> <span class="pre">recording}</span></code>. The allowed tags are the keys of
+<code class="docutils literal notranslate"><span class="pre">TECHNIQUES</span></code> in <code class="docutils literal notranslate"><span class="pre">docs/_ext/research_list.py</span></code>; the build warns about
+entries with missing or unknown tags. Techniques without papers are left off
+the page. Gallery cards that mention papers use
+<code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">example-publications::</span> <span class="pre">&lt;tag&gt;</span></code>, which lists each paper as an author–year
+link to its URL or DOI.</p>
+</section>
+<section id="gallery-screenshots">
+<h2>Gallery screenshots<a class="headerlink" href="#gallery-screenshots" title="Link to this heading">#</a></h2>
+<p>The demo carousels on <a class="reference internal" href="../introduction/applications.html"><span class="doc">What’s PsyNet for?</span></a> show phone-sized
+screenshots from <code class="docutils literal notranslate"><span class="pre">docs/_static/images/gallery/</span></code>. Each carousel lists demo
+paths, and a demo without a screenshot shows a placeholder. Hover captions
+come from <code class="docutils literal notranslate"><span class="pre">CAPTIONS</span></code> in <code class="docutils literal notranslate"><span class="pre">docs/_ext/demo_carousel.py</span></code>. To add or refresh
+screenshots, add a step for the demo to
+<code class="docutils literal notranslate"><span class="pre">docs/scripts/gallery_screenshots/gallery.spec.js</span></code>, add a caption, and run:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">npx playwright test -c docs/scripts/gallery_screenshots --grep &lt;demo&gt;</span>
+</pre></div>
+</div>
+<p>The script launches each demo with <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">debug</span> <span class="pre">local</span></code>, so a demo that no
+longer displays well on a phone shows up in its screenshot.</p>
+</section>
+<section id="concept-pages-and-code-pages">
+<h2>Concept pages and code pages<a class="headerlink" href="#concept-pages-and-code-pages" title="Link to this heading">#</a></h2>
+<p>The documentation separates concepts from code. <a class="reference internal" href="../design/index.html"><span class="doc">Designing experiments</span></a>
+explains ideas without Python code, for someone specifying an experiment or
+reviewing an implementation. <a class="reference internal" href="../code/index.html"><span class="doc">Writing code</span></a> shows how those ideas are
+written in <code class="docutils literal notranslate"><span class="pre">experiment.py</span></code>. <a class="reference internal" href="../test/index.html"><span class="doc">Testing experiments</span></a>, <a class="reference internal" href="../deploy/index.html"><span class="doc">Deploying experiments</span></a> and
+<a class="reference internal" href="../data/index.html"><span class="doc">Data</span></a> are task-oriented: they lead with commands and use short
+Python snippets only where the task needs them, such as bot hooks, recruiter
+settings or <code class="docutils literal notranslate"><span class="pre">get_basic_data</span></code>. When a concept page has a code
+counterpart, give both pages the same section headings so readers can move
+between them, and end the concept page with a <code class="docutils literal notranslate"><span class="pre">seealso</span></code> link to its code
+page.</p>
+<p>The documentation describes what PsyNet provides and how it works.
+Recommended workflows and research methodology built on PsyNet, such as
+adaptive designs and design simulation, belong in the Agent Skills under
+<code class="docutils literal notranslate"><span class="pre">.cursor/skills/experiment/</span></code>, which are published in the Agent Skills section of
+this site. Skills are read by people as well as agents, so write them with
+clear steps and checklists and explain what a person needs to know. When a
+skill relies on a PsyNet fact, such as a hook, a command or an audit file,
+document the fact here and link to it from the skill; when a docs page
+mentions a workflow, link to the skill rather than repeating it.</p>
+<p>On concept pages:</p>
+<ul class="simple">
+<li><p>Write so the page reads completely without code. Use at most a tiny
+illustrative snippet.</p></li>
+<li><p>Use bold for key terms, not API links. Links to the API reference belong on
+the code page.</p></li>
+<li><p>Describe what experimenters decide and what PsyNet does for them. Leave out
+automatic behavior the reader never acts on, and describe the usual path
+first. For example, most participants who leave early do so because PsyNet
+fails them after a screening task or performance check, not because the
+experimenter placed an end page.</p></li>
+<li><p>Do not assume participants are paid. Write “if the experiment pays
+participants” or “where relevant”.</p></li>
+<li><p>Where there are checks a reviewer might not think of, end with a “What to
+check when reviewing” list. Leave it out if every item would be obvious.</p></li>
+</ul>
+<p>On code pages:</p>
+<ul class="simple">
+<li><p>Link each class and function to the API reference with <code class="docutils literal notranslate"><span class="pre">:class:</span></code>,
+<code class="docutils literal notranslate"><span class="pre">:func:</span></code>, or <code class="docutils literal notranslate"><span class="pre">:meth:</span></code>.</p></li>
+<li><p>Take worked examples from tested demos with <code class="docutils literal notranslate"><span class="pre">literalinclude</span></code> (preferably
+<code class="docutils literal notranslate"><span class="pre">:pyobject:</span></code>) rather than pasting them, so they cannot drift from the code.</p></li>
+<li><p>Keep other snippets short, and check argument names and signatures against
+the source.</p></li>
+</ul>
+<p>The generated HTML from <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">dev</span> <span class="pre">docs</span> <span class="pre">make</span></code> is written to
+<code class="docutils literal notranslate"><span class="pre">docs/_build/html/index.html</span></code>.</p>
+<p>On completion of updating the documentation commit the corresponding <cite>rst</cite> files only. The compiled <cite>html</cite> files in the <code class="docutils literal notranslate"><span class="pre">_build</span></code> directory should be left ignored by Git.</p>
+<p>Ideas and small follow-ups for later go in
+<a class="reference external" href="https://gitlab.com/PsyNetDev/PsyNet/-/issues">GitLab issues</a>.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="sqlalchemy_performance.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">SQLAlchemy performance investigation notes</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="translating_psynet.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Translating PsyNet</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#writing-pages">Writing pages</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#research-papers">Research papers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gallery-screenshots">Gallery screenshots</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#concept-pages-and-code-pages">Concept pages and code pages</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/developer/updating_documentation.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitLab
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

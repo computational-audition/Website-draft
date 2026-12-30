@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Audit reference &#8212; PsyNet documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/demo_carousel.css?v=9d2f2d60" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=501727f4" />
+  
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=eef4a3d2"></script>
+    <script src="../_static/tabs.js?v=3ee01567"></script>
+    <script src="../_static/js/demo_carousel.js?v=30ba205a"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'test/audit_reference';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '_static/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/js/custom.js?v=ca86d9ac"></script>
+    <link rel="icon" href="../_static/psynet.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Deploying experiments" href="../deploy/index.html" />
+    <link rel="prev" title="Audits" href="audits.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">PsyNet documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../introduction/index.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../install.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickstart.html">
+    Quickstart
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../design/index.html">
+    Design
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Test
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../deploy/index.html">
+    Deploy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../data/index.html">
+    Data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../code/index.html">
+    Code
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../demos/index.html">
+    Demos
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../skills/index.html">
+    Agent Skills
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whats_new/index.html">
+    What’s new
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer/index.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://gitlab.com/PsyNetDev/PsyNet/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="backend.html">Testing back-end logic</a></li>
+<li class="toctree-l1"><a class="reference internal" href="frontend.html">Testing front-end logic</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scalability.html">Testing scalability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sqlalchemy_profiling.html">SQLAlchemy profiling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audits.html">Audits</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Audit reference</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Testing experiments</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Audit reference</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="audit-reference">
+<h1>Audit reference<a class="headerlink" href="#audit-reference" title="Link to this heading">#</a></h1>
+<p>An <strong>experiment audit</strong> is a portable <code class="docutils literal notranslate"><span class="pre">audit/</span></code> folder that packages evidence
+that an experiment was implemented and validated. It records artifacts, checks,
+and blockers for human inspection, then renders a static HTML site.</p>
+<p>The audit CLI can run participant simulations and local performance tests,
+write their canonical evidence into the packet, and update <code class="docutils literal notranslate"><span class="pre">audit.json</span></code>.
+Other evidence is collected separately and marked present once ready.</p>
+<p><strong>Default layout:</strong> run the CLI from the experiment directory. The audit always
+lives at <code class="docutils literal notranslate"><span class="pre">./audit/</span></code>. Experiment source is that experiment directory (the parent
+of <code class="docutils literal notranslate"><span class="pre">audit/</span></code>). If <code class="docutils literal notranslate"><span class="pre">experiment.py</span></code> is in a subdirectory, set
+<code class="docutils literal notranslate"><span class="pre">experiment.entry_point</span></code>. Commands take no packet path and no
+<code class="docutils literal notranslate"><span class="pre">--experiment</span></code> option. <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">audit</span> <span class="pre">simulate</span></code> writes the simulated export
+directly into this experiment’s <code class="docutils literal notranslate"><span class="pre">./audit/</span></code>; pass <code class="docutils literal notranslate"><span class="pre">--n-bots</span> <span class="pre">N</span></code> to override
+<code class="docutils literal notranslate"><span class="pre">Experiment.test_n_bots</span></code> for that run. Running from a directory named
+<code class="docutils literal notranslate"><span class="pre">audit</span></code> is an error.</p>
+<p>Audit support ships with PsyNet but requires the full experiment runtime
+(<code class="docutils literal notranslate"><span class="pre">psynet[experiment]</span></code>), including Dallinger and the audit HTML render
+dependencies. Participant video validation also requires <code class="docutils literal notranslate"><span class="pre">ffprobe</span></code> from
+<code class="docutils literal notranslate"><span class="pre">ffmpeg</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>psynet<span class="w"> </span>audit<span class="w"> </span>init
+psynet<span class="w"> </span>audit<span class="w"> </span>simulate
+psynet<span class="w"> </span>audit<span class="w"> </span>performance-test
+psynet<span class="w"> </span>audit<span class="w"> </span>validate
+psynet<span class="w"> </span>audit<span class="w"> </span>mark-present<span class="w"> </span>&lt;artifact_id&gt;
+psynet<span class="w"> </span>audit<span class="w"> </span>render
+psynet<span class="w"> </span>audit<span class="w"> </span>serve
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">init</span></code> creates a starter <code class="docutils literal notranslate"><span class="pre">audit/</span></code> directory whose required-but-missing
+artifacts are covered by starter blockers. Validate can pass on this sparse
+starter; that means the packet is coherent, not that the experiment is ready.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">validate</span></code> checks the manifest structure, required artifact files, blocker
+coverage, video limits, and notebook JSON readiness. It reports how many
+blockers are still recorded and that readiness may still be incomplete.
+Executed notebooks may be up to 10 MB, accommodating embedded figures while
+keeping packet validation bounded.
+Warnings (non-fatal) include a participant video whose audio track is
+silent (peaks below -60 dBFS), a still-placeholder <code class="docutils literal notranslate"><span class="pre">implementation.summary</span></code>
+and <code class="docutils literal notranslate"><span class="pre">TIMELINE.md</span></code> lines that look like entries but were ignored because the
+actor tag was not one of <code class="docutils literal notranslate"><span class="pre">agent-start</span></code>, <code class="docutils literal notranslate"><span class="pre">agent</span></code>, <code class="docutils literal notranslate"><span class="pre">agent-stop</span></code>,
+<code class="docutils literal notranslate"><span class="pre">manual</span></code>, or <code class="docutils literal notranslate"><span class="pre">system</span></code>. The starter TODO summary is omitted from the
+rendered page title until rewritten.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mark-present</span></code> sets an artifact to <code class="docutils literal notranslate"><span class="pre">present</span></code>, verifies the file or
+non-empty directory exists and passes the same video/notebook checks as
+<code class="docutils literal notranslate"><span class="pre">validate</span></code>, removes matching
+blockers, and updates <code class="docutils literal notranslate"><span class="pre">updated_at</span></code>. Use this after you add a real file
+instead of hand-editing status fields.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">render</span></code> validates first, then builds a self-contained static site under
+<code class="docutils literal notranslate"><span class="pre">audit/site/</span></code>. Pass <code class="docutils literal notranslate"><span class="pre">--allow-invalid</span></code> only when you need to preview a
+broken manifest. Text previews are truncated after 100 KB. Rendered notebook
+previews have a separate 10 MB allowance for embedded figures and other rich
+output. The page header shows the experiment’s short Git commit, with
+<code class="docutils literal notranslate"><span class="pre">-dirty</span></code> when files outside <code class="docutils literal notranslate"><span class="pre">audit/</span></code> have uncommitted changes. Set
+<code class="docutils literal notranslate"><span class="pre">experiment.git_commit</span></code> in <code class="docutils literal notranslate"><span class="pre">audit.json</span></code> to show a fixed value instead,
+for example when rendering outside the experiment’s Git repository.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">serve</span></code> hosts that static site over HTTP (default <code class="docutils literal notranslate"><span class="pre">http://127.0.0.1:8765/</span></code>).
+Pass <code class="docutils literal notranslate"><span class="pre">--render</span></code> to rebuild first. It does not create a public tunnel.
+Binding to a non-localhost host (for example <code class="docutils literal notranslate"><span class="pre">--host</span> <span class="pre">0.0.0.0</span></code>) exposes the
+rendered audit, including any data exports and executable notebook HTML, to
+the network without authentication.</p></li>
+</ul>
+<p>Rendered Markdown and notebook Markdown outputs support MathJax equations.
+Use <code class="docutils literal notranslate"><span class="pre">$...$</span></code> or <code class="docutils literal notranslate"><span class="pre">\(...\)</span></code> for inline mathematics and <code class="docutils literal notranslate"><span class="pre">$$...$$</span></code> or
+<code class="docutils literal notranslate"><span class="pre">\[...\]</span></code> for display mathematics. The renderer packages MathJax with the
+audit site, so equations work offline. Escape a literal currency symbol as
+<code class="docutils literal notranslate"><span class="pre">\$</span></code> when another dollar sign occurs later in the same block.</p>
+<section id="status-conventions">
+<h2>Status conventions<a class="headerlink" href="#status-conventions" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Required artifacts that are not ready should use <code class="docutils literal notranslate"><span class="pre">status:</span> <span class="pre">&quot;blocked&quot;</span></code> plus a
+matching blocker (<code class="docutils literal notranslate"><span class="pre">reason</span></code> + <code class="docutils literal notranslate"><span class="pre">next_step</span></code>).</p></li>
+<li><p>Optional artifacts may use <code class="docutils literal notranslate"><span class="pre">status:</span> <span class="pre">&quot;missing&quot;</span></code> without a blocker.</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">present</span></code> only when the file exists and is ready to inspect.</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">not_applicable</span></code> when the experiment design makes the artifact
+unnecessary.</p></li>
+</ul>
+</section>
+<section id="checks-and-blockers">
+<h2>Checks and blockers<a class="headerlink" href="#checks-and-blockers" title="Link to this heading">#</a></h2>
+<p>There is no command for adding checks or blockers; edit <code class="docutils literal notranslate"><span class="pre">audit.json</span></code>. Each
+entry in <code class="docutils literal notranslate"><span class="pre">checks</span></code> records one validation step:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"participant_walk"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Playwright participant walk"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pass"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"npx playwright test tests/participant-flow.spec.js"</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">id</span></code> (lowercase words joined by underscores), <code class="docutils literal notranslate"><span class="pre">title</span></code> and <code class="docutils literal notranslate"><span class="pre">status</span></code> are
+required. <code class="docutils literal notranslate"><span class="pre">status</span></code> is <code class="docutils literal notranslate"><span class="pre">pass</span></code>, <code class="docutils literal notranslate"><span class="pre">fail</span></code>, <code class="docutils literal notranslate"><span class="pre">warning</span></code> or <code class="docutils literal notranslate"><span class="pre">not_run</span></code>. The
+Checks panel shows the status, the title and the optional <code class="docutils literal notranslate"><span class="pre">command</span></code>; other
+fields are allowed but not shown.</p>
+<p>Each entry in <code class="docutils literal notranslate"><span class="pre">blockers</span></code> needs <code class="docutils literal notranslate"><span class="pre">artifact_id</span></code> (an artifact declared in
+<code class="docutils literal notranslate"><span class="pre">artifacts</span></code>), <code class="docutils literal notranslate"><span class="pre">severity</span></code>, <code class="docutils literal notranslate"><span class="pre">reason</span></code> and <code class="docutils literal notranslate"><span class="pre">next_step</span></code>. Use <code class="docutils literal notranslate"><span class="pre">&quot;severity&quot;:</span>
+<span class="pre">&quot;error&quot;</span></code> when the evidence is missing or unusable; starter blockers use it.
+Use <code class="docutils literal notranslate"><span class="pre">&quot;warning&quot;</span></code> for a limitation of evidence that is still worth
+inspecting, such as a participant video without audio when audio capture
+failed. Validation treats both
+severities the same. <code class="docutils literal notranslate"><span class="pre">mark-present</span></code> removes an artifact’s blockers, so add
+a warning after marking the artifact present.</p>
+</section>
+<section id="bundle-layout">
+<h2>Bundle layout<a class="headerlink" href="#bundle-layout" title="Link to this heading">#</a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>my_experiment/
+  experiment.py
+  audit/
+    audit.json
+    PROMPT.md
+    PLAN.md
+    TIMELINE.md
+    REPORT.md
+    artifacts/
+    logs/
+    simulate/
+      analysis/
+        analysis.ipynb
+        simulated_export/
+      design/      # optional design simulation
+        simulation.ipynb
+        run.json
+        results.csv
+    site/          # generated by render; usually not committed
+</pre></div>
+</div>
+<p>Stock <code class="docutils literal notranslate"><span class="pre">deploy.toml</span></code> excludes the whole <code class="docutils literal notranslate"><span class="pre">audit/</span></code> tree from debug staging
+and remote deployment packages. Keep participant-facing code beside
+<code class="docutils literal notranslate"><span class="pre">experiment.py</span></code>. Design-simulation scripts under <code class="docutils literal notranslate"><span class="pre">audit/</span></code> run locally.</p>
+<p><code class="docutils literal notranslate"><span class="pre">audit.json</span></code> is the machine-readable manifest. Markdown section files provide
+audit context. Incomplete required artifacts must be represented by blockers
+rather than hidden by rendering.</p>
+</section>
+<section id="power-analysis">
+<span id="audit-design-simulation"></span><h2>Power analysis<a class="headerlink" href="#power-analysis" title="Link to this heading">#</a></h2>
+<p>A design simulation runs the planned experiment many times on simulated
+participants, outside PsyNet, to choose the numbers of participants, stimuli
+and trials. PsyNet has no command that runs it; the experiment’s own script
+does, and PsyNet only displays the results. <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">audit</span> <span class="pre">simulate</span></code> is a
+different step: it runs the experiment’s bots with <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">test</span> <span class="pre">local</span></code> and
+saves their export under <code class="docutils literal notranslate"><span class="pre">simulate/analysis/simulated_export/</span></code>, marked
+present, for the analysis notebook.</p>
+<p><code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">audit</span> <span class="pre">init</span></code> creates <code class="docutils literal notranslate"><span class="pre">simulate/design/</span></code> and declares three optional
+artifacts there, all with status <code class="docutils literal notranslate"><span class="pre">missing</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">simulation_notebook</span></code>: <code class="docutils literal notranslate"><span class="pre">simulation.ipynb</span></code>, the executed report;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">simulation_run</span></code>: <code class="docutils literal notranslate"><span class="pre">run.json</span></code>, the run’s provenance;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">simulation_results</span></code>: <code class="docutils literal notranslate"><span class="pre">results.csv</span></code>, the per-scenario results the
+notebook reads.</p></li>
+</ul>
+<p>Leave them <code class="docutils literal notranslate"><span class="pre">missing</span></code> when there is no design simulation. Once the files
+exist, mark each one present with <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">audit</span> <span class="pre">mark-present</span></code>, which also
+checks that the notebook is valid. The Power analysis section, which follows
+the Plan, then shows a
+summary of <code class="docutils literal notranslate"><span class="pre">run.json</span></code> (its <code class="docutils literal notranslate"><span class="pre">method</span></code>, <code class="docutils literal notranslate"><span class="pre">command</span></code>, <code class="docutils literal notranslate"><span class="pre">replicates</span></code>,
+<code class="docutils literal notranslate"><span class="pre">result_row_count</span></code>, <code class="docutils literal notranslate"><span class="pre">created_at</span></code> and <code class="docutils literal notranslate"><span class="pre">note</span></code> fields, when present), the
+notebook’s saved outputs, and the other files in the directory. The notebook
+is not re-executed, so execute it before adding it. The
+<a class="reference internal" href="../skills/power-analysis.html"><span class="doc">Power analysis</span></a> skill describes a recommended way to produce
+these files.</p>
+</section>
+<section id="rendered-sections">
+<h2>Rendered sections<a class="headerlink" href="#rendered-sections" title="Link to this heading">#</a></h2>
+<p>The rendered site starts with an audit completeness summary, followed by the
+sections listed in <code class="docutils literal notranslate"><span class="pre">audit.json</span></code> (see <a class="reference internal" href="audits.html"><span class="doc">Audits</span></a> for the starter
+sections). Each section’s <code class="docutils literal notranslate"><span class="pre">kind</span></code> selects one panel:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">screenshots</span></code>, <code class="docutils literal notranslate"><span class="pre">participant_video</span></code>, <code class="docutils literal notranslate"><span class="pre">monitor</span></code>, <code class="docutils literal notranslate"><span class="pre">performance</span></code>,
+<code class="docutils literal notranslate"><span class="pre">data</span></code>, <code class="docutils literal notranslate"><span class="pre">simulation</span></code>, and <code class="docutils literal notranslate"><span class="pre">analysis</span></code> each render their corresponding
+evidence;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">simulation</span></code> is optional: it renders
+<code class="docutils literal notranslate"><span class="pre">simulate/design/simulation.ipynb</span></code> and its run provenance. The notebook
+contains a Power analysis section and may contain an Adaptive procedure
+section;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">analysis</span></code> renders <code class="docutils literal notranslate"><span class="pre">simulate/analysis/analysis.ipynb</span></code> and lists files in
+the adjacent <code class="docutils literal notranslate"><span class="pre">simulated_export/</span></code> directory;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">source</span></code> renders <code class="docutils literal notranslate"><span class="pre">experiment.py</span></code> (or <code class="docutils literal notranslate"><span class="pre">experiment.entry_point</span></code> when
+configured) from the experiment directory as Python source, followed by the
+experiment’s other Python modules, such as a <code class="docutils literal notranslate"><span class="pre">response_model/</span></code> package.
+Only modules that the experiment’s <code class="docutils literal notranslate"><span class="pre">deploy.toml</span></code> deploys are listed, so
+files in excluded folders such as <code class="docutils literal notranslate"><span class="pre">local_only/</span></code> or <code class="docutils literal notranslate"><span class="pre">develop/</span></code> stay out of
+published audits; without a <code class="docutils literal notranslate"><span class="pre">deploy.toml</span></code>, PsyNet’s stock <code class="docutils literal notranslate"><span class="pre">deploy.toml</span></code>
+rules are applied. Hidden folders, virtual environments (folders with
+<code class="docutils literal notranslate"><span class="pre">pyvenv.cfg</span></code>), <code class="docutils literal notranslate"><span class="pre">audit/</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/</span></code>, <code class="docutils literal notranslate"><span class="pre">static/</span></code>, <code class="docutils literal notranslate"><span class="pre">test.py</span></code> and empty
+<code class="docutils literal notranslate"><span class="pre">__init__.py</span></code> files are also left out. The panel shows at most 30 extra
+modules and says how many more were omitted;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">files</span></code> lists the remaining artifacts; data exports are not repeated here
+because they have their own download panel;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">evidence</span></code> renders every evidence subsection in a single panel;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">checks</span></code> panels are omitted when no checks are recorded.</p></li>
+</ul>
+<p>The <code class="docutils literal notranslate"><span class="pre">screenshots</span></code> panel shows the images under <code class="docutils literal notranslate"><span class="pre">artifacts/screenshots/</span></code>.
+Their captions come from the optional <code class="docutils literal notranslate"><span class="pre">artifacts/screenshots/manifest.json</span></code>,
+whose keys are paths relative to <code class="docutils literal notranslate"><span class="pre">artifacts/</span></code> (a leading <code class="docutils literal notranslate"><span class="pre">artifacts/</span></code> is
+also accepted):</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"captions"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"screenshots/01-consent.png"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Consent page."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"screenshots/02-rating-trial.png"</span><span class="p">:</span><span class="w"> </span><span class="s2">"First rating trial."</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>A screenshot without a matching key is captioned with its file name, so a key
+such as <code class="docutils literal notranslate"><span class="pre">&quot;01-consent.png&quot;</span></code> is ignored.</p>
+</section>
+<section id="profiles-and-extensions">
+<h2>Profiles and extensions<a class="headerlink" href="#profiles-and-extensions" title="Link to this heading">#</a></h2>
+<p>Manifests may declare:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"profile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"psynet.core"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"extensions"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">profile</span></code> defaults to <code class="docutils literal notranslate"><span class="pre">psynet.core</span></code> when omitted.</p></li>
+<li><p>The starter packet includes a <code class="docutils literal notranslate"><span class="pre">plan</span></code> section pointing at <code class="docutils literal notranslate"><span class="pre">PLAN.md</span></code>. That
+section is <strong>recommended</strong> for agent-led implementation audits but <strong>optional</strong>
+for retrospective audits created after the experiment is already built. Remove
+the section, hide it with <code class="docutils literal notranslate"><span class="pre">&quot;display&quot;:</span> <span class="pre">false</span></code>, or leave the starter placeholder.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">extensions</span></code> is a list of opaque extension ids (for example
+<code class="docutils literal notranslate"><span class="pre">psynetskills.challenge</span></code>). Extensions add more <code class="docutils literal notranslate"><span class="pre">sections</span></code> rows that still
+use <strong>core</strong> section kinds (<code class="docutils literal notranslate"><span class="pre">markdown</span></code>, <code class="docutils literal notranslate"><span class="pre">files</span></code>, <code class="docutils literal notranslate"><span class="pre">json</span></code>, and so on).</p></li>
+<li><p>Core <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">audit</span> <span class="pre">validate</span></code> / <code class="docutils literal notranslate"><span class="pre">render</span></code> ignore unknown extension ids.
+Documented external ids such as <code class="docutils literal notranslate"><span class="pre">psynetskills.challenge</span></code> are silent;
+other unknown ids may print a warning. Unknown section <strong>kinds</strong> remain a
+validation error.</p></li>
+<li><p>PsyNet does not load extension code. External tools such as PsyNetSkills
+read the declared extension ids and apply their own rendering on top.</p></li>
+</ul>
+</section>
+<section id="worked-example-record-a-log">
+<h2>Worked example: record a log<a class="headerlink" href="#worked-example-record-a-log" title="Link to this heading">#</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>my_experiment
+psynet<span class="w"> </span>audit<span class="w"> </span>init
+<span class="nb">printf</span><span class="w"> </span><span class="s1">'local test ok\\n'</span><span class="w"> </span>&gt;<span class="w"> </span>audit/logs/local-test.log
+<span class="c1"># add a log artifact to audit.json (or extend an existing one), then:</span>
+psynet<span class="w"> </span>audit<span class="w"> </span>mark-present<span class="w"> </span>my_log<span class="w"> </span>--path<span class="w"> </span>logs/local-test.log
+psynet<span class="w"> </span>audit<span class="w"> </span>validate
+psynet<span class="w"> </span>audit<span class="w"> </span>render
+</pre></div>
+</div>
+</section>
+<section id="python-api">
+<h2>Python API<a class="headerlink" href="#python-api" title="Link to this heading">#</a></h2>
+<p>Shared helpers live under <code class="xref py py-mod docutils literal notranslate"><span class="pre">psynet.audit</span></code> (model classification, HTML
+rendering, and artifact publication). Publishing monitor snapshots copies
+static assets from the installed Dallinger package
+(<code class="docutils literal notranslate"><span class="pre">dallinger/frontend/static</span></code>).</p>
+<p>The rendered site treats the experiment’s notebooks, Markdown reports, and the
+PsyNet audit templates as trusted author content. Notebook HTML and SVG outputs
+are included as produced, including any scripts they contain, so opening an
+audit in a browser runs that content with the viewer’s privileges. Markdown
+files are parsed as Markdown and do not interpret raw HTML. Credential
+redaction for published logs and snapshots is separate from that rendering.
+Do not bind <code class="docutils literal notranslate"><span class="pre">psynet</span> <span class="pre">audit</span> <span class="pre">serve</span></code> beyond localhost unless every viewer is
+trusted with that notebook content.</p>
+</section>
+<section id="monitor-snapshots">
+<h2>Monitor snapshots<a class="headerlink" href="#monitor-snapshots" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">monitor.html</span></code> snapshots are rewritten for static viewing and their
+<code class="docutils literal notranslate"><span class="pre">/static/...</span></code> assets are copied from the installed Dallinger frontend. PsyNet
+does not vendor a second copy of those files.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="audits.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Audits</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../deploy/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Deploying experiments</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#status-conventions">Status conventions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checks-and-blockers">Checks and blockers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bundle-layout">Bundle layout</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#power-analysis">Power analysis</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rendered-sections">Rendered sections</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#profiles-and-extensions">Profiles and extensions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#worked-example-record-a-log">Worked example: record a log</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#python-api">Python API</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#monitor-snapshots">Monitor snapshots</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/test/audit_reference.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitLab
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

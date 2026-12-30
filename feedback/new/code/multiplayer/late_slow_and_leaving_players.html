@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Late, slow and leaving players: case studies | PsyNet documentation</title>
+<script>(() => { let mode; try { mode = localStorage.getItem("mode"); } catch {} document.documentElement.dataset.theme = mode === "dark" || mode === "light" ? mode : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; })();</script>
+<link rel="icon" href="../../_static/psynet.ico">
+<link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
+<link rel="stylesheet" type="text/css" href="../../_static/site.css?v=e4604ecd" />
+<link rel="stylesheet" type="text/css" href="../../_static/docs.css?v=36f7312e" />
+<link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/demo_gallery.css?v=22c2a28b" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+<link rel="stylesheet" type="text/css" href="../../_static/fonts/inter.css?v=41427793" />
+<link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=c601f6da" />
+<script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+<script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../../_static/copybutton.js?v=eef4a3d2"></script>
+<script defer="defer" src="../../_static/js/demo_clips.js?v=fbd203ad"></script>
+<script defer="defer" src="../../_static/js/demo_gallery.js?v=87e98d80"></script>
+<script defer="defer" src="../../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../../_static/js/page_blocks.js?v=d2ebab8e"></script>
+<script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+<script src="../../_static/site.js" defer></script>
+<script src="../../_static/docs.js" defer></script>
+<link rel="index" title="Index" href="../../genindex.html">
+<link rel="search" title="Search" href="../../search.html">
+<link rel="next" title="Building a live game" href="live_game_tutorial.html">
+<link rel="prev" title="Groups and barriers in detail" href="synchronization.html">
+</head>
+<body>
+<a class="btn skip" href="#main">Skip to the content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="../../index.html" aria-label="PsyNet, homepage"><svg viewBox="0 0 166.1 154.9" aria-hidden="true"><circle fill="currentColor" cx="74.2" cy="83.1" r="25"/> <path fill="currentColor" d="M120.3,40c-11,0-20-9-20-20s9-20,20-20s20,9,20,20S131.3,40,120.3,40z"/> <path fill="currentColor" d="M16.3,72.6C7.3,72.6,0,65.3,0,56.3S7.3,40,16.3,40s16.3,7.3,16.3,16.3S25.3,72.6,16.3,72.6z"/> <path fill="currentColor" d="M24.6,142.8c-8.6,0-15.5-7-15.5-15.5s7-15.5,15.5-15.5c8.6,0,15.5,7,15.5,15.5S33.1,142.8,24.6,142.8z"/> <path fill="currentColor" d="M88.7,154.9c-6.3,0-11.4-5.1-11.4-11.4c0-6.3,5.1-11.4,11.4-11.4c6.3,0,11.4,5.1,11.4,11.4 C100.1,149.8,95,154.9,88.7,154.9z"/> <path fill="currentColor" d="M150.4,147c-8.7,0-15.7-7-15.7-15.7s7-15.7,15.7-15.7c8.7,0,15.7,7,15.7,15.7C166.1,139.9,159,147,150.4,147 z"/> <g> <rect x="30.9" y="104.8" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -61.9772 64.0037)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="30.7" height="4"/> <rect x="40.5" y="53.1" transform="matrix(0.4184 -0.9083 0.9083 0.4184 -36.0713 77.4691)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="27.6"/> <rect x="78.3" y="47.5" transform="matrix(0.6206 -0.7841 0.7841 0.6206 -2.0611 94.6624)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="37" height="4"/> <rect x="80.6" y="104.5" transform="matrix(0.9653 -0.2612 0.2612 0.9653 -28.3465 25.7263)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="30"/> <rect x="113.3" y="82.4" transform="matrix(0.5435 -0.8394 0.8394 0.5435 -39.2605 146.7075)" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-miterlimit="10" width="4" height="54.1"/> </g></svg><span>PsyNet</span></a>
+  <nav class="places" aria-label="Main">
+    <a href="../../learn.html">Learn</a>
+    <a href="../../build.html" aria-current="true">Build</a>
+    <a href="../../run.html">Run</a>
+    <a href="../../demos/index.html">Demos</a>
+    <a href="../../reference/index.html">Reference</a>
+    <a href="../../whats_new/index.html">What's new</a>
+  </nav>
+  <div class="tools">
+    <a class="tool" id="finder" href="../../search.html" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+    <button class="tool mode" id="mode" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2M12 19.500v2M4.300 4.300l1.400 1.400M18.300 18.300l1.400 1.400M2.500 12h2M19.500 12h2M4.300 19.700l1.400-1.400M18.300 5.700l1.400-1.400"/></svg></button>
+    <div class="versions" id="versions" data-json="_static/version_switcher.json" data-version="latest" data-page="code/multiplayer/late_slow_and_leaving_players.html"><button type="button" aria-expanded="false" aria-controls="versionlist" aria-label="Version of the documentation: latest"><span>Latest</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button><ul id="versionlist" hidden></ul></div>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu" hidden>
+  <div><a href="../../learn.html">Learn</a><a href="../../build.html">Build</a><a href="../../run.html">Run</a><a href="../../demos/index.html">Demos</a><a href="../../reference/index.html">Reference</a><a href="../../whats_new/index.html">What's new</a></div>
+  <div><a href="../../developer/index.html">Contributing</a><a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </div>
+</nav>
+<dialog id="find" aria-label="Search the documentation">
+  <form class="searchform" action="../../search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" required><button class="btn">Search</button></form>
+</dialog>
+<div class="page frame">
+<aside class="side" id="side">
+  <button type="button" aria-expanded="false" aria-controls="sidelist">Build<svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+  <nav id="sidelist" aria-label="Build"><a class="top" href="../../build.html">Build</a><ul>
+      <li><a href="../../design/index.html">Design</a></li>
+      <li class="open"><a href="../index.html">Code</a><p class="caption">Starting a project</p><ul>
+      <li><a href="../project/agentic_programming.html">Working with a coding agent</a></li>
+      <li><a href="../project/creating_an_experiment.html">Starting from a demo or an existing experiment</a></li>
+      <li><a href="../project/experiment_directory.html">Experiment directory</a></li>
+      <li><a href="../project/dependencies.html">Managing dependencies</a></li>
+      <li><a href="../project/running_and_debugging.html">Running and debugging locally</a></li>
+      <li><a href="../project/version_control_with_git.html">Using Git with an experiment</a></li>
+      <li><a href="../project/using_local_psynet_and_dallinger.html">Using a local copy of PsyNet or Dallinger</a></li></ul><p class="caption">Timeline</p><ul>
+      <li><a href="../writing_a_timeline.html">Writing a timeline</a></li></ul><p class="caption">Pages</p><ul>
+      <li><a href="../writing_pages.html">Writing pages</a></li>
+      <li><a href="../pages/control_gallery.html">Control gallery</a></li>
+      <li><a href="../pages/recording.html">Recording video and audio, and handling uploads</a></li>
+      <li><a href="../pages/event_management.html">Event management</a></li>
+      <li><a href="../pages/theming.html">Theming</a></li>
+      <li><a href="../pages/graphics.html">Graphics</a></li>
+      <li><a href="../pages/custom_front_ends.html">Custom front ends</a></li>
+      <li><a href="../pages/custom_routes.html">Exchanging data with the server</a></li>
+      <li><a href="../pages/unity_integration.html">Unity integration</a></li></ul><p class="caption">Trials</p><ul>
+      <li><a href="../writing_a_trial_maker.html">Writing a static trial maker</a></li>
+      <li><a href="../trials/keeping_a_task_on_one_page.html">Keeping a task on one page</a></li>
+      <li><a href="../writing_a_chain_experiment.html">Writing a chain experiment</a></li>
+      <li><a href="../trials/create_and_rate.html">Create and rate</a></li>
+      <li><a href="../trials/participant_and_trial_failure.html">Handling failed participants and trials</a></li></ul><p class="caption">Stimuli and media</p><ul>
+      <li><a href="../using_stimuli.html">Using stimuli and media</a></li>
+      <li><a href="../stimuli_on_s3.html">Hosting stimuli on S3</a></li>
+      <li><a href="../trials/assets.html">Managing assets</a></li></ul><p class="caption">Participants</p><ul>
+      <li><a href="../participants/consent.html">Consent</a></li>
+      <li><a href="../participants/prescreening_and_questionnaires.html">Pre-screening and questionnaires</a></li>
+      <li><a href="../participants/creating_prescreening_tasks.html">Creating pre-screening tasks</a></li>
+      <li><a href="../participants/payment.html">Payment</a></li>
+      <li><a href="../participants/internationalization.html">Internationalization</a></li></ul><p class="caption">Groups</p><ul>
+      <li><a href="writing_a_round_based_experiment.html">Writing a round-based experiment</a></li>
+      <li><a href="chatroom.html">Chatrooms</a></li>
+      <li><a href="pseudonyms.html">Pseudonyms</a></li>
+      <li><a href="synchronization.html">Groups and barriers in detail</a></li>
+      <li><a href="#" aria-current="page">Late, slow and leaving players: case studies</a></li>
+      <li><a href="live_game_tutorial.html">Building a live game</a></li>
+      <li><a href="live_games.html">Live games: reference</a></li>
+      <li><a href="realtime_interaction.html">Real-time interaction</a></li></ul><p class="caption">Database</p><ul>
+      <li><a href="../project/classes_and_sqlalchemy.html">Querying and storing database objects</a></li></ul><p class="caption">Exercises</p><ul>
+      <li><a href="../exercises/timeline.html">Timeline exercise</a></li>
+      <li><a href="../exercises/graphics.html">Graphics exercise</a></li>
+      <li><a href="../exercises/js_synth.html">JSSynth exercises</a></li>
+      <li><a href="../exercises/donation_game.html">Donation game exercise</a></li></ul></li>
+      <li><a href="../../test/index.html">Test</a></li>
+      <li><a href="../../skills/index.html">Agent Skills</a></li></ul></nav>
+</aside>
+<div class="middle" id="main">
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../../build.html">Build</a><span aria-hidden="true">/</span><a href="../index.html">Writing code</a></nav>
+  <article class="doc" role="main">
+  <section id="late-slow-and-leaving-players-case-studies">
+<h1>Late, slow and leaving players: case studies<a class="headerlink" href="#late-slow-and-leaving-players-case-studies" title="Link to this heading">¶</a></h1>
+<p>Group games rarely run as planned: a player closes their tab, another
+reads the results slowly, a third is left over when pairs are formed. This
+page follows such cases through concrete designs, and says what each
+player sees, whom they wait for and when they move on. The rules behind
+them are in <a class="reference internal" href="synchronization.html#rounds-group-barrier-rule"><span class="std std-ref">whom a group barrier waits for</span></a> and <a class="reference internal" href="synchronization.html#sync-failure-cases"><span class="std std-ref">Failure cases</span></a>; this page only
+applies them. Each case ends with the test that checks it, so if PsyNet’s
+behaviour changes, the test fails until the page is updated.</p>
+<p>All the cases share one design, a fixed group answering a loop of
+questions, unless the case says otherwise. Each question is one round: a
+cued trial whose <code class="docutils literal notranslate"><span class="pre">show_trial</span></code> includes a <a class="reference internal" href="../../reference/api/sync.html#psynet.sync.GroupBarrier" title="psynet.sync.GroupBarrier"><code class="xref py py-class docutils literal notranslate"><span class="pre">GroupBarrier</span></code></a>,
+so the barrier waits for every member of the group and its release closes
+the round (see <a class="reference internal" href="synchronization.html#rounds-cued-trials"><span class="std std-ref">Rounds of cued trials</span></a>). With <code class="docutils literal notranslate"><span class="pre">accumulate_answers</span></code>,
+<code class="docutils literal notranslate"><span class="pre">trial.answer</span></code> keeps each page’s answer under its label, so the answer of
+the estimate page, labelled <code class="docutils literal notranslate"><span class="pre">&quot;estimate&quot;</span></code>, stays in
+<code class="docutils literal notranslate"><span class="pre">trial.answer[&quot;estimate&quot;]</span></code> after the revise page:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">EstimateTrial</span><span class="p">(</span><span class="n">Trial</span><span class="p">):</span>
+    <span class="n">sync_group_type</span> <span class="o">=</span> <span class="s2">"team"</span>
+    <span class="n">accumulate_answers</span> <span class="o">=</span> <span class="kc">True</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">show_trial</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">experiment</span><span class="p">,</span> <span class="n">participant</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">join</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">estimate_page</span><span class="p">(),</span>
+            <span class="n">GroupBarrier</span><span class="p">(</span><span class="n">id_</span><span class="o">=</span><span class="s2">"submitted"</span><span class="p">,</span> <span class="n">group_type</span><span class="o">=</span><span class="s2">"team"</span><span class="p">,</span>
+                         <span class="n">on_release</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">score_round</span><span class="p">),</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">revise_page</span><span class="p">(),</span>
+        <span class="p">)</span>
+
+<span class="n">Timeline</span><span class="p">(</span>
+    <span class="n">SimpleGrouper</span><span class="p">(</span><span class="n">group_type</span><span class="o">=</span><span class="s2">"team"</span><span class="p">,</span> <span class="n">initial_group_size</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span>
+    <span class="n">Module</span><span class="p">(</span>
+        <span class="s2">"game"</span><span class="p">,</span>
+        <span class="n">for_loop</span><span class="p">(</span><span class="n">iterate_over</span><span class="o">=</span><span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span>
+                 <span class="n">logic</span><span class="o">=</span><span class="k">lambda</span> <span class="n">q</span><span class="p">:</span> <span class="n">EstimateTrial</span><span class="o">.</span><span class="n">cue</span><span class="p">({</span><span class="s2">"q"</span><span class="p">:</span> <span class="n">q</span><span class="p">},</span> <span class="nb">round</span><span class="o">=</span><span class="n">q</span><span class="p">)),</span>
+    <span class="p">),</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>The players are called Ann, Ben and Cat, and times count from the start of
+the round. A barrier without <code class="docutils literal notranslate"><span class="pre">late_after</span></code> lets each member wait at most
+its <code class="docutils literal notranslate"><span class="pre">max_wait_time</span></code>, 20 s by default; the cases assume shorter waits,
+except the one where the wait runs out. When a design makes members wait
+for a slow page, size that limit or <code class="docutils literal notranslate"><span class="pre">late_after</span></code> for it (see
+<a class="reference internal" href="synchronization.html#sync-timeouts"><span class="std std-ref">Timeouts</span></a>).</p>
+<div class="illustration"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200" class="wide" role="img" aria-label="Three members of a group wait at a barrier for a fourth who is still on the way" font-family="Inter, system-ui, sans-serif">
+  <defs><path id="docs-person" d="M0-13.9a5.9 5.9 0 1 0 .01 0ZM0-2.2C4.2-2.2 6-.2 7.2 3 8 5.4 8.6 7.2 8.6 9.2 8.6 11.2 8 12 6.4 12H-6.4C-8 12-8.6 11.2-8.6 9.2-8.6 7.2-8 5.4-7.2 3-6-.2-4.2-2.2 0-2.2Z"/></defs>
+  <rect x="30" y="132" width="660" height="6" rx="3" fill="var(--line, #c9c9cd)"/>
+  <use href="#docs-person" transform="translate(340 115.2) scale(1.9)" fill="#009fe3"/>
+  <use href="#docs-person" transform="translate(382 115.2) scale(1.9)" fill="#f9b233"/>
+  <use href="#docs-person" transform="translate(424 115.2) scale(1.9)" fill="#009640"/>
+  <rect x="470" y="60" width="9" height="78" rx="4" fill="var(--ink, #1b1b1d)"/>
+  <rect x="470" y="66" width="92" height="13" rx="6.5" fill="#be1622"/>
+  <rect x="490" y="66" width="12" height="13" rx="2" fill="#fff"/>
+  <rect x="516" y="66" width="12" height="13" rx="2" fill="#fff"/>
+  <rect x="542" y="66" width="12" height="13" rx="2" fill="#fff"/>
+  <text x="382" y="172" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink, #1b1b1d)">Waiting</text>
+  <text x="382" y="190" font-size="13.5" text-anchor="middle" fill="var(--soft, #626266)">at the group barrier</text>
+  <g class="go" style="--i:1;--x:-80px;--y:0px"><use href="#docs-person" transform="translate(130 115.2) scale(1.9)" fill="#be1622"/></g>
+  <path d="M92 96h-24M96 110h-34M92 124h-20" fill="none" stroke="var(--faint, #8a8a8f)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="130" y="172" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink, #1b1b1d)">Late</text>
+  <text x="130" y="190" font-size="13.5" text-anchor="middle" fill="var(--soft, #626266)">still on the page before</text>
+  <circle cx="382" cy="50" r="24" fill="var(--raised, #fff)"/>
+  <path d="M382 36v14l9 6" fill="none" stroke="var(--ink, #1b1b1d)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M382 26a24 24 0 0 1 24 24" fill="none" stroke="#be1622" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g class="in" style="--i:3">
+    <rect x="596" y="100" width="78" height="32" rx="9" fill="var(--raised, #fff)"/>
+    <text x="635" y="121" font-size="12.5" font-weight="500" text-anchor="middle" fill="var(--ink, #1b1b1d)">Next round</text>
+  </g>
+  <text x="620" y="172" font-size="13.5" text-anchor="middle" fill="var(--soft, #626266)">opens for everyone</text>
+  <text x="620" y="190" font-size="13.5" text-anchor="middle" fill="var(--soft, #626266)">or without the late one</text>
+</svg>
+</div><section id="a-fixed-pair">
+<h2>A fixed pair<a class="headerlink" href="#a-fixed-pair" title="Link to this heading">¶</a></h2>
+<p>Ann and Ben are paired and both play every round. Ann submits her estimate
+at 12 s, Ben at 25 s.</p>
+<ul class="simple">
+<li><p>Ann waits at <code class="docutils literal notranslate"><span class="pre">submitted</span></code> from 12 s to 25 s.</p></li>
+<li><p>At 25 s the barrier releases both, <code class="docutils literal notranslate"><span class="pre">on_release</span></code> scores the round once,
+and the round closes. Both trials record <code class="docutils literal notranslate"><span class="pre">sync_group_outcome=&quot;stayed&quot;</span></code>.</p></li>
+</ul>
+<p>Nobody waits longer than the slower partner takes. To stop a partner who
+never answers from holding the other up, give the estimate page a
+<code class="docutils literal notranslate"><span class="pre">time_limit</span></code> and the barrier <code class="docutils literal notranslate"><span class="pre">late_after</span></code> (see <a class="reference internal" href="writing_a_round_based_experiment.html#rounds-slow-players"><span class="std std-ref">Moving slow players on</span></a>).</p>
+<p>Checked by <code class="docutils literal notranslate"><span class="pre">test_case_a_fixed_pair_waits_only_for_the_slower_partner</span></code> in
+<code class="docutils literal notranslate"><span class="pre">tests/isolated/test_trial_cue_groups.py</span></code>.</p>
+</section>
+<section id="a-member-leaves-partway-through-a-round">
+<h2>A member leaves partway through a round<a class="headerlink" href="#a-member-leaves-partway-through-a-round" title="Link to this heading">¶</a></h2>
+<p>The group has no top-ups and the grouper sets
+<code class="docutils literal notranslate"><span class="pre">below_quorum=&quot;continue_without_group&quot;</span></code>. Ann (and Ben, in a group of
+three) submit and wait at <code class="docutils literal notranslate"><span class="pre">submitted</span></code>; then the last member returns the
+study.</p>
+<ul class="simple">
+<li><p><strong>The group keeps its quorum</strong> (three players, <code class="docutils literal notranslate"><span class="pre">quorum=2</span></code>): the barrier
+stops waiting for the member who left. Ann and Ben are released at the
+next barrier check, usually within a second or two. <code class="docutils literal notranslate"><span class="pre">on_release</span></code> runs
+with <code class="docutils literal notranslate"><span class="pre">left</span></code> listing the leaver, and Ann’s and Ben’s trials record
+<code class="docutils literal notranslate"><span class="pre">&quot;stayed&quot;</span></code>.</p></li>
+<li><p><strong>The group falls below its quorum</strong> (a pair): it is dissolved. Ann is
+released without <code class="docutils literal notranslate"><span class="pre">on_release</span></code> running, her trial records
+<code class="docutils literal notranslate"><span class="pre">&quot;group_dissolved&quot;</span></code>, so <code class="docutils literal notranslate"><span class="pre">show_feedback</span></code> can score her estimate from
+<code class="docutils literal notranslate"><span class="pre">trial.answer[&quot;estimate&quot;]</span></code> (see
+<a class="reference internal" href="synchronization.html#sync-round-outcome"><span class="std std-ref">round outcomes</span></a>), and her next page says “Your
+partner is no longer in your group. Please continue.” She plays the rest
+of the timeline without a group (see <a class="reference internal" href="synchronization.html#sync-leaving-a-group"><span class="std std-ref">After leaving a group</span></a>).</p></li>
+</ul>
+<p>With <code class="docutils literal notranslate"><span class="pre">below_quorum=&quot;fail&quot;</span></code>, a dissolved group fails Ann
+instead, and a group that still takes newcomers is not dissolved but waits
+at the barrier for one, unless it admits newcomers only at admission points
+and <code class="docutils literal notranslate"><span class="pre">submitted</span></code> isn’t one (see <a class="reference internal" href="synchronization.html#groups-below-quorum"><span class="std std-ref">Groups below quorum</span></a>).</p>
+<p>Checked by <code class="docutils literal notranslate"><span class="pre">test_case_a_member_leaves_mid_round</span></code> in
+<code class="docutils literal notranslate"><span class="pre">tests/isolated/test_trial_cue_groups.py</span></code>, for both group sizes.</p>
+</section>
+<section id="what-the-remaining-players-see-when-someone-times-out">
+<span id="late-remaining-players"></span><h2>What the remaining players see when someone times out<a class="headerlink" href="#what-the-remaining-players-see-when-someone-times-out" title="Link to this heading">¶</a></h2>
+<p>The recommended setup fails a player who times out at a group barrier
+(<code class="docutils literal notranslate"><span class="pre">late_after</span></code> with <code class="docutils literal notranslate"><span class="pre">late_action=&quot;fail&quot;</span></code>). Failing removes them from all
+their groups and sends them to the end of the experiment. It isn’t a
+penalty: their contribution is no longer useful, so their session ends
+promptly, and they are paid for what they completed. Their partners carry
+on where the design allows:</p>
+<ul class="simple">
+<li><p>In a pair formed by a <a class="reference internal" href="../../reference/api/sync.html#psynet.sync.Regrouper" title="psynet.sync.Regrouper"><code class="xref py py-class docutils literal notranslate"><span class="pre">Regrouper</span></code></a> inside a cohort
+(<code class="docutils literal notranslate"><span class="pre">within=</span></code>), the pair never dissolves. The round’s barrier releases the
+remaining player alone, <code class="docutils literal notranslate"><span class="pre">on_release</span></code> gets the leaver in <code class="docutils literal notranslate"><span class="pre">left</span></code>, and the
+round loop takes the remaining player back to the regrouper, which pairs
+them again at the next split. The trial needs no conditional logic, as
+in the <code class="docutils literal notranslate"><span class="pre">ultimatum_pairing</span></code> demo.</p></li>
+<li><p>A fixed group carries on while it keeps its <code class="docutils literal notranslate"><span class="pre">quorum</span></code>. Below it, the
+grouper’s <code class="docutils literal notranslate"><span class="pre">below_quorum=&quot;fail&quot;</span></code> fails the remaining members, unless the
+design can genuinely carry on without the group (see
+<a class="reference internal" href="synchronization.html#groups-below-quorum"><span class="std std-ref">Groups below quorum</span></a>).</p></li>
+</ul>
+<p>The rule for every page: after any group barrier, a partner may be gone, so
+a page that uses their input must handle that. Two places need care.</p>
+<p><strong>A barrier between the regrouper and the trial.</strong> Better, don’t put one
+there. The regrouper only pairs players who are waiting at it, so a pair it
+has just formed is complete, and the trial’s own barrier handles anyone
+who leaves during the round. If you need one, for example a <code class="docutils literal notranslate"><span class="pre">ready</span></code>
+barrier, skip the trial for a player whose partner has gone, with a
+<code class="docutils literal notranslate"><span class="pre">conditional</span></code> that checks that the group still has all its members:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">pair_is_complete</span><span class="p">(</span><span class="n">participant</span><span class="p">):</span>
+    <span class="n">pair</span> <span class="o">=</span> <span class="n">participant</span><span class="o">.</span><span class="n">active_sync_groups</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"pair"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">pair</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">pair</span><span class="o">.</span><span class="n">n_active_participants</span> <span class="o">==</span> <span class="mi">2</span>
+
+<span class="n">join</span><span class="p">(</span>
+    <span class="n">pairing</span><span class="p">,</span>  <span class="c1"># Regrouper("pair", within="cohort", ...)</span>
+    <span class="n">GroupBarrier</span><span class="p">(</span><span class="n">id_</span><span class="o">=</span><span class="s2">"ready"</span><span class="p">,</span> <span class="n">group_type</span><span class="o">=</span><span class="s2">"pair"</span><span class="p">,</span>
+                 <span class="n">late_after</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">late_action</span><span class="o">=</span><span class="s2">"fail"</span><span class="p">),</span>
+    <span class="n">conditional</span><span class="p">(</span>
+        <span class="n">pair_is_complete</span><span class="p">,</span>
+        <span class="n">OfferTrial</span><span class="o">.</span><span class="n">cue</span><span class="p">(),</span>
+        <span class="n">InfoPage</span><span class="p">(</span><span class="s2">"Your partner left, so you sit this round out."</span><span class="p">,</span>
+                 <span class="n">time_estimate</span><span class="o">=</span><span class="mi">5</span><span class="p">),</span>
+    <span class="p">),</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>A barrier inside a turn-taking trial.</strong> A responder waits at an
+<code class="docutils literal notranslate"><span class="pre">&quot;offer_made&quot;</span></code> barrier for the proposer’s offer. If the proposer is failed
+as late, the barrier releases the responder without an offer, so the page
+after it must handle the offer being missing. A
+<a class="reference internal" href="../../reference/api/timeline.html#psynet.timeline.PageMaker" title="psynet.timeline.PageMaker"><code class="xref py py-class docutils literal notranslate"><span class="pre">PageMaker</span></code></a> builds the page once the responder has
+passed the barrier:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">OfferTrial</span><span class="p">(</span><span class="n">Trial</span><span class="p">):</span>
+    <span class="n">sync_group_type</span> <span class="o">=</span> <span class="s2">"pair"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">show_trial</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">experiment</span><span class="p">,</span> <span class="n">participant</span><span class="p">):</span>
+        <span class="n">offer_made</span> <span class="o">=</span> <span class="n">GroupBarrier</span><span class="p">(</span><span class="n">id_</span><span class="o">=</span><span class="s2">"offer_made"</span><span class="p">,</span> <span class="n">group_type</span><span class="o">=</span><span class="s2">"pair"</span><span class="p">,</span>
+                                  <span class="n">late_after</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">late_action</span><span class="o">=</span><span class="s2">"fail"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">sync_group_role</span> <span class="o">==</span> <span class="s2">"proposer"</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">offer_page</span><span class="p">(),</span> <span class="n">CodeBlock</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">save_offer</span><span class="p">),</span>
+                        <span class="n">offer_made</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">join</span><span class="p">(</span><span class="n">offer_made</span><span class="p">,</span> <span class="n">PageMaker</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">reply_page</span><span class="p">,</span> <span class="n">time_estimate</span><span class="o">=</span><span class="mi">10</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">save_offer</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">participant</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">group_round</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">offer</span> <span class="o">=</span> <span class="n">participant</span><span class="o">.</span><span class="n">answer</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">reply_page</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">participant</span><span class="p">):</span>
+        <span class="n">offer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">group_round</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"offer"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">offer</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">InfoPage</span><span class="p">(</span><span class="s2">"Your partner left before making an offer."</span><span class="p">,</span>
+                            <span class="n">time_estimate</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">ModularPage</span><span class="p">(</span>
+            <span class="s2">"reply"</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"Your partner offers </span><span class="si">{</span><span class="n">offer</span><span class="si">}</span><span class="s2"> coins. Do you accept?"</span><span class="p">,</span>
+            <span class="n">PushButtonControl</span><span class="p">([</span><span class="s2">"Accept"</span><span class="p">,</span> <span class="s2">"Reject"</span><span class="p">]),</span>
+            <span class="n">time_estimate</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+        <span class="p">)</span>
+</pre></div>
+</div>
+<p>Here the pair comes from a regrouper; in a fixed pair whose grouper has
+<code class="docutils literal notranslate"><span class="pre">below_quorum=&quot;fail&quot;</span></code>, the responder would be failed with the proposer
+instead.</p>
+<p><code class="docutils literal notranslate"><span class="pre">late_action=&quot;leave_group&quot;</span></code>, which lets the late player carry on without
+the group, is an advanced option for designs where that is meaningful;
+<a class="reference internal" href="synchronization.html#sync-leaving-a-group"><span class="std std-ref">After leaving a group</span></a> explains it, including why whether a late
+player appears in a round then depends on timing.</p>
+<p>The regrouper case is checked by the <code class="docutils literal notranslate"><span class="pre">ultimatum_pairing</span></code> demo’s bot test,
+in which a player closes their page partway through a round.</p>
+</section>
+<section id="a-slow-reader-between-runs">
+<h2>A slow reader between runs<a class="headerlink" href="#a-slow-reader-between-runs" title="Link to this heading">¶</a></h2>
+<p>The pair plays the whole game several times, with cues that don’t pass
+<code class="docutils literal notranslate"><span class="pre">round=</span></code> (a module that runs again can’t), and a results page after each
+run, inside the game’s module or outside it. Ann reads the results
+quickly and waits at run 2’s first barrier; it waits for Ben, however long
+he reads, and releases both together. Size that barrier’s
+<code class="docutils literal notranslate"><span class="pre">max_wait_time</span></code> or <code class="docutils literal notranslate"><span class="pre">late_after</span></code> for slow readers.</p>
+<p>Checked by <code class="docutils literal notranslate"><span class="pre">test_case_a_slow_reader_between_runs_of_a_looped_module</span></code> in
+<code class="docutils literal notranslate"><span class="pre">tests/isolated/test_trial_cue_groups.py</span></code> for the page inside the module,
+and by <code class="docutils literal notranslate"><span class="pre">test_a_barrier_after_the_pages_between_runs_waits_for_the_slow_member</span></code>
+for a page outside it.</p>
+</section>
+<section id="an-odd-player-out-with-a-regrouper">
+<h2>An odd player out with a regrouper<a class="headerlink" href="#an-odd-player-out-with-a-regrouper" title="Link to this heading">¶</a></h2>
+<p>A cohort of three is split into new pairs every round:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">SimpleGrouper</span><span class="p">(</span><span class="s2">"cohort"</span><span class="p">,</span> <span class="n">initial_group_size</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">for_loop</span><span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="n">logic</span><span class="o">=</span><span class="n">join</span><span class="p">(</span>
+    <span class="n">Regrouper</span><span class="p">(</span><span class="s2">"pair"</span><span class="p">,</span> <span class="n">within</span><span class="o">=</span><span class="s2">"cohort"</span><span class="p">,</span> <span class="n">roles</span><span class="o">=</span><span class="p">[</span><span class="s2">"proposer"</span><span class="p">,</span> <span class="s2">"responder"</span><span class="p">],</span>
+              <span class="n">left_over</span><span class="o">=</span><span class="s2">"sit_out"</span><span class="p">,</span> <span class="n">deadline</span><span class="o">=</span><span class="mi">30</span><span class="p">),</span>
+    <span class="n">switch</span><span class="p">(</span><span class="o">...</span><span class="p">),</span>   <span class="c1"># the round's trial, or a sit-out page</span>
+<span class="p">))</span>
+</pre></div>
+</div>
+<ol class="arabic simple">
+<li><p>All three reach the regrouper. It pairs two of them as proposer and
+responder. The third sits out: they move on at once without a pair, so
+the <code class="docutils literal notranslate"><span class="pre">switch</span></code> shows them the sit-out page (see <a class="reference internal" href="writing_a_round_based_experiment.html#rounds-sitting-out"><span class="std std-ref">Sitting out</span></a>).
+They have no role that round, and
+<a class="reference internal" href="../../reference/api/sync.html#psynet.sync.Regrouper.sat_out" title="psynet.sync.Regrouper.sat_out"><code class="xref py py-meth docutils literal notranslate"><span class="pre">sat_out()</span></code></a> is <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p></li>
+<li><p>The sitter is back at the regrouper first and waits there for the pair.
+If the pair is still playing one <code class="docutils literal notranslate"><span class="pre">deadline</span></code> after the sitter arrived,
+the sitter waits at most one more <code class="docutils literal notranslate"><span class="pre">deadline</span></code>, then sits out again.</p></li>
+<li><p>When the pair is back, the regrouper pairs the sitter, who has played
+the fewest rounds, with one of the two. The other sits this round out.</p></li>
+</ol>
+<p>Checked by <code class="docutils literal notranslate"><span class="pre">test_case_an_odd_player_out_sits_out_then_plays_the_next_round</span></code>
+in <code class="docutils literal notranslate"><span class="pre">tests/isolated/test_regrouper.py</span></code>, and the deadline in step 2 by
+<code class="docutils literal notranslate"><span class="pre">test_regrouper_left_over_waits_for_cohort_still_in_the_round</span></code>.</p>
+</section>
+<section id="a-barrier-s-maximum-wait-runs-out">
+<h2>A barrier’s maximum wait runs out<a class="headerlink" href="#a-barrier-s-maximum-wait-runs-out" title="Link to this heading">¶</a></h2>
+<p>The pair has no top-ups, and <code class="docutils literal notranslate"><span class="pre">submitted</span></code> has no <code class="docutils literal notranslate"><span class="pre">late_after</span></code>, so its
+<code class="docutils literal notranslate"><span class="pre">max_wait_time</span></code> (20 s by default) applies. Ann submits; Ben has closed his
+tab and never arrives. 20 s after Ann arrived, her wait runs out, and the
+barrier’s <code class="docutils literal notranslate"><span class="pre">max_wait_action</span></code> and the grouper’s <code class="docutils literal notranslate"><span class="pre">below_quorum</span></code> decide:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">max_wait_action</span></code></p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">below_quorum</span></code></p></th>
+<th class="head"><p>Ann, who waited</p></th>
+<th class="head"><p>Ben, who didn’t arrive</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;fail&quot;</span></code> (default)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;fail&quot;</span></code> (default)</p></td>
+<td><p>failed</p></td>
+<td><p>failed when the pair dissolves</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;fail&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;continue_without_group&quot;</span></code></p></td>
+<td><p>failed</p></td>
+<td><p>carries on alone</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;leave_group&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;fail&quot;</span></code></p></td>
+<td><p>carries on alone</p></td>
+<td><p>failed</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;leave_group&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;continue_without_group&quot;</span></code></p></td>
+<td><p>carries on alone</p></td>
+<td><p>carries on alone</p></td>
+</tr>
+</tbody>
+</table>
+<p>Ann’s release doesn’t count as the pair passing the barrier, so
+<code class="docutils literal notranslate"><span class="pre">on_release</span></code> doesn’t run. Ann leaves the pair as <code class="docutils literal notranslate"><span class="pre">&quot;waited_too_long&quot;</span></code>
+before she is failed or moves on. So in every row her trial records
+<code class="docutils literal notranslate"><span class="pre">&quot;waited_too_long&quot;</span></code>, and so does <code class="docutils literal notranslate"><span class="pre">ann.sync_group_removal_reason(&quot;team&quot;)</span></code>.
+When she carries on, she sees the notice “Your partner didn’t arrive in
+time. Please continue.” When she is failed, she leaves her other groups,
+such as a cohort she shares with Ben, as <code class="docutils literal notranslate"><span class="pre">&quot;left_experiment&quot;</span></code>, and her
+final page says “We waited too long for other participants, so we ended
+your session.” Ben’s trial records <code class="docutils literal notranslate"><span class="pre">&quot;group_dissolved&quot;</span></code> in every row. So
+with the defaults both are failed, including Ann, who was on time. To move
+on without the absent member instead, give the barrier <code class="docutils literal notranslate"><span class="pre">late_after</span></code> (see
+<a class="reference internal" href="synchronization.html#sync-failure-cases"><span class="std std-ref">Failure cases</span></a>).</p>
+<p>Checked by <code class="docutils literal notranslate"><span class="pre">test_case_max_wait_time_runs_out</span></code> in
+<code class="docutils literal notranslate"><span class="pre">tests/isolated/test_trial_cue_groups.py</span></code>, for all four rows, and
+for the <code class="docutils literal notranslate"><span class="pre">&quot;fail&quot;</span></code> rows with a cohort that Ann and Ben share.</p>
+</section>
+<section id="a-group-dissolves-while-a-member-is-still-on-a-round-page">
+<h2>A group dissolves while a member is still on a round page<a class="headerlink" href="#a-group-dissolves-while-a-member-is-still-on-a-round-page" title="Link to this heading">¶</a></h2>
+<p>A group of three without top-ups, whose grouper sets
+<code class="docutils literal notranslate"><span class="pre">below_quorum=&quot;continue_without_group&quot;</span></code>. Ann waits at <code class="docutils literal notranslate"><span class="pre">submitted</span></code>, Ben
+is still on the estimate page, and Cat returns the study. The group falls
+below its quorum of three and is dissolved:</p>
+<ul class="simple">
+<li><p>Ann is released, and <code class="docutils literal notranslate"><span class="pre">on_release</span></code> doesn’t run. Her trial records
+<code class="docutils literal notranslate"><span class="pre">&quot;group_dissolved&quot;</span></code>.</p></li>
+<li><p>Ben’s trial records <code class="docutils literal notranslate"><span class="pre">&quot;group_dissolved&quot;</span></code> too. When he submits his
+estimate, <code class="docutils literal notranslate"><span class="pre">submitted</span></code> lets him straight through, and his next page says
+“Too few members of your group remained. Please continue.” (in a pair: “Your partner is no longer in your group. Please
+continue.”).</p></li>
+<li><p>The round records when the group dissolved, in
+<code class="docutils literal notranslate"><span class="pre">trial.group_round.dissolved_at</span></code> (see <a class="reference internal" href="synchronization.html#sync-dissolved-round"><span class="std std-ref">dissolved rounds</span></a>), so the
+export shows the round as cancelled even if Ben never submits.</p></li>
+</ul>
+<p>Both estimates stay on their trials, in <code class="docutils literal notranslate"><span class="pre">trial.answer[&quot;estimate&quot;]</span></code>, so an
+export or <code class="docutils literal notranslate"><span class="pre">on_finalized</span></code> can score the round from <code class="docutils literal notranslate"><span class="pre">group_round.trials</span></code> (see
+<a class="reference internal" href="synchronization.html#sync-round-outcome"><span class="std std-ref">round outcomes</span></a>). Ann’s <code class="docutils literal notranslate"><span class="pre">show_feedback</span></code> may run
+before Ben has submitted his.</p>
+<p>Ben’s trial runs to its end, so he still sees the revise page. To skip the
+rest of the round once he has left, wrap its steps in <code class="docutils literal notranslate"><span class="pre">join(...,</span>
+<span class="pre">stop_if=...)</span></code> (see <a class="reference internal" href="synchronization.html#sync-leaving-a-group"><span class="std std-ref">After leaving a group</span></a>).</p>
+<p>Checked by <code class="docutils literal notranslate"><span class="pre">test_case_a_group_dissolves_under_a_member_on_a_round_page</span></code>
+in <code class="docutils literal notranslate"><span class="pre">tests/isolated/test_trial_cue_groups.py</span></code>, and the stored estimates by
+<code class="docutils literal notranslate"><span class="pre">test_a_dissolved_round_keeps_its_answers_and_outcomes</span></code>.</p>
+</section>
+<section id="members-end-up-at-different-barriers">
+<h2>Members end up at different barriers<a class="headerlink" href="#members-end-up-at-different-barriers" title="Link to this heading">¶</a></h2>
+<p>Nothing stops the pair’s top-ups, so it still takes newcomers during the
+game, and each question starts
+with a <code class="docutils literal notranslate"><span class="pre">GroupBarrier(id_=&quot;ready&quot;,</span> <span class="pre">group_type=&quot;team&quot;)</span></code> before the cue.
+Ann and Ben are in a round when Cat joins. Cat goes through the game from
+its start, so she waits at <code class="docutils literal notranslate"><span class="pre">ready</span></code> while Ann waits for her at
+<code class="docutils literal notranslate"><span class="pre">submitted</span></code>. Ben then submits, or leaves the pair, or is removed as late:</p>
+<ul class="simple">
+<li><p>Each barrier waits for the members at the other, so nobody passes until
+<code class="docutils literal notranslate"><span class="pre">late_after</span></code> or <code class="docutils literal notranslate"><span class="pre">max_wait_time</span></code> moves someone on.</p></li>
+<li><p>Within a second or so, the background barrier check records one error
+for the pair that names both barriers and who waits at each, logs it and
+lists it under the dashboard’s Errors tab. A bot test fails with
+<a class="reference internal" href="../../reference/api/sync.html#psynet.sync.GroupDivergenceError" title="psynet.sync.GroupDivergenceError"><code class="xref py py-class docutils literal notranslate"><span class="pre">GroupDivergenceError</span></code></a> and that message.</p></li>
+</ul>
+<p>To avoid this, stop top-ups before the game with <code class="docutils literal notranslate"><span class="pre">stop_top_ups=True</span></code>
+(see <a class="reference internal" href="synchronization.html#sync-lobby-top-ups"><span class="std std-ref">Letting latecomers join before the game starts</span></a>), or make <code class="docutils literal notranslate"><span class="pre">ready</span></code> an admission point with
+<code class="docutils literal notranslate"><span class="pre">use_admission_points=True</span></code> (see
+<a class="reference internal" href="synchronization.html#sync-admission-points"><span class="std std-ref">Admission points</span></a>), so that Cat passes the game’s other barriers
+until <code class="docutils literal notranslate"><span class="pre">ready</span></code> admits her. See also <a class="reference internal" href="synchronization.html#rounds-group-barriers-in-loops"><span class="std std-ref">members at different
+barriers</span></a>.</p>
+<p>Checked by <code class="docutils literal notranslate"><span class="pre">test_a_sweep_reports_members_waiting_for_each_other_at_different_barriers</span></code>
+in <code class="docutils literal notranslate"><span class="pre">tests/isolated/test_trial_cue_groups.py</span></code>, for each way Ben goes.</p>
+</section>
+</section>
+
+</article>
+  <nav class="onward" aria-label="Previous and next page"><a class="back" href="synchronization.html" rel="prev"><span>Previous</span><b>Groups and barriers in detail</b></a><a class="next" href="live_game_tutorial.html" rel="next"><span>Next</span><b>Building a live game</b></a></nav>
+</div>
+<aside class="onpage">
+  <nav aria-label="On this page"><p>On this page</p><ul>
+<li><a class="reference internal" href="#a-fixed-pair">A fixed pair</a></li>
+<li><a class="reference internal" href="#a-member-leaves-partway-through-a-round">A member leaves partway through a round</a></li>
+<li><a class="reference internal" href="#what-the-remaining-players-see-when-someone-times-out">What the remaining players see when someone times out</a></li>
+<li><a class="reference internal" href="#a-slow-reader-between-runs">A slow reader between runs</a></li>
+<li><a class="reference internal" href="#an-odd-player-out-with-a-regrouper">An odd player out with a regrouper</a></li>
+<li><a class="reference internal" href="#a-barrier-s-maximum-wait-runs-out">A barrier’s maximum wait runs out</a></li>
+<li><a class="reference internal" href="#a-group-dissolves-while-a-member-is-still-on-a-round-page">A group dissolves while a member is still on a round page</a></li>
+<li><a class="reference internal" href="#members-end-up-at-different-barriers">Members end up at different barriers</a></li>
+</ul></nav>
+  <a class="edit" href="https://gitlab.com/PsyNetDev/PsyNet/-/edit/master/docs/code/multiplayer/late_slow_and_leaving_players.rst">Edit this page</a>
+</aside>
+</div>
+<footer class="page">
+  <span>PsyNet is open source under the MIT License.</span>
+  <nav aria-label="Footer">
+    <a href="../../introduction/index.html">About</a>
+    <a href="../../introduction/team.html">Team</a>
+    <a href="../../introduction/citing.html">Cite</a>
+    <a href="../../developer/index.html">Contributing</a>
+    <a href="https://gitlab.com/PsyNetDev/PsyNet">GitLab</a>
+  </nav>
+</footer>
+</body>
+</html>

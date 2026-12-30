@@ -40,7 +40,8 @@ const PICTURES = {
     show: async (one, two) => {
       await write(one, "Hi! You go first");
       await write(two, "Hm, a hard one");
-      await write(one, "I know!");
+      await write(two, "Probably Paddington!");
+      await write(one, "Oh, good choice");
     },
   },
   throw: {

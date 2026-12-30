@@ -1,0 +1,36 @@
+# Publishes this repository as it is on GitHub Pages, at
+# https://computational-audition.github.io/Website-draft/
+#
+# GitHub's built-in "pages build and deployment" does the same, but its runs wait for
+# each other, and one that hangs blocks all later ones. This workflow has its own queue,
+# in which a new push replaces the run before it.
+name: Publish the website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: publish-website
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v5

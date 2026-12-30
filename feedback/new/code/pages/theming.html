@@ -322,7 +322,28 @@ Windows below 540px tall use <code class="docutils literal notranslate"><span cl
 </tr>
 </tbody>
 </table>
-<p>To recolor an experiment, redefine the tokens in your own stylesheet. In the
+</section>
+<section id="a-highlight-color">
+<span id="highlight-color"></span><h2>A highlight color<a class="headerlink" href="#a-highlight-color" title="Link to this heading">¶</a></h2>
+<p>By default, the progress bar, buttons and selected answers are black. To give
+them one color, set <code class="docutils literal notranslate"><span class="pre">highlight_color</span></code> in <code class="docutils literal notranslate"><span class="pre">config.txt</span></code>:</p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="k">[Config]</span>
+<span class="na">highlight_color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">blue</span>
+</pre></div>
+</div>
+<figure class="align-default">
+<img alt="A page with a blue progress bar and a blue Next button" src="../../_images/highlight_color.png" width="700" />
+</figure>
+<p>Any color works that is dark enough for white text on it, such as
+<code class="docutils literal notranslate"><span class="pre">highlight_color</span> <span class="pre">=</span> <span class="pre">#7a4fa3</span></code>. It applies to every participant-facing page,
+including the advert and the consent page, to a participant’s own chat
+messages, and to dark mode, where links and the progress bar get a lighter
+shade. Keep the default if a color beside the stimuli could influence the
+answers.</p>
+</section>
+<section id="your-own-stylesheet">
+<h2>Your own stylesheet<a class="headerlink" href="#your-own-stylesheet" title="Link to this heading">¶</a></h2>
+<p>For more control, redefine the tokens in your own stylesheet. In the
 light palette, buttons, progress and focus follow <code class="docutils literal notranslate"><span class="pre">--psynet-accent</span></code>, but
 hover states and the tint behind selected response options have their own
 tokens (<code class="docutils literal notranslate"><span class="pre">--psynet-accent-hover</span></code> and <code class="docutils literal notranslate"><span class="pre">--psynet-accent-soft</span></code>). Links and
@@ -369,6 +390,41 @@ for the whole experiment:</p>
 <p>Prose remains bounded by <code class="docutils literal notranslate"><span class="pre">--psynet-measure</span></code>, so widening the surface does not
 lengthen lines of text.</p>
 </section>
+<section id="pages-with-only-text">
+<h2>Pages with only text<a class="headerlink" href="#pages-with-only-text" title="Link to this heading">¶</a></h2>
+<p>A page with only text can show an emoji above it, on a tile tinted to match:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">InfoPage</span><span class="p">(</span><span class="s2">"Welcome to the experiment!"</span><span class="p">,</span> <span class="n">picture</span><span class="o">=</span><span class="s2">"👋"</span><span class="p">,</span> <span class="n">time_estimate</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+
+<span class="n">ModularPage</span><span class="p">(</span>
+    <span class="s2">"age"</span><span class="p">,</span>
+    <span class="n">Prompt</span><span class="p">(</span><span class="s2">"How old are you?"</span><span class="p">,</span> <span class="n">picture</span><span class="o">=</span><span class="s2">"🎂"</span><span class="p">),</span>
+    <span class="n">control</span><span class="o">=</span><span class="n">NumberControl</span><span class="p">(),</span>
+    <span class="n">time_estimate</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<figure class="align-default">
+<img alt="A waving hand on a pale yellow tile, above &quot;Welcome to the experiment!&quot;" src="../../_images/picture.png" width="700" />
+</figure>
+<p>The picture is decoration: screen readers skip it. Leave it out where it could
+influence the answer.</p>
+<p>In a longer text, the class <code class="docutils literal notranslate"><span class="pre">psynet-lead</span></code> makes the first sentence stand out:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">InfoPage</span><span class="p">(</span>
+    <span class="n">Markup</span><span class="p">(</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        &lt;p class="psynet-lead"&gt;Please find a quiet room.&lt;/p&gt;</span>
+<span class="sd">        &lt;p&gt;If you can, wear headphones. The study takes ten minutes.&lt;/p&gt;</span>
+<span class="sd">        """</span>
+    <span class="p">),</span>
+    <span class="n">picture</span><span class="o">=</span><span class="s2">"🎧"</span><span class="p">,</span>
+    <span class="n">time_estimate</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<figure class="align-default">
+<img alt="Headphones above two sentences, of which the first is larger and bold" src="../../_images/lead.png" width="700" />
+</figure>
+</section>
 <section id="full-window-scenes">
 <span id="id1"></span><h2>Full-window scenes<a class="headerlink" href="#full-window-scenes" title="Link to this heading">¶</a></h2>
 <p>A game or a 3D scene can fill the window. Two sets of classes lay the page
@@ -403,7 +459,7 @@ prefer reduced motion; the demos then leave out decorative movement.</p>
 <h2>Color and stimuli<a class="headerlink" href="#color-and-stimuli" title="Link to this heading">¶</a></h2>
 <p>The default theme has no saturated color near the stimuli, in light or dark
 mode. The exceptions carry a meaning: errors, warnings, recording and the
-footer’s <strong>Leave</strong> button. If black buttons are too strong next to pale or
+footer’s <strong>Leave</strong> button. A participant’s own chat messages are blue. If black buttons are too strong next to pale or
 low-contrast stimuli, soften the accent:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Exp</span><span class="o">.</span><span class="n">css</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
     <span class="s2">":root {"</span>
@@ -492,7 +548,10 @@ page either way.</p>
 <aside class="onpage">
   <nav aria-label="On this page"><p>On this page</p><ul>
 <li><a class="reference internal" href="#design-tokens">Design tokens</a></li>
+<li><a class="reference internal" href="#a-highlight-color">A highlight color</a></li>
+<li><a class="reference internal" href="#your-own-stylesheet">Your own stylesheet</a></li>
 <li><a class="reference internal" href="#wider-stimuli">Wider stimuli</a></li>
+<li><a class="reference internal" href="#pages-with-only-text">Pages with only text</a></li>
 <li><a class="reference internal" href="#full-window-scenes">Full-window scenes</a></li>
 <li><a class="reference internal" href="#color-and-stimuli">Color and stimuli</a></li>
 <li><a class="reference internal" href="#dark-mode">Dark mode</a></li>

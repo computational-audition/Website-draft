@@ -31,6 +31,6 @@ export const PLACES = [
   },
   {
     group: "Experiments",
-    places: [["participants.html", "Pages that participants see", "Pictures of experiments that use PsyNet’s default look. It is black, white and gray, so that color belongs to the stimuli."]],
+    places: [["participants.html", "Pages that participants see", "Pictures of experiments that use PsyNet’s default look. Buttons are black, so that color belongs to the content. Tell us what you think of the small pictures on pages with only text, and of the highlight color."]],
   },
 ];

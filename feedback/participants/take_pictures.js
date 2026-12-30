@@ -30,6 +30,9 @@ const write = async (participant, text) => {
 /** The demo behind each picture, where to stop and what to do there. participants.js names the pictures. */
 const PICTURES = {
   rating: { demo: "pipelines/simple_rating", start: "Brightness" },
+  question: { demo: "experiments/timeline", start: "Do you like chocolate?" },
+  text: { demo: "features/volume_calibration", start: "Please listen to the following sound" },
+  highlight: { demo: "experiments/timeline", settings: { highlight_color: "blue" }, start: either("nice to hear that you like chocolate", "sorry to hear that you don't like chocolate") },
   choices: { demo: "features/option_controls", start: ({ page }) => page.locator("#main-body input[type=radio], #main-body .psynet-option").first().isVisible().catch(() => false) },
   slider: { demo: "experiments/gibbs", start: either("Match the color to this word", "Adjust the slider to match") },
   recording: { demo: "experiments/static_audio", start: "Please imitate the spoken word", show: (one) => one.wait(2500) },
@@ -40,8 +43,8 @@ const PICTURES = {
     show: async (one, two) => {
       await write(one, "Hi! You go first");
       await write(two, "Hm, a hard one");
-      await write(two, "Probably Paddington!");
-      await write(one, "Oh, good choice");
+      await write(two, "Let me think for a moment");
+      await write(one, "Sure, take your time!");
     },
   },
   throw: {
@@ -81,13 +84,13 @@ const PICTURES = {
 
 const save = (page, name) => page.screenshot({ path: path.join(output, `${name}.png`), timeout: 15000 });
 
-/** Start a demo and return its address and a function that stops it. */
-const serve = (demo) =>
+/** Start a demo, with other settings than in its config.txt if any, and return its address and a function that stops it. */
+const serve = (demo, settings) =>
   new Promise((resolve, reject) => {
     const server = spawn("psynet", ["debug", "local", "--isolated", "--no-browsers"], {
       cwd: path.join(checkout, "demos", demo),
       detached: true,
-      env: { ...process.env, "chrome-path": "/nonexistent" },
+      env: { ...process.env, ...settings, "chrome-path": "/nonexistent" },
     });
     const ended = new Promise((done) => server.once("exit", done));
     const stop = async () => {
@@ -125,8 +128,8 @@ async function takeGateway(browser, url) {
 }
 
 async function take(name) {
-  const { demo, start, people = 1, show } = PICTURES[name];
-  const { url, stop } = await serve(demo);
+  const { demo, settings, start, people = 1, show } = PICTURES[name];
+  const { url, stop } = await serve(demo, settings);
   const browser = await chromium.launch({
     args: ["--force-device-scale-factor=1.5", "--autoplay-policy=no-user-gesture-required", "--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", "--enable-unsafe-swiftshader"],
   });

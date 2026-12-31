@@ -18,6 +18,7 @@ publish anything: it prints the commands for that at the end.
 """
 
 import argparse
+import html
 import json
 import os
 import re
@@ -27,6 +28,7 @@ import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
+from html.parser import HTMLParser
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -106,6 +108,92 @@ def copy(output, target):
             shutil.copyfile(file, copied)
 
 
+class Content(HTMLParser):
+    """The words and the pictures in the main part of a page, without the theme around it."""
+
+    ALONE = {"area", "br", "col", "hr", "img", "input", "link", "meta", "source", "wbr"}
+    LEFT_OUT = {"button", "form", "nav", "script", "select", "style", "svg"}
+
+    def __init__(self, text):
+        super().__init__()
+        self.inside, self.words, self.pictures, self.address = [], [], set(), None
+        self.feed(text)
+        # Commits in the installation commands change with every version.
+        self.words = re.sub(r"[0-9a-f]{40}|[\s`¶]", "", "".join(self.words))
+
+    def handle_starttag(self, tag, attributes):
+        attributes = dict(attributes)
+        if not self.inside and tag != "article":
+            return
+        source = attributes.get("data-src") or attributes.get("src") or ""
+        if tag in {"img", "video", "canvas"}:
+            self.pictures.add(source.split("/")[-1] or tag)
+        if tag == "svg" and attributes.get("aria-label"):
+            self.pictures.add(attributes["aria-label"])
+        if tag == "a" and attributes.get("href", "").startswith("http"):
+            self.address = attributes["href"]
+        if tag not in self.ALONE:
+            self.inside.append((tag, tag in self.LEFT_OUT or "headerlink" in attributes.get("class", "")))
+
+    def handle_startendtag(self, tag, attributes):
+        if tag in self.ALONE:
+            self.handle_starttag(tag, attributes)
+
+    def handle_endtag(self, tag):
+        if tag == "a":
+            self.address = None
+        if tag in {name for name, _ in self.inside}:
+            while self.inside.pop()[0] != tag:
+                pass
+
+    def handle_data(self, data):
+        if self.inside and not any(hidden for _, hidden in self.inside):
+            # Themes shorten the text of links to GitLab and GitHub.
+            self.words.append(self.address if self.address and " " not in data.strip() else data)
+
+
+def change_of(new, old):
+    """What differs between two versions of a page: "new", "text", "pictures", "both" or nothing."""
+    if not old.exists():
+        return "new"
+    new, old = Content(new.read_text()), Content(old.read_text())
+    text, pictures = new.words != old.words, new.pictures != old.pictures
+    return "both" if text and pictures else "text" if text else "pictures" if pictures else ""
+
+
+def list_pages(new, old):
+    """Write pages.js: the pages whose text or pictures changed, in the order of the menu.
+
+    Pages that only got the new theme are left out. Each entry has the path, the title,
+    the titles of the pages above it, and what changed.
+    """
+
+    def look(pattern, text):
+        found = re.search(pattern, text, re.DOTALL)
+        return found[1] if found else ""
+
+    def words(markup):
+        return html.unescape(re.sub(r"<[^>]+>", "", markup)).replace("¶", "").strip()
+
+    pages, seen, name = [], set(), "index.html"
+    while name and name not in seen:
+        seen.add(name)
+        text = (new / name).read_text()
+        change = "new" if name == "index.html" else change_of(new / name, old / name)
+        if change:
+            crumbs = re.findall(r"<a [^>]*>(.*?)</a>", look(r'<nav class="crumbs"[^>]*>(.*?)</nav>', text))
+            title = words(look(r"<h1[^>]*>(.*?)</h1>", text))
+            pages.append([name, title, [words(crumb) for crumb in crumbs], change])
+        following = html.unescape(look(r'<a class="next" href="([^"#]+)', text)) or ("learn.html" if name == "index.html" else "")
+        name = following and os.path.normpath(os.path.join(os.path.dirname(name), following))
+    lines = "".join(f"  {json.dumps(page, ensure_ascii=False)},\n" for page in pages)
+    (HERE / "pages.js").write_text(
+        "// The pages whose text or pictures changed: path, title, the pages above it, and what changed.\n"
+        f"// update.py writes this file.\nexport const PAGES = [\n{lines}];\n"
+    )
+    print(f"{len(pages)} of {len(seen)} pages have new text or pictures. They are in the list of pages.")
+
+
 def take_pictures(source, pilot, folder, psynet, temporary):
     """Run the demos of a worktree and take their pictures."""
     from PIL import Image
@@ -160,6 +248,7 @@ def main():
                 if source.exists():
                     git(psynet, "worktree", "remove", "--force", str(source))
 
+    list_pages(HERE / "new", HERE / "old")
     note = HERE / "version.json"
     version = json.loads(note.read_text()) if note.exists() else {}
     version |= {"commit": commits["new"], "date": date.today().isoformat()}

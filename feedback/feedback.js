@@ -4,6 +4,7 @@ elements, selected text or whole pages. Comments stay in this browser
 (localStorage) until somebody downloads them as a file. The same page opens
 those files again. README.md describes the file.
 */
+import { PAGES } from "./pages.js";
 import { PLACES } from "./places.js";
 
 const $ = (id) => document.getElementById(id);
@@ -11,8 +12,22 @@ const STORE = "psynet-feedback";
 const FORMAT = "psynet-feedback";
 const HERE = new URL(".", location.href);
 const small = matchMedia("(max-width: 900px)");
+const fingers = matchMedia("(pointer: coarse)");
 const frame = $("frame");
-const tour = PLACES.flatMap(({ group, places }) => places.map(([page, title, text]) => ({ group, page, title, text })));
+const CHANGES = {
+  new: "This page is new.",
+  both: "The text and the pictures have changed. Compare it with “Before”.",
+  text: "The text has changed a little. Compare it with “Before”.",
+  pictures: "The pictures are new, and the text is as before.",
+};
+/** The pages in the list, in the order of the menu. PLACES has its own words for some. */
+const site = (() => {
+  const words = new Map(PLACES.flatMap(({ places }) => places.map(([page, title, text]) => [page, { title, text }])));
+  const pages = PAGES.map(([page, title, above, change]) => ({ page, title, section: above[0] ?? title, text: CHANGES[change], ...words.get(page) }));
+  const demos = pages.findIndex(({ page }) => page === "demos/index.html");
+  pages.splice(demos + 1, 0, { page: "participants.html", section: "Demos", ...words.get("participants.html") });
+  return pages;
+})();
 
 const load = () => {
   try {
@@ -22,7 +37,7 @@ const load = () => {
   }
 };
 const store = { name: "", comments: [], seen: [], ...load() };
-const state = { page: tour[0].page, view: "new", device: "computer", mode: "browse", scope: "page", person: null, active: null, target: null };
+const state = { page: site[0].page, view: "new", device: "computer", mode: "browse", scope: "page", person: null, active: null, target: null };
 let reviewing = {};
 
 const keep = () => {
@@ -70,7 +85,7 @@ const placeOf = (url) => {
 };
 
 const titleOf = (page) =>
-  tour.find((place) => place.page === page)?.title ?? store.comments.find((comment) => comment.page === page)?.title ?? page;
+  site.find((place) => place.page === page)?.title ?? store.comments.find((comment) => comment.page === page)?.title ?? page;
 
 const exists = async (url) => {
   try {
@@ -210,7 +225,7 @@ const pageFacts = () => {
     page: state.page,
     view: state.view,
     device: small.matches ? "phone" : state.device,
-    title: tour.find((place) => place.page === state.page)?.title ?? tidy(document?.title.split(/ [|—-] /)[0]),
+    title: site.find((place) => place.page === state.page)?.title ?? tidy(document?.title.split(/ [|—-] /)[0]),
     file: edit?.split(/\/edit\/[^/]+\//)[1] ?? "",
   };
 };
@@ -322,7 +337,7 @@ function setUp(window) {
     pressed = false;
     // The browser updates the selection after this event.
     setTimeout(() => {
-      compose({ ...pageFacts(), target: describe(target, clientX, clientY, selected(window)) });
+      compose({ ...pageFacts(), target: describe(target, clientX, clientY, selected(window)) }, !touch);
       window.getSelection()?.removeAllRanges();
     });
   }, true);
@@ -452,6 +467,11 @@ setInterval(place, 400);
 
 const personOf = (comment) => (comment.mine ? store.name || "You" : comment.author || "Somebody");
 
+/**
+ * Open the form for a comment. iOS shows the keyboard only when a tap puts the cursor
+ * into a field. If the page does so later, no keyboard comes, not even with a tap on
+ * the field. So `focus` is false after a touch in the frame.
+ */
 function compose(comment, focus = true) {
   state.target = comment;
   $("composer").hidden = false;
@@ -492,7 +512,7 @@ async function activate(id, scroll = false) {
   if (scroll) {
     if (!small.matches && comment.device !== state.device) state.device = comment.device;
     if (!(await go(comment.page, comment.view))) return;
-  } else $("panel").classList.add("open");
+  } else unfold(true);
   show();
   if (!scroll) $("list").querySelector(".active")?.scrollIntoView({ block: "center", behavior: "smooth" });
   else if (comment.target.type === "page") inside()?.scrollTo(0, 0);
@@ -500,7 +520,7 @@ async function activate(id, scroll = false) {
     const found = layer && locate(comment, layer.document);
     if (!found) say("This place isn’t on the page any more.");
     else {
-      if (small.matches) $("panel").classList.remove("open");
+      if (small.matches) unfold(false);
       found.element.scrollIntoView({ block: "center" });
       setTimeout(place, 500);
     }
@@ -555,23 +575,23 @@ const card = (comment, number) => {
 const people = () => [...new Set(store.comments.map(personOf))];
 const several = () => people().length > 1;
 const byPage = () => {
-  const pages = new Map(tour.map(({ page }) => [page, []]));
+  const pages = new Map(site.map(({ page }) => [page, []]));
   for (const comment of shown()) pages.set(comment.page, [...(pages.get(comment.page) ?? []), comment]);
   return [...pages].filter(([, comments]) => comments.length);
 };
 
 /** Update everything outside the frame, and the pins inside it. */
 function show() {
-  const index = tour.findIndex(({ page }) => page === state.page);
-  const place = tour[index];
+  const index = site.findIndex(({ page }) => page === state.page);
+  const place = site[index];
   const press = (id, key) => {
     for (const button of $(id).querySelectorAll("button")) button.setAttribute("aria-pressed", button.dataset[key] === state[key]);
   };
-  const facts = place ? place : { title: pageFacts().title, text: "This page isn’t on the tour. You can comment on it all the same." };
+  const facts = place ? place : { title: pageFacts().title, text: "This page only has the new look. You can comment on it all the same." };
   $("current").querySelector("b").textContent = facts.title;
-  $("current").querySelector("span").textContent = place ? `${index + 1} of ${tour.length}` : small.matches ? "Pages" : "";
+  $("current").querySelector("span").textContent = place ? `${index + 1} of ${site.length}` : small.matches ? "Pages" : "";
   $("previous").disabled = index === 0;
-  $("next").disabled = index === tour.length - 1;
+  $("next").disabled = index === site.length - 1;
   for (const button of [$("previous"), $("next")]) button.style.opacity = button.disabled ? 0.3 : "";
   $("about").querySelector("h1").textContent = facts.title;
   $("about").querySelector("p").textContent = facts.text;
@@ -587,7 +607,7 @@ function show() {
   const total = store.comments.length;
   $("download").disabled = !total;
   $("download").title = total ? `${total} comment${total === 1 ? "" : "s"}` : "No comments yet";
-  $("unfold").textContent = `Comments (${here().length})`;
+  unfold($("panel").classList.contains("open"));
 
   const names = people();
   if (!names.includes(state.person)) state.person = null;
@@ -614,7 +634,14 @@ function show() {
 
 /* Controls */
 
-const step = (by) => go(tour[Math.min(tour.length - 1, Math.max(0, tour.findIndex(({ page }) => page === state.page) + by))].page, "new");
+/** On phones the comments are in a sheet, which lies folded below the page at first. */
+function unfold(yes) {
+  $("panel").classList.toggle("open", yes);
+  $("unfold").setAttribute("aria-expanded", yes);
+  $("unfold").textContent = yes ? "Hide" : `Comments (${here().length})`;
+}
+
+const step = (by) => go(site[Math.min(site.length - 1, Math.max(0, site.findIndex(({ page }) => page === state.page) + by))].page, "new");
 $("previous").onclick = () => step(-1);
 $("next").onclick = () => step(1);
 $("views").onclick = ({ target }) => target.dataset.view && go(state.page, target.dataset.view);
@@ -622,7 +649,7 @@ $("devices").onclick = ({ target }) => target.dataset.device && ((state.device =
 $("scopes").onclick = ({ target }) => target.dataset.scope && ((state.scope = target.dataset.scope), show());
 const setMode = (mode) => ((state.mode = mode), show());
 $("modes").onclick = ({ target }) => target.dataset.mode && setMode(target.dataset.mode);
-$("unfold").onclick = () => $("unfold").setAttribute("aria-expanded", $("panel").classList.toggle("open"));
+$("unfold").onclick = () => unfold(!$("panel").classList.contains("open"));
 
 function keys(event) {
   if (event.metaKey || event.ctrlKey || event.altKey || document.querySelector("dialog[open]")) return;
@@ -650,21 +677,44 @@ const listPages = () => {
     }
     return button;
   };
-  const others = [...count.keys()].filter((page) => !tour.some((place) => place.page === page));
-  $("places").firstElementChild.replaceChildren(
-    ...PLACES.map(({ group, places }) => make("section", make("h2", group), ...places.map(([page, title]) => row(page, title)))),
-    ...(others.length ? [make("section", make("h2", "Other pages with comments"), ...others.map((page) => row(page, titleOf(page))))] : []),
+  const others = [...count.keys()].filter((page) => !site.some((place) => place.page === page));
+  const sections = new Map([...new Set(site.map(({ section }) => section))].slice(1).map((name) => [name, site.filter(({ section }) => section === name)]));
+  $("places").replaceChildren(
+    make("h1", "Start here"),
+    make("div", ...PLACES.map(({ group, places }) => make("section", make("h2", group), ...places.map(([page, title]) => row(page, title))))),
+    make("h1", "All pages with new text or pictures"),
+    ...[...sections].map(([name, pages]) => {
+      const box = make("details", make("summary", make("span", name), String(pages.length)), make("div", ...pages.map(({ page, title }) => row(page, title))));
+      box.open = pages.some(({ page }) => page === state.page) && !PLACES.some(({ places }) => places.some(([page]) => page === state.page));
+      return box;
+    }),
+    ...(others.length ? [make("h1", "Other pages with comments"), make("div", ...others.map((page) => row(page, titleOf(page))))] : []),
   );
 };
 $("current").onclick = () => {
   listPages();
   $("places").hidden = !$("places").hidden;
   $("current").setAttribute("aria-expanded", !$("places").hidden);
+  $("places").querySelector("[aria-current]")?.scrollIntoView({ block: "nearest" });
 };
 addEventListener("pointerdown", ({ target }) => {
   if (!target.closest("#places, #current")) $("places").hidden = true;
 });
-addEventListener("blur", () => ($("places").hidden = true)); // a click in the frame
+// A click in the frame
+addEventListener("blur", () => {
+  if (document.activeElement !== frame) return;
+  $("places").hidden = true;
+  unfold(false);
+});
+
+// iOS: a field that has the cursor but no keyboard gets the keyboard with a tap.
+addEventListener("click", ({ target }) => {
+  if (!fingers.matches || !target.matches("textarea, input:not([type=file])")) return;
+  if (visualViewport.height > innerHeight * 0.85) {
+    target.blur();
+    target.focus();
+  }
+});
 
 /* Files */
 
@@ -673,10 +723,15 @@ const setName = (dialog) => {
   keep();
   show();
 };
-$("count").textContent = tour.length;
+/** Open a dialog. On a touchscreen the cursor stays out of its field; see `compose`. */
+const open = (dialog) => {
+  dialog.querySelector("h2").autofocus = fingers.matches;
+  dialog.showModal();
+};
+$("count").textContent = site.length;
 const welcome = () => {
   $("welcome").querySelector("input").value = store.name;
-  $("welcome").showModal();
+  open($("welcome"));
 };
 $("help").onclick = welcome;
 $("welcome").onclose = () => {
@@ -689,7 +744,7 @@ $("download").onclick = () => {
   $("summary").textContent = `The file holds ${count === 1 ? "one comment" : `${count} comments`}${several() ? ` by ${people().length} people` : ""}. Send it to the person who invited you.`;
   $("ready").querySelector("input").value = store.name;
   $("ready").returnValue = "";
-  $("ready").showModal();
+  open($("ready"));
 };
 $("ready").onclose = () => {
   setName($("ready"));
@@ -705,7 +760,7 @@ $("ready").onclose = () => {
   setTimeout(() => URL.revokeObjectURL(link.href), 60000);
   say(`Downloaded ${link.download}`);
 };
-const byPageAll = () => [...new Set([...tour.map(({ page }) => page), ...store.comments.map(({ page }) => page)])];
+const byPageAll = () => [...new Set([...site.map(({ page }) => page), ...store.comments.map(({ page }) => page)])];
 
 /** Take only what a comment may hold from a file that somebody sent. */
 const check = (comment) => {
@@ -759,7 +814,7 @@ async function take(files) {
   }
   keep();
   if (added) state.scope = "all";
-  $("panel").classList.toggle("open", added > 0 && small.matches);
+  unfold(added > 0 && small.matches);
   show();
   say(broken.length ? `${broken.join(", ")} is not a feedback file.` : `Opened ${added} comment${added === 1 ? "" : "s"}.`);
 }

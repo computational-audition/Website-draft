@@ -27,7 +27,8 @@ Comments survive an update: each one looks for its element or its text again, an
 ## Files
 
 - `index.html`, `feedback.css`, `feedback.js`: the page and everything it does
-- `places.js`: the pages on the tour, with a sentence on what to look at. Edit it to ask for something else
+- `places.js`: the pages under "Start here", with a sentence on what to look at. Edit it to ask for something else
+- `pages.js`: all pages with new text or pictures. `update.py` finds them by comparing "Before" and "After", and leaves out the pages that only have the new look
 - `new/`, `old/`: the two versions of the site, written by `update.py`. Don't edit them
 - `participants/`: pictures of demos before and after, and the script that takes them
 - `version.json`: the commits that the two versions come from

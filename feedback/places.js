@@ -1,6 +1,7 @@
 /*
-The pages on the tour. `page` is a path below new/ and old/, or "participants.html"
-for the pictures of the pages that participants see (participants/).
+The pages under "Start here", with a sentence on what to look at. A page is a path
+below new/ and old/, or "participants.html" for the pictures of the pages that
+participants see (participants/). The list of all changed pages is in pages.js.
 */
 export const PLACES = [
   {

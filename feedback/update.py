@@ -84,6 +84,9 @@ def copy(output, target):
     paths = {"images/" + reference.split("images/", 1)[1] for reference in references if "images/" in reference}
 
     def is_used(path):
+        # The homepage's scripts put some names together, so that no page names those files.
+        if path.parts[:2] == ("_static", "home"):
+            return True
         # Most of _static/images has a twin in _images, which is the one that the pages show.
         if path.parts[:2] == ("_static", "images"):
             return path.relative_to("_static").as_posix() in paths

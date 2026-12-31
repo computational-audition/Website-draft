@@ -22,6 +22,7 @@ export function stage(id, build) {
   const cv = document.getElementById(id); if (!R) { cv.closest('[data-3d]').classList.add('no3d'); return; }
   const s = Object.assign(build(cv), {cv, g: cv.getContext('2d'), on: false}); list.push(s);
   s.redraw = () => { if (calm && !s.live) draw(s, 0); };
+  s.start = () => { if (!s.live) { s.live = true; wake(); } }; // for scenes that wait for a visitor's move
   if (calm && !s.live) { for (let i = 0; i < (s.settle || 0); i++) s.tick(.04, cv.clientWidth / cv.clientHeight || 1, cv.clientWidth); addEventListener('resize', s.redraw); }
   new IntersectionObserver(([e]) => { s.on = e.isIntersecting; if (s.on) { s.redraw(); wake(); } }, {rootMargin: '60px'}).observe(cv); return s;
 }

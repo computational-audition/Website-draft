@@ -2,7 +2,7 @@
 import * as T from 'three';
 import {stage, room, crowd, tabs, tint, calm, rnd, HUE, GREY as PALE} from './lib.js';
 const cv = document.getElementById('people'), N = 48;
-const NAMES = [['Alone', 'Surveys, ratings and perception tests. One person at a time.'], ['Pairs', 'Conversations, bargaining and games for two.'], ['Groups', 'Chatrooms, public goods and shared worlds, in real time.'], ['Chains', 'One person’s answer becomes the next person’s question.'], ['Network', 'Ideas spread from neighbour to neighbour.']];
+const NAMES = [['Alone', 'Surveys, ratings and perception tests. One person at a time.'], ['Pairs', 'Conversations, bargaining and tasks for two.'], ['Groups', 'Chatrooms, public goods and shared worlds, in real time.'], ['Chains', 'One person’s answer becomes the next person’s question.'], ['Network', 'Ideas spread from neighbour to neighbour.']];
 
 // each design returns positions, colours, facing points and links between people
 function design(k, tall) {

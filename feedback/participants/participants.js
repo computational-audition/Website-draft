@@ -11,10 +11,10 @@
     ["slider", "A slider", "The patch takes the color that the slider sets."],
     ["recording", "A recording", "The participant repeats a word that they heard."],
     ["chat", "A chat between two participants", "With the time left at the top."],
-    ["throw", "Rock, paper, scissors", "A game for two, played throw by throw."],
-    ["lake", "Fishing together", "A live game about sharing a lake."],
-    ["coins", "Collecting coins", "A live game on one canvas."],
-    ["stag", "Stag hunt", "A new live game: a rabbit alone, or a stag together."],
+    ["throw", "Rock, paper, scissors", "Two people play it throw by throw."],
+    ["lake", "Fishing together", "A live demo about sharing a lake."],
+    ["coins", "Collecting coins", "A live demo on one small map."],
+    ["stag", "Stag hunt", "A new live demo: a rabbit alone, or a stag together."],
     ["end", "The end", "The last page."],
   ];
   const NONE = { old: ["stag", "highlight"], new: [] };
@@ -33,7 +33,7 @@
   document.querySelector("main").innerHTML =
     `<header><h1>Pages that participants see</h1><p>${look === "new" ? "The proposed look." : "The look until now."} These are pictures of running demos. Experiments with their own theme keep their colors.</p></header>` +
     PICTURES.map(([name, title, text]) => {
-      const picture = NONE[look].includes(name) ? '<div class="none">${name === "highlight" ? "This setting is new." : "This demo is new."}</div>' : `<img src="${look}/${name}.webp" alt="${title}" width="1180" height="760">`;
+      const picture = NONE[look].includes(name) ? `<div class="none">${name === "highlight" ? "This setting is new." : "This demo is new."}</div>` : `<img src="${look}/${name}.webp" alt="${title}" width="1180" height="760">`;
       return `<section id="${name}"><h2>${title}</h2><p>${text}</p>${picture}</section>`;
     }).join("");
 }

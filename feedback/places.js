@@ -6,7 +6,7 @@ export const PLACES = [
   {
     group: "Website",
     places: [
-      ["index.html", "Homepage", "The first page that visitors see. Tell us what you understand about PsyNet after one minute, and what is missing."],
+      ["index.html", "Homepage", "The first page that visitors see. Further down, you can walk around an island. Tell us what you understand about PsyNet after one minute, and what is missing."],
       ["introduction/applications.html", "What’s PsyNet for?", "Kinds of studies, each with a demo. Tell us which kind of study you miss."],
       ["introduction/what_its_like.html", "What’s it like to use PsyNet?", "The way from an idea to data. Compare it with how you work."],
       ["introduction/research.html", "Research using PsyNet", "Find your own papers. Check the title, the journal, the techniques and the discipline, and tell us which papers are missing."],

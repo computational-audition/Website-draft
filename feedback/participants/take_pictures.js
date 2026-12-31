@@ -16,6 +16,13 @@ const [checkout, pilot, output, ...only] = process.argv.slice(2);
 const { Participant } = require(path.join(pilot, "docs/scripts/demo_clips/participant.js"));
 const SIZE = { width: 1180, height: 760 };
 
+/** A live demo starts once everybody has opened it. Until then, it says what it waits for. */
+const everybodyIsThere = async (person) => {
+  await person.wait(1500);
+  await person.page.getByText(/^(Opening|Waiting for)/).first().waitFor({ state: "hidden", timeout: 30000 });
+  await person.wait(500);
+};
+
 /** The page is there once one of these texts shows; the demos before the redesign say it differently. */
 const either = (...texts) => async ({ page }) => {
   for (const text of texts) if (await page.getByText(text).first().isVisible().catch(() => false)) return true;
@@ -62,7 +69,7 @@ const PICTURES = {
     people: 3,
     start: "#fish-lake",
     show: async (one) => {
-      await one.wait(1500);
+      await everybodyIsThere(one);
       await one.tap(one.page.locator(".fish-spot").nth(2));
       await one.wait(1800);
     },
@@ -72,6 +79,7 @@ const PICTURES = {
     people: 2,
     start: "#canvas",
     show: async (one) => {
+      await everybodyIsThere(one);
       await one.page.keyboard.down("ArrowRight");
       await one.wait(700);
       await one.page.keyboard.up("ArrowRight");
@@ -101,7 +109,7 @@ const serve = (demo, settings) =>
     const listen = (data) => {
       log += data;
       const [, url] = log.match(/Development server on (http:\S+)/) ?? [];
-      if (url) resolve({ url, stop });
+      if (url && log.includes("Experiment launch complete")) resolve({ url, stop });
     };
     server.stdout.on("data", listen);
     server.stderr.on("data", listen);

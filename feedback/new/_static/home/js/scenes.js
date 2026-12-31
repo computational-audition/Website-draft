@@ -17,15 +17,24 @@ stage('chain', () => {
     for (let k = 0; k < N; k++) { const [a, b] = at(k), h = k === i ? Math.sin(ease((f - .1) / .4) * Math.PI) * .22 : 0; men.set(k, a, h, b, k < i ? .5 : k > i ? -.5 : 0, k <= i ? HUE[who[k]] : GREY); const on = k < i || k === i && f > .45; tiles[k].visible = on; tiles[k].position.set(a, .03, b + .95); tiles[k].material.color.copy(rgb(C[k + 1])); } men.flush(); view(cam, asp, 11.6, .36, 1.05); }};
 });
 
-// ---------- create and rate: three answers, the group picks one, the winner seeds the next round
-stage('vote', () => {
-  const S = room(11), cam = new T.PerspectiveCamera(20, 1, 1, 90), men = crowd(S, 11), cubes = [0, 1, 2].map(() => { const b = block(); b.castShadow = true; S.add(b); return b; });
-  const X = [-3.3, 0, 3.3], home = i => [(i - 3.5) * 1.15, 2.5], raters = Array.from({length: 8}, (_, i) => ({x: home(i)[0], z: 2.5, a: Math.PI})); let t = 0, round = -1, base = [70, 60, 190], opts, best, pick;
-  const next = () => { round++; if (round % 5 === 0) base = [70, 60, 190]; const near = o => o.reduce((s, v, k) => s + (v - BANANA[k]) ** 2, 0); opts = [0, 1, 2].map(i => base.map((v, k) => Math.max(0, Math.min(255, mix(v, BANANA[k], .1 + rnd(round * 9 + i * 3) * .75) + (rnd(round * 31 + i * 7 + k) - .5) * 60)))); best = opts.map(near).reduce((b, v, i, a) => v < a[b] ? i : b, 0); let q = 0; pick = raters.map((_, i) => { const w = i === 2 || i === 5 ? (best + 1 + i % 2) % 3 : best; return w; }); };
-  next(); return {scene: S, cam, settle: 80, tick(d, asp) { t += d; if (t > 5.4) { t = 0; base = opts[best]; next(); } const count = [0, 0, 0], show = ease(t / .7), win = ease((t - 3.2) / .8);
-    cubes.forEach((c, i) => { const w = i === best; c.scale.setScalar(Math.max(.001, show * (w ? 1 + win * .45 : 1 - win))); c.position.set(X[i], 1.95 + (w ? win * .45 : 0), -1); c.rotation.y = t * .8 + i; c.material.color.copy(rgb(opts[i])); });
-    for (let i = 0; i < 3; i++) men.set(i, X[i], i === best && win > .1 ? Math.abs(Math.sin(t * 7)) * .3 * (1 - ease((t - 4.4) / .6)) : 0, -1, 0, HUE[(round + i * 2) % 5]);
-    raters.forEach((r, i) => { const n = count[pick[i]]++, go = t > 1 + i * .12 && t < 4.6, tx = go ? X[pick[i]] + ((n % 3) - 1) * .95 : home(i)[0], tz = go ? .75 + Math.floor(n / 3) * 1.05 : home(i)[1], dx = tx - r.x, dz = tz - r.z, L = Math.hypot(dx, dz), st = Math.min(L, 4.6 * d); if (L > .02) { r.x += dx / L * st; r.z += dz / L * st; } const to = L > .15 ? Math.atan2(dx, dz) : go ? Math.PI : Math.PI; r.a += Math.atan2(Math.sin(to - r.a), Math.cos(to - r.a)) * Math.min(1, d * 8); men.set(3 + i, r.x, L > .1 ? Math.abs(Math.sin(t * 11 + i)) * .13 : 0, r.z, r.a, GREY); }); men.flush(); view(cam, asp, 11.4, .55, .8); }};
+// ---------- create and rate: three creations, a group rates each of them, the highest rating starts the next round
+stage('rate', () => {
+  const S = room(11), cam = new T.PerspectiveCamera(20, 1, 1, 90), X = [-3.3, 0, 3.3], RATERS = 6, men = crowd(S, 3 + RATERS), cubes = X.map(() => { const b = block(); b.castShadow = true; S.add(b); return b; });
+  const points = Array.from({length: 10}, (_, i) => { const a = i * Math.PI / 5, r = i % 2 ? .1 : .21; return new T.Vector2(Math.sin(a) * r, Math.cos(a) * r); }), star = new T.ShapeGeometry(new T.Shape(points)), full = new T.MeshBasicMaterial({color: HUE[0]}), empty = new T.MeshBasicMaterial();
+  tint(dark => empty.color.set(dark ? '#4a4a50' : '#d2d2d6'));
+  const stars = X.map(x => Array.from({length: 5}, (_, k) => { const m = new T.Mesh(star, empty); m.position.set(x + (k - 2) * .44, 2.95, -1); S.add(m); return m; }));
+  // when the group arrives at each creation, and when the round is decided
+  const ARRIVE = [1.7, 3.3, 4.9], DECIDED = 6.3, NEXT = 8.6, home = i => [((i % 3) - 1) * .95 - 5.6, .75 + Math.floor(i / 3) * 1.05];
+  const raters = Array.from({length: RATERS}, (_, i) => ({x: home(i)[0], z: home(i)[1], a: Math.PI})); let t = 0, round = -1, base, opts, best, marks;
+  const next = () => { round++; if (round % 5 === 0) base = [70, 60, 190]; const near = o => o.reduce((sum, v, k) => sum + (v - BANANA[k]) ** 2, 0); opts = X.map((_, i) => base.map((v, k) => Math.max(0, Math.min(255, mix(v, BANANA[k], .1 + rnd(round * 9 + i * 3) * .75) + (rnd(round * 31 + i * 7 + k) - .5) * 60))));
+    const order = [0, 1, 2].sort((a, b) => near(opts[a]) - near(opts[b])); best = order[0]; marks = []; order.forEach((i, place) => { marks[i] = [5, 3, 2][place]; }); };
+  next(); return {scene: S, cam, settle: 178, tick(d, asp) { t += d; if (t > NEXT) { t = 0; base = opts[best]; next(); } const win = ease((t - DECIDED) / .7), leave = ease((t - NEXT + .9) / .8);
+    cubes.forEach((c, i) => { const w = i === best, made = ease((t - i * .25) / .6); c.scale.setScalar(Math.max(.001, made * (w ? 1 + win * .45 - leave * .45 : 1 - win))); // the winner moves to the middle, where the next round starts
+      const from = round % 5 || t > 1 ? 1 - made : 0; c.position.set(w ? mix(mix(X[i], 0, from), 0, leave) : mix(X[i], 0, from), 1.95 + (w ? win * .3 : 0) + (w ? Math.sin(leave * Math.PI) * .5 : 0), -1); c.rotation.y = t * .8 + i; c.material.color.copy(rgb(opts[i])); });
+    stars.forEach((row, i) => row.forEach((m, k) => { m.material = t > ARRIVE[i] + k * .13 && k < marks[i] ? full : empty; m.scale.setScalar(Math.max(.001, ease((t - .5 - i * .25) / .4) * (i === best ? 1 - leave : 1 - win))); m.position.y = 2.95 + (i === best ? win * .55 : 0); m.quaternion.copy(cam.quaternion); }));
+    for (let i = 0; i < 3; i++) men.set(i, X[i], i === best && win > .1 ? Math.abs(Math.sin(t * 7)) * .3 * (1 - ease((t - 7.4) / .6)) : 0, -1, 0, HUE[(round + i * 2) % 5]);
+    const station = ARRIVE.findLastIndex(a => t > a - 1.05), turn = Math.max(0, station); raters.forEach((r, i) => { const [hx, hz] = home(i), tx = station < 0 || t > DECIDED + .4 ? hx : hx + 5.6 + X[turn], tz = hz, dx = tx - r.x, dz = tz - r.z, L = Math.hypot(dx, dz), st = Math.min(L, (t > DECIDED ? 5.6 : 4.4) * d); if (L > .02) { r.x += dx / L * st; r.z += dz / L * st; }
+      const to = L > .15 ? Math.atan2(dx, dz) : Math.PI; r.a += Math.atan2(Math.sin(to - r.a), Math.cos(to - r.a)) * Math.min(1, d * 8); const nod = t > ARRIVE[turn] && t < ARRIVE[turn] + .6 && station >= 0 ? Math.abs(Math.sin((t - ARRIVE[turn]) * 10 + i)) * .12 : 0; men.set(3 + i, r.x, L > .1 ? Math.abs(Math.sin(t * 11 + i)) * .13 : nod, r.z, r.a, GREY); }); men.flush(); view(cam, asp, 12.2, .5, 1.15); }};
 });
 
 // ---------- the globe

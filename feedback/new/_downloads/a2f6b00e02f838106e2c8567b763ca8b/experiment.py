@@ -43,7 +43,7 @@ def color_page(color, time_estimate, bot_response):
     return ModularPage(
         color,
         Markup(
-            '<div class="psynet-picture" style="background: {}"></div>'
+            '<div class="psynet-color-patch" style="background-color: {}"></div>'
             "<p>How much do you like {}?</p>"
         ).format(color, color),
         PushButtonControl(

@@ -1,17 +1,5 @@
 /* Styles for particular pages. The theme (docs/_theme/psynet) styles everything else. */
 
-.research-list {
-  list-style: none !important;
-  padding-left: 0 !important;
-}
-
-.research-list li {
-  margin-bottom: 0.8rem;
-  padding-left: 1.5em;
-  text-indent: -1.5em;
-  overflow-wrap: anywhere;
-}
-
 /* Drawings from the illustration directive (_ext/illustration.py). */
 .illustration svg {
   display: block;
@@ -62,8 +50,18 @@
     animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1);
   }
 
-  .illustration:not(.seen) :is(.in, .go) {
+  .illustration .out {
+    animation: drawing-out 0.6s calc(var(--i) * 0.16s + 0.1s) both;
+  }
+
+  .illustration:not(.seen) :is(.in, .go, .out) {
     animation-play-state: paused;
+  }
+}
+
+@keyframes drawing-out {
+  from {
+    opacity: 1;
   }
 }
 

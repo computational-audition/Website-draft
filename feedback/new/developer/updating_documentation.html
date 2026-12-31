@@ -13,10 +13,10 @@
 <link rel="stylesheet" type="text/css" href="../_static/docs.css?v=36f7312e" />
 <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
 <link rel="stylesheet" type="text/css" href="../_static/css/demo_gallery.css?v=22c2a28b" />
-<link rel="stylesheet" type="text/css" href="../_static/css/page_blocks.css?v=fa7625d0" />
+<link rel="stylesheet" type="text/css" href="../_static/css/page_blocks.css?v=234d6746" />
 <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
 <link rel="stylesheet" type="text/css" href="../_static/fonts/inter.css?v=41427793" />
-<link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=c601f6da" />
+<link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=a80ca135" />
 <script src="../_static/documentation_options.js?v=5929fcd5"></script>
 <script src="../_static/doctools.js?v=fd6eb6e6"></script>
 <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
@@ -24,7 +24,7 @@
 <script src="../_static/copybutton.js?v=eef4a3d2"></script>
 <script defer="defer" src="../_static/js/demo_clips.js?v=fbd203ad"></script>
 <script defer="defer" src="../_static/js/demo_gallery.js?v=87e98d80"></script>
-<script defer="defer" src="../_static/js/illustrations.js?v=65d12254"></script>
+<script defer="defer" src="../_static/js/illustrations.js?v=f3201969"></script>
 <script defer="defer" src="../_static/js/page_blocks.js?v=d2ebab8e"></script>
 <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
 <script src="../_static/site.js" defer></script>
@@ -200,8 +200,9 @@ so other readers can skip it.</p></li>
 that file and list the matching techniques in its <code class="docutils literal notranslate"><span class="pre">keywords</span></code> field, for
 example <code class="docutils literal notranslate"><span class="pre">keywords</span> <span class="pre">=</span> <span class="pre">{chains,</span> <span class="pre">recording}</span></code>. The allowed tags are the keys of
 <code class="docutils literal notranslate"><span class="pre">TECHNIQUES</span></code> in <code class="docutils literal notranslate"><span class="pre">docs/_ext/research_list.py</span></code>; the build warns about
-entries with missing or unknown tags. Techniques without papers are left off
-the page. Gallery cards that mention papers use
+entries with missing or unknown tags. The <code class="docutils literal notranslate"><span class="pre">venue</span></code> and <code class="docutils literal notranslate"><span class="pre">disciplines</span></code> fields
+fill the other two menus above the list. The homepage shows the same list, and
+starts with the papers that have <code class="docutils literal notranslate"><span class="pre">highlight</span> <span class="pre">=</span> <span class="pre">{1}</span></code>. Gallery cards that mention papers use
 <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">example-publications::</span> <span class="pre">&lt;tag&gt;</span></code>, which lists each paper as an author–year
 link to its URL or DOI.</p>
 </section>
@@ -266,10 +267,12 @@ Playwright and ffmpeg installed:</p>
 </pre></div>
 </div>
 <p>The clip should show whole pages. The script films in a small window first and in
-larger ones if a page needs scrolling there. If it prints <code class="docutils literal notranslate"><span class="pre">NEEDS</span> <span class="pre">SCROLLING</span></code>, the
-page is too long even for the largest window: shorten its text, ask fewer
-questions, or give a picture a size that follows the window, such as
-<code class="docutils literal notranslate"><span class="pre">width=&quot;min(300px,</span> <span class="pre">40vh)&quot;</span></code>.</p>
+larger ones if a page needs scrolling there or cuts off text. If it prints
+<code class="docutils literal notranslate"><span class="pre">NEEDS</span> <span class="pre">SCROLLING</span></code> or <code class="docutils literal notranslate"><span class="pre">CUT</span> <span class="pre">OFF</span></code>, the page doesn’t even fit the largest window:
+shorten its text, ask fewer questions, or give a picture a size that follows the
+window, such as <code class="docutils literal notranslate"><span class="pre">width=&quot;min(300px,</span> <span class="pre">40vh)&quot;</span></code>. With <code class="docutils literal notranslate"><span class="pre">--check</span></code> the script only
+looks for these flaws and keeps the clips. Look at the new clip yourself, too: the
+script can’t tell whether a picture is cut off.</p>
 <p>By itself, the participant answers each page and goes on to the next for a few
 seconds. To start at a certain page or show something else, add the demo to
 <code class="docutils literal notranslate"><span class="pre">docs/scripts/demo_clips/demos.js</span></code>, which explains the options. The files go to

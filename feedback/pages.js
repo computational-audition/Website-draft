@@ -36,6 +36,7 @@ export const PAGES = [
   ["code/pages/graphics.html", "Graphics", ["Build", "Writing code"], "both"],
   ["code/pages/custom_front_ends.html", "Custom front ends", ["Build", "Writing code"], "both"],
   ["code/pages/custom_routes.html", "Exchanging data with the server", ["Build", "Writing code"], "both"],
+  ["code/pages/unity_integration.html", "Unity integration", ["Build", "Writing code"], "text"],
   ["code/writing_a_trial_maker.html", "Writing a static trial maker", ["Build", "Writing code"], "both"],
   ["code/trials/keeping_a_task_on_one_page.html", "Keeping a task on one page", ["Build", "Writing code"], "both"],
   ["code/writing_a_chain_experiment.html", "Writing a chain experiment", ["Build", "Writing code"], "both"],

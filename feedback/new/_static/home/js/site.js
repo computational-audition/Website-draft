@@ -29,15 +29,5 @@ $('auditlist').innerHTML = AUDITS.map(([t, img, say, d, u], i) => `<article><a c
 document.querySelectorAll('.pair,.three,.audits,.ways').forEach(row => { const cards = [...row.children], pips = document.createElement('div'); pips.className = 'pips'; pips.setAttribute('aria-hidden', true); pips.innerHTML = cards.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join(''); row.after(pips);
   row.addEventListener('scroll', () => { const at = row.scrollLeft > row.scrollWidth - row.clientWidth - 4 ? cards.length - 1 : Math.round(row.scrollLeft / (cards[1].offsetLeft - cards[0].offsetLeft)); [...pips.children].forEach((p, i) => p.classList.toggle('on', i === at)); }, {passive: true}); });
 
-// ---------- papers
-{ const FEW = 6, sift = $('sift'), pick = {field: '', venue: ''}; let open = false;
-  const has = {field: (p, v) => p.disciplines.includes(v), venue: (p, v) => p.venue === v}, fits = (p, but) => Object.keys(pick).every(k => k === but || !pick[k] || has[k](p, pick[k]));
-  const every = {field: [...new Set(PAPERS.flatMap(p => p.disciplines))].sort(), venue: [...new Set(PAPERS.map(p => p.venue))].sort((a, b) => a.localeCompare(b))};
-  const names = a => { const last = a.map(n => n[1]); return last.length > 3 ? `${last[0]}, ${last[1]} … ${last.at(-1)}` : last.join(', '); };
-  const draw = () => { const hit = PAPERS.filter(p => fits(p)), few = hit.length > FEW + 3, some = open || !few ? hit : hit.slice(0, FEW), on = Object.values(pick).some(Boolean);
-    for (const k in every) { const left = PAPERS.filter(p => fits(p, k)); sift[k].innerHTML = `<option value="">All</option>` + every[k].map(v => [v, left.filter(p => has[k](p, v)).length]).filter(([v, n]) => n || v === pick[k]).map(([v, n]) => `<option value="${v}">${v} (${n})</option>`).join(''); sift[k].value = pick[k]; sift[k].parentElement.classList.toggle('on', !!pick[k]); }
-    $('tally').innerHTML = `${hit.length} ${hit.length === 1 ? 'paper' : 'papers'}${on ? ' <button type="button">Clear filters</button>' : ''}`; if (on) $('tally').lastChild.onclick = () => { for (const k in pick) pick[k] = ''; open = false; draw(); sift.field.focus(); };
-    $('papers').innerHTML = some.map(p => `<li><a href="${p.url}"><b>${p.title}</b><span>${names(p.authors)}</span><span>${p.venue}, ${p.year}</span></a></li>`).join(''); $('more').hidden = !few; $('more').textContent = open ? 'Show fewer' : `Show all ${hit.length}`; };
-  sift.onchange = e => { pick[e.target.name] = e.target.value; open = false; draw(); }; sift.onsubmit = e => e.preventDefault(); $('more').onclick = () => { open = !open; draw(); if (!open) $('sift').scrollIntoView({block: 'center'}); }; draw(); }
 $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('cmd').textContent); $('copy').textContent = 'Copied'; } catch { getSelection().selectAllChildren($('cmd')); $('copy').textContent = 'Selected'; } setTimeout(() => { $('copy').textContent = 'Copy'; }, 1600); };
 }

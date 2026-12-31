@@ -55,18 +55,19 @@
   object-fit: cover;
 }
 
-/* A phone that is cut off at the bottom */
+/* A whole phone */
 .doc .slide-phone {
   display: block;
-  padding-top: 26px;
+  height: auto;
+  padding-block: 24px;
   background: var(--button);
 }
 
 .doc .slide-phone > :is(img, video) {
-  width: 218px;
+  width: min(204px, 88%);
   height: auto;
   margin: 0 auto;
-  border-radius: 24px;
+  border-radius: 20px;
   box-shadow: 0 0 0 5px #1b1b1d, 0 14px 30px #0002;
 }
 
@@ -86,7 +87,7 @@
 }
 
 .doc .slide-phone > video {
-  inset: 26px 0 auto;
+  inset: 24px 0 auto;
 }
 
 .slide-picture .illustration {
@@ -137,20 +138,6 @@
 .slides-demos .slide {
   position: relative;
   flex-basis: calc((100% - 36px) / 3);
-}
-
-.doc .slides-demos .slide-phone {
-  height: 270px;
-  padding-top: 22px;
-}
-
-.doc .slides-demos .slide-phone > :is(img, video) {
-  width: min(204px, 88%);
-  border-radius: 20px;
-}
-
-.doc .slides-demos .slide-phone > video {
-  top: 22px;
 }
 
 .doc .slides-demos .slide-title {
